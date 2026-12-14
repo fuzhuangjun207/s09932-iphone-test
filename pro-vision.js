@@ -421,8 +421,13 @@
 
         /* ---- 图片页 ---- */
         '<section class="pv-page pv-active" id="pv-page-image">' +
-          '<div class="pv-drop" id="pv-drop">点击上传图片，或把图片拖到这里<br><small>支持 JPG / PNG / WebP，译文将覆盖在原文位置</small></div>' +
-          '<input type="file" id="pv-file" accept="image/*" hidden>' +
+          '<div class="pv-drop" id="pv-drop">把图片拖到这里，或用下方按钮选择<br><small>支持 JPG / PNG / WebP，译文将覆盖在原文位置</small></div>' +
+          '<div class="pv-row"><button class="pv-btn" id="pv-pick-album">从相册选择</button>' +
+            '<button class="pv-btn pv-ghost" id="pv-pick-camera">拍照</button>' +
+            '<button class="pv-btn pv-ghost" id="pv-pick-file">选择文件</button></div>' +
+          '<input type="file" id="pv-file" accept="image/*" aria-label="从相册选择图片" hidden>' +
+          '<input type="file" id="pv-file-camera" accept="image/*" capture="environment" aria-label="拍照" hidden>' +
+          '<input type="file" id="pv-file-doc" accept="image/jpeg,image/png,image/webp,image/gif,.jpg,.jpeg,.png,.webp,.gif" aria-label="选择图片文件" hidden>' +
           '<div class="pv-row"><label>原文语言</label><select class="pv-select" id="pv-ocr-lang">' + langOptions(OCR_LANGS, state.ocrLang) + '</select>' +
             '<label>译为</label><select class="pv-select pv-target">' + langOptions(TARGET_LANGS, state.targetLang) + '</select></div>' +
           '<div class="pv-row"><button class="pv-btn" id="pv-img-ocr" disabled>识别并翻译</button>' +
@@ -1120,8 +1125,14 @@
 
     /* 图片 */
     var drop = $('#pv-drop'), fileInput = $('#pv-file');
+    /* 相册/拍照/文件拆分中文按钮分别触发，避免 iOS 合并系统菜单 */
     drop.addEventListener('click', function () { fileInput.click(); });
-    fileInput.addEventListener('change', function () { loadImageFile(fileInput.files[0]); fileInput.value = ''; });
+    $('#pv-pick-album').addEventListener('click', function () { fileInput.click(); });
+    $('#pv-pick-camera').addEventListener('click', function () { $('#pv-file-camera').click(); });
+    $('#pv-pick-file').addEventListener('click', function () { $('#pv-file-doc').click(); });
+    [fileInput, $('#pv-file-camera'), $('#pv-file-doc')].forEach(function (inp) {
+      inp.addEventListener('change', function () { loadImageFile(inp.files[0]); inp.value = ''; });
+    });
     ['dragover', 'dragenter'].forEach(function (ev) {
       drop.addEventListener(ev, function (e) { e.preventDefault(); drop.classList.add('pv-over'); });
     });

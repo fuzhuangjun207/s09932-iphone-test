@@ -78,7 +78,7 @@ function open(){
  /* S09.9.3: formal-page lexical integration (lazy; index loads on demand).
     Failure here must never break sentence translation / vision / OCR. */
  (function(){function attachLex(){try{p.__lexHandle=window.DialectLexical.attach(p,function(){return document.getElementById("dLang").value});}catch(e){}}
-  if(window.DialectLexical)attachLex();else{var ls=document.createElement("script");ls.src="./s09-9-3/dialect-lexical.js?v=80";ls.onload=attachLex;ls.onerror=function(){};document.body.appendChild(ls);}})();
+  if(window.DialectLexical)attachLex();else{var ls=document.createElement("script");ls.src="./s09-9-3/dialect-lexical.js?v=81";ls.onload=attachLex;ls.onerror=function(){};document.body.appendChild(ls);}})();
  document.getElementById("dLang").onchange=function(){renderWords();if(p.__lexHandle)p.__lexHandle.syncFromPage();if(window.__dialectTtsStatus)window.__dialectTtsStatus();};
  document.getElementById("dDir").onchange=function(){if(window.__dialectTtsStatus)window.__dialectTtsStatus();};
  document.getElementById("dClose").onclick=function(){stopMic();p.style.display="none"};
