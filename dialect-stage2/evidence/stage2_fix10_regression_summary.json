@@ -1,0 +1,69 @@
+{
+ "synthetic_fixture": true,
+ "real_dialect_data": 0,
+ "fix10_new_tests": {
+  "passed": 22,
+  "total": 22,
+  "failed": 0,
+  "blocked": 0
+ },
+ "fix9_systemd_deployment": {
+  "passed": 24,
+  "total": 24,
+  "blocked": 0,
+  "cleanup": {
+   "service_stop": "stopped rc=0",
+   "daemon_reload": "done rc=0",
+   "paths": {
+    "/run/dialect-operator": "already-absent",
+    "/etc/systemd/system/dialect-init.service": "removed-owned-resource",
+    "/var/lib/dialect": "removed-owned-resource",
+    "/opt/dialect-runtime": "removed-owned-resource",
+    "/opt/dialect-operator": "removed-owned-resource"
+   },
+   "refused": []
+  }
+ },
+ "regression_suites": {
+  "stage2_fix10_test_db_hard_constraints_log.txt": {
+   "passed": 21,
+   "total": 21
+  },
+  "stage2_fix10_test_stage2_fix2_log.txt": {
+   "passed": 39,
+   "total": 39
+  },
+  "stage2_fix10_test_stage2_fix3_log.txt": {
+   "passed": 16,
+   "total": 16
+  },
+  "stage2_fix10_test_stage2_fix4_log.txt": {
+   "passed": 32,
+   "total": 32
+  },
+  "stage2_fix10_test_stage2_fix5_log.txt": {
+   "passed": 114,
+   "total": 114
+  },
+  "stage2_fix10_test_stage2_fix6_log.txt": {
+   "passed": 40,
+   "total": 40
+  },
+  "stage2_fix10_test_stage2_fix7_log.txt": {
+   "passed": 44,
+   "total": 44
+  },
+  "stage2_fix10_test_stage2_fix8_log.txt": {
+   "passed": 24,
+   "total": 24
+  },
+  "stage2_fix10_test_stage2_log.txt": {
+   "passed": 16,
+   "total": 16
+  },
+  "stage2_fix10_test_stage2_remediation_log.txt": {
+   "passed": 81,
+   "total": 81
+  }
+ }
+}

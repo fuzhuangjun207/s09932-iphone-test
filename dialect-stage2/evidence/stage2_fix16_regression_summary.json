@@ -1,0 +1,313 @@
+{
+ "note": "test-constructed records/points/registries only; real-provenance chains verify statistics logic, not real dialect coverage; real dialect data collected = 0",
+ "real_dialect_data_collected": 0,
+ "baseline_fix15_sha": "fc355c002293a910fa349b6e9b536c2fad66aa69",
+ "gh_pages_sha_unchanged": "853ef7499a53b64f6c7134401d36a51ae410230e",
+ "deploy_candidate_v79_sha_unchanged": "7a9cf84b968229401a32782a6037f293607b25bf",
+ "schema_v7_unchanged": true,
+ "date_basis": "UTC",
+ "python_basis": "datetime.datetime.now(datetime.timezone.utc).date() via _utc_today() only; no date.today()/localtime in checker",
+ "sqlite_basis": "date('now') is UTC; injected as_of_date binds date(:as_of_date) in SQL valid-auth candidate set; TEMP views shadow schema date('now') with same as_of in check_db connection (schema file unchanged)",
+ "as_of_date_interface": "check()/check_db() as_of_date accepts date / strict YYYY-MM-DD str / aware datetime (converted to UTC date); resolved once at entry; CLI --as-of-date; report fields as_of_date + date_basis=UTC",
+ "sqlite_version_current_python": "3.45.1",
+ "strict_date_sql": "(length(x) = 10 AND date(x) = x AND date(x, '+0 days') = x AND substr(x, 1, 4) <> '0000')",
+ "utc_instant_matrix": {
+  "B1 UTC 23:59:59未切换基准日为当日": {
+   "instant_utc": "2027-01-14T23:59:59+00:00",
+   "instant_plus8": "2027-01-15T07:59:59+08:00",
+   "resolved_as_of": "2027-01-14",
+   "plus8_local_date": "2027-01-15"
+  },
+  "B2 UTC 00:00:00已切换基准日进下一天": {
+   "instant_utc": "2027-01-15T00:00:00+00:00",
+   "instant_plus8": "2027-01-15T08:00:00+08:00",
+   "resolved_as_of": "2027-01-15",
+   "plus8_local_date": "2027-01-15"
+  },
+  "B3 UTC15:59:59时UTC+8 23:59:59同日未切换": {
+   "instant_utc": "2027-01-14T15:59:59+00:00",
+   "instant_plus8": "2027-01-14T23:59:59+08:00",
+   "resolved_as_of": "2027-01-14",
+   "plus8_local_date": "2027-01-14"
+  },
+  "B4 UTC未切换但UTC+8已进下一天(UTC16:00=+8次日00:00)基准仍UTC日": {
+   "instant_utc": "2027-01-14T16:00:00+00:00",
+   "instant_plus8": "2027-01-15T00:00:00+08:00",
+   "resolved_as_of": "2027-01-14",
+   "plus8_local_date": "2027-01-15"
+  },
+  "B5 UTC20:00时UTC+8次日04:00基准仍UTC日不随本地进位": {
+   "instant_utc": "2027-01-14T20:00:00+00:00",
+   "instant_plus8": "2027-01-15T04:00:00+08:00",
+   "resolved_as_of": "2027-01-14",
+   "plus8_local_date": "2027-01-15"
+  },
+  "B6 UTC刚切换00:00时UTC+8已08:00日期未再变且与UTC一致": {
+   "instant_utc": "2027-01-15T00:00:00+00:00",
+   "instant_plus8": "2027-01-15T08:00:00+08:00",
+   "resolved_as_of": "2027-01-15",
+   "plus8_local_date": "2027-01-15"
+  },
+  "B7 UTC+8 07:59:59(UTC前日23:59:59)基准为UTC前日": {
+   "instant_utc": "2027-01-14T23:59:59+00:00",
+   "instant_plus8": "2027-01-15T07:59:59+08:00",
+   "resolved_as_of": "2027-01-14",
+   "plus8_local_date": "2027-01-15"
+  },
+  "B8 UTC+8 08:00:00(UTC 00:00:00)基准进UTC当日": {
+   "instant_utc": "2027-01-15T00:00:00+00:00",
+   "instant_plus8": "2027-01-15T08:00:00+08:00",
+   "resolved_as_of": "2027-01-15",
+   "plus8_local_date": "2027-01-15"
+  },
+  "B9 UTC+8本地午夜00:00不触发基准切换(UTC仍前日16:00)": {
+   "instant_utc": "2027-01-14T16:00:00+00:00",
+   "instant_plus8": "2027-01-15T00:00:00+08:00",
+   "resolved_as_of": "2027-01-14",
+   "plus8_local_date": "2027-01-15"
+  }
+ },
+ "sql_candidate_matrix": {
+  "AUTH-FROM-EQ": {
+   "valid_from": "2027-01-15",
+   "valid_to": null,
+   "candidate_at_as_of": "AUTH-FROM-EQ"
+  },
+  "AUTH-FROM-LATE": {
+   "valid_from": "2027-01-16",
+   "valid_to": null,
+   "candidate_at_as_of": null
+  },
+  "AUTH-TO-EQ": {
+   "valid_from": null,
+   "valid_to": "2027-01-15",
+   "candidate_at_as_of": "AUTH-TO-EQ"
+  },
+  "AUTH-TO-EARLY": {
+   "valid_from": null,
+   "valid_to": "2027-01-14",
+   "candidate_at_as_of": null
+  },
+  "AUTH-NULL": {
+   "valid_from": null,
+   "valid_to": null,
+   "candidate_at_as_of": "AUTH-NULL"
+  },
+  "AUTH-INVALID": {
+   "valid_from": "2027-02-30",
+   "valid_to": null,
+   "candidate_at_as_of": null
+  }
+ },
+ "sql_candidate_flip": {
+  "2027-01-14": null,
+  "2027-01-15": "AUTH-FROM-EQ",
+  "2027-01-16": "AUTH-FROM-EQ"
+ },
+ "default_utc_today": {
+  "python_utc": "2026-12-13",
+  "sqlite_date_now_before": "2026-12-13",
+  "sqlite_date_now_after": "2026-12-13"
+ },
+ "fix16_new_tests": {
+  "passed": 78,
+  "total": 78,
+  "failed": 0,
+  "blocked": 0
+ },
+ "regression_suites": {
+  "stage2_fix16_test_stage2_log.txt": {
+   "passed": 16,
+   "total": 16,
+   "expected": 16,
+   "failed": 0,
+   "blocked": 0,
+   "exit_code": 0,
+   "ok": true
+  },
+  "stage2_fix16_test_stage2_remediation_log.txt": {
+   "passed": 81,
+   "total": 81,
+   "expected": 81,
+   "failed": 0,
+   "blocked": 0,
+   "exit_code": 0,
+   "ok": true
+  },
+  "stage2_fix16_test_db_hard_constraints_log.txt": {
+   "passed": 21,
+   "total": 21,
+   "expected": 21,
+   "failed": 0,
+   "blocked": 0,
+   "exit_code": 0,
+   "ok": true
+  },
+  "stage2_fix16_test_stage2_fix2_log.txt": {
+   "passed": 39,
+   "total": 39,
+   "expected": 39,
+   "failed": 0,
+   "blocked": 0,
+   "exit_code": 0,
+   "ok": true
+  },
+  "stage2_fix16_test_stage2_fix3_log.txt": {
+   "passed": 16,
+   "total": 16,
+   "expected": 16,
+   "failed": 0,
+   "blocked": 0,
+   "exit_code": 0,
+   "ok": true
+  },
+  "stage2_fix16_test_stage2_fix4_log.txt": {
+   "passed": 32,
+   "total": 32,
+   "expected": 32,
+   "failed": 0,
+   "blocked": 0,
+   "exit_code": 0,
+   "ok": true
+  },
+  "stage2_fix16_test_stage2_fix5_log.txt": {
+   "passed": 114,
+   "total": 114,
+   "expected": 114,
+   "failed": 0,
+   "blocked": 0,
+   "exit_code": 0,
+   "ok": true
+  },
+  "stage2_fix16_test_stage2_fix6_log.txt": {
+   "passed": 40,
+   "total": 40,
+   "expected": 40,
+   "failed": 0,
+   "blocked": 0,
+   "exit_code": 0,
+   "ok": true
+  },
+  "stage2_fix16_test_stage2_fix7_log.txt": {
+   "passed": 44,
+   "total": 44,
+   "expected": 44,
+   "failed": 0,
+   "blocked": 0,
+   "exit_code": 0,
+   "ok": true
+  },
+  "stage2_fix16_test_stage2_fix8_log.txt": {
+   "passed": 24,
+   "total": 24,
+   "expected": 24,
+   "failed": 0,
+   "blocked": 0,
+   "exit_code": 0,
+   "ok": true
+  },
+  "stage2_fix16_test_stage2_fix9_log.txt": {
+   "passed": 24,
+   "total": 24,
+   "expected": 24,
+   "failed": 0,
+   "blocked": 0,
+   "exit_code": 0,
+   "ok": true
+  },
+  "stage2_fix16_test_stage2_fix10_log.txt": {
+   "passed": 22,
+   "total": 22,
+   "expected": 22,
+   "failed": 0,
+   "blocked": 0,
+   "exit_code": 0,
+   "ok": true
+  },
+  "stage2_fix16_test_stage2_fix11_log.txt": {
+   "passed": 40,
+   "total": 40,
+   "expected": 40,
+   "failed": 0,
+   "blocked": 0,
+   "exit_code": 0,
+   "ok": true
+  },
+  "stage2_fix16_test_stage2_fix12_log.txt": {
+   "passed": 19,
+   "total": 19,
+   "expected": 19,
+   "failed": 0,
+   "blocked": 0,
+   "exit_code": 0,
+   "ok": true
+  },
+  "stage2_fix16_test_stage2_fix13_log.txt": {
+   "passed": 41,
+   "total": 41,
+   "expected": 41,
+   "failed": 0,
+   "blocked": 0,
+   "exit_code": 0,
+   "ok": true
+  },
+  "stage2_fix16_test_stage2_fix14_log.txt": {
+   "passed": 49,
+   "total": 49,
+   "expected": 49,
+   "failed": 0,
+   "blocked": 0,
+   "exit_code": 0,
+   "ok": true
+  },
+  "stage2_fix16_test_stage2_fix15_log.txt": {
+   "passed": 82,
+   "total": 82,
+   "expected": 82,
+   "failed": 0,
+   "blocked": 0,
+   "exit_code": 0,
+   "ok": true
+  },
+  "stage2_fix16_test_stage2_fix16_log.txt": {
+   "passed": 78,
+   "total": 78,
+   "expected": 78,
+   "failed": 0,
+   "blocked": 0,
+   "exit_code": 0,
+   "ok": true
+  }
+ },
+ "all_ok": true,
+ "failures": [],
+ "statistics": {
+  "mixed_before_as_of": {
+   "classification_counts": {
+    "real": 1,
+    "synthetic": 1,
+    "unknown": 1
+   },
+   "total_points": 1,
+   "real_dialect_data": 1
+  },
+  "mixed_at_as_of": {
+   "classification_counts": {
+    "real": 2,
+    "synthetic": 1,
+    "unknown": 0
+   },
+   "total_points": 2,
+   "real_dialect_data": 2
+  },
+  "quality_db_synthetic": {
+   "classification_counts": {
+    "real": 0,
+    "synthetic": 1,
+    "unknown": 0
+   },
+   "total_points": 0,
+   "real_dialect_data": 0
+  }
+ }
+}

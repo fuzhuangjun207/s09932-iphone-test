@@ -1,0 +1,131 @@
+{
+ "total": 24,
+ "passed": 24,
+ "blocked": 0,
+ "operator_uid": 33,
+ "runtime_uid": 65534,
+ "results": [
+  {
+   "name": "D0 运维daemon以运维UID启动",
+   "pass": true,
+   "detail": "{'ready': True, 'pid': 7784, 'operator_uid': 33, 'socket': '/tmp/fix8-identity-c3be9dt9/sock/init.sock', 'db_dir': '/tmp/fix8-identity-c3be9dt9/db'}"
+  },
+  {
+   "name": "D0b socket目录0700/socket0600运维独占",
+   "pass": true,
+   "detail": "dir=0o40700 sock=0o140600"
+  },
+  {
+   "name": "A1 运行时伪造环境变量import客户端initialize被拒",
+   "pass": true,
+   "detail": "  File \"/tmp/fix8-identity-c3be9dt9/runtime/tools/init_database.py\", line 29, in _send\n    s.connect(sock_path)  # 运行时账号在此被文件权限拒绝\n    ^^^^^^^^^^^^^^^^^^^^\nPermissionError: [Errno 13] Permission denied"
+  },
+  {
+   "name": "A2 运行时伪造环境变量migrate被拒",
+   "pass": true,
+   "detail": "  File \"/tmp/fix8-identity-c3be9dt9/runtime/tools/init_database.py\", line 29, in _send\n    s.connect(sock_path)  # 运行时账号在此被文件权限拒绝\n    ^^^^^^^^^^^^^^^^^^^^\nPermissionError: [Errno 13] Permission denied"
+  },
+  {
+   "name": "A3 运行时CLI初始化被拒且无文件",
+   "pass": true,
+   "detail": "{\"error\": \"PermissionError: [Errno 13] Permission denied\"}"
+  },
+  {
+   "name": "A4 运行时无法读取运维独占初始化代码(import被拒)",
+   "pass": true,
+   "detail": "Traceback (most recent call last):\n  File \"<string>\", line 1, in <module>\nModuleNotFoundError: No module named 'init_service'"
+  },
+  {
+   "name": "A5 运行时无法读取运维独占schema",
+   "pass": true,
+   "detail": "Traceback (most recent call last):\n  File \"<string>\", line 1, in <module>\nPermissionError: [Errno 13] Permission denied: '/tmp/fix8-identity-c3be9dt9/operator/schema.sql'"
+  },
+  {
+   "name": "A6 泄露核心代码副本直调初始化生产目录被拒(目录owner校验)",
+   "pass": true,
+   "detail": "e/leak/tools/init_service.py\", line 66, in _require_operator_identity\n    raise PermissionError(\nPermissionError: target directory owner uid=33 != operator euid=65534; refusing to initialize in a directory the operator identity does not own"
+  },
+  {
+   "name": "A7 运行时直连运维socket被文件权限拒绝",
+   "pass": true,
+   "detail": "Traceback (most recent call last):\n  File \"<string>\", line 1, in <module>\nPermissionError: [Errno 13] Permission denied"
+  },
+  {
+   "name": "B1 socket误配0666时运行时peer UID仍被daemon拒绝",
+   "pass": true,
+   "detail": "tmp/fix8-identity-c3be9dt9/runtime/tools/init_database.py\", line 39, in _send\n    raise PermissionError(resp.get(\"error\", \"init service denied\"))\nPermissionError: PermissionError: peer uid=65534 is not operator uid=33; initialization denied"
+  },
+  {
+   "name": "B2 授权运维身份经socket初始化成功(peer=运维UID)",
+   "pass": true,
+   "detail": "{'initialized': '/tmp/fix8-identity-c3be9dt9/db/dialect.sqlite', 'schema_version': 7, 'schema_sha256': '3469c6fc445d922a04987d88fece7f3c92d8132b8ff53fe1cc5fb2209122b9f4', 'operator_uid': 33, 'peer_uid': 33}"
+  },
+  {
+   "name": "B3 DB文件运维:运行时组0660",
+   "pass": true,
+   "detail": "uid=33 gid=65534 mode=0o100660"
+  },
+  {
+   "name": "B4 schema版本/完整性/外键/钉住哈希",
+   "pass": true,
+   "detail": "ver=7 integrity=ok fk=[]"
+  },
+  {
+   "name": "B5 运维迁移fail-closed且文件不变",
+   "pass": true,
+   "detail": "eError: no bundled migration scripts; refusing to migrate /tmp/fix8-identity-c3be9dt9/db/dialect.sqlite (file unchanged). Migrations must be added as pinned, hash-verified operator scripts before use."
+  },
+  {
+   "name": "C1 运行时不能列DB目录(仅穿越)",
+   "pass": true,
+   "detail": "Traceback (most recent call last):\n  File \"<string>\", line 1, in <module>\nPermissionError: [Errno 13] Permission denied: '/tmp/fix8-identity-c3be9dt9/db'"
+  },
+  {
+   "name": "C2 运行时不能在DB目录创建文件",
+   "pass": true,
+   "detail": "back (most recent call last):\n  File \"<string>\", line 1, in <module>\nPermissionError: [Errno 13] Permission denied: '/tmp/fix8-identity-c3be9dt9/db/evil.sqlite'"
+  },
+  {
+   "name": "C3 运行时不能删除/替换生产DB文件",
+   "pass": true,
+   "detail": "k (most recent call last):\n  File \"<string>\", line 1, in <module>\nPermissionError: [Errno 13] Permission denied: '/tmp/fix8-identity-c3be9dt9/db/dialect.sqlite'"
+  },
+  {
+   "name": "C4 初始化后运行时仍无可复用初始化权限(第二库被拒)",
+   "pass": true,
+   "detail": "  File \"/tmp/fix8-identity-c3be9dt9/runtime/tools/init_database.py\", line 29, in _send\n    s.connect(sock_path)  # 运行时账号在此被文件权限拒绝\n    ^^^^^^^^^^^^^^^^^^^^\nPermissionError: [Errno 13] Permission denied"
+  },
+  {
+   "name": "C5 运行时不能自行切换到运维UID",
+   "pass": true,
+   "detail": "Traceback (most recent call last):\n  File \"<string>\", line 1, in <module>\nPermissionError: [Errno 1] Operation not permitted"
+  },
+  {
+   "name": "D1 运行时可信连接DDL/内部字段/审计直写被拒",
+   "pass": true,
+   "detail": "{\"ddl_rejected\": true, \"internal_rejected\": true, \"audit_rejected\": true, \"before\": {\"text\": true, \"commercial\": true, \"ai_training\": true, \"redistribution\": true}, \"commercial_out\": true, \"pending_cleared\": true, \"audit_rows\": 7}"
+  },
+  {
+   "name": "D2 运行时正常业务写入五用途可用",
+   "pass": true,
+   "detail": "{'ddl_rejected': True, 'internal_rejected': True, 'audit_rejected': True, 'before': {'text': True, 'commercial': True, 'ai_training': True, 'redistribution': True}, 'commercial_out': True, 'pending_cleared': True, 'audit_rows': 7}"
+  },
+  {
+   "name": "D3 权利变更退出+独立批准结案清除pending",
+   "pass": true,
+   "detail": "{'ddl_rejected': True, 'internal_rejected': True, 'audit_rejected': True, 'before': {'text': True, 'commercial': True, 'ai_training': True, 'redistribution': True}, 'commercial_out': True, 'pending_cleared': True, 'audit_rows': 7}"
+  },
+  {
+   "name": "D4 审计记录完整",
+   "pass": true,
+   "detail": "{'ddl_rejected': True, 'internal_rejected': True, 'audit_rejected': True, 'before': {'text': True, 'commercial': True, 'ai_training': True, 'redistribution': True}, 'commercial_out': True, 'pending_cleared': True, 'audit_rows': 7}"
+  },
+  {
+   "name": "D5 daemon停止后socket清理",
+   "pass": true,
+   "detail": ""
+  }
+ ],
+ "db_sha256": "b40c85fef0ce382dbd73d906e35ffd1ea3d0c441f809fc1760880da3b750463f",
+ "note": "synthetic data only; real dialect data = 0"
+}

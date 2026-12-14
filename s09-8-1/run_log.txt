@@ -1,0 +1,4693 @@
+{
+  "stats": {
+    "hui_jixi": {
+      "rows": 223,
+      "unique_chars": 218,
+      "dup_removed": 0,
+      "empty": 0
+    },
+    "jin_taiyuan_liu": {
+      "rows": 234,
+      "unique_chars": 232,
+      "dup_removed": 0,
+      "empty": 0
+    },
+    "pinghua_guilin_guibei": {
+      "rows": 203,
+      "unique_chars": 200,
+      "dup_removed": 0,
+      "empty": 0
+    },
+    "hui_shexian": {
+      "rows": 192,
+      "unique_chars": 189,
+      "dup_removed": 0,
+      "empty": 0
+    },
+    "jin_taiyuan_hou": {
+      "rows": 201,
+      "unique_chars": 198,
+      "dup_removed": 0,
+      "empty": 0
+    },
+    "jin_wikihan_chars": {
+      "rows": 1392,
+      "unique_chars": 1366,
+      "dup_removed": 17,
+      "empty": 0,
+      "total_tsv_rows": 21227,
+      "placeholder_dash": 19818
+    }
+  },
+  "experiment": {
+    "liusinitic_common_parameter_ids": 203,
+    "liusinitic_common_detail": [
+      {
+        "parameter_id": "100_throw",
+        "jixi": [
+          [
+            "拋",
+            "pʰɤ⁵⁵"
+          ]
+        ],
+        "taiyuan": [
+          [
+            "仍",
+            "zəŋ⁵³"
+          ]
+        ],
+        "guilin": [
+          [
+            "丟",
+            "tiou⁴²"
+          ]
+        ]
+      },
+      {
+        "parameter_id": "101_flesh",
+        "jixi": [
+          [
+            "肉",
+            "ȵyoʔ³²*"
+          ]
+        ],
+        "taiyuan": [
+          [
+            "肉",
+            "zəu⁴⁵"
+          ]
+        ],
+        "guilin": [
+          [
+            "肉",
+            "iou⁵⁵"
+          ]
+        ]
+      },
+      {
+        "parameter_id": "102_if",
+        "jixi": [
+          [
+            "如 果",
+            "y⁴⁴⁻³⁵ kɵ²¹³"
+          ]
+        ],
+        "taiyuan": [
+          [
+            "如 果",
+            "zu²¹ kuɤ⁵³"
+          ]
+        ],
+        "guilin": [
+          [
+            "如 果",
+            "y²² kuo²³"
+          ]
+        ]
+      },
+      {
+        "parameter_id": "103_breasts",
+        "jixi": [
+          [
+            "奶 子",
+            "lɔ³⁵ tsɿ⁰"
+          ]
+        ],
+        "taiyuan": [
+          [
+            "奶",
+            "nai⁵³"
+          ]
+        ],
+        "guilin": [
+          [
+            "奶 房",
+            "lai²³ fɑŋ²²"
+          ]
+        ]
+      },
+      {
+        "parameter_id": "104_three",
+        "jixi": [
+          [
+            "三",
+            "sɔ⁵⁵"
+          ]
+        ],
+        "taiyuan": [
+          [
+            "三",
+            "sæ̃²¹"
+          ]
+        ],
+        "guilin": [
+          [
+            "三",
+            "sã⁴²"
+          ]
+        ]
+      },
+      {
+        "parameter_id": "105_woods",
+        "jixi": [
+          [
+            "森 林",
+            "sɑ̃⁴⁴ niɑ̃⁴⁴"
+          ],
+          [
+            "树 林",
+            "ɕy³¹⁻⁵³ niɑ̃⁴⁴"
+          ]
+        ],
+        "taiyuan": [
+          [
+            "森 林",
+            "səŋ²¹ liŋ²¹"
+          ]
+        ],
+        "guilin": [
+          [
+            "树 林",
+            "ɕy²¹ liŋ²²"
+          ]
+        ]
+      },
+      {
+        "parameter_id": "106_kill",
+        "jixi": [
+          [
+            "杀",
+            "saʔ³²*"
+          ]
+        ],
+        "taiyuan": [
+          [
+            "杀",
+            "saʔ²"
+          ]
+        ],
+        "guilin": [
+          [
+            "杀",
+            "sᴀ⁵⁵"
+          ]
+        ]
+      },
+      {
+        "parameter_id": "107_sand",
+        "jixi": [
+          [
+            "沙 子",
+            "so⁵⁵ tsɿ⁰"
+          ]
+        ],
+        "taiyuan": [
+          [
+            "沙",
+            "sa²¹"
+          ]
+        ],
+        "guilin": [
+          [
+            "沙 子",
+            "sɑ⁴² tse²³⁻³³"
+          ]
+        ]
+      },
+      {
+        "parameter_id": "108_mountain",
+        "jixi": [
+          [
+            "山",
+            "sɔ⁴⁴"
+          ]
+        ],
+        "taiyuan": [
+          [
+            "山",
+            "sæ̃²¹"
+          ]
+        ],
+        "guilin": [
+          [
+            "山",
+            "sã⁴²"
+          ]
+        ]
+      },
+      {
+        "parameter_id": "109_burn",
+        "jixi": [
+          [
+            "烧",
+            "ɕio⁵⁵"
+          ]
+        ],
+        "taiyuan": [
+          [
+            "烧",
+            "sau²¹"
+          ]
+        ],
+        "guilin": [
+          [
+            "烧",
+            "sɑu⁴²"
+          ]
+        ]
+      },
+      {
+        "parameter_id": "10_long",
+        "jixi": [
+          [
+            "長",
+            "tɕʰiõ⁴⁴"
+          ]
+        ],
+        "taiyuan": [
+          [
+            "長",
+            "tsʰɒ̃²¹"
+          ]
+        ],
+        "guilin": [
+          [
+            "長",
+            "tsɑŋ²²"
+          ]
+        ]
+      },
+      {
+        "parameter_id": "110_few",
+        "jixi": [
+          [
+            "少",
+            "ɕie²¹³"
+          ]
+        ],
+        "taiyuan": [
+          [
+            "少",
+            "sau⁵³"
+          ]
+        ],
+        "guilin": [
+          [
+            "少",
+            "sɑu²³"
+          ]
+        ]
+      },
+      {
+        "parameter_id": "111_tongue",
+        "jixi": [
+          [
+            "口 舌",
+            "kʰi²¹³⁻³¹ tɕʰyaʔ³²*"
+          ]
+        ],
+        "taiyuan": [
+          [
+            "舌",
+            "ʂəʔ⁵⁴"
+          ],
+          [
+            "舌 頭",
+            "ʂəʔ⁵⁴ tʰəur²¹"
+          ]
+        ],
+        "guilin": [
+          [
+            "舌 頭",
+            "ɕie²² tai²²"
+          ]
+        ]
+      },
+      {
+        "parameter_id": "112_snake",
+        "jixi": [
+          [
+            "蛇",
+            "so⁴⁴"
+          ]
+        ],
+        "taiyuan": [
+          [
+            "蛇",
+            "sɤ²¹"
+          ]
+        ],
+        "guilin": [
+          [
+            "蛇",
+            "sᴀ²²"
+          ]
+        ]
+      },
+      {
+        "parameter_id": "113_rope",
+        "jixi": [
+          [
+            "繩",
+            "ɕiɑ̃⁴⁴"
+          ]
+        ],
+        "taiyuan": [
+          [
+            "繩",
+            "səŋ²¹"
+          ],
+          [
+            "繩 子",
+            "səŋ²¹ tsəʔ⁰"
+          ]
+        ],
+        "guilin": [
+          [
+            "索 子",
+            "suo⁵⁵ tse²³⁻³³"
+          ]
+        ]
+      },
+      {
+        "parameter_id": "114_louse",
+        "jixi": [
+          [
+            "虱 子",
+            "ɕieʔ³²* tsɿ⁰"
+          ]
+        ],
+        "taiyuan": [
+          [
+            "虱",
+            "səʔ²"
+          ],
+          [
+            "虱 子",
+            "səʔ² tsəʔ⁰"
+          ]
+        ],
+        "guilin": [
+          [
+            "虱",
+            "sɤ⁵⁵"
+          ]
+        ]
+      },
+      {
+        "parameter_id": "115_wet",
+        "jixi": [
+          [
+            "透 流",
+            "tʰi³⁵⁻⁵³ ni⁴⁴"
+          ]
+        ],
+        "taiyuan": [
+          [
+            "湿",
+            "səʔ²"
+          ]
+        ],
+        "guilin": [
+          [
+            "湿",
+            "ɕi⁵⁵"
+          ]
+        ]
+      },
+      {
+        "parameter_id": "116_what",
+        "jixi": [
+          [
+            "什 麼",
+            "ɕieʔ³²* mɤ²¹³"
+          ]
+        ],
+        "taiyuan": [
+          [
+            "甚 仂",
+            "səŋ⁴⁵ ləʔ²"
+          ]
+        ],
+        "guilin": [
+          [
+            "什 麼",
+            "sɤn²² mᴀ²²"
+          ]
+        ]
+      },
+      {
+        "parameter_id": "117_stone",
+        "jixi": [
+          [
+            "石 頭",
+            "ɕieʔ³²* tʰi⁴⁴"
+          ]
+        ],
+        "taiyuan": [
+          [
+            "石 頭",
+            "səʔ⁵⁴ tʰəu²¹"
+          ]
+        ],
+        "guilin": [
+          [
+            "石 頭",
+            "sei²² tai²²"
+          ]
+        ]
+      },
+      {
+        "parameter_id": "118_hand",
+        "jixi": [
+          [
+            "手",
+            "si²¹³"
+          ]
+        ],
+        "taiyuan": [
+          [
+            "手",
+            "səu⁵³"
+          ]
+        ],
+        "guilin": [
+          [
+            "手",
+            "sou²³"
+          ]
+        ]
+      },
+      {
+        "parameter_id": "119_tree",
+        "jixi": [
+          [
+            "树",
+            "ɕy³¹"
+          ]
+        ],
+        "taiyuan": [
+          [
+            "树",
+            "su⁴⁵"
+          ]
+        ],
+        "guilin": [
+          [
+            "树",
+            "ɕy²¹"
+          ]
+        ]
+      },
+      {
+        "parameter_id": "11_guts",
+        "jixi": [
+          [
+            "腸",
+            "tɕʰiõ⁵⁵"
+          ]
+        ],
+        "taiyuan": [
+          [
+            "腸 子",
+            "tsʰɒ̃²¹ tsəʔ⁰"
+          ]
+        ],
+        "guilin": [
+          [
+            "腸 子",
+            "tsɑŋ²² tse²³⁻³³"
+          ]
+        ]
+      },
+      {
+        "parameter_id": "120_bark",
+        "jixi": [
+          [
+            "树 皮",
+            "ɕy³¹⁻⁵³ pʰɿ⁴⁴"
+          ]
+        ],
+        "taiyuan": [
+          [
+            "树 皮",
+            "su⁴⁵ pʰi²¹"
+          ]
+        ],
+        "guilin": [
+          [
+            "树 皮",
+            "ɕy²¹ pi²²"
+          ]
+        ]
+      },
+      {
+        "parameter_id": "121a_countnoun",
+        "jixi": [
+          [
+            "數",
+            "su³⁵"
+          ]
+        ],
+        "taiyuan": [
+          [
+            "數",
+            "su⁴⁵"
+          ]
+        ],
+        "guilin": [
+          [
+            "數",
+            "su²⁵"
+          ]
+        ]
+      },
+      {
+        "parameter_id": "121b_countverb",
+        "jixi": [
+          [
+            "數",
+            "su²¹³"
+          ]
+        ],
+        "taiyuan": [
+          [
+            "數",
+            "su⁵³"
+          ]
+        ],
+        "guilin": [
+          [
+            "數",
+            "su²⁵"
+          ]
+        ]
+      },
+      {
+        "parameter_id": "122_who",
+        "jixi": [
+          [
+            "哪 個",
+            "na²¹³⁻³¹ kɵ³⁵"
+          ]
+        ],
+        "taiyuan": [
+          [
+            "誰",
+            "suei²¹"
+          ]
+        ],
+        "guilin": [
+          [
+            "哪 個",
+            "lᴀ²³ kuo³³"
+          ]
+        ]
+      },
+      {
+        "parameter_id": "123_water",
+        "jixi": [
+          [
+            "水",
+            "ɕy²¹³"
+          ]
+        ],
+        "taiyuan": [
+          [
+            "水",
+            "suei⁵³"
+          ]
+        ],
+        "guilin": [
+          [
+            "水",
+            "suei²³"
+          ]
+        ]
+      },
+      {
+        "parameter_id": "124_fruit",
+        "jixi": [
+          [
+            "水 果",
+            "ɕy²¹³⁻³¹ kɵ²¹³"
+          ]
+        ],
+        "taiyuan": [
+          [
+            "水 果",
+            "suei⁵³⁻²¹ kuo⁵³"
+          ]
+        ],
+        "guilin": [
+          [
+            "水 果",
+            "suei²³ kuo²³⁻²²"
+          ]
+        ]
+      },
+      {
+        "parameter_id": "125_sleep",
+        "jixi": [
+          [
+            "睏",
+            "kʰuɑ̃³⁵"
+          ]
+        ],
+        "taiyuan": [
+          [
+            "睡",
+            "suei⁴⁵"
+          ]
+        ],
+        "guilin": [
+          [
+            "睡",
+            "suei²¹"
+          ]
+        ]
+      },
+      {
+        "parameter_id": "126_suck",
+        "jixi": [
+          [
+            "嗍",
+            "soʔ³²*"
+          ]
+        ],
+        "taiyuan": [
+          [
+            "吸",
+            "ɕiəʔ²"
+          ]
+        ],
+        "guilin": [
+          [
+            "嗍",
+            "suo⁵⁵"
+          ]
+        ]
+      },
+      {
+        "parameter_id": "127_say",
+        "jixi": [
+          [
+            "說",
+            "ɕyaʔ³²*"
+          ],
+          [
+            "講",
+            "kõ²¹³"
+          ]
+        ],
+        "taiyuan": [
+          [
+            "說",
+            "suəʔ²"
+          ]
+        ],
+        "guilin": [
+          [
+            "講",
+            "kɑŋ²³"
+          ]
+        ]
+      },
+      {
+        "parameter_id": "128_split",
+        "jixi": [
+          [
+            "扯",
+            "tɕʰiɔ²¹³"
+          ],
+          [
+            "扯 開",
+            "tɕʰiɔ²¹³⁻³¹ kʰa⁵⁵"
+          ]
+        ],
+        "taiyuan": [
+          [
+            "撕",
+            "sɿ²¹"
+          ],
+          [
+            "撕 裂",
+            "sɿ²¹ lie⁴⁵"
+          ]
+        ],
+        "guilin": [
+          [
+            "扯 破",
+            "tsʰᴀ²³⁻²² pʰuo²⁵"
+          ]
+        ]
+      },
+      {
+        "parameter_id": "129_die",
+        "jixi": [
+          [
+            "死",
+            "sɿ²¹³"
+          ]
+        ],
+        "taiyuan": [
+          [
+            "死",
+            "sɿ⁵³"
+          ]
+        ],
+        "guilin": [
+          [
+            "死",
+            "sɿ²³"
+          ]
+        ]
+      },
+      {
+        "parameter_id": "12_sing",
+        "jixi": [
+          [
+            "唱",
+            "tɕʰiõ³⁵"
+          ]
+        ],
+        "taiyuan": [
+          [
+            "唱",
+            "tsʰɒ̃⁴⁵"
+          ]
+        ],
+        "guilin": [
+          [
+            "唱",
+            "tsʰɑŋ²⁵"
+          ]
+        ]
+      },
+      {
+        "parameter_id": "130_four",
+        "jixi": [
+          [
+            "四",
+            "sɿ³⁵"
+          ]
+        ],
+        "taiyuan": [
+          [
+            "四",
+            "sɿ⁴⁵"
+          ]
+        ],
+        "guilin": [
+          [
+            "四",
+            "sɿ²⁵"
+          ]
+        ]
+      },
+      {
+        "parameter_id": "131_he",
+        "jixi": [
+          [
+            "渠",
+            "ki⁴⁴"
+          ]
+        ],
+        "taiyuan": [
+          [
+            "他",
+            "tʰa²¹"
+          ]
+        ],
+        "guilin": [
+          [
+            "他",
+            "tʰᴀ⁴²"
+          ]
+        ]
+      },
+      {
+        "parameter_id": "132_they",
+        "jixi": [
+          [
+            "渠 人",
+            "ki⁴⁴ iɑ̃⁰"
+          ]
+        ],
+        "taiyuan": [
+          [
+            "他 們",
+            "tʰa²¹ məŋ⁰"
+          ]
+        ],
+        "guilin": [
+          [
+            "他 的 個",
+            "tʰᴀ⁴² ti⁰ kɤ²¹"
+          ]
+        ]
+      },
+      {
+        "parameter_id": "133_sun",
+        "jixi": [
+          [
+            "太 陽",
+            "tʰɔ³⁵⁻⁵³ iɔ⁴⁴"
+          ]
+        ],
+        "taiyuan": [
+          [
+            "太 陽",
+            "tʰai⁴⁵ ɪɒ̃⁰"
+          ]
+        ],
+        "guilin": [
+          [
+            "日 頭",
+            "lie⁵⁵ tai²²"
+          ]
+        ]
+      },
+      {
+        "parameter_id": "134_lie",
+        "jixi": [
+          [
+            "睏",
+            "kʰuɑ̃³⁵"
+          ],
+          [
+            "躺",
+            "tʰõ²¹³"
+          ]
+        ],
+        "taiyuan": [
+          [
+            "躺",
+            "tʰɒ̃⁴⁵"
+          ]
+        ],
+        "guilin": [
+          [
+            "躺",
+            "tʰɑŋ²³"
+          ]
+        ]
+      },
+      {
+        "parameter_id": "135_day",
+        "jixi": [
+          [
+            "天",
+            "tʰẽ⁵⁵"
+          ]
+        ],
+        "taiyuan": [
+          [
+            "天",
+            "tʰie²¹"
+          ]
+        ],
+        "guilin": [
+          [
+            "天",
+            "tʰiã⁴²"
+          ]
+        ]
+      },
+      {
+        "parameter_id": "136_sky",
+        "jixi": [
+          [
+            "天 空",
+            "tʰẽ⁵⁵ kʰuɑ̃⁵⁵"
+          ]
+        ],
+        "taiyuan": [
+          [
+            "天 上",
+            "tʰie²¹ sɒ̃⁴⁵"
+          ]
+        ],
+        "guilin": [
+          [
+            "天 空",
+            "tʰiã⁴² kʰɤn⁴²⁻²²"
+          ]
+        ]
+      },
+      {
+        "parameter_id": "137_hear",
+        "jixi": [
+          [
+            "聽 見",
+            "tʰiɑ̃³⁵⁻⁵³ tɕiẽ³⁵"
+          ]
+        ],
+        "taiyuan": [
+          [
+            "聽 見",
+            "tʰiŋ²¹ tɕie⁴⁵"
+          ]
+        ],
+        "guilin": [
+          [
+            "聽 見",
+            "tʰei⁴²⁻²⁴ tɕiã²⁵⁻³³"
+          ]
+        ]
+      },
+      {
+        "parameter_id": "138_head",
+        "jixi": [
+          [
+            "頭",
+            "tʰi⁴⁴"
+          ]
+        ],
+        "taiyuan": [
+          [
+            "頭",
+            "tʰəu²¹"
+          ],
+          [
+            "得 腦",
+            "təʔ²⁻⁴⁵ lau⁵³"
+          ]
+        ],
+        "guilin": [
+          [
+            "頭",
+            "tai²²"
+          ]
+        ]
+      },
+      {
+        "parameter_id": "139_hair",
+        "jixi": [
+          [
+            "頭 毛",
+            "tʰi⁴⁴ mɤ⁴⁴"
+          ],
+          [
+            "頭 髮",
+            "tʰi⁴⁴⁻³⁵ faʔ³²*"
+          ]
+        ],
+        "taiyuan": [
+          [
+            "頭 髮",
+            "tʰəu²¹ faʔ²"
+          ]
+        ],
+        "guilin": [
+          [
+            "頭 毛",
+            "tai²² mau²²"
+          ]
+        ]
+      },
+      {
+        "parameter_id": "13_dust",
+        "jixi": [
+          [
+            "灰 塵",
+            "fa⁵⁵ tɕʰiɑ̃⁴⁴"
+          ],
+          [
+            "塵 土",
+            "tɕʰiɑ̃⁴⁴⁻³⁵ tʰu²¹³"
+          ]
+        ],
+        "taiyuan": [
+          [
+            "塵 土",
+            "tsʰəŋ²¹ tʰu⁵³"
+          ],
+          [
+            "灰 塵",
+            "xuei²¹ tsʰəŋ²¹"
+          ]
+        ],
+        "guilin": [
+          [
+            "灰 塵",
+            "fei⁴² tsɤn²²"
+          ]
+        ]
+      },
+      {
+        "parameter_id": "140_earth",
+        "jixi": [
+          [
+            "地",
+            "tsʰɿ³¹"
+          ],
+          [
+            "土 地",
+            "tʰu²¹³⁻³¹ tsʰɿ³¹"
+          ]
+        ],
+        "taiyuan": [
+          [
+            "土 地",
+            "tʰu⁵³ ti⁴⁵"
+          ],
+          [
+            "地",
+            "ti⁴⁵"
+          ]
+        ],
+        "guilin": [
+          [
+            "土 地",
+            "tʰu²³ ti²¹"
+          ]
+        ]
+      },
+      {
+        "parameter_id": "141_spit",
+        "jixi": [
+          [
+            "吐",
+            "tʰu²¹³"
+          ]
+        ],
+        "taiyuan": [
+          [
+            "吐",
+            "tʰu⁵³"
+          ]
+        ],
+        "guilin": [
+          [
+            "吐",
+            "tʰu²³"
+          ]
+        ]
+      },
+      {
+        "parameter_id": "142_push",
+        "jixi": [
+          [
+            "推",
+            "tʰa⁵⁵"
+          ]
+        ],
+        "taiyuan": [
+          [
+            "推",
+            "tʰuei²¹"
+          ]
+        ],
+        "guilin": [
+          [
+            "推",
+            "tʰei⁴²"
+          ]
+        ]
+      },
+      {
+        "parameter_id": "143_leg",
+        "jixi": [
+          [
+            "腿",
+            "tʰa²¹³"
+          ]
+        ],
+        "taiyuan": [
+          [
+            "腿",
+            "tʰuei⁵³"
+          ]
+        ],
+        "guilin": [
+          [
+            "腿 肚 子",
+            "tɕiɑu⁵⁵ tu²¹ tse²³⁻³³"
+          ]
+        ]
+      },
+      {
+        "parameter_id": "144_dig",
+        "jixi": [
+          [
+            "挖",
+            "vaʔ³²*"
+          ]
+        ],
+        "taiyuan": [
+          [
+            "挖",
+            "va²¹"
+          ]
+        ],
+        "guilin": [
+          [
+            "挖",
+            "uᴀ⁵⁵"
+          ]
+        ]
+      },
+      {
+        "parameter_id": "145_play",
+        "jixi": [
+          [
+            "嬉",
+            "sɿ⁵⁵"
+          ]
+        ],
+        "taiyuan": [
+          [
+            "耍",
+            "sua⁵³"
+          ]
+        ],
+        "guilin": [
+          [
+            "耍",
+            "suᴀ²³"
+          ]
+        ]
+      },
+      {
+        "parameter_id": "146_night",
+        "jixi": [
+          [
+            "夜 下",
+            "io³¹⁻⁵³ xo⁰"
+          ]
+        ],
+        "taiyuan": [
+          [
+            "晚 上",
+            "væ̃⁵³ sɒ̃⁴⁵"
+          ]
+        ],
+        "guilin": [
+          [
+            "夜 下",
+            "iᴀ²¹ xᴀ²²"
+          ]
+        ]
+      },
+      {
+        "parameter_id": "147_tail",
+        "jixi": [
+          [
+            "尾 巴",
+            "vi²¹³⁻³¹ po⁵⁵"
+          ]
+        ],
+        "taiyuan": [
+          [
+            "尾 巴",
+            "vei⁵³ pa⁰"
+          ]
+        ],
+        "guilin": [
+          [
+            "尾 巴",
+            "uei²³ pᴀ⁴²⁻²²"
+          ]
+        ]
+      },
+      {
+        "parameter_id": "148_smell",
+        "jixi": [
+          [
+            "碰",
+            "pʰɑ̃³⁵"
+          ]
+        ],
+        "taiyuan": [
+          [
+            "聞",
+            "vəŋ²¹"
+          ]
+        ],
+        "guilin": [
+          [
+            "聞",
+            "uɤŋ²²"
+          ]
+        ]
+      },
+      {
+        "parameter_id": "149_i",
+        "jixi": [
+          [
+            "我",
+            "ɔ²¹³"
+          ]
+        ],
+        "taiyuan": [
+          [
+            "我",
+            "ɣɤ⁵³"
+          ]
+        ],
+        "guilin": [
+          [
+            "我",
+            "uo²³"
+          ]
+        ]
+      },
+      {
+        "parameter_id": "14_eat",
+        "jixi": [
+          [
+            "吃",
+            "tɕʰieʔ³²*"
+          ]
+        ],
+        "taiyuan": [
+          [
+            "吃",
+            "tsʰəʔ²"
+          ]
+        ],
+        "guilin": [
+          [
+            "吃",
+            "tɕʰi⁵⁵"
+          ]
+        ]
+      },
+      {
+        "parameter_id": "150_we",
+        "jixi": [
+          [
+            "我 人",
+            "ɔ²¹³ iɑ̃⁰"
+          ]
+        ],
+        "taiyuan": [
+          [
+            "我 們",
+            "ɣɤ⁵³ mɤ⁰"
+          ]
+        ],
+        "guilin": [
+          [
+            "我 囗 囗 囗",
+            "uo²³ te²³ lei⁴² kɤ²¹"
+          ]
+        ]
+      },
+      {
+        "parameter_id": "151_five",
+        "jixi": [
+          [
+            "五",
+            "vu²¹³"
+          ]
+        ],
+        "taiyuan": [
+          [
+            "五",
+            "u⁵³"
+          ]
+        ],
+        "guilin": [
+          [
+            "五",
+            "ŋ̍²³"
+          ]
+        ]
+      },
+      {
+        "parameter_id": "152_fog",
+        "jixi": [
+          [
+            "霧",
+            "vu³¹"
+          ]
+        ],
+        "taiyuan": [
+          [
+            "霧",
+            "u⁴⁵"
+          ]
+        ],
+        "guilin": [
+          [
+            "霧 氣",
+            "u²¹ tɕʰi⁴²⁻²²"
+          ]
+        ]
+      },
+      {
+        "parameter_id": "153_knee",
+        "jixi": [
+          [
+            "腳 膝 頭",
+            "tɕyoʔ³²* ɕieʔ⁵⁵ tʰi⁴⁴"
+          ]
+        ],
+        "taiyuan": [
+          [
+            "膝",
+            "ɕiəʔ²"
+          ],
+          [
+            "膝 蓋",
+            "ɕiəʔ² kai⁴⁵"
+          ]
+        ],
+        "guilin": [
+          [
+            "膝 頭",
+            "ɕy⁵⁵ tai²²"
+          ]
+        ]
+      },
+      {
+        "parameter_id": "154_wash",
+        "jixi": [
+          [
+            "洗",
+            "si²¹³"
+          ]
+        ],
+        "taiyuan": [
+          [
+            "洗",
+            "ɕi⁵³"
+          ]
+        ],
+        "guilin": [
+          [
+            "洗",
+            "ɕi²³"
+          ]
+        ]
+      },
+      {
+        "parameter_id": "155_think",
+        "jixi": [
+          [
+            "想",
+            "ɕiõ²¹³"
+          ]
+        ],
+        "taiyuan": [
+          [
+            "想",
+            "ɕɪɒ̃⁵³"
+          ]
+        ],
+        "guilin": [
+          [
+            "想",
+            "ɕiɑŋ²³"
+          ]
+        ]
+      },
+      {
+        "parameter_id": "156_small",
+        "jixi": [
+          [
+            "小",
+            "ɕie²¹³"
+          ]
+        ],
+        "taiyuan": [
+          [
+            "小",
+            "ɕiau⁵³"
+          ]
+        ],
+        "guilin": [
+          [
+            "細",
+            "ɕi²⁴"
+          ]
+        ]
+      },
+      {
+        "parameter_id": "157_laugh",
+        "jixi": [
+          [
+            "笑",
+            "ɕie³⁵"
+          ]
+        ],
+        "taiyuan": [
+          [
+            "笑",
+            "ɕiau⁴⁵"
+          ]
+        ],
+        "guilin": [
+          [
+            "笑",
+            "ɕiɑu²⁵"
+          ]
+        ]
+      },
+      {
+        "parameter_id": "158_heart",
+        "jixi": [
+          [
+            "心",
+            "ɕiɑ̃⁵⁵"
+          ]
+        ],
+        "taiyuan": [
+          [
+            "心",
+            "ɕin²¹"
+          ]
+        ],
+        "guilin": [
+          [
+            "心",
+            "ɕiŋ⁴²"
+          ]
+        ]
+      },
+      {
+        "parameter_id": "159_new",
+        "jixi": [
+          [
+            "新",
+            "ɕiɑ̃⁵⁵"
+          ]
+        ],
+        "taiyuan": [
+          [
+            "新",
+            "ɕiŋ²¹"
+          ]
+        ],
+        "guilin": [
+          [
+            "新",
+            "ɕiŋ⁴²"
+          ]
+        ]
+      },
+      {
+        "parameter_id": "15_wing",
+        "jixi": [
+          [
+            "翼 梭",
+            "iɑʔ³²* sɵ⁵⁵"
+          ],
+          [
+            "翅 膀",
+            "tsʰɿ³⁵⁻⁵³ põ²¹³"
+          ]
+        ],
+        "taiyuan": [
+          [
+            "翅 膀",
+            "tsʰɿ⁴⁵ pɒ̃⁵³"
+          ]
+        ],
+        "guilin": [
+          [
+            "囗 囗 子",
+            "tɕi²⁵ kuã²² tse²³⁻³³"
+          ]
+        ]
+      },
+      {
+        "parameter_id": "160_star",
+        "jixi": [
+          [
+            "星 星",
+            "ɕiɑ̃⁵⁵ ɕiɑ⁵⁵"
+          ]
+        ],
+        "taiyuan": [
+          [
+            "星 星",
+            "ɕiŋ²¹ ɕiŋ²¹⁻⁴⁵"
+          ]
+        ],
+        "guilin": [
+          [
+            "星 子",
+            "sei⁴² tse²³⁻³³"
+          ]
+        ]
+      },
+      {
+        "parameter_id": "161_snow",
+        "jixi": [
+          [
+            "雪",
+            "ɕiaʔ³²*"
+          ]
+        ],
+        "taiyuan": [
+          [
+            "雪",
+            "ɕyəʔ²"
+          ]
+        ],
+        "guilin": [
+          [
+            "雪",
+            "ɕye⁵⁵"
+          ]
+        ]
+      },
+      {
+        "parameter_id": "162_blood",
+        "jixi": [
+          [
+            "血",
+            "ɕyaʔ³²*"
+          ]
+        ],
+        "taiyuan": [
+          [
+            "血",
+            "ɕyəʔ²"
+          ]
+        ],
+        "guilin": [
+          [
+            "血",
+            "ɕye⁵⁵"
+          ]
+        ]
+      },
+      {
+        "parameter_id": "163_squeeze",
+        "jixi": [
+          [
+            "榨",
+            "tso³⁵"
+          ]
+        ],
+        "taiyuan": [
+          [
+            "壓",
+            "ia⁴⁵"
+          ],
+          [
+            "挤",
+            "tɕi⁵³"
+          ]
+        ],
+        "guilin": [
+          [
+            "壓",
+            "ŋa⁵⁵"
+          ]
+        ]
+      },
+      {
+        "parameter_id": "164_tooth",
+        "jixi": [
+          [
+            "牙 齒",
+            "ŋo⁴⁴⁻³⁵ tsɿ²¹³"
+          ]
+        ],
+        "taiyuan": [
+          [
+            "牙 齒",
+            "ia²¹ tsʰɿ⁵³"
+          ]
+        ],
+        "guilin": [
+          [
+            "牙 齒",
+            "ŋᴀ²² tɕʰi²³⁻³³"
+          ]
+        ]
+      },
+      {
+        "parameter_id": "165_smoke",
+        "jixi": [
+          [
+            "煙",
+            "iẽ⁵⁵"
+          ]
+        ],
+        "taiyuan": [
+          [
+            "煙",
+            "ie²¹"
+          ]
+        ],
+        "guilin": [
+          [
+            "煙",
+            "iã⁴²"
+          ]
+        ]
+      },
+      {
+        "parameter_id": "166_salt",
+        "jixi": [
+          [
+            "盐",
+            "iẽ⁴⁴"
+          ]
+        ],
+        "taiyuan": [
+          [
+            "咸 盐",
+            "ɕie²¹ ie²¹"
+          ]
+        ],
+        "guilin": [
+          [
+            "盐",
+            "iã²²"
+          ]
+        ]
+      },
+      {
+        "parameter_id": "167_eye",
+        "jixi": [
+          [
+            "眼 睛",
+            "ŋo²¹³⁻³¹ tɕiɑ̃⁵⁵"
+          ]
+        ],
+        "taiyuan": [
+          [
+            "眼",
+            "ie⁵³"
+          ],
+          [
+            "眼 睛",
+            "ie⁵³ tɕiŋ⁰"
+          ]
+        ],
+        "guilin": [
+          [
+            "眼 睛",
+            "ŋã²³ tsei⁴²⁻²²"
+          ]
+        ]
+      },
+      {
+        "parameter_id": "168_bite",
+        "jixi": [
+          [
+            "咬",
+            "ŋɤ²¹³"
+          ]
+        ],
+        "taiyuan": [
+          [
+            "咬",
+            "iau⁵³"
+          ]
+        ],
+        "guilin": [
+          [
+            "咬",
+            "ŋɑu²³"
+          ]
+        ]
+      },
+      {
+        "parameter_id": "169_leaf",
+        "jixi": [
+          [
+            "叶",
+            "iaʔ³²*"
+          ]
+        ],
+        "taiyuan": [
+          [
+            "叶",
+            "ie⁴⁵"
+          ],
+          [
+            "叶 子",
+            "ie⁴⁵ tsəʔ⁰"
+          ]
+        ],
+        "guilin": [
+          [
+            "叶 子",
+            "lie⁵⁵ te²³⁻³³"
+          ]
+        ]
+      },
+      {
+        "parameter_id": "16_worm",
+        "jixi": [
+          [
+            "蟲",
+            "tsʰɑ̃⁴⁴"
+          ]
+        ],
+        "taiyuan": [
+          [
+            "蟲",
+            "tsʰuŋ²¹"
+          ]
+        ],
+        "guilin": [
+          [
+            "蟲",
+            "tsuɤŋ²²"
+          ]
+        ]
+      },
+      {
+        "parameter_id": "170_one",
+        "jixi": [
+          [
+            "一",
+            "ieʔ³²*"
+          ]
+        ],
+        "taiyuan": [
+          [
+            "一",
+            "iəʔ²"
+          ]
+        ],
+        "guilin": [
+          [
+            "一",
+            "i⁵⁵"
+          ]
+        ]
+      },
+      {
+        "parameter_id": "171_because",
+        "jixi": [
+          [
+            "因 为",
+            "iɑ̃⁵⁵ vi⁵⁵"
+          ]
+        ],
+        "taiyuan": [
+          [
+            "因 为",
+            "iŋ²¹ vei⁴⁵"
+          ]
+        ],
+        "guilin": [
+          [
+            "因 为",
+            "iŋ⁴² uei²²"
+          ]
+        ]
+      },
+      {
+        "parameter_id": "172_swim",
+        "jixi": [
+          [
+            "囗 水",
+            "vo⁵⁵⁻⁴⁵ ɕy²¹³"
+          ]
+        ],
+        "taiyuan": [
+          [
+            "游 泳",
+            "iəu²¹ yŋ⁵³"
+          ]
+        ],
+        "guilin": [
+          [
+            "游 水",
+            "iou²² suei²³"
+          ]
+        ]
+      },
+      {
+        "parameter_id": "173_rightside",
+        "jixi": [
+          [
+            "右 边",
+            "iɵ³¹⁻⁵³ pẽ⁵⁵"
+          ]
+        ],
+        "taiyuan": [
+          [
+            "右 边 边",
+            "iəu⁴⁵ pie²¹ pie²¹⁻⁴⁵"
+          ]
+        ],
+        "guilin": [
+          [
+            "右 边",
+            "iou²¹ piã⁴²⁻²²"
+          ]
+        ]
+      },
+      {
+        "parameter_id": "174_fish",
+        "jixi": [
+          [
+            "鱼",
+            "ȵy⁴⁴"
+          ]
+        ],
+        "taiyuan": [
+          [
+            "鱼",
+            "y²¹"
+          ]
+        ],
+        "guilin": [
+          [
+            "囗 囗 囗",
+            "ŋ̍t²³ sɿ⁰ te³³"
+          ]
+        ]
+      },
+      {
+        "parameter_id": "175_feather",
+        "jixi": [
+          [
+            "羽 毛",
+            "y²¹³⁻³¹ mɤ⁴⁴"
+          ],
+          [
+            "毛",
+            "mɤ⁴⁴"
+          ]
+        ],
+        "taiyuan": [
+          [
+            "羽 毛",
+            "y⁵³ mau²¹"
+          ]
+        ],
+        "guilin": [
+          [
+            "毛",
+            "mɑu²²"
+          ]
+        ]
+      },
+      {
+        "parameter_id": "176_rain",
+        "jixi": [
+          [
+            "雨",
+            "y²¹³"
+          ]
+        ],
+        "taiyuan": [
+          [
+            "雨",
+            "y⁵³"
+          ]
+        ],
+        "guilin": [
+          [
+            "雨",
+            "y²³"
+          ]
+        ]
+      },
+      {
+        "parameter_id": "177_round",
+        "jixi": [
+          [
+            "圆",
+            "yẽ⁴⁴"
+          ]
+        ],
+        "taiyuan": [
+          [
+            "圆",
+            "ye²¹"
+          ]
+        ],
+        "guilin": [
+          [
+            "圆",
+            "yã²²"
+          ]
+        ]
+      },
+      {
+        "parameter_id": "178_far",
+        "jixi": [
+          [
+            "远",
+            "yẽ²¹³"
+          ]
+        ],
+        "taiyuan": [
+          [
+            "远",
+            "ye⁵³"
+          ]
+        ],
+        "guilin": [
+          [
+            "远",
+            "yã²³"
+          ]
+        ]
+      },
+      {
+        "parameter_id": "179_moon",
+        "jixi": [
+          [
+            "月 亮",
+            "yaʔ³²*⁻²³ ȵiɑ̃³¹"
+          ]
+        ],
+        "taiyuan": [
+          [
+            "月 亮",
+            "yəʔ² lɪɒ̃⁴⁵"
+          ],
+          [
+            "月 明",
+            "yəʔ mi⁰"
+          ]
+        ],
+        "guilin": [
+          [
+            "月 亮",
+            "lye⁵⁵ liɑŋ²¹"
+          ]
+        ]
+      },
+      {
+        "parameter_id": "17_blow",
+        "jixi": [
+          [
+            "吹",
+            "tɕʰy⁵⁵"
+          ]
+        ],
+        "taiyuan": [
+          [
+            "吹",
+            "tsʰuei²¹"
+          ]
+        ],
+        "guilin": [
+          [
+            "吹",
+            "tsʰuei⁴²"
+          ]
+        ]
+      },
+      {
+        "parameter_id": "180_cloud",
+        "jixi": [
+          [
+            "云",
+            "yɑ̃⁴⁴"
+          ]
+        ],
+        "taiyuan": [
+          [
+            "云",
+            "yŋ²¹"
+          ]
+        ],
+        "guilin": [
+          [
+            "云",
+            "yŋ²²"
+          ]
+        ]
+      },
+      {
+        "parameter_id": "181_in",
+        "jixi": [
+          [
+            "在",
+            "tsʰa³⁵"
+          ]
+        ],
+        "taiyuan": [
+          [
+            "在",
+            "tsai⁴⁵"
+          ]
+        ],
+        "guilin": [
+          [
+            "在",
+            "tsai²³"
+          ]
+        ]
+      },
+      {
+        "parameter_id": "182_dirty",
+        "jixi": [
+          [
+            "活 囗",
+            "voʔ³²*⁻²³ lo³¹"
+          ]
+        ],
+        "taiyuan": [
+          [
+            "脏",
+            "tsɒ̃²¹"
+          ]
+        ],
+        "guilin": [
+          [
+            "邋 遢",
+            "lᴀ⁵⁵ tʰᴀ²¹"
+          ]
+        ]
+      },
+      {
+        "parameter_id": "183_how",
+        "jixi": [
+          [
+            "采 翘",
+            "tsʰa²¹³⁻²¹ tɕʰie³⁵"
+          ]
+        ],
+        "taiyuan": [
+          [
+            "怎 底",
+            "tsaʔ² ti⁴⁵"
+          ]
+        ],
+        "guilin": [
+          [
+            "如 何",
+            "y²² xuo²²"
+          ]
+        ]
+      },
+      {
+        "parameter_id": "184_narrow",
+        "jixi": [
+          [
+            "窄 狭",
+            "xaʔ³²*⁻⁴⁴ tsaʔ³²*"
+          ]
+        ],
+        "taiyuan": [
+          [
+            "窄",
+            "tsai⁵³"
+          ]
+        ],
+        "guilin": [
+          [
+            "窄",
+            "tsᴀ⁵⁵"
+          ]
+        ]
+      },
+      {
+        "parameter_id": "185_stand",
+        "jixi": [
+          [
+            "乃豈",
+            "kʰa²¹³"
+          ]
+        ],
+        "taiyuan": [
+          [
+            "站",
+            "tsæ̃⁴⁵"
+          ]
+        ],
+        "guilin": [
+          [
+            "站",
+            "tsã²¹"
+          ]
+        ]
+      },
+      {
+        "parameter_id": "186_husband",
+        "jixi": [
+          [
+            "女 官",
+            "nɤ²¹³⁻³¹ kuɔ⁵⁵"
+          ],
+          [
+            "男 人",
+            "nɔ⁴⁴ iɑ̃⁴⁴"
+          ]
+        ],
+        "taiyuan": [
+          [
+            "丈 夫",
+            "tsɒ̃⁴⁵ fu⁰"
+          ],
+          [
+            "汉 字",
+            "xæ̃⁴⁵ tsəʔ⁰"
+          ],
+          [
+            "老 汉",
+            "lau⁵³ xæ̃⁴⁵"
+          ]
+        ],
+        "guilin": [
+          [
+            "老 公",
+            "lɑu²³ kɤn⁴²⁻²²"
+          ]
+        ]
+      },
+      {
+        "parameter_id": "187_this",
+        "jixi": [
+          [
+            "尔",
+            "n̩²¹³"
+          ]
+        ],
+        "taiyuan": [
+          [
+            "𠹼",
+            "tsai⁵³"
+          ]
+        ],
+        "guilin": [
+          [
+            "囗 个",
+            "i²⁵ kuo⁵⁵"
+          ]
+        ]
+      },
+      {
+        "parameter_id": "188_here",
+        "jixi": [
+          [
+            "尔 搭",
+            "n̩²¹³⁻³³ taʔ³²*"
+          ]
+        ],
+        "taiyuan": [
+          [
+            "这 里",
+            "tsəʔ²⁻⁴⁵ li⁵³"
+          ]
+        ],
+        "guilin": [
+          [
+            "这 个 地 方",
+            "i²⁵ kuo⁵⁵ ti²¹ fɑŋ²²"
+          ]
+        ]
+      },
+      {
+        "parameter_id": "189_know",
+        "jixi": [
+          [
+            "晓 得",
+            "ɕie²¹³⁻³¹ tie⁴⁴"
+          ]
+        ],
+        "taiyuan": [
+          [
+            "知 道",
+            "tsɿ²¹ tau⁴⁵"
+          ]
+        ],
+        "guilin": [
+          [
+            "晓 得",
+            "ɕiɑu²³ tiᴀ⁵⁵"
+          ]
+        ]
+      },
+      {
+        "parameter_id": "18_stab",
+        "jixi": [
+          [
+            "戳",
+            "tsʰoʔ³²*"
+          ]
+        ],
+        "taiyuan": [
+          [
+            "刺",
+            "tsʰɿ⁴⁵"
+          ]
+        ],
+        "guilin": [
+          [
+            "刺",
+            "tsʰɿ²⁵"
+          ]
+        ]
+      },
+      {
+        "parameter_id": "190_grease",
+        "jixi": [
+          [
+            "油",
+            "iɵ⁴⁴"
+          ],
+          [
+            "脂 肪",
+            "tsɿ²¹³⁻⁴⁴ xõ⁴⁴"
+          ]
+        ],
+        "taiyuan": [
+          [
+            "脂 肪",
+            "tsɿ⁵³ fɒ̃⁰"
+          ],
+          [
+            "油",
+            "iəu²¹"
+          ]
+        ],
+        "guilin": [
+          [
+            "板 油",
+            "pã²³ iou²²"
+          ]
+        ]
+      },
+      {
+        "parameter_id": "191_straight",
+        "jixi": [
+          [
+            "直",
+            "tɕʰieʔ³²*"
+          ]
+        ],
+        "taiyuan": [
+          [
+            "直",
+            "tsɛʔ²"
+          ]
+        ],
+        "guilin": [
+          [
+            "直",
+            "tsɿ²²"
+          ]
+        ]
+      },
+      {
+        "parameter_id": "192_swell",
+        "jixi": [
+          [
+            "肿",
+            "tsɑ̃²¹³"
+          ]
+        ],
+        "taiyuan": [
+          [
+            "肿",
+            "tsuŋ⁵³"
+          ]
+        ],
+        "guilin": [
+          [
+            "肿",
+            "tsuɤŋ²³"
+          ]
+        ]
+      },
+      {
+        "parameter_id": "193_seed",
+        "jixi": [
+          [
+            "种 籽",
+            "tsɑ̃²¹³⁻³¹ tsɿ²¹³"
+          ]
+        ],
+        "taiyuan": [
+          [
+            "种 子",
+            "tsuŋ⁵³ tsəʔ⁰"
+          ]
+        ],
+        "guilin": [
+          [
+            "种 子",
+            "tsuɤŋ²³ tse²³⁻³³"
+          ]
+        ]
+      },
+      {
+        "parameter_id": "194_heavy",
+        "jixi": [
+          [
+            "重",
+            "tsʰɑ̃²¹³"
+          ]
+        ],
+        "taiyuan": [
+          [
+            "重",
+            "tsuŋ⁴⁵"
+          ]
+        ],
+        "guilin": [
+          [
+            "重",
+            "tsuɤŋ²³"
+          ]
+        ]
+      },
+      {
+        "parameter_id": "195_scratch",
+        "jixi": [
+          [
+            "抓",
+            "tso⁵⁵"
+          ]
+        ],
+        "taiyuan": [
+          [
+            "抓",
+            "tsua²¹"
+          ]
+        ],
+        "guilin": [
+          [
+            "捉",
+            "tsuo⁵⁵"
+          ]
+        ]
+      },
+      {
+        "parameter_id": "196_claw",
+        "jixi": [
+          [
+            "爪 子",
+            "tsɤ²¹³ tsɿ⁰"
+          ]
+        ],
+        "taiyuan": [
+          [
+            "爪",
+            "tsua⁵³"
+          ]
+        ],
+        "guilin": [
+          [
+            "爪 子",
+            "tsɑu²³ tse²³⁻³³"
+          ]
+        ]
+      },
+      {
+        "parameter_id": "197_turn",
+        "jixi": [
+          [
+            "转",
+            "tɕyẽ²¹³"
+          ],
+          [
+            "转",
+            "tɕyẽ³⁵"
+          ]
+        ],
+        "taiyuan": [
+          [
+            "转",
+            "tsuæ̃⁴⁵"
+          ]
+        ],
+        "guilin": [
+          [
+            "转",
+            "tsuã²³"
+          ]
+        ]
+      },
+      {
+        "parameter_id": "198_walk",
+        "jixi": [
+          [
+            "行",
+            "xẽ⁴⁴"
+          ]
+        ],
+        "taiyuan": [
+          [
+            "走",
+            "tsəu⁵³"
+          ]
+        ],
+        "guilin": [
+          [
+            "行",
+            "xei²²"
+          ]
+        ]
+      },
+      {
+        "parameter_id": "199_mouth",
+        "jixi": [
+          [
+            "嘴",
+            "tɕy²¹³"
+          ]
+        ],
+        "taiyuan": [
+          [
+            "嘴",
+            "tsuei⁵³"
+          ]
+        ],
+        "guilin": [
+          [
+            "嘴",
+            "tsuei²³"
+          ]
+        ]
+      },
+      {
+        "parameter_id": "19_hit",
+        "jixi": [
+          [
+            "打",
+            "tɔ²¹³"
+          ]
+        ],
+        "taiyuan": [
+          [
+            "打",
+            "ta⁵³"
+          ]
+        ],
+        "guilin": [
+          [
+            "打",
+            "tᴀ²³"
+          ]
+        ]
+      },
+      {
+        "parameter_id": "1_white",
+        "jixi": [
+          [
+            "白",
+            "pʰaʔ³²*"
+          ]
+        ],
+        "taiyuan": [
+          [
+            "白",
+            "pai²¹"
+          ],
+          [
+            "白",
+            "piə⁵⁴*"
+          ]
+        ],
+        "guilin": [
+          [
+            "白",
+            "piᴀ²²"
+          ]
+        ]
+      },
+      {
+        "parameter_id": "200_leftside",
+        "jixi": [
+          [
+            "左 边",
+            "tsɵ²¹³⁻³¹ pẽ⁵⁵"
+          ]
+        ],
+        "taiyuan": [
+          [
+            "左 面",
+            "tsuɤ⁵³ mie²¹"
+          ]
+        ],
+        "guilin": [
+          [
+            "左 边",
+            "tsu²³ piã⁴²⁻²²"
+          ]
+        ]
+      },
+      {
+        "parameter_id": "201_sit",
+        "jixi": [
+          [
+            "跪",
+            "kʰui²¹³"
+          ]
+        ],
+        "taiyuan": [
+          [
+            "坐",
+            "tsuɤ⁴⁵"
+          ]
+        ],
+        "guilin": [
+          [
+            "坐",
+            "tsuo²³"
+          ]
+        ]
+      },
+      {
+        "parameter_id": "202_heartcompound",
+        "jixi": [
+          [
+            "心 臟",
+            "ɕiɑ̃⁵⁵⁻⁴⁵ tsʰɔ³¹"
+          ]
+        ],
+        "taiyuan": [
+          [
+            "心 臟",
+            "ɕin²¹ tsɒ̃⁴⁵"
+          ]
+        ],
+        "guilin": [
+          [
+            "心 臟",
+            "ɕiŋ⁴² tsɑŋ²¹⁻³³"
+          ]
+        ]
+      },
+      {
+        "parameter_id": "20_fight",
+        "jixi": [
+          [
+            "打 架",
+            "tɔ²¹³⁻³¹ ko³⁵"
+          ]
+        ],
+        "taiyuan": [
+          [
+            "打 架",
+            "ta⁵³ tɕia⁴⁵"
+          ]
+        ],
+        "guilin": [
+          [
+            "打 架",
+            "tɑ²³ kɑ²⁵"
+          ]
+        ]
+      },
+      {
+        "parameter_id": "21_hunt",
+        "jixi": [
+          [
+            "打 獵",
+            "tɔ²¹³⁻³¹ ȵiaʔ³²*"
+          ]
+        ],
+        "taiyuan": [
+          [
+            "打 獵",
+            "ta⁵³ liəʔ²"
+          ]
+        ],
+        "guilin": [
+          [
+            "打 獵",
+            "tɑ²³ lie²³"
+          ]
+        ]
+      },
+      {
+        "parameter_id": "22_big",
+        "jixi": [
+          [
+            "大",
+            "tʰɵ³¹"
+          ]
+        ],
+        "taiyuan": [
+          [
+            "大",
+            "ta⁴⁵"
+          ]
+        ],
+        "guilin": [
+          [
+            "大",
+            "tai²¹"
+          ]
+        ]
+      },
+      {
+        "parameter_id": "23_dull",
+        "jixi": [
+          [
+            "笨",
+            "pʰõ³¹"
+          ]
+        ],
+        "taiyuan": [
+          [
+            "呆",
+            "tai²¹"
+          ],
+          [
+            "笨",
+            "pəŋ⁴⁵"
+          ]
+        ],
+        "guilin": [
+          [
+            "呆",
+            "tai⁴²"
+          ]
+        ]
+      },
+      {
+        "parameter_id": "24_fall",
+        "jixi": [
+          [
+            "落",
+            "noʔ³²*"
+          ],
+          [
+            "跌",
+            "tiaʔ³²*"
+          ]
+        ],
+        "taiyuan": [
+          [
+            "掉",
+            "tiau⁴⁵"
+          ],
+          [
+            "跌",
+            "tiəʔ²"
+          ],
+          [
+            "落",
+            "laʔ²"
+          ]
+        ],
+        "guilin": [
+          [
+            "掉",
+            "tiɑu²⁵"
+          ]
+        ]
+      },
+      {
+        "parameter_id": "25_animal",
+        "jixi": [
+          [
+            "動 物",
+            "tʰɑ̃²¹³⁻³¹ vɤʔ³²*"
+          ]
+        ],
+        "taiyuan": [
+          [
+            "動 物",
+            "tuŋ⁴⁵ və⁰"
+          ]
+        ],
+        "guilin": [
+          [
+            "動 物",
+            "tɤn²⁵ u²²"
+          ]
+        ]
+      },
+      {
+        "parameter_id": "26_belly",
+        "jixi": [
+          [
+            "肚 子",
+            "tʰu²¹³ tsɿ⁰"
+          ]
+        ],
+        "taiyuan": [
+          [
+            "肚 子",
+            "tu⁴⁵ tsəʔ⁰"
+          ]
+        ],
+        "guilin": [
+          [
+            "肚 子",
+            "tu²³ tse²³⁻³³"
+          ]
+        ]
+      },
+      {
+        "parameter_id": "27_short",
+        "jixi": [
+          [
+            "短",
+            "tɑ̃²¹³"
+          ]
+        ],
+        "taiyuan": [
+          [
+            "短",
+            "tuæ̃⁵³"
+          ]
+        ],
+        "guilin": [
+          [
+            "短",
+            "tuã²³"
+          ]
+        ]
+      },
+      {
+        "parameter_id": "28_correct",
+        "jixi": [
+          [
+            "對",
+            "ta³⁵"
+          ]
+        ],
+        "taiyuan": [
+          [
+            "對",
+            "tuei⁴⁵"
+          ]
+        ],
+        "guilin": [
+          [
+            "對",
+            "tei²⁵"
+          ]
+        ]
+      },
+      {
+        "parameter_id": "29_many",
+        "jixi": [
+          [
+            "多",
+            "tɵ⁵⁵"
+          ]
+        ],
+        "taiyuan": [
+          [
+            "多",
+            "tuo²¹"
+          ]
+        ],
+        "guilin": [
+          [
+            "多",
+            "tuo⁴²"
+          ]
+        ]
+      },
+      {
+        "parameter_id": "2_back",
+        "jixi": [
+          [
+            "背",
+            "pa³⁵"
+          ]
+        ],
+        "taiyuan": [
+          [
+            "背",
+            "pei⁴⁵"
+          ]
+        ],
+        "guilin": [
+          [
+            "背",
+            "pei²⁵"
+          ]
+        ]
+      },
+      {
+        "parameter_id": "30_ear",
+        "jixi": [
+          [
+            "耳 朵",
+            "ẽ²¹³⁻²² tɵ²¹³"
+          ]
+        ],
+        "taiyuan": [
+          [
+            "耳",
+            "ər⁵³"
+          ],
+          [
+            "耳 朵",
+            "ər⁵³ tuɤ⁰"
+          ]
+        ],
+        "guilin": [
+          [
+            "耳 朵",
+            "y²³ tu²³⁻³³"
+          ]
+        ]
+      },
+      {
+        "parameter_id": "31_two",
+        "jixi": [
+          [
+            "二",
+            "ẽ³¹"
+          ],
+          [
+            "兩",
+            "ȵiõ²¹³"
+          ]
+        ],
+        "taiyuan": [
+          [
+            "二",
+            "ər⁴⁵"
+          ],
+          [
+            "兩",
+            "lia⁵³"
+          ]
+        ],
+        "guilin": [
+          [
+            "二",
+            "i²¹"
+          ]
+        ]
+      },
+      {
+        "parameter_id": "32_fly",
+        "jixi": [
+          [
+            "飛",
+            "fi⁵⁵"
+          ]
+        ],
+        "taiyuan": [
+          [
+            "飛",
+            "fei²¹"
+          ]
+        ],
+        "guilin": [
+          [
+            "飛",
+            "fei⁴²"
+          ]
+        ]
+      },
+      {
+        "parameter_id": "33_wind",
+        "jixi": [
+          [
+            "風",
+            "fɑ̃⁵⁵"
+          ]
+        ],
+        "taiyuan": [
+          [
+            "風",
+            "fəŋ²¹"
+          ]
+        ],
+        "guilin": [
+          [
+            "風",
+            "fɤn⁴²"
+          ]
+        ]
+      },
+      {
+        "parameter_id": "34_sew",
+        "jixi": [
+          [
+            "縫",
+            "fɑ̃⁴⁴"
+          ]
+        ],
+        "taiyuan": [
+          [
+            "縫",
+            "fəŋ²¹"
+          ]
+        ],
+        "guilin": [
+          [
+            "縫",
+            "fɤn²²"
+          ]
+        ]
+      },
+      {
+        "parameter_id": "35_rotten",
+        "jixi": [
+          [
+            "爛",
+            "nɔ³¹"
+          ]
+        ],
+        "taiyuan": [
+          [
+            "腐 爛",
+            "fu⁵³ læ̃⁴⁵"
+          ]
+        ],
+        "guilin": [
+          [
+            "腐 爛",
+            "fu²³ lã²¹"
+          ]
+        ]
+      },
+      {
+        "parameter_id": "36_father",
+        "jixi": [
+          [
+            "爸 爸",
+            "paʔ³²* paʔ⁰"
+          ],
+          [
+            "父 親",
+            "fu³¹⁻⁵³ tɕʰiɑ̃⁵⁵"
+          ]
+        ],
+        "taiyuan": [
+          [
+            "父",
+            "fu⁴⁵"
+          ],
+          [
+            "父 親",
+            "fu⁴⁵ tɕʰiŋ²¹"
+          ],
+          [
+            "爸 爸",
+            "pa⁴⁵ pa⁰"
+          ],
+          [
+            "老 子",
+            "lau⁵³ tsəʔ⁰"
+          ]
+        ],
+        "guilin": [
+          [
+            "囗",
+            "mã⁵⁵"
+          ]
+        ]
+      },
+      {
+        "parameter_id": "37_dry",
+        "jixi": [
+          [
+            "干",
+            "kɔ⁵⁵"
+          ]
+        ],
+        "taiyuan": [
+          [
+            "干",
+            "kæ̃²¹"
+          ]
+        ],
+        "guilin": [
+          [
+            "干",
+            "kã²³"
+          ]
+        ]
+      },
+      {
+        "parameter_id": "38_liver",
+        "jixi": [
+          [
+            "肝",
+            "kɔ⁵⁵"
+          ]
+        ],
+        "taiyuan": [
+          [
+            "肝",
+            "kæ̃²¹"
+          ]
+        ],
+        "guilin": [
+          [
+            "肝",
+            "kuɑ⁴²"
+          ]
+        ]
+      },
+      {
+        "parameter_id": "39_give",
+        "jixi": [
+          [
+            "囗",
+            "xɑ̃³⁵"
+          ]
+        ],
+        "taiyuan": [
+          [
+            "給",
+            "kei⁵³"
+          ]
+        ],
+        "guilin": [
+          [
+            "囗",
+            "tiᴀ⁵⁵"
+          ]
+        ]
+      },
+      {
+        "parameter_id": "3_nose",
+        "jixi": [
+          [
+            "鼻 孔",
+            "pʰɿ³⁵⁻⁵³ kʰɑ̃²¹³"
+          ]
+        ],
+        "taiyuan": [
+          [
+            "鼻",
+            "piəʔ⁵⁴*"
+          ],
+          [
+            "鼻 子",
+            "piəʔ⁵⁴* tsəʔ⁰"
+          ]
+        ],
+        "guilin": [
+          [
+            "鼻 孔",
+            "pi²² kʰɤn²³⁻³³"
+          ]
+        ]
+      },
+      {
+        "parameter_id": "40_root",
+        "jixi": [
+          [
+            "根",
+            "kɑ̃⁵⁵"
+          ]
+        ],
+        "taiyuan": [
+          [
+            "根",
+            "kəŋ²¹"
+          ]
+        ],
+        "guilin": [
+          [
+            "根",
+            "kɤn⁴²"
+          ]
+        ]
+      },
+      {
+        "parameter_id": "41_dog",
+        "jixi": [
+          [
+            "狗",
+            "ki²¹³"
+          ]
+        ],
+        "taiyuan": [
+          [
+            "狗",
+            "kəu⁵³"
+          ]
+        ],
+        "guilin": [
+          [
+            "狗",
+            "kai²³"
+          ]
+        ]
+      },
+      {
+        "parameter_id": "42_bone",
+        "jixi": [
+          [
+            "骨",
+            "kuɤʔ³²*"
+          ]
+        ],
+        "taiyuan": [
+          [
+            "骨 頭",
+            "kuəʔ² təu⁰"
+          ]
+        ],
+        "guilin": [
+          [
+            "骨 頭",
+            "ku⁵⁵ tai²²"
+          ]
+        ]
+      },
+      {
+        "parameter_id": "43_stick",
+        "jixi": [
+          [
+            "棍 子",
+            "kuɑ̃³⁵ tsɿ⁵³"
+          ]
+        ],
+        "taiyuan": [
+          [
+            "棍",
+            "kuŋ⁴⁵"
+          ],
+          [
+            "棍 子",
+            "kuŋ⁴⁵ tsəʔ⁰"
+          ]
+        ],
+        "guilin": [
+          [
+            "棍 子",
+            "kuɤŋ⁴²⁻²⁴ tse²³⁻³³"
+          ]
+        ]
+      },
+      {
+        "parameter_id": "44_child",
+        "jixi": [
+          [
+            "細 人 家",
+            "sɿ³⁵⁻³³ iɑ̃⁴⁴ ko⁵³"
+          ]
+        ],
+        "taiyuan": [
+          [
+            "孩",
+            "xai²¹"
+          ],
+          [
+            "孩 子",
+            "xai²¹ tsəʔ⁰"
+          ],
+          [
+            "小 娃 娃",
+            "ɕiau⁵³ va²¹ va²¹⁻⁴⁵"
+          ],
+          [
+            "娃 娃",
+            "va²¹ va²¹⁻⁴⁵"
+          ]
+        ],
+        "guilin": [
+          [
+            "細 個 子",
+            "ɕi²⁵ kuo⁰ tse²³⁻³³"
+          ]
+        ]
+      },
+      {
+        "parameter_id": "45_sea",
+        "jixi": [
+          [
+            "海",
+            "xa²¹³"
+          ]
+        ],
+        "taiyuan": [
+          [
+            "海",
+            "xai⁵³"
+          ]
+        ],
+        "guilin": [
+          [
+            "海",
+            "xai²³"
+          ]
+        ]
+      },
+      {
+        "parameter_id": "46_good",
+        "jixi": [
+          [
+            "好",
+            "xɤ²¹³"
+          ]
+        ],
+        "taiyuan": [
+          [
+            "好",
+            "xau⁵³"
+          ]
+        ],
+        "guilin": [
+          [
+            "好",
+            "xɑu²³"
+          ]
+        ]
+      },
+      {
+        "parameter_id": "47_drink",
+        "jixi": [
+          [
+            "喝",
+            "xɤ⁵⁵"
+          ]
+        ],
+        "taiyuan": [
+          [
+            "喝",
+            "xəʔ²"
+          ]
+        ],
+        "guilin": [
+          [
+            "喝",
+            "xuo⁵⁵"
+          ]
+        ]
+      },
+      {
+        "parameter_id": "48_and",
+        "jixi": [
+          [
+            "和",
+            "xɵ⁴⁴"
+          ]
+        ],
+        "taiyuan": [
+          [
+            "和",
+            "xɤ²¹"
+          ]
+        ],
+        "guilin": [
+          [
+            "跟",
+            "kɤn⁴²"
+          ]
+        ]
+      },
+      {
+        "parameter_id": "49_river",
+        "jixi": [
+          [
+            "河",
+            "xɵ⁴⁴"
+          ]
+        ],
+        "taiyuan": [
+          [
+            "河",
+            "xɤ²¹"
+          ]
+        ],
+        "guilin": [
+          [
+            "河",
+            "xuo²²"
+          ]
+        ]
+      },
+      {
+        "parameter_id": "4_ice",
+        "jixi": [
+          [
+            "冰",
+            "piɑ̃⁵⁵"
+          ]
+        ],
+        "taiyuan": [
+          [
+            "冰",
+            "piŋ²¹"
+          ]
+        ],
+        "guilin": [
+          [
+            "冰",
+            "piŋ⁴²"
+          ]
+        ]
+      },
+      {
+        "parameter_id": "50_river",
+        "jixi": [
+          [
+            "江",
+            "kõ⁵⁵"
+          ]
+        ],
+        "taiyuan": [
+          [
+            "江",
+            "tɕɪɒ̃²¹"
+          ]
+        ],
+        "guilin": [
+          [
+            "江",
+            "tɕiɑŋ⁴²"
+          ]
+        ]
+      },
+      {
+        "parameter_id": "51_black",
+        "jixi": [
+          [
+            "黑",
+            "xɤʔ³²*"
+          ]
+        ],
+        "taiyuan": [
+          [
+            "黑",
+            "xəʔ²"
+          ]
+        ],
+        "guilin": [
+          [
+            "黑",
+            "xei⁵⁵"
+          ]
+        ]
+      },
+      {
+        "parameter_id": "52_red",
+        "jixi": [
+          [
+            "紅",
+            "fɑ̃⁴⁴"
+          ]
+        ],
+        "taiyuan": [
+          [
+            "紅",
+            "xuŋ²¹"
+          ]
+        ],
+        "guilin": [
+          [
+            "紅",
+            "xɤn²²"
+          ]
+        ]
+      },
+      {
+        "parameter_id": "53_thick",
+        "jixi": [
+          [
+            "厚",
+            "xi²¹³"
+          ]
+        ],
+        "taiyuan": [
+          [
+            "厚",
+            "xəu⁴⁵"
+          ]
+        ],
+        "guilin": [
+          [
+            "厚 實",
+            "xai²⁵ ɕi²²"
+          ]
+        ]
+      },
+      {
+        "parameter_id": "54_breathe",
+        "jixi": [
+          [
+            "𢻕 氣",
+            "tʰi²¹³⁻³¹ tsʰɿ³⁵"
+          ]
+        ],
+        "taiyuan": [
+          [
+            "出 氣",
+            "tsʰuəʔ² tɕʰi⁴⁵"
+          ]
+        ],
+        "guilin": [
+          [
+            "喘 氣",
+            "tsʰuã²³⁻²¹ tɕʰi²⁵"
+          ]
+        ]
+      },
+      {
+        "parameter_id": "55_lake",
+        "jixi": [
+          [
+            "湖",
+            "fu⁴⁴"
+          ]
+        ],
+        "taiyuan": [
+          [
+            "湖",
+            "xu²¹"
+          ]
+        ],
+        "guilin": [
+          [
+            "湖",
+            "fu²²"
+          ]
+        ]
+      },
+      {
+        "parameter_id": "56_flower",
+        "jixi": [
+          [
+            "花 儿",
+            "xo⁵⁵ n̩⁰"
+          ]
+        ],
+        "taiyuan": [
+          [
+            "花",
+            "xua²¹"
+          ]
+        ],
+        "guilin": [
+          [
+            "花",
+            "fᴀ⁴²"
+          ]
+        ]
+      },
+      {
+        "parameter_id": "57_bad",
+        "jixi": [
+          [
+            "壞",
+            "vɔ³¹"
+          ]
+        ],
+        "taiyuan": [
+          [
+            "壞",
+            "xuai⁴⁵"
+          ]
+        ],
+        "guilin": [
+          [
+            "壞",
+            "fai²¹"
+          ]
+        ]
+      },
+      {
+        "parameter_id": "58_yellow",
+        "jixi": [
+          [
+            "黃",
+            "õ⁴⁴"
+          ]
+        ],
+        "taiyuan": [
+          [
+            "黃",
+            "xuɒ̃²¹"
+          ]
+        ],
+        "guilin": [
+          [
+            "黃",
+            "uɑŋ²²"
+          ]
+        ]
+      },
+      {
+        "parameter_id": "59_ash",
+        "jixi": [
+          [
+            "灰",
+            "fa⁵⁵"
+          ]
+        ],
+        "taiyuan": [
+          [
+            "灰",
+            "xuei²¹"
+          ]
+        ],
+        "guilin": [
+          [
+            "灰",
+            "fei⁴²"
+          ]
+        ]
+      },
+      {
+        "parameter_id": "5_neck",
+        "jixi": [
+          [
+            "扣 頸",
+            "kʰi³⁵⁻⁵³ tɕiɑ̃²¹³"
+          ]
+        ],
+        "taiyuan": [
+          [
+            "脖 子",
+            "paʔ⁵⁴* tsəʔ⁰"
+          ]
+        ],
+        "guilin": [
+          [
+            "頸",
+            "kei²³"
+          ]
+        ]
+      },
+      {
+        "parameter_id": "60_livealive",
+        "jixi": [
+          [
+            "活 絡",
+            "voʔ³²* noʔ³²*"
+          ]
+        ],
+        "taiyuan": [
+          [
+            "活 着",
+            "xuəʔ⁵⁴* təʔ⁰"
+          ]
+        ],
+        "guilin": [
+          [
+            "活 個 囗",
+            "xuo²² kɤ⁰ te³³"
+          ]
+        ]
+      },
+      {
+        "parameter_id": "61_fire",
+        "jixi": [
+          [
+            "火",
+            "xɵ²¹³"
+          ]
+        ],
+        "taiyuan": [
+          [
+            "火",
+            "xuɤ⁵³"
+          ]
+        ],
+        "guilin": [
+          [
+            "火",
+            "xuo²³"
+          ]
+        ]
+      },
+      {
+        "parameter_id": "62_egg",
+        "jixi": [
+          [
+            "雞 子",
+            "tsɿ⁵⁵⁻⁴⁵ tsɿ²¹³"
+          ]
+        ],
+        "taiyuan": [
+          [
+            "雞 蛋",
+            "tɕi²¹ tæ̃⁴⁵"
+          ]
+        ],
+        "guilin": [
+          [
+            "雞 蛋",
+            "tɕi⁴² tã²¹"
+          ]
+        ]
+      },
+      {
+        "parameter_id": "63_sharp",
+        "jixi": [
+          [
+            "尖",
+            "tsẽ⁵⁵"
+          ]
+        ],
+        "taiyuan": [
+          [
+            "尖",
+            "tɕie²¹"
+          ]
+        ],
+        "guilin": [
+          [
+            "尖",
+            "tɕiã⁴²"
+          ]
+        ]
+      },
+      {
+        "parameter_id": "64_horn",
+        "jixi": [
+          [
+            "角",
+            "koʔ³²*"
+          ],
+          [
+            "角",
+            "tɕyoʔ³²* n̩⁰"
+          ]
+        ],
+        "taiyuan": [
+          [
+            "角",
+            "tɕyəʔ²"
+          ]
+        ],
+        "guilin": [
+          [
+            "角",
+            "kɑu⁵⁵"
+          ]
+        ]
+      },
+      {
+        "parameter_id": "65_foot",
+        "jixi": [
+          [
+            "腳",
+            "tɕyoʔ³²*"
+          ]
+        ],
+        "taiyuan": [
+          [
+            "腳",
+            "tɕiau⁵³"
+          ]
+        ],
+        "guilin": [
+          [
+            "膝 囗",
+            "ɕy⁵⁵ te²²"
+          ]
+        ]
+      },
+      {
+        "parameter_id": "66_freeze",
+        "jixi": [
+          [
+            "結 冰",
+            "tɕiaʔ³²* piɑ̃⁵⁵"
+          ]
+        ],
+        "taiyuan": [
+          [
+            "結 冰",
+            "tɕiəʔ²⁻⁵⁴ piŋ²¹"
+          ]
+        ],
+        "guilin": [
+          [
+            "結 冰",
+            "tɕie⁵⁵⁻²¹ pi⁴²"
+          ]
+        ]
+      },
+      {
+        "parameter_id": "67_near",
+        "jixi": [
+          [
+            "進",
+            "tɕʰiɑ̃²¹³"
+          ]
+        ],
+        "taiyuan": [
+          [
+            "進",
+            "tɕiŋ⁴⁵"
+          ]
+        ],
+        "guilin": [
+          [
+            "進",
+            "tɕiŋ²⁵"
+          ]
+        ]
+      },
+      {
+        "parameter_id": "68_cut",
+        "jixi": [
+          [
+            "斫",
+            "tsoʔ³²*"
+          ]
+        ],
+        "taiyuan": [
+          [
+            "砍",
+            "kʰæ̃⁵³"
+          ]
+        ],
+        "guilin": [
+          [
+            "砍",
+            "kʰã²³"
+          ]
+        ]
+      },
+      {
+        "parameter_id": "69_see",
+        "jixi": [
+          [
+            "看 見",
+            "kʰɔ³⁵⁻⁵³ tɕie³⁵"
+          ]
+        ],
+        "taiyuan": [
+          [
+            "看 見",
+            "kʰæ̃⁴⁵ tɕie⁴⁵"
+          ]
+        ],
+        "guilin": [
+          [
+            "看 見",
+            "kʰuã⁴²⁻²⁴ tɕiã⁴²⁻²²"
+          ]
+        ]
+      },
+      {
+        "parameter_id": "6_thin",
+        "jixi": [
+          [
+            "薄",
+            "pʰoʔ³²*"
+          ]
+        ],
+        "taiyuan": [
+          [
+            "薄",
+            "pəʔ⁵⁴*"
+          ]
+        ],
+        "guilin": [
+          [
+            "薄",
+            "pɑu²²"
+          ]
+        ]
+      },
+      {
+        "parameter_id": "70_wide",
+        "jixi": [
+          [
+            "寬",
+            "kʰuɔ⁵⁵"
+          ]
+        ],
+        "taiyuan": [
+          [
+            "寬",
+            "kʰuæ̃²¹"
+          ]
+        ],
+        "guilin": [
+          [
+            "寬",
+            "kʰuã⁴²"
+          ]
+        ]
+      },
+      {
+        "parameter_id": "71_tie",
+        "jixi": [
+          [
+            "綁",
+            "põ²¹³"
+          ]
+        ],
+        "taiyuan": [
+          [
+            "捆",
+            "kʰuŋ⁵³"
+          ],
+          [
+            "扎",
+            "tsaʔ²"
+          ]
+        ],
+        "guilin": [
+          [
+            "捆",
+            "kʰuɤŋ²²"
+          ]
+        ]
+      },
+      {
+        "parameter_id": "72_pull",
+        "jixi": [
+          [
+            "拉",
+            "lɔ⁵⁵"
+          ]
+        ],
+        "taiyuan": [
+          [
+            "拉",
+            "la²¹"
+          ]
+        ],
+        "guilin": [
+          [
+            "拖",
+            "tʰuo⁴²"
+          ]
+        ]
+      },
+      {
+        "parameter_id": "73_come",
+        "jixi": [
+          [
+            "來",
+            "na⁴⁴"
+          ]
+        ],
+        "taiyuan": [
+          [
+            "來",
+            "lai²¹"
+          ]
+        ],
+        "guilin": [
+          [
+            "來",
+            "lai²²"
+          ]
+        ]
+      },
+      {
+        "parameter_id": "74_old",
+        "jixi": [
+          [
+            "老",
+            "nɤ²¹³"
+          ]
+        ],
+        "taiyuan": [
+          [
+            "老",
+            "lau⁵³"
+          ]
+        ],
+        "guilin": [
+          [
+            "老",
+            "lɑu²³"
+          ]
+        ]
+      },
+      {
+        "parameter_id": "75_cold",
+        "jixi": [
+          [
+            "冷",
+            "nẽ²¹³"
+          ]
+        ],
+        "taiyuan": [
+          [
+            "冷",
+            "ləŋ⁵³"
+          ]
+        ],
+        "guilin": [
+          [
+            "冷",
+            "lei²³"
+          ]
+        ]
+      },
+      {
+        "parameter_id": "76_flow",
+        "jixi": [
+          [
+            "流",
+            "ni⁴⁴"
+          ]
+        ],
+        "taiyuan": [
+          [
+            "流",
+            "liəu²¹"
+          ]
+        ],
+        "guilin": [
+          [
+            "流",
+            "liou²²"
+          ]
+        ]
+      },
+      {
+        "parameter_id": "77_path",
+        "jixi": [
+          [
+            "路",
+            "nu³¹"
+          ]
+        ],
+        "taiyuan": [
+          [
+            "路",
+            "lu⁴⁵"
+          ]
+        ],
+        "guilin": [
+          [
+            "路",
+            "lu²¹"
+          ]
+        ]
+      },
+      {
+        "parameter_id": "78_green",
+        "jixi": [
+          [
+            "綠",
+            "nɤʔ²³*"
+          ]
+        ],
+        "taiyuan": [
+          [
+            "綠",
+            "ly⁴⁵"
+          ]
+        ],
+        "guilin": [
+          [
+            "綠",
+            "liou⁵⁵"
+          ]
+        ]
+      },
+      {
+        "parameter_id": "79_full",
+        "jixi": [
+          [
+            "滿",
+            "mɑ̃²¹³"
+          ]
+        ],
+        "taiyuan": [
+          [
+            "滿",
+            "mæ̃⁵³"
+          ]
+        ],
+        "guilin": [
+          [
+            "滿",
+            "mã²³"
+          ]
+        ]
+      },
+      {
+        "parameter_id": "7_not",
+        "jixi": [
+          [
+            "不",
+            "pɤʔ³²*"
+          ]
+        ],
+        "taiyuan": [
+          [
+            "不",
+            "pəʔ²"
+          ]
+        ],
+        "guilin": [
+          [
+            "不",
+            "pu²²"
+          ]
+        ]
+      },
+      {
+        "parameter_id": "80_name",
+        "jixi": [
+          [
+            "名 字",
+            "miɑ̃⁴⁴⁻³⁵ tsʰɿ³¹"
+          ]
+        ],
+        "taiyuan": [
+          [
+            "名 字",
+            "miŋ²¹ tsɿ⁴⁵"
+          ]
+        ],
+        "guilin": [
+          [
+            "名 字",
+            "mei²² tsɿ²¹"
+          ]
+        ]
+      },
+      {
+        "parameter_id": "81_mather",
+        "jixi": [
+          [
+            "媽 媽",
+            "mɔ³¹ mɔ⁰"
+          ],
+          [
+            "母 親",
+            "mɵ²¹³⁻³¹ tɕʰiɑ̃⁵⁵"
+          ],
+          [
+            "娘",
+            "ȵiõ⁴⁴"
+          ]
+        ],
+        "taiyuan": [
+          [
+            "母 親",
+            "mu⁵³ tɕʰiŋ²¹"
+          ]
+        ],
+        "guilin": [
+          [
+            "姐",
+            "tɕiᴀ²³"
+          ]
+        ]
+      },
+      {
+        "parameter_id": "82_holdtake",
+        "jixi": [
+          [
+            "擔",
+            "tɔ⁵⁵"
+          ]
+        ],
+        "taiyuan": [
+          [
+            "拿",
+            "na²¹"
+          ]
+        ],
+        "guilin": [
+          [
+            "給",
+            "kei²²"
+          ]
+        ]
+      },
+      {
+        "parameter_id": "83_where",
+        "jixi": [
+          [
+            "哪 塊",
+            "na²¹³⁻³¹ xɑ̃³⁵"
+          ]
+        ],
+        "taiyuan": [
+          [
+            "哪 嘞",
+            "na⁵³ lɛ⁰"
+          ]
+        ],
+        "guilin": [
+          [
+            "里 囗",
+            "lᴀ²³ xɑŋ³³"
+          ]
+        ]
+      },
+      {
+        "parameter_id": "84_that",
+        "jixi": [
+          [
+            "那",
+            "na³¹"
+          ]
+        ],
+        "taiyuan": [
+          [
+            "𠰻",
+            "vai⁵³"
+          ]
+        ],
+        "guilin": [
+          [
+            "那",
+            "lᴀ²³"
+          ]
+        ]
+      },
+      {
+        "parameter_id": "85_there",
+        "jixi": [
+          [
+            "那",
+            "na³¹ n̩⁰"
+          ]
+        ],
+        "taiyuan": [
+          [
+            "那",
+            "nar⁴⁵"
+          ]
+        ],
+        "guilin": [
+          [
+            "那 個 地 方",
+            "lᴀ²³ kuo⁰ ti²⁴⁻²¹ fɑŋ⁴²⁻²²"
+          ]
+        ]
+      },
+      {
+        "parameter_id": "86_man",
+        "jixi": [
+          [
+            "男 仂",
+            "nɔ⁴⁴ nɤ⁰"
+          ]
+        ],
+        "taiyuan": [
+          [
+            "男 人",
+            "næ̃²¹ zəŋ²¹"
+          ]
+        ],
+        "guilin": [
+          [
+            "男 人",
+            "lã²² liŋ²²"
+          ]
+        ]
+      },
+      {
+        "parameter_id": "87_you",
+        "jixi": [
+          [
+            "你",
+            "n̩²¹³"
+          ]
+        ],
+        "taiyuan": [
+          [
+            "你",
+            "ni⁵³"
+          ]
+        ],
+        "guilin": [
+          [
+            "你",
+            "lio²³"
+          ]
+        ]
+      },
+      {
+        "parameter_id": "88_year",
+        "jixi": [
+          [
+            "年",
+            "ȵie⁴⁴"
+          ]
+        ],
+        "taiyuan": [
+          [
+            "年",
+            "nie²¹"
+          ]
+        ],
+        "guilin": [
+          [
+            "年",
+            "liã²²"
+          ]
+        ]
+      },
+      {
+        "parameter_id": "89_bird",
+        "jixi": [
+          [
+            "鳥",
+            "ȵie²¹³"
+          ]
+        ],
+        "taiyuan": [
+          [
+            "鳥",
+            "niau⁵³"
+          ]
+        ],
+        "guilin": [
+          [
+            "鳥",
+            "tiɑu²³"
+          ]
+        ]
+      },
+      {
+        "parameter_id": "8_rub",
+        "jixi": [
+          [
+            "擦",
+            "tsʰaʔ³²*"
+          ]
+        ],
+        "taiyuan": [
+          [
+            "擦",
+            "tsʰaʔ²"
+          ],
+          [
+            "汧",
+            "tɕʰie²¹"
+          ]
+        ],
+        "guilin": [
+          [
+            "抹",
+            "mɑ⁵⁵"
+          ]
+        ]
+      },
+      {
+        "parameter_id": "90_woman",
+        "jixi": [
+          [
+            "女 仂",
+            "ȵy²¹³ nɤ⁰"
+          ]
+        ],
+        "taiyuan": [
+          [
+            "女 人",
+            "ny⁵³ zəŋ²¹"
+          ]
+        ],
+        "guilin": [
+          [
+            "女 人",
+            "ly²³ liŋ²³⁻²²"
+          ]
+        ]
+      },
+      {
+        "parameter_id": "91_vomit",
+        "jixi": [
+          [
+            "㽹 惡",
+            "fɔ⁵⁵⁻⁴⁵ ŋoʔ³²*"
+          ]
+        ],
+        "taiyuan": [
+          [
+            "嘔 嘞",
+            "tʰu⁵³ lə⁰"
+          ]
+        ],
+        "guilin": [
+          [
+            "吐",
+            "tʰu²⁵"
+          ]
+        ]
+      },
+      {
+        "parameter_id": "92_fear",
+        "jixi": [
+          [
+            "怕",
+            "pʰo³⁵"
+          ]
+        ],
+        "taiyuan": [
+          [
+            "怕",
+            "pʰa⁴⁵"
+          ]
+        ],
+        "guilin": [
+          [
+            "怕",
+            "pʰᴀ²⁵"
+          ]
+        ]
+      },
+      {
+        "parameter_id": "93_skin",
+        "jixi": [
+          [
+            "皮",
+            "pʰɿ⁴⁴"
+          ]
+        ],
+        "taiyuan": [
+          [
+            "皮 膚",
+            "pʰi²¹ fu²¹"
+          ]
+        ],
+        "guilin": [
+          [
+            "皮 膚",
+            "pi²² fu⁴²⁻²²"
+          ]
+        ]
+      },
+      {
+        "parameter_id": "94_float",
+        "jixi": [
+          [
+            "浮",
+            "fu⁴⁴"
+          ],
+          [
+            "漂 浮",
+            "pʰie⁵⁵ fu⁴⁴"
+          ]
+        ],
+        "taiyuan": [
+          [
+            "漂",
+            "pʰiɑu²¹"
+          ]
+        ],
+        "guilin": [
+          [
+            "浮 倒",
+            "fu²² tɑu²³⁻³³"
+          ]
+        ]
+      },
+      {
+        "parameter_id": "95_smooth",
+        "jixi": [
+          [
+            "平",
+            "pʰiɑ̃⁴⁴"
+          ]
+        ],
+        "taiyuan": [
+          [
+            "平",
+            "pʰiŋ²¹"
+          ]
+        ],
+        "guilin": [
+          [
+            "平",
+            "pei²²"
+          ]
+        ]
+      },
+      {
+        "parameter_id": "96_wife",
+        "jixi": [
+          [
+            "老 妪",
+            "nɤ²¹³⁻³² y³¹⁻²¹"
+          ],
+          [
+            "女 人",
+            "ȵy²¹³ iɑ̃⁴⁴"
+          ]
+        ],
+        "taiyuan": [
+          [
+            "老 婆",
+            "lau⁵³ pʰɤ²¹"
+          ]
+        ],
+        "guilin": [
+          [
+            "老 婆",
+            "lɑu²³ puo²²"
+          ]
+        ]
+      },
+      {
+        "parameter_id": "97_all",
+        "jixi": [
+          [
+            "全 部",
+            "tɕʰyẽ⁴⁴⁻³⁵ pʰu³¹"
+          ]
+        ],
+        "taiyuan": [
+          [
+            "全 部",
+            "tɕʰye²¹ pu⁴⁵"
+          ]
+        ],
+        "guilin": [
+          [
+            "全 部",
+            "tɕyã²² pu²¹"
+          ]
+        ]
+      },
+      {
+        "parameter_id": "98_hot",
+        "jixi": [
+          [
+            "熱",
+            "ȵiaʔ³²*"
+          ]
+        ],
+        "taiyuan": [
+          [
+            "熱",
+            "zəʔ²"
+          ]
+        ],
+        "guilin": [
+          [
+            "熱",
+            "lie⁵⁵"
+          ]
+        ]
+      },
+      {
+        "parameter_id": "99_person",
+        "jixi": [
+          [
+            "人",
+            "iɑ̃⁴⁴"
+          ]
+        ],
+        "taiyuan": [
+          [
+            "人",
+            "zəŋ²¹"
+          ]
+        ],
+        "guilin": [
+          [
+            "人",
+            "liŋ²²"
+          ]
+        ]
+      },
+      {
+        "parameter_id": "9_grass",
+        "jixi": [
+          [
+            "草",
+            "tsʰɤ²¹³"
+          ]
+        ],
+        "taiyuan": [
+          [
+            "草",
+            "tsʰau⁵³"
+          ]
+        ],
+        "guilin": [
+          [
+            "草",
+            "tsʰɑu²³"
+          ]
+        ]
+      }
+    ],
+    "multi_form_parameter_ids": {
+      "hui_jixi": 19,
+      "jin_taiyuan_liu": 25,
+      "pinghua_guilin_guibei": 0,
+      "hui_shexian": 44,
+      "jin_taiyuan_hou": 47,
+      "jin_wikihan_chars": 0
+    },
+    "taiyuan_common_texts": 13,
+    "taiyuan_ipa_exact_match_texts": 4,
+    "taiyuan_detail": [
+      {
+        "text": "一",
+        "liu_ipa": [
+          "iəʔ²"
+        ],
+        "hou_ipa": [
+          "jəʔ²"
+        ],
+        "exact": false
+      },
+      {
+        "text": "三",
+        "liu_ipa": [
+          "sæ̃²¹"
+        ],
+        "hou_ipa": [
+          "sæ̃¹¹"
+        ],
+        "exact": false
+      },
+      {
+        "text": "二",
+        "liu_ipa": [
+          "ər⁴⁵"
+        ],
+        "hou_ipa": [
+          "ər⁴⁵"
+        ],
+        "exact": true
+      },
+      {
+        "text": "五",
+        "liu_ipa": [
+          "u⁵³"
+        ],
+        "hou_ipa": [
+          "vu⁵³"
+        ],
+        "exact": false
+      },
+      {
+        "text": "他",
+        "liu_ipa": [
+          "tʰa²¹"
+        ],
+        "hou_ipa": [
+          "tʰa¹¹"
+        ],
+        "exact": false
+      },
+      {
+        "text": "你",
+        "liu_ipa": [
+          "ni⁵³"
+        ],
+        "hou_ipa": [
+          "ni⁵³"
+        ],
+        "exact": true
+      },
+      {
+        "text": "和",
+        "liu_ipa": [
+          "xɤ²¹"
+        ],
+        "hou_ipa": [
+          "xwɤ¹¹"
+        ],
+        "exact": false
+      },
+      {
+        "text": "四",
+        "liu_ipa": [
+          "sɿ⁴⁵"
+        ],
+        "hou_ipa": [
+          "sɿ⁴⁵"
+        ],
+        "exact": true
+      },
+      {
+        "text": "我",
+        "liu_ipa": [
+          "ɣɤ⁵³"
+        ],
+        "hou_ipa": [
+          "ɣɤ⁵³"
+        ],
+        "exact": true
+      },
+      {
+        "text": "拿",
+        "liu_ipa": [
+          "na²¹"
+        ],
+        "hou_ipa": [
+          "na¹¹"
+        ],
+        "exact": false
+      },
+      {
+        "text": "短",
+        "liu_ipa": [
+          "tuæ̃⁵³"
+        ],
+        "hou_ipa": [
+          "twæ̃⁵³"
+        ],
+        "exact": false
+      },
+      {
+        "text": "肉",
+        "liu_ipa": [
+          "zəu⁴⁵"
+        ],
+        "hou_ipa": [
+          "zəw⁴⁵"
+        ],
+        "exact": false
+      },
+      {
+        "text": "腿",
+        "liu_ipa": [
+          "tʰuei⁵³"
+        ],
+        "hou_ipa": [
+          "tʰwejuei⁵³"
+        ],
+        "exact": false
+      }
+    ],
+    "taiyuan_common_parameter_ids": 1,
+    "hui_jixi": {
+      "train": 171,
+      "test": 52,
+      "char_lookup_hit": 0,
+      "hit_rate": 0.0
+    },
+    "jin_taiyuan_liu": {
+      "train": 181,
+      "test": 53,
+      "char_lookup_hit": 0,
+      "hit_rate": 0.0
+    },
+    "pinghua_guilin_guibei": {
+      "train": 166,
+      "test": 37,
+      "char_lookup_hit": 0,
+      "hit_rate": 0.0
+    },
+    "hui_shexian": {
+      "train": 153,
+      "test": 39,
+      "char_lookup_hit": 0,
+      "hit_rate": 0.0
+    },
+    "jin_taiyuan_hou": {
+      "train": 163,
+      "test": 38,
+      "char_lookup_hit": 0,
+      "hit_rate": 0.0
+    },
+    "jin_wikihan_chars": {
+      "train": 1115,
+      "test": 277,
+      "char_lookup_hit": 0,
+      "hit_rate": 0.0
+    }
+  }
+}

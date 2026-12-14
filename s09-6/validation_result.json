@@ -1,0 +1,250 @@
+{
+  "data_dir": "s09-5/data (repo-relative)",
+  "splits": {
+    "train": {
+      "lines": 8394,
+      "bytes": 1705511,
+      "chars": 165881,
+      "convs": 46,
+      "sha256": "9c8640af80dfcc22c1f75f45b6668c799d0cd93ab0df79930e1d3cb3fc81c364",
+      "conversations": [
+        "utf8/FC-001_v2",
+        "utf8/FC-005b_v2",
+        "utf8/FC-011_v",
+        "utf8/FC-012_v",
+        "utf8/FC-013_v",
+        "utf8/FC-018_v",
+        "utf8/FC-022a_v",
+        "utf8/FC-025_v",
+        "utf8/FC-026_v2",
+        "utf8/FC-028_v2",
+        "utf8/FC-033_v2",
+        "utf8/FC-035_v2",
+        "utf8/FC-038a_v2",
+        "utf8/FC-038b_v2",
+        "utf8/FC-042_v",
+        "utf8/FC-044_v2",
+        "utf8/FC-045_v2",
+        "utf8/FC-046_v2",
+        "utf8/FC-048_v2",
+        "utf8/FC-049_v2",
+        "utf8/FC-052_v2",
+        "utf8/FC-053_v2",
+        "utf8/FC-055_v2",
+        "utf8/FC-056_v2",
+        "utf8/FC-101_v2",
+        "utf8/FC-103_v2",
+        "utf8/FC-104_v2",
+        "utf8/FC-105_v2",
+        "utf8/FC-106a_v2",
+        "utf8/FC-107_v2",
+        "utf8/FC-108a_v2",
+        "utf8/FC-108c_v2",
+        "utf8/FC-108d_v2",
+        "utf8/FC-109a_v2",
+        "utf8/FC-R002a_v2",
+        "utf8/FC-R002b_v2",
+        "utf8/FC-R003_v2",
+        "utf8/FC-R004_v2",
+        "utf8/FC-R007_v2",
+        "utf8/FC-R009_v",
+        "utf8/FC-R010a_v",
+        "utf8/FC-R011_v",
+        "utf8/FC-R013b_v",
+        "utf8/FC-R016_v",
+        "utf8/FC-R017_v",
+        "utf8/FC-R018_v"
+      ],
+      "errors": [],
+      "error_count": 0,
+      "unique_texts": 7231,
+      "matches_s09_5_report": true
+    },
+    "val": {
+      "lines": 1117,
+      "bytes": 220291,
+      "chars": 19868,
+      "convs": 6,
+      "sha256": "43dd05812395c31f8b99f1e48aac67556d07ef879e2e5b3a0edd2f193d859ca9",
+      "conversations": [
+        "utf8/FC-019_v",
+        "utf8/FC-022b_v",
+        "utf8/FC-027_v2",
+        "utf8/FC-106b_v2",
+        "utf8/FC-R006_v2",
+        "utf8/FC-R013a_v"
+      ],
+      "errors": [],
+      "error_count": 0,
+      "unique_texts": 946,
+      "matches_s09_5_report": true
+    },
+    "test": {
+      "lines": 1290,
+      "bytes": 259700,
+      "chars": 25143,
+      "convs": 6,
+      "sha256": "72c04ec6f93edbb34ad7f33353d40e4626392355d45bf746f83fa22609e618ce",
+      "conversations": [
+        "utf8/FC-005a_v2",
+        "utf8/FC-009b_v",
+        "utf8/FC-020_v",
+        "utf8/FC-029_v",
+        "utf8/FC-R005_v2",
+        "utf8/FC-R010b_v"
+      ],
+      "errors": [],
+      "error_count": 0,
+      "unique_texts": 1035,
+      "matches_s09_5_report": true
+    }
+  },
+  "checks": {
+    "train_val": {
+      "conversation_overlap": [],
+      "shared_unique_texts": 49,
+      "shared_examples": [
+        "一啲啲喇。",
+        "係。",
+        "係呀。",
+        "係咩？",
+        "係唔係啊？",
+        "係啊。",
+        "係啊！",
+        "係啊，係啊。",
+        "係啊，係啊，係啊。",
+        "係啊，係啊，係啊，係啊。"
+      ],
+      "shared_max_len": 12
+    },
+    "train_test": {
+      "conversation_overlap": [],
+      "shared_unique_texts": 43,
+      "shared_examples": [
+        "乜嘢啊？",
+        "係。",
+        "係呀？",
+        "係咩？",
+        "係唔係啊？",
+        "係啊。",
+        "係啊，係啊。",
+        "係啊，係啊，係啊。",
+        "係啊，係啊，係啊，係啊。",
+        "係啊？"
+      ],
+      "shared_max_len": 12
+    },
+    "val_test": {
+      "conversation_overlap": [],
+      "shared_unique_texts": 26,
+      "shared_examples": [
+        "係。",
+        "係咩？",
+        "係唔係啊？",
+        "係啊。",
+        "係啊，係啊。",
+        "係啊，係啊，係啊。",
+        "係啊，係啊，係啊，係啊。",
+        "係喇。",
+        "係嘞。",
+        "係嘞，係嘞。"
+      ],
+      "shared_max_len": 12
+    },
+    "val_unknown_chars": {
+      "distinct": 68,
+      "occurrences": 123,
+      "top": [
+        [
+          "碎",
+          11
+        ],
+        [
+          "玲",
+          6
+        ],
+        [
+          "婷",
+          5
+        ],
+        [
+          "Ｄ",
+          4
+        ],
+        [
+          "末",
+          4
+        ],
+        [
+          "佛",
+          3
+        ],
+        [
+          "哼",
+          3
+        ],
+        [
+          "悅",
+          3
+        ],
+        [
+          "吧",
+          3
+        ],
+        [
+          "佐",
+          3
+        ]
+      ],
+      "handling": "mapped to id 0 (<unk>/pad) in train script"
+    },
+    "test_unknown_chars": {
+      "distinct": 66,
+      "occurrences": 112,
+      "top": [
+        [
+          "梨",
+          9
+        ],
+        [
+          "隧",
+          5
+        ],
+        [
+          "燕",
+          4
+        ],
+        [
+          "倪",
+          4
+        ],
+        [
+          "舍",
+          3
+        ],
+        [
+          "茜",
+          3
+        ],
+        [
+          "肝",
+          3
+        ],
+        [
+          "趷",
+          3
+        ],
+        [
+          "燶",
+          3
+        ],
+        [
+          "碎",
+          2
+        ]
+      ],
+      "handling": "mapped to id 0 (<unk>/pad) in train script"
+    }
+  },
+  "all_match_s09_5_report": true
+}

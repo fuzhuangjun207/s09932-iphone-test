@@ -1,0 +1,19 @@
+PASS 太阳 {} expect hit total 47
+PASS 太陽 {} expect hit total 47
+PASS 除夕 {} expect hit total 22
+PASS 月亮 {} expect hit total 42
+PASS 风 {} expect hit total 101
+PASS 鼻子 {} expect hit total 41
+PASS sun {} expect hit total 193
+PASS 太阳 {"region":"广州"} expect hit total 2
+PASS 太阳 {"dialect":"晋语"} expect hit total 1
+PASS 太阳 {"dialect":"徽语"} expect hit total 1
+PASS 太阳 {"dialect":"平话"} expect hit total 1
+PASS sun {"source":"houchinese"} expect hit total 52
+PASS 太阳 {"source":"houchinese"} expect miss total 0
+PASS 太阳 {"region":"南宁"} expect miss total 0
+PASS 量子计算机 {} expect miss total 0
+PASS hello world this is a sentence {} expect miss total 0
+PASS matchUserInput 我想看太阳和月亮 -> 月亮,太阳
+retrieval accuracy before 0/16 after 16/16
+RETRIEVAL TEST PASS

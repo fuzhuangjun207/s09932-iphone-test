@@ -1,0 +1,118 @@
+{
+  "liusinitic_LICENSE": {
+    "exists": true,
+    "bytes": 18652
+  },
+  "houchinese_LICENSE": {
+    "exists": true,
+    "bytes": 18652
+  },
+  "wikihan_LICENSE": {
+    "exists": true,
+    "bytes": 7048
+  },
+  "hui_jixi": {
+    "rows": 223,
+    "unique_records": 223,
+    "unique_texts": 218,
+    "multi_reading_texts": 5,
+    "bytes": 43208,
+    "sha256": "5dc61eb47b97fd97e070d93ad187547f0af790f1e68e99186a00a98994115e7b",
+    "licenses": [
+      "CC-BY-4.0"
+    ],
+    "sources": [
+      "lexibank/liusinitic"
+    ],
+    "places": [
+      "绩溪"
+    ]
+  },
+  "hui_shexian": {
+    "rows": 192,
+    "unique_records": 192,
+    "unique_texts": 189,
+    "multi_reading_texts": 3,
+    "bytes": 39486,
+    "sha256": "4e8c1ead069821195445c43003f55cf60d29eff424f7bc69fbc9edcca816c8f1",
+    "licenses": [
+      "CC-BY-4.0"
+    ],
+    "sources": [
+      "SequenceComparison/houchinese"
+    ],
+    "places": [
+      "歙县"
+    ]
+  },
+  "jin_taiyuan_liu": {
+    "rows": 234,
+    "unique_records": 234,
+    "unique_texts": 232,
+    "multi_reading_texts": 2,
+    "bytes": 44597,
+    "sha256": "05421bae21ed2dca576b4e79be9c51d494862975176934c6286c3b01a48a1c82",
+    "licenses": [
+      "CC-BY-4.0"
+    ],
+    "sources": [
+      "lexibank/liusinitic"
+    ],
+    "places": [
+      "太原"
+    ]
+  },
+  "jin_taiyuan_hou": {
+    "rows": 201,
+    "unique_records": 201,
+    "unique_texts": 198,
+    "multi_reading_texts": 3,
+    "bytes": 41876,
+    "sha256": "21cc0ba3be2949d855924c4a727f466d7d4d82ee01c81da649ed747d6d88e562",
+    "licenses": [
+      "CC-BY-4.0"
+    ],
+    "sources": [
+      "SequenceComparison/houchinese"
+    ],
+    "places": [
+      "太原"
+    ]
+  },
+  "jin_wikihan_chars": {
+    "rows": 1392,
+    "unique_records": 1392,
+    "unique_texts": 1366,
+    "multi_reading_texts": 26,
+    "bytes": 307416,
+    "sha256": "eb00d91ff67e260299c66ebba509bdd5c6464357ad1a0b619d1f9d5757689bf1",
+    "licenses": [
+      "CC0-1.0"
+    ],
+    "sources": [
+      "cmu-llab/wikihan"
+    ],
+    "places": [
+      "未标注具体地区(WikiHan Jin列)"
+    ]
+  },
+  "pinghua_guilin_guibei": {
+    "rows": 203,
+    "unique_records": 203,
+    "unique_texts": 200,
+    "multi_reading_texts": 3,
+    "bytes": 40595,
+    "sha256": "6d15e9079f436a6afb05c682e2a7b763f1fd7bede38a3bfef26bb44f848a4f00",
+    "licenses": [
+      "CC-BY-4.0"
+    ],
+    "sources": [
+      "lexibank/liusinitic"
+    ],
+    "places": [
+      "桂林"
+    ]
+  },
+  "total_rows": 2445,
+  "errors": []
+}

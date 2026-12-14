@@ -1,0 +1,102 @@
+{
+  "suite": "s05a2_remediation",
+  "run_id": "run-7b3e023c755941fa8de9c5cf5df1a12f",
+  "commit_sha": "3a0f14152e53f5a9978236ca7619041f59f4ebd3",
+  "total": 18,
+  "passed": 18,
+  "failed": 0,
+  "blocked": 0,
+  "results": [
+    {
+      "name": "01_two_claimed_not_confirmed_independent",
+      "result": "PASS",
+      "detail": "two claimed creators != two confirmed independent sources"
+    },
+    {
+      "name": "02_claimed_plus_confirmed_not_distinct",
+      "result": "PASS",
+      "detail": "claimed+confirmed not auto-confirmed distinct"
+    },
+    {
+      "name": "03_confirmed_plus_confirmed_allowed",
+      "result": "PASS",
+      "detail": "confirmed+confirmed with valid identity evidence allowed"
+    },
+    {
+      "name": "04_unknown_plus_claimed_not_confirmed",
+      "result": "PASS",
+      "detail": "unknown+claimed not confirmed independent"
+    },
+    {
+      "name": "05_identity_basis_string_alone_rejected",
+      "result": "PASS",
+      "detail": "identity_basis string alone never verifies identity"
+    },
+    {
+      "name": "06_identity_revocation_downgrades_stats",
+      "result": "PASS",
+      "detail": "identity/evidence revocation recomputes and downgrades"
+    },
+    {
+      "name": "07_speech_a_only_rejected",
+      "result": "PASS",
+      "detail": "A has evidence, B none: rejected"
+    },
+    {
+      "name": "08_speech_b_only_rejected",
+      "result": "PASS",
+      "detail": "B has evidence, A none: rejected"
+    },
+    {
+      "name": "09_speech_neither_side_rejected",
+      "result": "PASS",
+      "detail": "neither side has evidence: rejected"
+    },
+    {
+      "name": "10_speech_both_sides_valid_pending_review",
+      "result": "PASS",
+      "detail": "both sides own valid evidence: pending review, then verified"
+    },
+    {
+      "name": "11_speech_other_side_evidence_rejected",
+      "result": "PASS",
+      "detail": "other-side/third-resource evidence cannot substitute"
+    },
+    {
+      "name": "12_speech_same_evidence_both_sides_rejected",
+      "result": "PASS",
+      "detail": "same resource evidence for both sides rejected"
+    },
+    {
+      "name": "13_speech_evidence_type_mismatch_rejected",
+      "result": "PASS",
+      "detail": "type matching incl phonetic/audio-feature extractor"
+    },
+    {
+      "name": "14_speech_evidence_withdrawal_downgrades",
+      "result": "PASS",
+      "detail": "evidence withdrawal invalidates + downgrades conclusion"
+    },
+    {
+      "name": "15_synthetic_evidence_not_real_speech",
+      "result": "PASS",
+      "detail": "synthetic evidence cannot impersonate real speech evidence"
+    },
+    {
+      "name": "16_legacy_one_sided_comparison_blocked",
+      "result": "PASS",
+      "detail": "legacy one-sided comparison cannot speech-verify"
+    },
+    {
+      "name": "17_reviewer_identity_limitation_marked",
+      "result": "PASS",
+      "detail": "reviewer string = isolated test only, production reqs listed"
+    },
+    {
+      "name": "18_production_stats_zero",
+      "result": "PASS",
+      "detail": "production real data still 0, fixtures excluded"
+    }
+  ],
+  "note": "fixtures synthetic/labelled; production real data = 0"
+}

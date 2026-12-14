@@ -1,0 +1,688 @@
+{
+ "note": "test-constructed records/points/registries only; real-provenance chains verify statistics logic, not real dialect coverage; real dialect data collected = 0",
+ "real_dialect_data_collected": 0,
+ "baseline_fix13_sha": "cb0200a3878afdcc765a137e1983439658c02bee",
+ "gh_pages_sha_unchanged": "853ef7499a53b64f6c7134401d36a51ae410230e",
+ "deploy_candidate_v79_sha_unchanged": "7a9cf84b968229401a32782a6037f293607b25bf",
+ "schema_v7_unchanged": true,
+ "date_null_semantics": "data_source.expires_at, source_authorization.valid_from, source_authorization.valid_to are nullable TEXT in schema v7; NULL allowed, empty/blank string invalid",
+ "fix14_new_tests": {
+  "passed": 49,
+  "total": 49,
+  "failed": 0,
+  "blocked": 0
+ },
+ "regression_suites": {
+  "stage2_fix14_test_stage2_log.txt": {
+   "passed": 16,
+   "total": 16,
+   "expected": 16,
+   "blocked": 0,
+   "exit_code": 0,
+   "ok": true
+  },
+  "stage2_fix14_test_stage2_remediation_log.txt": {
+   "passed": 81,
+   "total": 81,
+   "expected": 81,
+   "blocked": 0,
+   "exit_code": 0,
+   "ok": true
+  },
+  "stage2_fix14_test_db_hard_constraints_log.txt": {
+   "passed": 21,
+   "total": 21,
+   "expected": 21,
+   "blocked": 0,
+   "exit_code": 0,
+   "ok": true
+  },
+  "stage2_fix14_test_stage2_fix2_log.txt": {
+   "passed": 39,
+   "total": 39,
+   "expected": 39,
+   "blocked": 0,
+   "exit_code": 0,
+   "ok": true
+  },
+  "stage2_fix14_test_stage2_fix3_log.txt": {
+   "passed": 16,
+   "total": 16,
+   "expected": 16,
+   "blocked": 0,
+   "exit_code": 0,
+   "ok": true
+  },
+  "stage2_fix14_test_stage2_fix4_log.txt": {
+   "passed": 32,
+   "total": 32,
+   "expected": 32,
+   "blocked": 0,
+   "exit_code": 0,
+   "ok": true
+  },
+  "stage2_fix14_test_stage2_fix5_log.txt": {
+   "passed": 114,
+   "total": 114,
+   "expected": 114,
+   "blocked": 0,
+   "exit_code": 0,
+   "ok": true
+  },
+  "stage2_fix14_test_stage2_fix6_log.txt": {
+   "passed": 40,
+   "total": 40,
+   "expected": 40,
+   "blocked": 0,
+   "exit_code": 0,
+   "ok": true
+  },
+  "stage2_fix14_test_stage2_fix7_log.txt": {
+   "passed": 44,
+   "total": 44,
+   "expected": 44,
+   "blocked": 0,
+   "exit_code": 0,
+   "ok": true
+  },
+  "stage2_fix14_test_stage2_fix8_log.txt": {
+   "passed": 24,
+   "total": 24,
+   "expected": 24,
+   "blocked": 0,
+   "exit_code": 0,
+   "ok": true
+  },
+  "stage2_fix14_test_stage2_fix9_log.txt": {
+   "passed": 24,
+   "total": 24,
+   "expected": 24,
+   "blocked": 0,
+   "exit_code": 0,
+   "ok": true
+  },
+  "stage2_fix14_test_stage2_fix10_log.txt": {
+   "passed": 22,
+   "total": 22,
+   "expected": 22,
+   "blocked": 0,
+   "exit_code": 0,
+   "ok": true
+  },
+  "stage2_fix14_test_stage2_fix11_log.txt": {
+   "passed": 40,
+   "total": 40,
+   "expected": 40,
+   "blocked": 0,
+   "exit_code": 0,
+   "ok": true
+  },
+  "stage2_fix14_test_stage2_fix12_log.txt": {
+   "passed": 19,
+   "total": 19,
+   "expected": 19,
+   "blocked": 0,
+   "exit_code": 0,
+   "ok": true
+  },
+  "stage2_fix14_test_stage2_fix13_log.txt": {
+   "passed": 41,
+   "total": 41,
+   "expected": 41,
+   "blocked": 0,
+   "exit_code": 0,
+   "ok": true
+  }
+ },
+ "all_ok": true,
+ "failures": [],
+ "statistics": {
+  "db_pure_real_distinct_sources_legal_dates": {
+   "classification_counts": {
+    "real": 1,
+    "synthetic": 0,
+    "unknown": 0
+   },
+   "point_classification_counts": {
+    "real": 1,
+    "synthetic": 0,
+    "unknown": 0
+   },
+   "point_classification": {
+    "P-D9": [
+     "real"
+    ]
+   },
+   "coverage_summary_points": {
+    "total_points": 1,
+    "candidate_points": 0,
+    "archived_points": 1,
+    "real_corpus_points_AB": 1,
+    "locally_verified_points_A": 0,
+    "audio_points": 0,
+    "unverified_authorized_points_C": 0,
+    "commercial_points": 0,
+    "training_points": 0,
+    "export_points": 0
+   },
+   "real_dialect_data": 1,
+   "source_counts_by_classification": {
+    "real": {
+     "SRC-CORPUS-D9": 1
+    },
+    "synthetic": {},
+    "unknown": {}
+   },
+   "point_source_counts_by_classification": {
+    "real": {
+     "SRC-POINT-D9": 1
+    },
+    "synthetic": {},
+    "unknown": {}
+   },
+   "admin_source_counts_by_classification": {
+    "real": {
+     "SRC-ADMIN-D9": 1
+    },
+    "synthetic": {},
+    "unknown": {}
+   },
+   "class_source_counts_by_classification": {
+    "real": {
+     "SRC-CLASS-D9": 1
+    },
+    "synthetic": {},
+    "unknown": {}
+   },
+   "contains_real_data": true,
+   "contains_unknown_data": false,
+   "contains_synthetic_fixture": false,
+   "mixed_data": false
+  },
+  "db_pure_unknown_invalid_source_date": {
+   "classification_counts": {
+    "real": 0,
+    "synthetic": 0,
+    "unknown": 1
+   },
+   "point_classification_counts": {
+    "real": 0,
+    "synthetic": 0,
+    "unknown": 1
+   },
+   "point_classification": {
+    "P-B3": [
+     "unknown"
+    ]
+   },
+   "coverage_summary_points": {
+    "total_points": 0,
+    "candidate_points": 0,
+    "archived_points": 0,
+    "real_corpus_points_AB": 0,
+    "locally_verified_points_A": 0,
+    "audio_points": 0,
+    "unverified_authorized_points_C": 0,
+    "commercial_points": 0,
+    "training_points": 0,
+    "export_points": 0
+   },
+   "real_dialect_data": 0,
+   "source_counts_by_classification": {
+    "real": {},
+    "synthetic": {},
+    "unknown": {
+     "SRC-CORPUS-B3": 1
+    }
+   },
+   "point_source_counts_by_classification": {
+    "real": {},
+    "synthetic": {},
+    "unknown": {
+     "SRC-POINT-B3": 1
+    }
+   },
+   "admin_source_counts_by_classification": {
+    "real": {},
+    "synthetic": {},
+    "unknown": {
+     "SRC-ADMIN-B3": 1
+    }
+   },
+   "class_source_counts_by_classification": {
+    "real": {},
+    "synthetic": {},
+    "unknown": {
+     "SRC-CLASS-B3": 1
+    }
+   },
+   "contains_real_data": false,
+   "contains_unknown_data": true,
+   "contains_synthetic_fixture": false,
+   "mixed_data": false
+  },
+  "db_mixed_real_unknown_invalid_synthetic": {
+   "classification_counts": {
+    "real": 1,
+    "synthetic": 1,
+    "unknown": 1
+   },
+   "point_classification_counts": {
+    "real": 1,
+    "synthetic": 1,
+    "unknown": 1
+   },
+   "point_classification": {
+    "P-G1": [
+     "real"
+    ],
+    "P-G1U": [
+     "unknown"
+    ],
+    "P-SYN14": [
+     "synthetic"
+    ]
+   },
+   "coverage_summary_points": {
+    "total_points": 1,
+    "candidate_points": 0,
+    "archived_points": 1,
+    "real_corpus_points_AB": 1,
+    "locally_verified_points_A": 0,
+    "audio_points": 0,
+    "unverified_authorized_points_C": 0,
+    "commercial_points": 0,
+    "training_points": 0,
+    "export_points": 0
+   },
+   "real_dialect_data": 1,
+   "source_counts_by_classification": {
+    "real": {
+     "SRC-CORPUS-G1": 1
+    },
+    "synthetic": {
+     "SRC-SYN14": 1
+    },
+    "unknown": {
+     "SRC-CORPUS-G1U": 1
+    }
+   },
+   "point_source_counts_by_classification": {
+    "real": {
+     "SRC-POINT-G1": 1
+    },
+    "synthetic": {
+     "SRC-SYN14": 1
+    },
+    "unknown": {
+     "SRC-POINT-G1U": 1
+    }
+   },
+   "admin_source_counts_by_classification": {
+    "real": {
+     "SRC-ADMIN-G1": 1
+    },
+    "synthetic": {
+     "SRC-SYN14": 1
+    },
+    "unknown": {
+     "SRC-ADMIN-G1U": 1
+    }
+   },
+   "class_source_counts_by_classification": {
+    "real": {
+     "SRC-CLASS-G1": 1
+    },
+    "synthetic": {
+     "SRC-SYN14": 1
+    },
+    "unknown": {
+     "SRC-CLASS-G1U": 1
+    }
+   },
+   "contains_real_data": true,
+   "contains_unknown_data": true,
+   "contains_synthetic_fixture": true,
+   "mixed_data": true
+  },
+  "json_registry_verified_real_legal_dates": {
+   "classification_counts": {
+    "real": 1,
+    "synthetic": 0,
+    "unknown": 0
+   },
+   "point_classification_counts": {
+    "real": 1,
+    "synthetic": 0,
+    "unknown": 0
+   },
+   "point_classification": {
+    "JP-J14": [
+     "real"
+    ]
+   },
+   "coverage_summary_points": {
+    "total_points": 1,
+    "real_corpus_points_AB": 1,
+    "locally_verified_points_A": 0,
+    "archived_points_ABC": 1
+   },
+   "real_dialect_data": 1,
+   "source_counts_by_classification": {
+    "real": {
+     "SRC-CORPUS-J14": 1
+    },
+    "synthetic": {},
+    "unknown": {}
+   },
+   "point_source_counts_by_classification": {
+    "real": {
+     "SRC-POINT-J14": 1
+    },
+    "synthetic": {},
+    "unknown": {}
+   },
+   "admin_source_counts_by_classification": {
+    "real": {
+     "SRC-ADMIN-J14": 1
+    },
+    "synthetic": {},
+    "unknown": {}
+   },
+   "class_source_counts_by_classification": {
+    "real": {
+     "SRC-CLASS-J14": 1
+    },
+    "synthetic": {},
+    "unknown": {}
+   },
+   "contains_real_data": true,
+   "contains_unknown_data": false,
+   "contains_synthetic_fixture": false,
+   "mixed_data": false
+  },
+  "json_pure_unknown_invalid_source_date": {
+   "classification_counts": {
+    "real": 0,
+    "synthetic": 0,
+    "unknown": 1
+   },
+   "point_classification_counts": {
+    "real": 0,
+    "synthetic": 0,
+    "unknown": 1
+   },
+   "point_classification": {
+    "JP-J14": [
+     "unknown"
+    ]
+   },
+   "coverage_summary_points": {
+    "total_points": 0,
+    "real_corpus_points_AB": 0,
+    "locally_verified_points_A": 0,
+    "archived_points_ABC": 0
+   },
+   "real_dialect_data": 0,
+   "source_counts_by_classification": {
+    "real": {},
+    "synthetic": {},
+    "unknown": {
+     "SRC-CORPUS-J14": 1
+    }
+   },
+   "point_source_counts_by_classification": {
+    "real": {},
+    "synthetic": {},
+    "unknown": {
+     "SRC-POINT-J14": 1
+    }
+   },
+   "admin_source_counts_by_classification": {
+    "real": {},
+    "synthetic": {},
+    "unknown": {
+     "SRC-ADMIN-J14": 1
+    }
+   },
+   "class_source_counts_by_classification": {
+    "real": {},
+    "synthetic": {},
+    "unknown": {
+     "SRC-CLASS-J14": 1
+    }
+   },
+   "contains_real_data": false,
+   "contains_unknown_data": true,
+   "contains_synthetic_fixture": false,
+   "mixed_data": false
+  }
+ },
+ "date_parity_evidence": {
+  "F1": {
+   "db_class": "real",
+   "json_class": "real",
+   "db_reasons": [
+    "complete_provenance_chain"
+   ],
+   "json_reasons": [
+    "complete_provenance_chain",
+    "json_registry_verified_source_chains"
+   ],
+   "db_classification_counts": {
+    "real": 1,
+    "synthetic": 0,
+    "unknown": 0
+   },
+   "json_classification_counts": {
+    "real": 1,
+    "synthetic": 0,
+    "unknown": 0
+   },
+   "db_total_points": 1,
+   "json_total_points": 1,
+   "db_real_dialect_data": 1,
+   "json_real_dialect_data": 1
+  },
+  "F2": {
+   "db_class": "unknown",
+   "json_class": "unknown",
+   "db_reasons": [
+    "point_source_expiry_invalid_date:not-a-date"
+   ],
+   "json_reasons": [
+    "point_source_expiry_invalid_date:not-a-date"
+   ],
+   "db_classification_counts": {
+    "real": 0,
+    "synthetic": 0,
+    "unknown": 1
+   },
+   "json_classification_counts": {
+    "real": 0,
+    "synthetic": 0,
+    "unknown": 1
+   },
+   "db_total_points": 0,
+   "json_total_points": 0,
+   "db_real_dialect_data": 0,
+   "json_real_dialect_data": 0
+  },
+  "F3": {
+   "db_class": "unknown",
+   "json_class": "unknown",
+   "db_reasons": [
+    "point_source_expired:2025-12-13"
+   ],
+   "json_reasons": [
+    "point_source_expired:2025-12-13"
+   ],
+   "db_classification_counts": {
+    "real": 0,
+    "synthetic": 0,
+    "unknown": 1
+   },
+   "json_classification_counts": {
+    "real": 0,
+    "synthetic": 0,
+    "unknown": 1
+   },
+   "db_total_points": 0,
+   "json_total_points": 0,
+   "db_real_dialect_data": 0,
+   "json_real_dialect_data": 0
+  },
+  "F4": {
+   "db_class": "unknown",
+   "json_class": "unknown",
+   "db_reasons": [
+    "point_source_authorization_missing_or_invalid",
+    "point_authorization_valid_from_not_yet_effective:2027-12-13"
+   ],
+   "json_reasons": [
+    "point_authorization_valid_from_not_yet_effective:2027-12-13"
+   ],
+   "db_classification_counts": {
+    "real": 0,
+    "synthetic": 0,
+    "unknown": 1
+   },
+   "json_classification_counts": {
+    "real": 0,
+    "synthetic": 0,
+    "unknown": 1
+   },
+   "db_total_points": 0,
+   "json_total_points": 0,
+   "db_real_dialect_data": 0,
+   "json_real_dialect_data": 0
+  },
+  "F5": {
+   "db_class": "unknown",
+   "json_class": "unknown",
+   "db_reasons": [
+    "point_source_authorization_missing_or_invalid",
+    "point_authorization_valid_to_expired:2025-12-13"
+   ],
+   "json_reasons": [
+    "point_authorization_valid_to_expired:2025-12-13"
+   ],
+   "db_classification_counts": {
+    "real": 0,
+    "synthetic": 0,
+    "unknown": 1
+   },
+   "json_classification_counts": {
+    "real": 0,
+    "synthetic": 0,
+    "unknown": 1
+   },
+   "db_total_points": 0,
+   "json_total_points": 0,
+   "db_real_dialect_data": 0,
+   "json_real_dialect_data": 0
+  },
+  "F6": {
+   "db_class": "unknown",
+   "json_class": "unknown",
+   "db_reasons": [
+    "point_source_authorization_missing_or_invalid",
+    "point_authorization_valid_from_invalid_date:not-a-date"
+   ],
+   "json_reasons": [
+    "point_authorization_valid_from_invalid_date:not-a-date"
+   ],
+   "db_classification_counts": {
+    "real": 0,
+    "synthetic": 0,
+    "unknown": 1
+   },
+   "json_classification_counts": {
+    "real": 0,
+    "synthetic": 0,
+    "unknown": 1
+   },
+   "db_total_points": 0,
+   "json_total_points": 0,
+   "db_real_dialect_data": 0,
+   "json_real_dialect_data": 0
+  },
+  "F7": {
+   "db_class": "unknown",
+   "json_class": "unknown",
+   "db_reasons": [
+    "point_source_expiry_invalid_date:"
+   ],
+   "json_reasons": [
+    "point_source_expiry_invalid_date:"
+   ],
+   "db_classification_counts": {
+    "real": 0,
+    "synthetic": 0,
+    "unknown": 1
+   },
+   "json_classification_counts": {
+    "real": 0,
+    "synthetic": 0,
+    "unknown": 1
+   },
+   "db_total_points": 0,
+   "json_total_points": 0,
+   "db_real_dialect_data": 0,
+   "json_real_dialect_data": 0
+  },
+  "F8": {
+   "db_class": "real",
+   "json_class": "real",
+   "db_reasons": [
+    "complete_provenance_chain"
+   ],
+   "json_reasons": [
+    "complete_provenance_chain",
+    "json_registry_verified_source_chains"
+   ],
+   "db_classification_counts": {
+    "real": 1,
+    "synthetic": 0,
+    "unknown": 0
+   },
+   "json_classification_counts": {
+    "real": 1,
+    "synthetic": 0,
+    "unknown": 0
+   },
+   "db_total_points": 1,
+   "json_total_points": 1,
+   "db_real_dialect_data": 1,
+   "json_real_dialect_data": 1
+  }
+ },
+ "db_date_evidence": {
+  "source_expired_reasons": [
+   "point_source_expired:2025-12-13"
+  ],
+  "source_invalid_reasons": [
+   "point_source_expiry_invalid_date:not-a-date"
+  ],
+  "auth_not_yet_effective_reasons": [
+   "point_source_authorization_missing_or_invalid",
+   "point_authorization_valid_from_not_yet_effective:2027-12-13"
+  ],
+  "auth_expired_reasons": [
+   "point_source_authorization_missing_or_invalid",
+   "point_authorization_valid_to_expired:2025-12-13"
+  ],
+  "auth_invalid_valid_from_reasons": [
+   "point_source_authorization_missing_or_invalid",
+   "point_authorization_valid_from_invalid_date:not-a-date"
+  ],
+  "auth_invalid_valid_to_reasons": [
+   "point_source_authorization_missing_or_invalid",
+   "point_authorization_valid_to_invalid_date:not-a-date"
+  ],
+  "corpus_bound_invalid_reasons": [
+   "corpus_authorization_valid_to_invalid_date:not-a-date",
+   "auth_not_currently_valid"
+  ]
+ }
+}

@@ -1,0 +1,335 @@
+diff --git a/dialect-stage2/tools/dialect_quality_check.py b/dialect-stage2/tools/dialect_quality_check.py
+index 5916070..cd60ba3 100644
+--- a/dialect-stage2/tools/dialect_quality_check.py
++++ b/dialect-stage2/tools/dialect_quality_check.py
+@@ -1,5 +1,5 @@
+ #!/usr/bin/env python3
+-"""方言语料数据质量检查 (stdlib only; S04 第二阶段 fix13 版).
++"""方言语料数据质量检查 (stdlib only; S04 第二阶段 fix14 版).
+ 
+ 两种输入:
+   1) JSON 数组文件: 每条语料 dict, 字段见 schema.sql corpus_record, 可选
+@@ -70,8 +70,26 @@ fix13 P1-2 JSON 可信边界: 记录自填 source_id/authorization_id/
+   corpus_record.source_id 一致. 无注册表/实体不存在/绑定不符
+   -> fail-closed unknown (json_source_registry_unverifiable 或
+   具体原因), 虚假 ID 不能证明存在. JSON 规则不宽于 DB.
++
++fix14 P1 DB/JSON 日期严格校验: data_source.expires_at 与
++  source_authorization.valid_from/valid_to 不再字符串截取/比较.
++  非 NULL 日期必须恰为 YYYY-MM-DD 且为真实日历日期 (拒绝
++  not-a-date、2026-13-40、2026-02-30、空/空白字符串、带时间
++  后缀/非规范格式); schema v7 中三字段均可空, NULL 按可空语义
++  允许 (无到期/无起止界), 不擅自改 schema. 来源过期报
++  <chain>_source_expired, 非法报
++  <chain>_source_expiry_invalid_date; 授权非法/过期/未生效报
++  <chain>_authorization_valid_from|valid_to_invalid_date、
++  <chain>_authorization_valid_to_expired、
++  <chain>_authorization_valid_from_not_yet_effective. DB 有效授权
++  SQL 子查询同步严格校验 (length=10 且 date(x)=x 往返一致且
++  年份非 0000, 再与 date('now') 比较), 非法授权不得进入候选集;
++  无有效候选时 Python 层另查绑定该 source_id 的全部授权日期
++  给出具体原因, 不只报笼统无有效授权. corpus 绑定授权单独
++  严格校验. 四链 (corpus/point/admin/class) 与 JSON 注册表
++  同一 _date_problem 规则, 同口径.
+ """
+-import datetime, json, sys, collections, hashlib
++import datetime, json, re, sys, collections, hashlib
+ 
+ REAL_GRADES = {"A", "B"}
+ SCOPES = ["text", "audio", "commercial", "ai_training", "redistribution"]
+@@ -95,10 +113,60 @@ def _synthetic_text(value):
+ CHAIN_PREFIXES = ("corpus", "point", "admin", "class")
+ 
+ 
++_STRICT_DATE_RE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
++
++
++def _parse_strict_date(value):
++    """严格 ISO 日期: 恰 YYYY-MM-DD 且真实日历日期, 否则 None.
++
++    拒绝空/空白字符串、not-a-date、2026-13-40、2026-02-30、
++    带时间后缀与非规范格式; 不做 [:10] 截取. NULL 由调用方按
++    schema v7 可空语义处理, 不在此判定.
++    """
++    if not isinstance(value, str) or not _STRICT_DATE_RE.match(value):
++        return None
++    try:
++        return datetime.date.fromisoformat(value)
++    except ValueError:
++        return None
++
++
++def _date_problem(prefix, label, value, kind):
++    """kind: expiry (过去=过期) / valid_from / valid_to.
++
++    DB 与 JSON 共用同一规则: NULL 允许 (schema v7 可空), 非 NULL
++    必须严格合法日期; 非法/过期/未生效均给具体原因.
++    """
++    if value is None:
++        return None
++    parsed = _parse_strict_date(value)
++    if parsed is None:
++        if kind == "expiry":
++            return f"{prefix}_source_expiry_invalid_date:{value}"
++        return f"{prefix}_{label}_invalid_date:{value}"
++    today = datetime.date.today()
++    if kind in ("expiry", "valid_to") and parsed < today:
++        return f"{prefix}_{label}_expired:{value}"
++    if kind == "valid_from" and parsed > today:
++        return f"{prefix}_{label}_not_yet_effective:{value}"
++    return None
++
++
++def _auth_date_problems(prefix, valid_from, valid_to):
++    problems = []
++    for label, value, kind in (
++            ("authorization_valid_from", valid_from, "valid_from"),
++            ("authorization_valid_to", valid_to, "valid_to")):
++        problem = _date_problem(prefix, label, value, kind)
++        if problem:
++            problems.append(problem)
++    return problems
++
++
+ def _chain_of(r, prefix):
+     """从 JOIN 行提取一条来源链 (四链字段互不混用)."""
+     if prefix == "corpus":
+-        return {"source_id": r.get("source_id"),
++        chain = {"source_id": r.get("source_id"),
+                 "name": r.get("source_name"),
+                 "source_type": r.get("source_type"),
+                 "license": r.get("source_license"),
+@@ -108,18 +176,28 @@ def _chain_of(r, prefix):
+                 "expires_at": r.get("source_expires_at"),
+                 "pending_text": r.get("source_pending_text"),
+                 "review_status_text": r.get("source_review_status_text"),
+-                "valid_auth_id": r.get("corpus_source_valid_auth_id")}
+-    p = prefix + "_source_"
+-    return {"source_id": r.get(p + "id"), "name": r.get(p + "name"),
+-            "source_type": r.get(p + "type"),
+-            "license": r.get(p + "license"),
+-            "proof": r.get(p + "proof"),
+-            "rights_status": r.get(p + "rights_status"),
+-            "revoked_at": r.get(p + "revoked_at"),
+-            "expires_at": r.get(p + "expires_at"),
+-            "pending_text": r.get(p + "pending_text"),
+-            "review_status_text": r.get(p + "review_status_text"),
+-            "valid_auth_id": r.get(p + "valid_auth_id")}
++                "valid_auth_id": r.get("corpus_source_valid_auth_id"),
++                "bound_auth_id": r.get("auth_id"),
++                "bound_valid_from": r.get("auth_valid_from"),
++                "bound_valid_to": r.get("auth_valid_to")}
++    else:
++        p = prefix + "_source_"
++        chain = {"source_id": r.get(p + "id"),
++                 "name": r.get(p + "name"),
++                 "source_type": r.get(p + "type"),
++                 "license": r.get(p + "license"),
++                 "proof": r.get(p + "proof"),
++                 "rights_status": r.get(p + "rights_status"),
++                 "revoked_at": r.get(p + "revoked_at"),
++                 "expires_at": r.get(p + "expires_at"),
++                 "pending_text": r.get(p + "pending_text"),
++                 "review_status_text": r.get(p + "review_status_text"),
++                 "valid_auth_id": r.get(p + "valid_auth_id")}
++    # fix14: 绑定该 source_id 的全部授权 (仅供无有效候选时给出
++    # 具体日期原因; 有效候选判定仍由严格 SQL 子查询决定).
++    candidates = r.get("_auth_candidates_by_source") or {}
++    chain["_auth_candidates"] = candidates.get(chain["source_id"], [])
++    return chain
+ 
+ 
+ def _chain_markers(prefix, chain):
+@@ -147,11 +225,14 @@ def _chain_problems(prefix, chain, require_auth=True):
+         problems.append(f"{prefix}_source_authorization_proof_missing")
+     if chain.get("rights_status") != "confirmed":
+         problems.append(f"{prefix}_source_rights_not_confirmed")
+-    today = datetime.date.today().isoformat()
+-    if chain.get("revoked_at") or (
+-            chain.get("expires_at")
+-            and str(chain["expires_at"])[:10] < today):
++    if chain.get("revoked_at"):
+         problems.append(f"{prefix}_source_revoked_or_expired")
++    # fix14: expires_at 严格日期校验 (NULL 按 schema v7 可空允许;
++    # 非法/空白/过期均具体报错, 不再字符串截取比较).
++    expiry_problem = _date_problem(
++        prefix, "source", chain.get("expires_at"), "expiry")
++    if expiry_problem:
++        problems.append(expiry_problem)
+     if chain.get("review_status_text") != "approved":
+         problems.append(
+             f"{prefix}_source_review_status_text_not_approved:"
+@@ -163,6 +244,23 @@ def _chain_problems(prefix, chain, require_auth=True):
+     if require_auth and not chain.get("valid_auth_id"):
+         problems.append(
+             f"{prefix}_source_authorization_missing_or_invalid")
++        # fix14: SQL 候选集已排除非法/过期/未生效授权; 再逐条
++        # 核验绑定该 source_id 的全部授权日期, 给出具体原因,
++        # 不以笼统无有效授权掩盖非法日期.
++        for cand in chain.get("_auth_candidates") or []:
++            for problem in _auth_date_problems(
++                    prefix, cand.get("valid_from"),
++                    cand.get("valid_to")):
++                if problem not in problems:
++                    problems.append(problem)
++    # corpus 绑定授权日期单独严格校验: 即使同 source 另有有效
++    # 授权, 记录绑定的授权非法/过期/未生效仍不得判 real.
++    if chain.get("bound_auth_id"):
++        for problem in _auth_date_problems(
++                prefix, chain.get("bound_valid_from"),
++                chain.get("bound_valid_to")):
++            if problem not in problems:
++                problems.append(problem)
+     return problems
+ 
+ 
+@@ -170,8 +268,10 @@ def _source_chain_detail(r, prefixes=CHAIN_PREFIXES):
+     detail = {}
+     for prefix in prefixes:
+         chain = _chain_of(r, prefix)
+-        detail[prefix] = dict(
+-            chain, problems=_chain_problems(prefix, chain))
++        problems = _chain_problems(prefix, chain)
++        public = {k: v for k, v in chain.items()
++                  if not k.startswith("_")}
++        detail[prefix] = dict(public, problems=problems)
+     return detail
+ 
+ 
+@@ -251,23 +351,6 @@ def _json_chain_fields(prefix, r):
+             "self_scope_text": r.get(prefix + "_auth_scope_text")}
+ 
+ 
+-def _date_problem(prefix, label, value, kind):
+-    """kind: expiry (过去=过期) / valid_from / valid_to."""
+-    if value in (None, ""):
+-        return None
+-    text = str(value)[:10]
+-    try:
+-        datetime.date.fromisoformat(text)
+-    except ValueError:
+-        return f"{prefix}_{label}_invalid_date:{value}"
+-    today = datetime.date.today().isoformat()
+-    if kind in ("expiry", "valid_to") and text < today:
+-        return f"{prefix}_{label}_expired:{text}"
+-    if kind == "valid_from" and text > today:
+-        return f"{prefix}_{label}_not_yet_effective:{text}"
+-    return None
+-
+-
+ def _json_chain_detail(prefix, r, registries=None):
+     """JSON 一条来源链对注册表实体的核验详情.
+ 
+@@ -387,12 +470,8 @@ def _json_chain_detail(prefix, r, registries=None):
+         problems.append(f"{prefix}_authorization_pending_review_text")
+     if a["revoked_at"] or a["status"] == "revoked":
+         problems.append(f"{prefix}_authorization_revoked")
+-    for label, value, kind in (
+-            ("authorization_valid_from", a["valid_from"], "valid_from"),
+-            ("authorization_valid_to", a["valid_to"], "valid_to")):
+-        problem = _date_problem(prefix, label, value, kind)
+-        if problem:
+-            problems.append(problem)
++    problems.extend(_auth_date_problems(
++        prefix, a["valid_from"], a["valid_to"]))
+     if fields["self_authorization_status"] is not None \
+             and fields["self_authorization_status"] != a["status"]:
+         problems.append(
+@@ -807,12 +886,13 @@ def _classify_db_record(r):
+                 or r.get("auth_review_text") != "approved" \
+                 or r.get("auth_scope_text") != "allowed":
+             missing.append("auth_text_not_granted_approved_allowed")
+-        today = datetime.date.today().isoformat()
++        # fix14: corpus 绑定授权 valid_from/valid_to 严格校验,
++        # 具体原因已由 corpus 链 _chain_problems 给出; 此处保留
++        # 历史汇总原因 auth_not_currently_valid.
++        bound_date_problems = _auth_date_problems(
++            "corpus", r.get("auth_valid_from"), r.get("auth_valid_to"))
+         if r.get("auth_revoked_at") or r.get("auth_pending_text") \
+-                or (r.get("auth_valid_from")
+-                    and str(r["auth_valid_from"])[:10] > today) \
+-                or (r.get("auth_valid_to")
+-                    and str(r["auth_valid_to"])[:10] < today):
++                or bound_date_problems:
+             missing.append("auth_not_currently_valid")
+     if r.get("authorization_status") != "granted":
+         missing.append("authorization_not_granted")
+@@ -842,7 +922,7 @@ def _classify_db_record(r):
+     elif r.get("corpus_origin") != "public_dataset":
+         missing.append("origin_without_speaker_not_public_dataset")
+     if missing:
+-        return "unknown", missing
++        return "unknown", list(dict.fromkeys(missing))
+     return "real", ["complete_provenance_chain"]
+ 
+ 
+@@ -890,18 +970,38 @@ def _classify_orphan_point(p):
+     return "real", ["complete_point_admin_source_chain"]
+ 
+ 
++def _strict_date_sql(expr):
++    """SQL 严格日期: 恰 YYYY-MM-DD 且 date() 往返一致.
++
++    length=10 拒绝带时间后缀/空白/非规范格式; date(expr)=expr
++    拒绝 not-a-date、2026-13-40 (date 为 NULL) 与 2026-02-30
++    (date 规范化为 2026-03-02, 与原值不一致); 年份 0000 与
++    Python date 不一致, 一并拒绝.
++    """
++    return (f"(length({expr}) = 10 AND date({expr}) = {expr}"
++            f" AND substr({expr}, 1, 4) <> '0000')")
++
++
+ def _valid_auth_sql(source_expr):
+-    """某来源有效授权子查询: granted+文本复审 approved+scope allowed+无待复审+未撤销+在有效期内, 返回 auth_id."""
++    """某来源有效授权子查询: granted+文本复审 approved+scope allowed+无待复审+未撤销+严格日期在有效期内, 返回 auth_id.
++
++    fix14: valid_from/valid_to 非 NULL 时先严格日期校验再与
++    date('now') 比较, 非法日期不得进入有效授权候选集合
++    (不得只在 Python 层检查而让 SQL 继续选中非法授权).
++    NULL 按 schema v7 可空语义允许.
++    """
+     return ("(SELECT va.auth_id FROM source_authorization va"
+             f" WHERE va.source_id = {source_expr}"
+             " AND va.status = 'granted'"
+             " AND va.review_status_text = 'approved'"
+             " AND va.scope_text = 'allowed'"
+             " AND va.pending_text = 0 AND va.revoked_at IS NULL"
+-            " AND (va.valid_from IS NULL"
+-            "      OR va.valid_from <= date('now'))"
+-            " AND (va.valid_to IS NULL"
+-            "      OR va.valid_to >= date('now'))"
++            " AND (va.valid_from IS NULL OR ("
++            + _strict_date_sql("va.valid_from")
++            + " AND va.valid_from <= date('now')))"
++            " AND (va.valid_to IS NULL OR ("
++            + _strict_date_sql("va.valid_to")
++            + " AND va.valid_to >= date('now')))"
+             " ORDER BY va.auth_id LIMIT 1)")
+ 
+ 
+@@ -1011,6 +1111,16 @@ def check_db(path, synthetic_fixture=False):
+         .replace("__ADMIN_VALID_AUTH__", _valid_auth_sql("ad.source_id"))
+         .replace("__CLASS_VALID_AUTH__", _valid_auth_sql("dc.source_id"))
+         .replace("__CORPUS_VALID_AUTH__", _valid_auth_sql("c.source_id")))
++    # fix14: 全部授权按 source_id 索引, 供无有效候选时逐条
++    # 核验日期并给出具体原因 (候选判定仍由严格 SQL 决定).
++    auth_by_source = collections.defaultdict(list)
++    for a in rows("SELECT auth_id, source_id, status,"
++                  " review_status_text, scope_text, pending_text,"
++                  " revoked_at, valid_from, valid_to"
++                  " FROM source_authorization ORDER BY auth_id"):
++        auth_by_source[a["source_id"]].append(a)
++    for r in records:
++        r["_auth_candidates_by_source"] = auth_by_source
+     classification = {}
+     class_of = {}
+     for r in records:
+@@ -1132,6 +1242,8 @@ def check_db(path, synthetic_fixture=False):
+         .replace("__POINT_VALID_AUTH__", _valid_auth_sql("p.source_id"))
+         .replace("__ADMIN_VALID_AUTH__", _valid_auth_sql("ad.source_id"))
+         .replace("__CLASS_VALID_AUTH__", _valid_auth_sql("dc.source_id")))
++    for p in points:
++        p["_auth_candidates_by_source"] = auth_by_source
+     point_classes = {}
+     point_detail = {}
+     for p in points:

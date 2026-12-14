@@ -1,0 +1,53 @@
+PASS D0 运维daemon以运维UID启动 {'ready': True, 'pid': 3340, 'operator_uid': 33, 'socket': '/tmp/fix8-identity-n4znqo9h/sock/init.sock', 'db_dir': '/tmp/fix8-identity-n4znqo9h/db'}
+PASS D0b socket目录0700/socket0600运维独占 dir=0o40700 sock=0o140600
+PASS A1 运行时伪造环境变量import客户端initialize被拒   File "/tmp/fix8-identity-n4znqo9h/runtime/tools/init_database.py", line 29, in _send
+    s.connect(sock_path)  # 运行时账号在此被文件权限拒绝
+    ^^^^^^^^^^^^^^^^^^^^
+PermissionError: [Errno 13] Permission denied
+PASS A2 运行时伪造环境变量migrate被拒   File "/tmp/fix8-identity-n4znqo9h/runtime/tools/init_database.py", line 29, in _send
+    s.connect(sock_path)  # 运行时账号在此被文件权限拒绝
+    ^^^^^^^^^^^^^^^^^^^^
+PermissionError: [Errno 13] Permission denied
+PASS A3 运行时CLI初始化被拒且无文件 {"error": "PermissionError: [Errno 13] Permission denied"}
+PASS A4 运行时无法读取运维独占初始化代码(import被拒) Traceback (most recent call last):
+  File "<string>", line 1, in <module>
+ModuleNotFoundError: No module named 'init_service'
+PASS A5 运行时无法读取运维独占schema Traceback (most recent call last):
+  File "<string>", line 1, in <module>
+PermissionError: [Errno 13] Permission denied: '/tmp/fix8-identity-n4znqo9h/operator/schema.sql'
+PASS A6 泄露核心代码副本直调初始化生产目录被拒(目录owner校验) e/leak/tools/init_service.py", line 66, in _require_operator_identity
+    raise PermissionError(
+PermissionError: target directory owner uid=33 != operator euid=65534; refusing to initialize in a directory the operator identity does not own
+PASS A7 运行时直连运维socket被文件权限拒绝 Traceback (most recent call last):
+  File "<string>", line 1, in <module>
+PermissionError: [Errno 13] Permission denied
+PASS B1 socket误配0666时运行时peer UID仍被daemon拒绝 tmp/fix8-identity-n4znqo9h/runtime/tools/init_database.py", line 39, in _send
+    raise PermissionError(resp.get("error", "init service denied"))
+PermissionError: PermissionError: peer uid=65534 is not operator uid=33; initialization denied
+PASS B2 授权运维身份经socket初始化成功(peer=运维UID) {'initialized': '/tmp/fix8-identity-n4znqo9h/db/dialect.sqlite', 'schema_version': 7, 'schema_sha256': '3469c6fc445d922a04987d88fece7f3c92d8132b8ff53fe1cc5fb2209122b9f4', 'operator_uid': 33, 'peer_uid': 33}
+PASS B3 DB文件运维:运行时组0660 uid=33 gid=65534 mode=0o100660
+PASS B4 schema版本/完整性/外键/钉住哈希 ver=7 integrity=ok fk=[]
+PASS B5 运维迁移fail-closed且文件不变 eError: no bundled migration scripts; refusing to migrate /tmp/fix8-identity-n4znqo9h/db/dialect.sqlite (file unchanged). Migrations must be added as pinned, hash-verified operator scripts before use.
+PASS C1 运行时不能列DB目录(仅穿越) Traceback (most recent call last):
+  File "<string>", line 1, in <module>
+PermissionError: [Errno 13] Permission denied: '/tmp/fix8-identity-n4znqo9h/db'
+PASS C2 运行时不能在DB目录创建文件 back (most recent call last):
+  File "<string>", line 1, in <module>
+PermissionError: [Errno 13] Permission denied: '/tmp/fix8-identity-n4znqo9h/db/evil.sqlite'
+PASS C3 运行时不能删除/替换生产DB文件 k (most recent call last):
+  File "<string>", line 1, in <module>
+PermissionError: [Errno 13] Permission denied: '/tmp/fix8-identity-n4znqo9h/db/dialect.sqlite'
+PASS C4 初始化后运行时仍无可复用初始化权限(第二库被拒)   File "/tmp/fix8-identity-n4znqo9h/runtime/tools/init_database.py", line 29, in _send
+    s.connect(sock_path)  # 运行时账号在此被文件权限拒绝
+    ^^^^^^^^^^^^^^^^^^^^
+PermissionError: [Errno 13] Permission denied
+PASS C5 运行时不能自行切换到运维UID Traceback (most recent call last):
+  File "<string>", line 1, in <module>
+PermissionError: [Errno 1] Operation not permitted
+PASS D1 运行时可信连接DDL/内部字段/审计直写被拒 {"ddl_rejected": true, "internal_rejected": true, "audit_rejected": true, "before": {"text": true, "commercial": true, "ai_training": true, "redistribution": true}, "commercial_out": true, "pending_cleared": true, "audit_rows": 7}
+PASS D2 运行时正常业务写入五用途可用 {'ddl_rejected': True, 'internal_rejected': True, 'audit_rejected': True, 'before': {'text': True, 'commercial': True, 'ai_training': True, 'redistribution': True}, 'commercial_out': True, 'pending_cleared': True, 'audit_rows': 7}
+PASS D3 权利变更退出+独立批准结案清除pending {'ddl_rejected': True, 'internal_rejected': True, 'audit_rejected': True, 'before': {'text': True, 'commercial': True, 'ai_training': True, 'redistribution': True}, 'commercial_out': True, 'pending_cleared': True, 'audit_rows': 7}
+PASS D4 审计记录完整 {'ddl_rejected': True, 'internal_rejected': True, 'audit_rejected': True, 'before': {'text': True, 'commercial': True, 'ai_training': True, 'redistribution': True}, 'commercial_out': True, 'pending_cleared': True, 'audit_rows': 7}
+PASS D5 daemon停止后socket清理 
+
+24/24 PASS db=/tmp/fix15_fix8.sqlite json=/home/hatch/workspace/s04-fix15/dialect-stage2/evidence/stage2_fix15_fix8_results.json

@@ -1,0 +1,87 @@
+PASS 同意范围全空登记被拒 sqlite3.IntegrityError: CHECK constraint failed: scope_text + scope_audio + scope_commercial + scope_ai_training + scope_redistribution > 0
+PASS 全授权B进文字/商业/训练/导出集 
+PASS 全授权可入商业用途集 
+PASS commercial unknown的B进文字集但不进商业集 
+PASS redistribution forbidden不进导出集 
+PASS ai forbidden不进训练集 
+PASS commercial unknown入商业用途集被拒 sqlite3.IntegrityError: dataset membership requires corresponding usable set (scope authorization missing)
+PASS redistribution forbidden入导出用途集被拒 sqlite3.IntegrityError: dataset membership requires corresponding usable set (scope authorization missing)
+PASS ai forbidden入训练用途集被拒 sqlite3.IntegrityError: dataset membership requires corresponding usable set (scope authorization missing)
+PASS needs_application不进商业/导出集 
+PASS 授权复审未通过的B入库被拒 sqlite3.IntegrityError: granted requires effective source authorization scope_text + speaker consent scope_text
+PASS 仅authorization_proof非空的B入库被拒 sqlite3.IntegrityError: granted requires effective source authorization scope_text + speaker consent scope_text
+PASS C权利未知:来源已知但权利未确认,不进可用集只进候选集 (1, 0, 0)
+PASS C权利未知手动改authorization_status=granted被拒 sqlite3.IntegrityError: manual granted forbidden without effective authorization record + consent scope_text
+PASS 授权到期不进可用集 
+PASS 授权到期手动granted被拒 sqlite3.IntegrityError: manual granted forbidden without effective authorization record + consent scope_text
+PASS A升级无真实授权记录(手动granted+升级)被拒 sqlite3.IntegrityError: grade change forbidden except B/C->A with correct verification + effective authorization scope + consent
+PASS A升级有授权范围+correct核验成功且进verified集 
+PASS scope_text=0以granted入库被拒(文字) sqlite3.IntegrityError: granted requires effective source authorization scope_text + speaker consent scope_text
+PASS audio=1 text=0只进音频集不推导文字集 
+PASS scope_text=0入文字用途集被拒 sqlite3.IntegrityError: dataset membership requires corresponding usable set (scope authorization missing)
+PASS audio=1可入音频用途集 
+PASS scope_text=1进文字集 
+PASS scope_audio=0登记音频被拒 sqlite3.IntegrityError: audio requires consent scope_audio=1 (active) + source authorization scope_audio=allowed
+PASS scope_audio=0不进usable_audio 
+PASS 同意无commercial范围不进相应用途集(文字集仍在) 
+PASS 同意无commercial范围入用途集被拒 sqlite3.IntegrityError: dataset membership requires corresponding usable set (scope authorization missing)
+PASS 同意无ai_training范围不进相应用途集(文字集仍在) 
+PASS 同意无ai_training范围入用途集被拒 sqlite3.IntegrityError: dataset membership requires corresponding usable set (scope authorization missing)
+PASS 同意无redistribution范围不进相应用途集(文字集仍在) 
+PASS 同意无redistribution范围入用途集被拒 sqlite3.IntegrityError: dataset membership requires corresponding usable set (scope authorization missing)
+PASS 有发音人无consent_id入库被拒(精确绑定) sqlite3.IntegrityError: exact binding required: speaker corpus needs its own consent_id, granted/B corpus needs its own source_authorization_id, mismatched/tombstoned linkage forbidden (no borrowing other records)
+PASS 同意不存在不进文字可用集 
+PASS 同意不存在登记音频被拒(FK/触发器) sqlite3.IntegrityError: audio requires consent scope_audio=1 (active) + source authorization scope_audio=allowed
+PASS 同意到期不进可用集 
+PASS 全授权音频进usable_audio 
+PASS 音频质量fail退出usable_audio 
+PASS point_coverage区分候选/建档/真实/核验(真实只算可用A/B,核验只算可用A) (1, 3, 2, 1, 0)
+PASS coverage_summary按DISTINCT point_id(同点多条只算1点) (3, 3, 3, 3, 2, 1)
+PASS 撤回前计入真实/录音覆盖 (3, 1)
+PASS 发音人撤回后文字/商业/训练/导出/音频全退出 
+PASS point_coverage撤回后不计 (2, 0)
+PASS 撤回后入商业用途集被拒 sqlite3.IntegrityError: dataset membership requires corresponding usable set (scope authorization missing)
+PASS 同意撤回不可逆 sqlite3.IntegrityError: consent identity/withdrawal is terminal
+PASS 撤回后改同意范围被拒 sqlite3.IntegrityError: consent identity/withdrawal is terminal
+PASS 撤回自动建墓碑 
+PASS 撤销前在可用集 
+PASS 来源授权撤销后关联语料自动退出可用集 
+PASS 授权撤销可追溯(操作者/依据/前后值/时间) ('rights-admin-1', 'source revocation notice synthetic', '{"license_name":"Synthetic-License-1.0","license_text_ref":null,"proof_ref":"synthetic-proof-AUTH-REVOKE","granted_by":"synthetic-grantor","supersedes_auth_id":null,"scope_text":"allowed","scope_audio":"allowed","scope_commercial":"allowed","scope_ai_training":"allowed","scope_redistribution":"allowed","status":"granted","review_status":"approved","valid_from":"2025-12-13","valid_to":"2027-12-13"}', '{"license_name":"Synthetic-License-1.0","license_text_ref":null,"proof_ref":"synthetic-proof-AUTH-REVOKE","granted_by":"synthetic-grantor","supersedes_auth_id":null,"scope_text":"allowed","scope_audio":"allowed","scope_commercial":"allowed","scope_ai_training":"allowed","scope_redistribution":"allowed","status":"revoked","review_status":"approved","valid_from":"2025-12-13","valid_to":"2027-12-13"}', '2026-12-13 21:18:38')
+PASS 授权变更触发复审队列 
+PASS 授权撤销不可逆 sqlite3.IntegrityError: source_authorization identity/revocation is terminal
+PASS 变更前文字可用但商业不可用(unknown) 
+PASS 商业范围变更后复审前商业不生效, 文字用途不受无关变更影响(分用途失效) 
+PASS 授权变更前后值入审计 
+PASS 复审通过后新商业范围生效 
+PASS 无操作者/依据变更授权被拒 sqlite3.IntegrityError: source_authorization change requires session actor and basis
+PASS 语料更新不递增version被拒 sqlite3.IntegrityError: corpus update must set version = version + 1
+PASS 语料修改自动版本审计(操作者/前后值) ('update', 'editor-1', '{"grade":"B","authorization_status":"granted","verification_status":"unverified","withdrawn":0,"point_id":"P1","source_id":"S-FULL","speaker_id":"SP-ALL","version":1}', '{"grade":"B","authorization_status":"granted","verification_status":"unverified","withdrawn":0,"point_id":"P1","source_id":"S-FULL","speaker_id":"SP-ALL","version":2}')
+PASS 语料撤回退出候选集且自动建墓碑 
+PASS 语料创建/修改/升级/撤回均有版本审计 
+PASS 审计日志不可更新 sqlite3.IntegrityError: audit_log is append-only
+PASS 审计日志不可删除 sqlite3.IntegrityError: audit_log is append-only
+PASS 审计日志不可普通直写伪造 sqlite3.IntegrityError: audit_log written only by triggers
+PASS 版本日志不可更新 sqlite3.IntegrityError: record_version_log is append-only
+PASS 版本日志不可删除 sqlite3.IntegrityError: record_version_log is append-only
+PASS 语料物理删除被拒 sqlite3.IntegrityError: corpus_record physical delete forbidden; withdraw + tombstone
+PASS 墓碑跳级pending->backup_purged被拒 sqlite3.IntegrityError: tombstone transition invalid: pending->primary_deleted->backup_purged->verified only
+PASS 墓碑primary_deleted无时间戳被拒 sqlite3.IntegrityError: CHECK constraint failed: status <> 'primary_deleted' OR primary_deleted_at IS NOT NULL
+PASS 墓碑跳级primary_deleted->verified被拒 sqlite3.IntegrityError: tombstone transition invalid: pending->primary_deleted->backup_purged->verified only
+PASS 墓碑verified无复核人被拒 sqlite3.IntegrityError: CHECK constraint failed: status <> 'verified' OR (primary_deleted_at IS NOT NULL AND backup_purged_at IS NOT NULL
+         AND verified_by IS NOT NULL AND TRIM(verified_by) <> '')
+PASS 墓碑单向推进至verified成功 
+PASS 墓碑不可删除 sqlite3.IntegrityError: data_deletion_log (tombstone) delete forbidden
+PASS 墓碑不可回退 sqlite3.IntegrityError: tombstone transition invalid: pending->primary_deleted->backup_purged->verified only
+PASS 墓碑实体不可篡改 sqlite3.IntegrityError: tombstone transition invalid: pending->primary_deleted->backup_purged->verified only
+PASS 备份时语料/音频可用 
+PASS 旧备份恢复后撤回数据原本会复活(重放前可用) 
+PASS 重放墓碑后撤回数据不复活且违规为空 {'tombstones': 1, 'applied_updates': 1, 'violations_after_replay': 0, 'usable_tombstoned_left': 0}
+PASS 质量检查器区分条数与点数(同点2条=1点) {'B': 1, 'C': 1}
+PASS 质量检查器检出同意/来源商业范围与用途标记冲突 
+PASS 质量检查器检出C权利未确认只作候选 
+PASS 质量检查器DB模式条数/点数分开且墓碑违规为空 {'candidate': {'records': 7, 'points': 3}, 'archived': {'records': 18, 'points': 3}, 'real_AB': {'records': 7, 'points': 3}, 'verified_A': {'records': 2, 'points': 2}, 'audio': {'records': 2, 'points': 1}, 'commercial': {'records': 7, 'points': 3}, 'training': {'records': 8, 'points': 3}, 'export': {'records': 7, 'points': 3}}
+coverage_summary: (3, 3, 3, 3, 2, 1, 1, 3, 3, 3)
+point_coverage P-COV: (2, 4, 2, 1, 0)
+audit rows: 64 version rows: 23
+
+81/81 PASS db=/tmp/ev-test_stage2_remediation.sqlite json=/tmp/ev-test_stage2_remediation.json

@@ -1,0 +1,1 @@
+record_id,record_type,point_id,province,city,county,township,village,admin_code,dialect_group,dialect_cluster,dialect_subcluster,local_self_name,mandarin_text,dialect_text,meaning,context,ipa,tone,audio_ref,audio_sha256,corpus_origin,speaker_id,consent_id,collected_at,source_id,source_authorization_id,authenticity_grade,authorization_status,verification_status,missing_fields

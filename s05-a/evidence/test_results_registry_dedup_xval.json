@@ -1,0 +1,67 @@
+{
+  "suite": "registry_dedup_xval",
+  "run_id": "run-7b3e023c755941fa8de9c5cf5df1a12f",
+  "commit_sha": "3a0f14152e53f5a9978236ca7619041f59f4ebd3",
+  "total": 11,
+  "passed": 11,
+  "failed": 0,
+  "blocked": 0,
+  "results": [
+    {
+      "name": "01_multi_channel_registration",
+      "result": "PASS",
+      "detail": "multi-channel registration + by-channel stats"
+    },
+    {
+      "name": "02_url_duplicate_detection",
+      "result": "PASS",
+      "detail": "URL normalization dedup"
+    },
+    {
+      "name": "03_title_fingerprint_duplicate_detection",
+      "result": "PASS",
+      "detail": "title fingerprint repost clue"
+    },
+    {
+      "name": "04_cross_platform_repost_one_independent_source",
+      "result": "PASS",
+      "detail": "repost claimed = 1 group, 0 confirmed sources"
+    },
+    {
+      "name": "05_independent_dual_source_xval_passes",
+      "result": "PASS",
+      "detail": "independent dual-source cross-validation"
+    },
+    {
+      "name": "06_xval_conflict_stays_unknown",
+      "result": "PASS",
+      "detail": "conflict stays unknown/pending, no auto-confirm"
+    },
+    {
+      "name": "07_unknown_region_handling",
+      "result": "PASS",
+      "detail": "unknown region preserved, not fabricated"
+    },
+    {
+      "name": "08_creator_speaker_separation",
+      "result": "PASS",
+      "detail": "creator region != speaker region, kept separate"
+    },
+    {
+      "name": "09_file_sha256_dedup",
+      "result": "PASS",
+      "detail": "file SHA256 dedup + legal basis required"
+    },
+    {
+      "name": "10_independent_source_and_dialect_point_stats",
+      "result": "PASS",
+      "detail": "links=21 deduped=19 independent=2"
+    },
+    {
+      "name": "11_same_speaker_cross_resource_conflict",
+      "result": "PASS",
+      "detail": "same speaker linked, unknown identity not confirmed"
+    }
+  ],
+  "note": "fixtures synthetic/labelled; production real data = 0"
+}

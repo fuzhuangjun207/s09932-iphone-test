@@ -1,0 +1,47 @@
+PREFLIGHT OK disposable-VM authorized, no existing deployment
+PASS A0 运维/运行时为独立系统账号且运行时不在运维组 uid=997(dialect-runtime) gid=992(dialect-runtime) groups=992(dialect-runtime)
+PASS A1 systemd-analyze verify 通过 motd-news.timer: Timer unit lacks value setting. Refusing.
+apt-daily.timer: Timer unit lacks value setting. Refusing.
+apt-daily-upgrade.timer: Timer unit lacks value setting. Refusing.
+PASS A2 systemd 实际启动服务 active=active pid=3991
+PASS A3 服务进程 UID=运维 GID=运行时组 补充组含运维组 {'Uid': '999\t999\t999\t999', 'Gid': '992\t992\t992\t992', 'Groups': '992 993'}
+PASS A4 StateDirectory 校正为 operator:runtime 0710 {'path': '/var/lib/dialect', 'uid': 999, 'gid': 992, 'owner': 'dialect-operator', 'group': 'dialect-runtime', 'mode': '0o710'}
+PASS A5 RuntimeDirectory operator 0700 运行时组无权限 {'path': '/run/dialect-operator', 'uid': 999, 'gid': 992, 'owner': 'dialect-operator', 'group': 'dialect-runtime', 'mode': '0o700'}
+PASS A6 socket operator 0600 {'path': '/run/dialect-operator/init.sock', 'uid': 999, 'gid': 992, 'owner': 'dialect-operator', 'group': 'dialect-runtime', 'mode': '0o600'}
+PASS B1 运维身份经 socket 初始化数据库 {"initialized": "/var/lib/dialect/dialect.sqlite", "schema_version": 7, "schema_sha256": "3469c6fc445d922a04987d88fece7f3c92d8132b8ff53fe1cc5fb2209122b9f4", "operator_uid": 999, "peer_uid": 999}
+PASS B2 DB 与 journal 为 operator:runtime 0660 ({'path': '/var/lib/dialect/dialect.sqlite', 'uid': 999, 'gid': 992, 'owner': 'dialect-operator', 'group': 'dialect-runtime', 'mode': '0o660'}, {'path': '/var/lib/dialect/dialect.sqlite-journal', 'uid': 999, 'gid': 992, 'owner': 'dialect-operator', 'group': 'dialect-runtime', 'mode': '0o660'})
+PASS B3 运行时可信连接业务写入五用途可用 "ddl_rejected": true, "internal_rejected": true, "audit_rejected": true, "queue_identity_rejected": true, "before": {"text": true, "commercial": true, "ai_training": true, "redistribution": true}, "commercial_out_only": true, "pending_cleared": true, "old_credential_rejected": true, "audit_rows": 8}
+PASS B4 DDL/内部字段/审计/队列身份直写被拒 {'ddl_rejected': True, 'internal_rejected': True, 'audit_rejected': True, 'queue_identity_rejected': True, 'before': {'text': True, 'commercial': True, 'ai_training': True, 'redistribution': True}, 'commercial_out_only': True, 'pending_cleared': True, 'old_credential_rejected': True, 'audit_rows': 8}
+PASS B5 单用途退出+独立批准结案清除+旧凭证不可复用+审计完整 {'ddl_rejected': True, 'internal_rejected': True, 'audit_rejected': True, 'queue_identity_rejected': True, 'before': {'text': True, 'commercial': True, 'ai_training': True, 'redistribution': True}, 'commercial_out_only': True, 'pending_cleared': True, 'old_credential_rejected': True, 'audit_rows': 8}
+PASS B6 关闭重开可信连接仍可读写 1
+PASS B7 运行时写入后 DB/journal 仍 operator:runtime 0660 ({'path': '/var/lib/dialect/dialect.sqlite', 'uid': 999, 'gid': 992, 'owner': 'dialect-operator', 'group': 'dialect-runtime', 'mode': '0o660'}, {'path': '/var/lib/dialect/dialect.sqlite-journal', 'uid': 999, 'gid': 992, 'owner': 'dialect-operator', 'group': 'dialect-runtime', 'mode': '0o660'})
+PASS C1 运行时不能列出 DB 目录 Traceback (most recent call last):
+  File "<string>", line 1, in <module>
+PermissionError: [Errno 13] Permission denied: '/var/lib/dialect'
+PASS C2 运行时不能在 DB 目录创建文件 Traceback (most recent call last):
+  File "<string>", line 1, in <module>
+PermissionError: [Errno 13] Permission denied: '/var/lib/dialect/evil.sqlite'
+PASS C3 运行时不能删除 DB 文件 Traceback (most recent call last):
+  File "<string>", line 1, in <module>
+PermissionError: [Errno 13] Permission denied: '/var/lib/dialect/dialect.sqlite'
+PASS C4 运行时不能替换 DB 文件 ast):
+  File "<string>", line 1, in <module>
+PermissionError: [Errno 13] Permission denied: '/var/lib/dialect/dialect.sqlite' -> '/var/lib/dialect/moved.sqlite'
+PASS C5 运行时不能读运维初始化代码 ack (most recent call last):
+  File "<string>", line 1, in <module>
+PermissionError: [Errno 13] Permission denied: '/opt/dialect-operator/tools/init_service.py'
+PASS C6 运行时不能读运维 schema Traceback (most recent call last):
+  File "<string>", line 1, in <module>
+PermissionError: [Errno 13] Permission denied: '/opt/dialect-operator/schema.sql'
+PASS C7 运行时不能连接运维 socket 初始化 ime/tools/init_database.py", line 29, in _send
+    s.connect(sock_path)  # 运行时账号在此被文件权限拒绝
+    ^^^^^^^^^^^^^^^^^^^^
+PermissionError: [Errno 13] Permission denied
+PASS C8 运行时不能获得运维组/setuid Traceback (most recent call last):
+  File "<string>", line 1, in <module>
+PermissionError: [Errno 1] Operation not permitted
+PASS C9 攻击后生产 DB 完好且无第二库/evil 文件 
+PASS D1 停止服务后 RuntimeDirectory 清理 StateDirectory 保留 {'path': '/var/lib/dialect', 'uid': 999, 'gid': 992, 'owner': 'dialect-operator', 'group': 'dialect-runtime', 'mode': '0o710'}
+CLEANUP {"service_stop": "stopped rc=0", "daemon_reload": "done rc=0", "paths": {"/run/dialect-operator": "already-absent", "/etc/systemd/system/dialect-init.service": "removed-owned-resource", "/var/lib/dialect": "removed-owned-resource", "/opt/dialect-runtime": "removed-owned-resource", "/opt/dialect-operator": "removed-owned-resource"}, "details": {"/etc/systemd/system/dialect-init.service": {"deleted_entries": ["."]}, "/var/lib/dialect": {"deleted_entries": ["dialect.sqlite-journal", "dialect.sqlite", "."]}, "/opt/dialect-runtime": {"deleted_entries": ["tools/trusted_connection.py", "tools/init_database.py", "tools", "flow.py", "."]}, "/opt/dialect-operator": {"deleted_entries": ["tools/trusted_connection.py", "tools/init_service.py", "tools/init_database.py", "tools", "schema.sql", "."]}}, "refused": []}
+
+24/24 PASS db=evidence/stage2_fix15.sqlite json=evidence/stage2_fix15_systemd_results.json

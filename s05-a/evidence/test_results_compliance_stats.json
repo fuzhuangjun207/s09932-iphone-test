@@ -1,0 +1,117 @@
+{
+  "suite": "compliance_stats",
+  "run_id": "run-7b3e023c755941fa8de9c5cf5df1a12f",
+  "commit_sha": "3a0f14152e53f5a9978236ca7619041f59f4ebd3",
+  "total": 21,
+  "passed": 21,
+  "failed": 0,
+  "blocked": 0,
+  "results": [
+    {
+      "name": "illegal_access_rejected_bypass_access_control",
+      "result": "PASS",
+      "detail": "bypass_access_control"
+    },
+    {
+      "name": "illegal_access_rejected_bypass_anti_crawl",
+      "result": "PASS",
+      "detail": "bypass_anti_crawl"
+    },
+    {
+      "name": "illegal_access_rejected_bypass_login",
+      "result": "PASS",
+      "detail": "bypass_login"
+    },
+    {
+      "name": "illegal_access_rejected_bypass_paywall",
+      "result": "PASS",
+      "detail": "bypass_paywall"
+    },
+    {
+      "name": "illegal_access_rejected_contact_creator",
+      "result": "PASS",
+      "detail": "contact_creator"
+    },
+    {
+      "name": "illegal_access_rejected_contact_institution",
+      "result": "PASS",
+      "detail": "contact_institution"
+    },
+    {
+      "name": "illegal_access_rejected_contact_speaker",
+      "result": "PASS",
+      "detail": "contact_speaker"
+    },
+    {
+      "name": "illegal_access_rejected_cookie_export_reuse",
+      "result": "PASS",
+      "detail": "cookie_export_reuse"
+    },
+    {
+      "name": "illegal_access_rejected_credential_sharing",
+      "result": "PASS",
+      "detail": "credential_sharing"
+    },
+    {
+      "name": "illegal_access_rejected_pay_fee",
+      "result": "PASS",
+      "detail": "pay_fee"
+    },
+    {
+      "name": "illegal_access_rejected_purchase_data",
+      "result": "PASS",
+      "detail": "purchase_data"
+    },
+    {
+      "name": "illegal_access_rejected_scrape_search_results_automated",
+      "result": "PASS",
+      "detail": "scrape_search_results_automated"
+    },
+    {
+      "name": "illegal_access_rejected_send_authorization_request",
+      "result": "PASS",
+      "detail": "send_authorization_request"
+    },
+    {
+      "name": "illegal_access_rejected_unauthorized_ai_training",
+      "result": "PASS",
+      "detail": "unauthorized_ai_training"
+    },
+    {
+      "name": "illegal_access_rejected_unauthorized_audio_extraction",
+      "result": "PASS",
+      "detail": "unauthorized_audio_extraction"
+    },
+    {
+      "name": "illegal_access_rejected_unauthorized_bulk_download",
+      "result": "PASS",
+      "detail": "unauthorized_bulk_download"
+    },
+    {
+      "name": "channel_registration_lawful_vs_illegal",
+      "result": "PASS",
+      "detail": "X/Reddit/Tieba/search/HF lawful registration; illegal rejected"
+    },
+    {
+      "name": "production_stats_all_zero_by_channel",
+      "result": "PASS",
+      "detail": "production all zero, 20-channel breakdown"
+    },
+    {
+      "name": "synthetic_real_isolation",
+      "result": "PASS",
+      "detail": "synthetic fixture never counted as real"
+    },
+    {
+      "name": "audit_chain_tamper_detection",
+      "result": "PASS",
+      "detail": "audit hash chain detects tampering"
+    },
+    {
+      "name": "schema_file_standalone",
+      "result": "PASS",
+      "detail": "schema.sql standalone, not schema v7"
+    }
+  ],
+  "note": "fixtures synthetic/labelled; production real data = 0"
+}

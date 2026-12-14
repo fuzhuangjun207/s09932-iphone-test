@@ -1,0 +1,1282 @@
+diff --git a/dialect-stage2/tests/test_stage2.py b/dialect-stage2/tests/test_stage2.py
+index 85fda5a..98e811e 100644
+--- a/dialect-stage2/tests/test_stage2.py
++++ b/dialect-stage2/tests/test_stage2.py
+@@ -78,9 +78,9 @@ fixture = [
+  {"record_id":"4","point_id":"P1","mandarin_text":"乙","dialect_text":"合成乙","authenticity_grade":"A","verification_status":"unverified","authorization_status":"missing"},
+  {"record_id":"5","point_id":"P1","mandarin_text":"丙","dialect_text":"合成丙","authenticity_grade":"D","verification_status":"locally_verified","authorization_status":"pending","version":1},
+  {"record_id":"6","point_id":"P1","mandarin_text":"丁","dialect_text":"合成丁","authenticity_grade":"B","verification_status":"unverified","authorization_status":"granted","version":1,"withdrawn":1,"usable":1},
+- # fix11: 来源链完整的真实口径记录 (测试构造, 非真实覆盖); 记录4
++ # fix11/fix12: 四条来源链完整的真实口径记录 (测试构造, 非真实覆盖); 记录4
+  # 授权缺失按未知处理, 真实覆盖只计本条, 原断言强度不变.
+- {"record_id":"7","point_id":"P3","admin_code":"361123","class_id":"CLS-T","mandarin_text":"戊","dialect_text":"测试表达戊","authenticity_grade":"B","verification_status":"unverified","authorization_status":"granted","version":1,"source_id":"SRC-T","source_authorization_id":"AUTH-T","source_license":"Test-Constructed-License-1.0","source_rights_status":"confirmed","auth_scope_text":"allowed","corpus_origin":"public_dataset"},
++ {"record_id":"7","point_id":"P3","admin_code":"361123","class_id":"CLS-T","mandarin_text":"戊","dialect_text":"测试表达戊","authenticity_grade":"B","verification_status":"unverified","authorization_status":"granted","version":1,"source_id":"SRC-T","source_authorization_id":"AUTH-T","source_license":"Test-Constructed-License-1.0","source_rights_status":"confirmed","auth_scope_text":"allowed","corpus_origin":"public_dataset","point_source_id":"SRC-POINT-T","point_source_license":"Test-Constructed-License-1.0","point_source_proof":"test-constructed-point-proof","point_source_rights_status":"confirmed","point_source_authorization_id":"AUTH-POINT-T","point_authorization_status":"granted","point_auth_scope_text":"allowed","admin_source_id":"SRC-ADMIN-T","admin_source_license":"Test-Constructed-License-1.0","admin_source_proof":"test-constructed-admin-proof","admin_source_rights_status":"confirmed","admin_source_authorization_id":"AUTH-ADMIN-T","admin_authorization_status":"granted","admin_auth_scope_text":"allowed","class_source_id":"SRC-CLASS-T","class_source_license":"Test-Constructed-License-1.0","class_source_proof":"test-constructed-class-proof","class_source_rights_status":"confirmed","class_source_authorization_id":"AUTH-CLASS-T","class_authorization_status":"granted","class_auth_scope_text":"allowed"},
+ ]
+ rep = check(fixture)
+ expect("检出重复", rep["issue_counts"].get("duplicate") == 1)
+diff --git a/dialect-stage2/tests/test_stage2_fix10.py b/dialect-stage2/tests/test_stage2_fix10.py
+index c718178..e02a06a 100644
+--- a/dialect-stage2/tests/test_stage2_fix10.py
++++ b/dialect-stage2/tests/test_stage2_fix10.py
+@@ -332,7 +332,8 @@ real_fixture = [dict(fixture[0], record_id="r1", point_id="RP",
+                      source_id="SRC-R", source_authorization_id="AUTH-R",
+                      source_license="Test-Constructed-License-1.0",
+                      source_rights_status="confirmed",
+-                     auth_scope_text="allowed", corpus_origin="public_dataset")]
++                     auth_scope_text="allowed", corpus_origin="public_dataset",
++                     point_source_id="SRC-POINT-R", point_source_license="Test-Constructed-License-1.0", point_source_proof="test-constructed-point-proof", point_source_rights_status="confirmed", point_source_authorization_id="AUTH-POINT-R", point_authorization_status="granted", point_auth_scope_text="allowed", admin_source_id="SRC-ADMIN-R", admin_source_license="Test-Constructed-License-1.0", admin_source_proof="test-constructed-admin-proof", admin_source_rights_status="confirmed", admin_source_authorization_id="AUTH-ADMIN-R", admin_authorization_status="granted", admin_auth_scope_text="allowed", class_source_id="SRC-CLASS-R", class_source_license="Test-Constructed-License-1.0", class_source_proof="test-constructed-class-proof", class_source_rights_status="confirmed", class_source_authorization_id="AUTH-CLASS-R", class_authorization_status="granted", class_auth_scope_text="allowed")]
+ rep4 = check(real_fixture)   # 来源链完整的真实口径不被误清零
+ check_("D7 无合成声明时真实口径逻辑保持原断言强度",
+        rep4["synthetic_fixture"] is False
+diff --git a/dialect-stage2/tests/test_stage2_fix11.py b/dialect-stage2/tests/test_stage2_fix11.py
+index 4b54bf0..4c092c1 100644
+--- a/dialect-stage2/tests/test_stage2_fix11.py
++++ b/dialect-stage2/tests/test_stage2_fix11.py
+@@ -378,10 +378,11 @@ def add_record(db, kind):
+             crev="pending", sp=None, cons=None, doc=None,
+             auth="AUTH-UNK", rights="unknown", origin="public_dataset"),
+     }[kind]
+-    db.execute("INSERT INTO admin_division(code,name,level,data_version)"
+-               " VALUES(?,?,?,?)",
++    # fix12: 区划来源链完整登记 (与语料同源时亦须显式 source_id).
++    db.execute("INSERT INTO admin_division(code,name,level,data_version,"
++               "source_id) VALUES(?,?,?,?,?)",
+                (spec["admin"], spec["pname"] + "区划", "county",
+-                spec["ver"]))
++                spec["ver"], spec["src"]))
+     db.execute("INSERT INTO dialect_classification"
+                "(class_id,level,name,source_id,credibility,review_status)"
+                " VALUES(?,?,?,?,?,?)",
+@@ -574,7 +575,8 @@ real_json = {"record_id": "j-real", "point_id": "JP-R",
+              "source_id": "SRC-JR", "source_authorization_id": "AUTH-JR",
+              "source_license": "Test-Constructed-License-1.0",
+              "source_rights_status": "confirmed",
+-             "auth_scope_text": "allowed", "corpus_origin": "public_dataset"}
++             "auth_scope_text": "allowed", "corpus_origin": "public_dataset",
++             "point_source_id": "SRC-POINT-JR", "point_source_license": "Test-Constructed-License-1.0", "point_source_proof": "test-constructed-point-proof", "point_source_rights_status": "confirmed", "point_source_authorization_id": "AUTH-POINT-JR", "point_authorization_status": "granted", "point_auth_scope_text": "allowed", "admin_source_id": "SRC-ADMIN-JR", "admin_source_license": "Test-Constructed-License-1.0", "admin_source_proof": "test-constructed-admin-proof", "admin_source_rights_status": "confirmed", "admin_source_authorization_id": "AUTH-ADMIN-JR", "admin_authorization_status": "granted", "admin_auth_scope_text": "allowed", "class_source_id": "SRC-CLASS-JR", "class_source_license": "Test-Constructed-License-1.0", "class_source_proof": "test-constructed-class-proof", "class_source_rights_status": "confirmed", "class_source_authorization_id": "AUTH-CLASS-JR", "class_authorization_status": "granted", "class_auth_scope_text": "allowed"}
+ synth_json = dict(real_json, record_id="j-synth", point_id="JP-S",
+                   mandarin_text="乙", dialect_text="表达乙",
+                   source_id="SRC-JS", source_authorization_id="AUTH-JS",
+diff --git a/dialect-stage2/tests/test_stage2_fix12.py b/dialect-stage2/tests/test_stage2_fix12.py
+new file mode 100644
+index 0000000..c27e499
+--- /dev/null
++++ b/dialect-stage2/tests/test_stage2_fix12.py
+@@ -0,0 +1,531 @@
++#!/usr/bin/env python3
++# S04 第二阶段 fix12: P1 来源链整改回归.
++#
++# 无来源方言点不能认定真实: corpus/point/admin/class 四条来源链
++# 分别核验 (存在/许可证/证明/权利确认/授权有效), 任一缺失进
++# unknown 并给出具体原因, 不计真实覆盖 total_points; 不同来源
++# 各自完整时按实际核验不错误拒绝; 合成只进 synthetic_fixture_*.
++# 全部测试构造数据, 真实方言数据采集仍为 0; "真实口径"仅验证
++# 统计逻辑, 不是真实方言覆盖. 临时资源经 OwnedResources 完整
++# 清单逐项清理 (fix11 所有权不回退).
++# 用法: python3 tests/test_stage2_fix12.py [json_path]
++import datetime, json, os, subprocess, sys, tempfile
++
++ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
++sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
++sys.path.insert(0, os.path.join(ROOT, "tools"))
++from _deployment_guard import OwnedResources
++from _operator_init import operator_init as _operator_init_impl
++from trusted_connection import connect as trusted_connect
++from dialect_quality_check import check, check_db
++
++JSON_PATH = sys.argv[1] if len(sys.argv) > 1 else os.path.join(
++    ROOT, "evidence", "stage2_fix12_results.json")
++results, blocked_list, evidence = [], [], {}
++
++
++def check_(name, cond, detail=""):
++    results.append({"name": name, "pass": bool(cond),
++                    "detail": str(detail)[:800]})
++    print(("PASS" if cond else "FAIL"), name, str(detail)[:300], flush=True)
++
++
++def dispose(path):
++    if not os.path.lexists(path):
++        return
++    owned = OwnedResources()
++    owned.register(path)
++    rep = owned.cleanup()
++    assert not rep["refused"], rep
++
++
++# ===== A. 静态检查: 旧误判逻辑已移除, 四链分别核验 =====
++qc_src = open(os.path.join(ROOT, "tools", "dialect_quality_check.py"),
++              encoding="utf-8").read()
++guard_src = open(os.path.join(ROOT, "tests", "_deployment_guard.py"),
++                 encoding="utf-8").read()
++check_("A1 无 point_source_id 不再判 real 且 data_version 不作来源证明",
++       'p["point_source_id"] is None' not in qc_src
++       and "admin_data_version_alone_does_not_prove_real_point" in qc_src
++       and "_classify_orphan_point" in qc_src)
++check_("A2 SQL 分别获取 corpus/point/admin/class 来源链与有效授权",
++       all(k in qc_src for k in (
++           "pds.source_id = p.source_id", "ads.source_id = ad.source_id",
++           "cds.source_id = dc.source_id", "ds.source_id = c.source_id",
++           "_valid_auth_sql", "point_source_valid_auth_id",
++           "admin_source_valid_auth_id", "class_source_valid_auth_id",
++           "corpus_source_valid_auth_id", "_source_missing", "_source_not_found",
++           "_chain_problems", "_chain_markers")))
++check_("A3 fix11 目录清理完整所有权不回退",
++       "rmtree" not in guard_src and "shutil" not in guard_src
++       and "scan_tree" in guard_src and "def seal" in guard_src)
++
++# ===== 构造器 (测试构造数据) =====
++TODAY = datetime.date.today()
++PAST = (TODAY - datetime.timedelta(days=365)).isoformat()
++FUTURE = (TODAY + datetime.timedelta(days=365)).isoformat()
++NOW = TODAY.isoformat()
++tmp = tempfile.mkdtemp(prefix="fix12-db-")
++
++
++def add_source(db, sid, rights="confirmed", lic="Test-Constructed-License-1.0",
++               proof=None, auth="valid", name=None):
++    proof = proof if proof is not None else f"test-constructed-proof-{sid}"
++    db.execute(
++        "INSERT INTO data_source(source_id,name,source_type,license,"
++        "commercial_use,redistribution,authorization_proof,rights_status,"
++        "review_status) VALUES(?,?,?,?,?,?,?,?,?)",
++        (sid, name or f"测试构造来源{sid}", "public_dataset", lic,
++         "allowed", "allowed", proof, rights, "approved"))
++    if auth is None:
++        return None
++    auth_id = "AUTH-" + sid
++    if auth == "valid":
++        vals = (auth_id, sid, lic or "Test-Constructed-License-1.0", proof,
++                "allowed", "granted", "approved", PAST, FUTURE)
++    elif auth == "pending":
++        vals = (auth_id, sid, lic or "Test-Constructed-License-1.0", proof,
++                "allowed", "pending", "pending_review", PAST, FUTURE)
++    elif auth == "expired":
++        vals = (auth_id, sid, lic or "Test-Constructed-License-1.0", proof,
++                "allowed", "granted", "approved", PAST, PAST)
++    else:
++        raise ValueError(auth)
++    db.execute(
++        "INSERT INTO source_authorization(auth_id,source_id,license_name,"
++        "proof_ref,scope_text,status,review_status,valid_from,valid_to)"
++        " VALUES(?,?,?,?,?,?,?,?,?)", vals)
++    return auth_id
++
++
++def add_admin(db, code, source_id, version="test-constructed-admin-v1"):
++    db.execute("INSERT INTO admin_division(code,name,level,data_version,"
++               "source_id) VALUES(?,?,?,?,?)",
++               (code, f"测试构造区划{code}", "county", version, source_id))
++
++
++def add_class(db, cid, source_id, cred="sourced", review="approved",
++              name=None):
++    db.execute("INSERT INTO dialect_classification(class_id,level,name,"
++               "source_id,credibility,review_status) VALUES(?,?,?,?,?,?)",
++               (cid, "local_variant", name or f"测试构造分类{cid}",
++                source_id, cred, review))
++
++
++def add_point(db, pid, admin, source_id, class_id=None, name=None):
++    db.execute("INSERT INTO dialect_point(point_id,admin_code,class_id,"
++               "point_name,granularity,survey_status,source_id)"
++               " VALUES(?,?,?,?,?,?,?)",
++               (pid, admin, class_id, name or f"测试构造点{pid}",
++                "township", "planned", source_id))
++
++
++def add_record(db, rid, point, admin, class_id, source_id, auth_id,
++               grade="B"):
++    db.execute(
++        "INSERT INTO corpus_record(record_id,record_type,point_id,"
++        "admin_code,class_id,mandarin_text,dialect_text,corpus_origin,"
++        "source_id,source_authorization_id,authenticity_grade,"
++        "authorization_status,verification_status,created_at,updated_at)"
++        " VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)",
++        (rid, "word", point, admin, class_id, "测试词" + rid,
++         "测试表达" + rid, "public_dataset", source_id, auth_id, grade,
++         "granted", "unverified", NOW, NOW))
++
++
++def build_db(name, setup):
++    path = os.path.join(tmp, name + ".sqlite")
++    _operator_init_impl(ROOT, path)
++    db = trusted_connect(path)
++    db.execute("UPDATE session_context SET actor='tester',"
++               "basis='fix12 source chain test' WHERE id=1")
++    db.commit()
++    setup(db)
++    db.commit()
++    db.close()
++    rep = check_db(path)
++    evidence[name] = rep
++    return path, rep
++
++
++def complete_record_setup(prefix, point_rights="confirmed",
++                          admin_source="complete", class_source="complete",
++                          corpus_source="complete"):
++    """四链互异来源的记录; 可把某一链改成不完整."""
++    def setup(db):
++        corpus_auth = add_source(
++            db, f"SRC-CORPUS-{prefix}",
++            rights="confirmed" if corpus_source == "complete"
++            else "unknown")
++        add_source(db, f"SRC-POINT-{prefix}", rights=point_rights)
++        if admin_source == "complete":
++            add_source(db, f"SRC-ADMIN-{prefix}")
++            admin_sid = f"SRC-ADMIN-{prefix}"
++        elif admin_source == "missing":
++            admin_sid = None
++        else:
++            admin_sid = f"SRC-GHOST-ADMIN-{prefix}"
++        if class_source == "complete":
++            add_source(db, f"SRC-CLASS-{prefix}")
++            class_sid = f"SRC-CLASS-{prefix}"
++        elif class_source == "missing":
++            class_sid = None
++        else:
++            class_sid = f"SRC-GHOST-CLASS-{prefix}"
++        add_admin(db, f"ADM-{prefix}", admin_sid)
++        add_class(db, f"CLS-{prefix}", class_sid)
++        add_point(db, f"P-{prefix}", f"ADM-{prefix}",
++                  f"SRC-POINT-{prefix}", f"CLS-{prefix}")
++        add_record(db, f"R-{prefix}", f"P-{prefix}", f"ADM-{prefix}",
++                   f"CLS-{prefix}", f"SRC-CORPUS-{prefix}", corpus_auth)
++    return setup
++
++
++def synthetic_setup(db):
++    auth = add_source(db, "SRC-SYN12", lic="Synthetic-License",
++                      proof="synthetic-proof", name="合成来源")
++    add_admin(db, "ADM-SYN12", "SRC-SYN12", version="synthetic")
++    add_class(db, "CLS-SYN12", "SRC-SYN12", cred="unverified",
++              review="pending", name="合成分类")
++    add_point(db, "P-SYN12", "ADM-SYN12", "SRC-SYN12", "CLS-SYN12",
++              name="合成测试点")
++    add_record(db, "R-SYN12", "P-SYN12", "ADM-SYN12", "CLS-SYN12",
++               "SRC-SYN12", auth)
++    add_point(db, "P-SYN12-ORPHAN", "ADM-SYN12", "SRC-SYN12",
++              "CLS-SYN12", name="合成孤立点")
++
++
++# ===== B. 孤立方言点来源链 =====
++_, rep = build_db("orphan_no_source", lambda db: (
++    add_admin(db, "ADM-B1", None),
++    add_point(db, "P-B1", "ADM-B1", None)))
++detail = rep["point_classification_detail"]["P-B1"]
++check_("B1 无记录无point_source_id孤立点 unknown 不计真实total_points",
++       rep["point_classification"]["P-B1"] == ["unknown"]
++       and rep["classification_counts"]
++       == {"real": 0, "synthetic": 0, "unknown": 0}
++       and rep["point_classification_counts"]
++       == {"real": 0, "synthetic": 0, "unknown": 1}
++       and rep["coverage_summary_points"]["total_points"] == 0
++       and rep["unknown_coverage_summary_points"]["unknown_total_points"]
++       == 1
++       and rep["real_dialect_data"] == 0
++       and "point_source_missing" in detail["reasons"]
++       and "admin_source_missing" in detail["reasons"]
++       and "admin_data_version_alone_does_not_prove_real_point"
++       in detail["reasons"]
++       and rep["point_source_counts_by_point_classification"]["unknown"]
++       == {"None": 1}
++       and rep["source_counts_by_classification"]
++       == {"real": {}, "synthetic": {}, "unknown": {}}
++       and "P-B1" in rep["issues"].get("unknown_point_provenance", []),
++       detail["reasons"])
++
++def _orphan_ghost(db):
++    add_source(db, "SRC-ADMIN-B2")
++    add_admin(db, "ADM-B2", "SRC-ADMIN-B2")
++    add_point(db, "P-B2", "ADM-B2", "SRC-GHOST-B2")
++
++_, rep = build_db("orphan_source_not_found", _orphan_ghost)
++detail = rep["point_classification_detail"]["P-B2"]
++check_("B2 无记录有point_source_id但来源不存在 unknown",
++       rep["point_classification"]["P-B2"] == ["unknown"]
++       and rep["coverage_summary_points"]["total_points"] == 0
++       and rep["unknown_coverage_summary_points"]["unknown_total_points"]
++       == 1 and rep["real_dialect_data"] == 0
++       and "point_source_not_found:SRC-GHOST-B2" in detail["reasons"]
++       and detail["source_chain"]["admin"]["problems"] == []
++       and detail["source_chain"]["point"]["source_id"] == "SRC-GHOST-B2",
++       detail["reasons"])
++
++def _orphan_rights(db):
++    add_source(db, "SRC-ADMIN-B3")
++    add_source(db, "SRC-POINT-B3", rights="unknown")
++    add_admin(db, "ADM-B3", "SRC-ADMIN-B3")
++    add_point(db, "P-B3", "ADM-B3", "SRC-POINT-B3")
++
++_, rep = build_db("orphan_rights_unconfirmed", _orphan_rights)
++detail = rep["point_classification_detail"]["P-B3"]
++check_("B3 无记录有来源但权利未确认 unknown",
++       rep["point_classification"]["P-B3"] == ["unknown"]
++       and rep["coverage_summary_points"]["total_points"] == 0
++       and rep["real_dialect_data"] == 0
++       and "point_source_rights_not_confirmed" in detail["reasons"],
++       detail["reasons"])
++
++def _orphan_no_auth(db):
++    add_source(db, "SRC-ADMIN-B3B")
++    add_source(db, "SRC-POINT-B3B", auth=None)
++    add_admin(db, "ADM-B3B", "SRC-ADMIN-B3B")
++    add_point(db, "P-B3B", "ADM-B3B", "SRC-POINT-B3B")
++
++_, rep = build_db("orphan_authorization_missing", _orphan_no_auth)
++detail = rep["point_classification_detail"]["P-B3B"]
++check_("B3b 来源权利确认但无有效授权 unknown",
++       rep["point_classification"]["P-B3B"] == ["unknown"]
++       and rep["coverage_summary_points"]["total_points"] == 0
++       and "point_source_authorization_missing_or_invalid"
++       in detail["reasons"], detail["reasons"])
++
++def _orphan_complete(db):
++    add_source(db, "SRC-POINT-B4")
++    add_source(db, "SRC-ADMIN-B4")
++    add_source(db, "SRC-CLASS-B4")
++    add_admin(db, "ADM-B4", "SRC-ADMIN-B4")
++    add_class(db, "CLS-B4", "SRC-CLASS-B4")
++    add_point(db, "P-B4", "ADM-B4", "SRC-POINT-B4", "CLS-B4")
++
++_, rep = build_db("orphan_complete_chain", _orphan_complete)
++detail = rep["point_classification_detail"]["P-B4"]
++check_("B4 无记录完整来源链孤立点按真实方言点统计",
++       rep["point_classification"]["P-B4"] == ["real"]
++       and rep["point_classification_counts"]
++       == {"real": 1, "synthetic": 0, "unknown": 0}
++       and rep["coverage_summary_points"]["total_points"] == 1
++       and rep["classification_counts"]
++       == {"real": 0, "synthetic": 0, "unknown": 0}
++       and rep["real_dialect_data"] == 0
++       and rep["contains_real_data"] is True
++       and detail["reasons"] == ["complete_point_admin_source_chain"]
++       and all(detail["source_chain"][k]["problems"] == []
++               for k in ("point", "admin", "class"))
++       and rep["point_source_counts_by_point_classification"]["real"]
++       == {"SRC-POINT-B4": 1}
++       and rep["admin_source_counts_by_point_classification"]["real"]
++       == {"SRC-ADMIN-B4": 1}, detail)
++
++def _orphan_admin_missing(db):
++    add_source(db, "SRC-POINT-B5")
++    add_admin(db, "ADM-B5", None)
++    add_point(db, "P-B5", "ADM-B5", "SRC-POINT-B5")
++
++_, rep = build_db("orphan_admin_source_missing", _orphan_admin_missing)
++detail = rep["point_classification_detail"]["P-B5"]
++check_("B5 区划来源缺失不得认定真实来源完整 (孤立点)",
++       rep["point_classification"]["P-B5"] == ["unknown"]
++       and rep["coverage_summary_points"]["total_points"] == 0
++       and "admin_source_missing" in detail["reasons"]
++       and detail["source_chain"]["point"]["problems"] == [],
++       detail["reasons"])
++
++# ===== C. 记录四链关系 =====
++_, rep = build_db("record_point_source_incomplete",
++                  complete_record_setup("C1", point_rights="unknown"))
++cls = rep["classification"]["R-C1"]
++check_("C1 方言点来源与语料来源不一致且点链未核验不得real",
++       cls["class"] == "unknown"
++       and "point_source_rights_not_confirmed" in cls["reasons"]
++       and rep["classification_counts"]
++       == {"real": 0, "synthetic": 0, "unknown": 1}
++       and rep["point_classification"]["P-C1"] == ["unknown"]
++       and rep["coverage_summary_points"]["total_points"] == 0
++       and rep["unknown_coverage_summary_points"]["unknown_total_points"]
++       == 1 and rep["real_dialect_data"] == 0
++       and rep["source_counts_by_classification"]["unknown"]
++       == {"SRC-CORPUS-C1": 1}
++       and rep["point_source_counts_by_classification"]["unknown"]
++       == {"SRC-POINT-C1": 1}
++       and cls["source_chain"]["corpus"]["problems"] == []
++       and cls["source_chain"]["admin"]["problems"] == [],
++       cls["reasons"])
++
++_, rep = build_db("record_admin_source_missing",
++                  complete_record_setup("C2", admin_source="missing"))
++cls = rep["classification"]["R-C2"]
++check_("C2 记录区划来源缺失不得认定真实",
++       cls["class"] == "unknown"
++       and "admin_source_missing" in cls["reasons"]
++       and rep["classification_counts"]["unknown"] == 1
++       and rep["coverage_summary_points"]["total_points"] == 0
++       and rep["real_dialect_data"] == 0
++       and rep["admin_source_counts_by_classification"]["unknown"]
++       == {"None": 1}, cls["reasons"])
++
++_, rep = build_db("record_class_source_not_found",
++                  complete_record_setup("C3", class_source="ghost"))
++cls = rep["classification"]["R-C3"]
++check_("C3 分类来源不存在不得认定真实并给出原因",
++       cls["class"] == "unknown"
++       and "class_source_not_found:SRC-GHOST-CLASS-C3" in cls["reasons"]
++       and rep["coverage_summary_points"]["total_points"] == 0
++       and rep["real_dialect_data"] == 0, cls["reasons"])
++
++_, rep = build_db("record_all_sources_different_complete",
++                  complete_record_setup("C4"))
++cls = rep["classification"]["R-C4"]
++check_("C4 区划/方言点/语料/分类来源互异但各自完整按实际核验real",
++       cls["class"] == "real"
++       and rep["classification_counts"]
++       == {"real": 1, "synthetic": 0, "unknown": 0}
++       and rep["point_classification"]["P-C4"] == ["real"]
++       and rep["coverage_summary_points"]["total_points"] == 1
++       and rep["coverage_summary_points"]["real_corpus_points_AB"] == 1
++       and rep["real_dialect_data"] == 1
++       and rep["source_counts_by_classification"]["real"]
++       == {"SRC-CORPUS-C4": 1}
++       and rep["point_source_counts_by_classification"]["real"]
++       == {"SRC-POINT-C4": 1}
++       and rep["admin_source_counts_by_classification"]["real"]
++       == {"SRC-ADMIN-C4": 1}
++       and rep["class_source_counts_by_classification"]["real"]
++       == {"SRC-CLASS-C4": 1}
++       and all(cls["source_chain"][k]["problems"] == []
++               and cls["source_chain"][k]["valid_auth_id"]
++               for k in ("corpus", "point", "admin", "class")),
++       cls)
++
++# ===== D. 合成/混合/未知隔离与纯类统计 =====
++_, rep = build_db("pure_synthetic_points", synthetic_setup)
++check_("D1 合成方言点只进synthetic不进真实覆盖",
++       rep["classification_counts"]
++       == {"real": 0, "synthetic": 1, "unknown": 0}
++       and rep["point_classification"]["P-SYN12"] == ["synthetic"]
++       and rep["point_classification"]["P-SYN12-ORPHAN"] == ["synthetic"]
++       and rep["coverage_summary_points"]["total_points"] == 0
++       and all(v == 0 for v in rep["coverage_summary_points"].values())
++       and rep["synthetic_fixture_coverage_summary_points"]
++       ["synthetic_total_points"] == 2
++       and rep["real_dialect_data"] == 0, rep["point_classification"])
++
++def _mixed(db):
++    complete_record_setup("D2")(db)
++    synthetic_setup(db)
++    add_admin(db, "ADM-D2-UNK", None)
++    add_point(db, "P-D2-UNK", "ADM-D2-UNK", None)
++
++_, rep = build_db("mixed_real_synthetic_unknown_point", _mixed)
++check_("D2 混合库真实记录正常不受合成/未知点影响",
++       rep["classification_counts"]
++       == {"real": 1, "synthetic": 1, "unknown": 0}
++       and rep["point_classification_counts"]
++       == {"real": 1, "synthetic": 2, "unknown": 1}
++       and rep["coverage_summary_points"]["total_points"] == 1
++       and rep["synthetic_fixture_coverage_summary_points"]
++       ["synthetic_total_points"] == 2
++       and rep["unknown_coverage_summary_points"]["unknown_total_points"]
++       == 1 and rep["real_dialect_data"] == 1
++       and rep["mixed_data"] is True
++       and rep["source_counts_by_classification"]["real"]
++       == {"SRC-CORPUS-D2": 1}
++       and rep["source_counts_by_classification"]["synthetic"]
++       == {"SRC-SYN12": 1}, rep["point_classification_counts"])
++
++def _unknown_not_pollute(db):
++    complete_record_setup("D3")(db)
++    add_admin(db, "ADM-D3-U1", None)
++    add_point(db, "P-D3-U1", "ADM-D3-U1", None)
++    add_source(db, "SRC-ADMIN-D3X")
++    add_admin(db, "ADM-D3-U2", "SRC-ADMIN-D3X")
++    add_point(db, "P-D3-U2", "ADM-D3-U2", "SRC-GHOST-D3")
++    add_source(db, "SRC-POINT-D3U", rights="unknown")
++    add_admin(db, "ADM-D3-U3", "SRC-ADMIN-D3X")
++    add_point(db, "P-D3-U3", "ADM-D3-U3", "SRC-POINT-D3U")
++
++_, rep = build_db("unknown_points_do_not_pollute_real",
++                  _unknown_not_pollute)
++check_("D3 未知来源方言点不污染真实total_points",
++       rep["coverage_summary_points"]["total_points"] == 1
++       and rep["unknown_coverage_summary_points"]["unknown_total_points"]
++       == 3 and rep["real_dialect_data"] == 1
++       and rep["point_classification_counts"]
++       == {"real": 1, "synthetic": 0, "unknown": 3}
++       and rep["classification_counts"]
++       == {"real": 1, "synthetic": 0, "unknown": 0},
++       rep["point_classification"])
++
++_, pure_real = build_db("pure_real_record", complete_record_setup("D4"))
++_, pure_unknown = build_db("pure_unknown_orphan", lambda db: (
++    add_admin(db, "ADM-D5", None), add_point(db, "P-D5", "ADM-D5", None)))
++check_("D4 纯真实/纯未知统计关系正确",
++       pure_real["real_dialect_data"] == 1
++       and pure_real["coverage_summary_points"]["total_points"] == 1
++       and pure_real["synthetic_fixture"] is False
++       and pure_unknown["real_dialect_data"] == 0
++       and pure_unknown["coverage_summary_points"]["total_points"] == 0
++       and pure_unknown["unknown_coverage_summary_points"]
++       ["unknown_total_points"] == 1
++       and pure_unknown["contains_unknown_data"] is True
++       and pure_unknown["contains_real_data"] is False)
++
++# CLI: 孤立无来源点不计真实
++orphan_path = os.path.join(tmp, "orphan_no_source.sqlite")
++cli = subprocess.run(
++    [sys.executable, os.path.join(ROOT, "tools",
++                                  "dialect_quality_check.py"),
++     "--db", orphan_path], capture_output=True, text=True, timeout=120)
++cli_rep = json.loads(cli.stdout) if cli.returncode == 0 else {}
++check_("D5 CLI 孤立无来源点 total_points=0 unknown=1",
++       cli_rep.get("coverage_summary_points", {}).get("total_points") == 0
++       and cli_rep.get("unknown_coverage_summary_points", {})
++       .get("unknown_total_points") == 1
++       and cli_rep.get("real_dialect_data") == 0, cli.returncode)
++
++# ===== E. JSON 来源链同口径 =====
++def json_chain(prefix, suffix):
++    out = {}
++    for pre in ("point", "admin", "class"):
++        out[f"{pre}_source_id"] = f"SRC-{pre.upper()}-{suffix}"
++        out[f"{pre}_source_license"] = "Test-Constructed-License-1.0"
++        out[f"{pre}_source_proof"] = f"test-constructed-{pre}-proof"
++        out[f"{pre}_source_rights_status"] = "confirmed"
++        out[f"{pre}_source_authorization_id"] = f"AUTH-{pre.upper()}-{suffix}"
++        out[f"{pre}_authorization_status"] = "granted"
++        out[f"{pre}_auth_scope_text"] = "allowed"
++    return out
++
++
++real_json = dict(
++    {"record_id": "j12-real", "point_id": "JP12-R",
++     "admin_code": "ADM-J12", "class_id": "CLS-J12",
++     "mandarin_text": "甲", "dialect_text": "测试表达甲",
++     "authenticity_grade": "B", "verification_status": "unverified",
++     "authorization_status": "granted", "version": 1,
++     "source_id": "SRC-CORPUS-J12",
++     "source_authorization_id": "AUTH-CORPUS-J12",
++     "source_license": "Test-Constructed-License-1.0",
++     "source_rights_status": "confirmed", "auth_scope_text": "allowed",
++     "corpus_origin": "public_dataset"}, **json_chain("x", "J12"))
++no_point_json = dict(real_json, record_id="j12-nopoint",
++                     point_id="JP12-U", point_source_id=None)
++admin_bad_json = dict(real_json, record_id="j12-adminbad",
++                      point_id="JP12-A",
++                      admin_source_rights_status="unknown")
++synth_json = dict(real_json, record_id="j12-synth", point_id="JP12-S",
++                  source_license="Synthetic-License")
++mixed_json = check([real_json, no_point_json, admin_bad_json, synth_json])
++evidence["mixed_json"] = mixed_json
++check_("E1 JSON 点来源缺失/区划权利未确认 unknown, 完整链 real, 合成隔离",
++       mixed_json["classification_counts"]
++       == {"real": 1, "synthetic": 1, "unknown": 2}
++       and mixed_json["classification"]["j12-nopoint"]["class"]
++       == "unknown"
++       and "point_source_missing" in
++       mixed_json["classification"]["j12-nopoint"]["reasons"]
++       and "admin_source_rights_not_confirmed" in
++       mixed_json["classification"]["j12-adminbad"]["reasons"]
++       and mixed_json["point_classification"]["JP12-R"] == ["real"]
++       and mixed_json["coverage_summary_points"]["total_points"] == 1
++       and mixed_json["real_dialect_data"] == 1
++       and mixed_json["source_counts_by_classification"]["real"]
++       == {"SRC-CORPUS-J12": 1}
++       and mixed_json["point_source_counts_by_classification"]["unknown"]
++       == {"None": 1, "SRC-POINT-J12": 1},
++       mixed_json["classification_counts"])
++
++dispose(tmp)
++passed = sum(1 for x in results if x["pass"])
++failed = len(results) - passed
++os.makedirs(os.path.dirname(JSON_PATH), exist_ok=True)
++with open(JSON_PATH, "w", encoding="utf-8") as f:
++    json.dump({"total": len(results), "passed": passed, "failed": failed,
++               "blocked": len(blocked_list), "blocked_items": blocked_list,
++               "note": "test-constructed records/points only; "
++                       "real-provenance chains verify statistics logic "
++                       "and are not real dialect coverage; real dialect "
++                       "data collected = 0",
++               "real_dialect_data_collected": 0,
++               "evidence": evidence, "results": results},
++              f, ensure_ascii=False, indent=1)
++print(f"\n{passed}/{len(results)} PASS failed={failed} "
++      f"blocked={len(blocked_list)} json={JSON_PATH}")
++sys.exit(2 if blocked_list else (0 if failed == 0 else 1))
+diff --git a/dialect-stage2/tests/test_stage2_remediation.py b/dialect-stage2/tests/test_stage2_remediation.py
+index 1bc8b70..98647e0 100644
+--- a/dialect-stage2/tests/test_stage2_remediation.py
++++ b/dialect-stage2/tests/test_stage2_remediation.py
+@@ -465,13 +465,14 @@ for p in (backup_path, restored_path):
+     os.remove(p)
+ 
+ # --- 质量检查器: 条数 vs 点数 + 范围标记 ---
+-# fix11: q1/q2 补齐来源链追溯字段成为真实口径记录 (测试构造,
++# fix11/fix12: q1/q2 补齐四条来源链追溯字段成为真实口径记录 (测试构造,
+ # 非真实覆盖), 原条数/点数/冲突检出断言强度不变.
+ _real_prov = {"admin_code": "361123", "class_id": "CLS-Q",
+               "source_id": "SRC-Q", "source_authorization_id": "AUTH-Q",
+               "source_license": "Test-Constructed-License-1.0",
+               "source_rights_status": "confirmed",
+-              "auth_scope_text": "allowed"}
++              "auth_scope_text": "allowed",
++              "point_source_id": "SRC-POINT-Q", "point_source_license": "Test-Constructed-License-1.0", "point_source_proof": "test-constructed-point-proof", "point_source_rights_status": "confirmed", "point_source_authorization_id": "AUTH-POINT-Q", "point_authorization_status": "granted", "point_auth_scope_text": "allowed", "admin_source_id": "SRC-ADMIN-Q", "admin_source_license": "Test-Constructed-License-1.0", "admin_source_proof": "test-constructed-admin-proof", "admin_source_rights_status": "confirmed", "admin_source_authorization_id": "AUTH-ADMIN-Q", "admin_authorization_status": "granted", "admin_auth_scope_text": "allowed", "class_source_id": "SRC-CLASS-Q", "class_source_license": "Test-Constructed-License-1.0", "class_source_proof": "test-constructed-class-proof", "class_source_rights_status": "confirmed", "class_source_authorization_id": "AUTH-CLASS-Q", "class_authorization_status": "granted", "class_auth_scope_text": "allowed"}
+ fixture = [
+     dict(_real_prov, record_id="q1", point_id="P1", mandarin_text="甲",
+          dialect_text="测试甲", authenticity_grade="B",
+diff --git a/dialect-stage2/tools/dialect_quality_check.py b/dialect-stage2/tools/dialect_quality_check.py
+index df55212..050bf87 100644
+--- a/dialect-stage2/tools/dialect_quality_check.py
++++ b/dialect-stage2/tools/dialect_quality_check.py
+@@ -1,5 +1,5 @@
+ #!/usr/bin/env python3
+-"""方言语料数据质量检查 (stdlib only; S04 第二阶段 fix11 版).
++"""方言语料数据质量检查 (stdlib only; S04 第二阶段 fix12 版).
+ 
+ 两种输入:
+   1) JSON 数组文件: 每条语料 dict, 字段见 schema.sql corpus_record, 可选
+@@ -26,8 +26,23 @@ fix11 P1-2 混合数据统计隔离 (逐条记录/逐数据来源, 不再整库
+   真实记录, 也不能把来源不明的记录洗成合成或真实.
+   real_dialect_data 按实际符合真实统计条件的记录计算, 不写死 0.
+   业务一致性/授权/待审/撤回/权限检查全部保留.
++
++fix12 P1 来源链整改 (无来源方言点不能认定真实):
++  语料 (corpus_record.source_id) / 方言点 (dialect_point.source_id) /
++  行政区划 (admin_division.source_id) / 语料分类
++  (dialect_classification.source_id) 四条来源链分别获取、分别核验,
++  不混为一个来源, 不假设同一 source_id; 允许不同来源, 但每条链都须
++  来源记录存在、许可证与授权证明齐全、权利 confirmed、未撤销/未
++  过期/无待复审, 且有 granted+文本复审 approved+scope_text allowed
++  且在有效期内的授权记录. 任一链 source_id 缺失/来源不存在/权利
++  未确认/授权无效 -> unknown 并给出具体原因, 不计真实覆盖
++  (含 coverage_summary_points.total_points 真实口径).
++  admin_division.data_version 只是区划数据版本标记, 本身不构成
++  来源证明: 无记录、无 point_source_id 的孤立方言点一律 unknown,
++  不得仅凭 data_version 认定 real. 合成方言点只进
++  synthetic_fixture_*; 未知只进 unknown_*.
+ """
+-import json, sys, collections, hashlib
++import datetime, json, sys, collections, hashlib
+ 
+ REAL_GRADES = {"A", "B"}
+ SCOPES = ["text", "audio", "commercial", "ai_training", "redistribution"]
+@@ -48,6 +63,102 @@ def _synthetic_text(value):
+     return "synthetic" in text or "合成" in text
+ 
+ 
++CHAIN_PREFIXES = ("corpus", "point", "admin", "class")
++
++
++def _chain_of(r, prefix):
++    """从 JOIN 行提取一条来源链 (四链字段互不混用)."""
++    if prefix == "corpus":
++        return {"source_id": r.get("source_id"),
++                "name": r.get("source_name"),
++                "source_type": r.get("source_type"),
++                "license": r.get("source_license"),
++                "proof": r.get("source_proof"),
++                "rights_status": r.get("source_rights_status"),
++                "revoked_at": r.get("source_revoked_at"),
++                "expires_at": r.get("source_expires_at"),
++                "pending_text": r.get("source_pending_text"),
++                "valid_auth_id": r.get("corpus_source_valid_auth_id")}
++    p = prefix + "_source_"
++    return {"source_id": r.get(p + "id"), "name": r.get(p + "name"),
++            "source_type": r.get(p + "type"),
++            "license": r.get(p + "license"),
++            "proof": r.get(p + "proof"),
++            "rights_status": r.get(p + "rights_status"),
++            "revoked_at": r.get(p + "revoked_at"),
++            "expires_at": r.get(p + "expires_at"),
++            "pending_text": r.get(p + "pending_text"),
++            "valid_auth_id": r.get(p + "valid_auth_id")}
++
++
++def _chain_markers(prefix, chain):
++    markers = []
++    for field in ("license", "proof", "name"):
++        if _synthetic_text(chain.get(field)):
++            markers.append(
++                f"synthetic_marker:{prefix}_source.{field}")
++    if chain.get("source_type") == "ai_generated":
++        markers.append(
++            f"synthetic_marker:{prefix}_source.source_type=ai_generated")
++    return markers
++
++
++def _chain_problems(prefix, chain, require_auth=True):
++    """一条来源链为何不能证明真实; 空列表=链完整可追溯."""
++    if not chain.get("source_id"):
++        return [f"{prefix}_source_missing"]
++    if chain.get("name") is None:
++        return [f"{prefix}_source_not_found:{chain['source_id']}"]
++    problems = []
++    if not str(chain.get("license") or "").strip():
++        problems.append(f"{prefix}_source_license_missing")
++    if not str(chain.get("proof") or "").strip():
++        problems.append(f"{prefix}_source_authorization_proof_missing")
++    if chain.get("rights_status") != "confirmed":
++        problems.append(f"{prefix}_source_rights_not_confirmed")
++    today = datetime.date.today().isoformat()
++    if chain.get("revoked_at") or (
++            chain.get("expires_at")
++            and str(chain["expires_at"])[:10] < today):
++        problems.append(f"{prefix}_source_revoked_or_expired")
++    if chain.get("pending_text"):
++        problems.append(f"{prefix}_source_pending_review_text")
++    if require_auth and not chain.get("valid_auth_id"):
++        problems.append(
++            f"{prefix}_source_authorization_missing_or_invalid")
++    return problems
++
++
++def _source_chain_detail(r, prefixes=CHAIN_PREFIXES):
++    detail = {}
++    for prefix in prefixes:
++        chain = _chain_of(r, prefix)
++        detail[prefix] = dict(
++            chain, problems=_chain_problems(prefix, chain))
++    return detail
++
++
++def _json_chain_problems(prefix, r):
++    """JSON 记录的 point/admin/class 来源链核验 (字段与 DB 同名)."""
++    p = prefix + "_source_"
++    if not r.get(p + "id"):
++        return [f"{prefix}_source_missing"]
++    problems = []
++    if not str(r.get(p + "license") or "").strip():
++        problems.append(f"{prefix}_source_license_missing")
++    if not str(r.get(p + "proof") or "").strip():
++        problems.append(f"{prefix}_source_authorization_proof_missing")
++    if r.get(p + "rights_status") != "confirmed":
++        problems.append(f"{prefix}_source_rights_not_confirmed")
++    if not r.get(p + "authorization_id"):
++        problems.append(f"{prefix}_source_authorization_missing")
++    if r.get(prefix + "_authorization_status") != "granted":
++        problems.append(f"{prefix}_authorization_not_granted")
++    if r.get(prefix + "_auth_scope_text") != "allowed":
++        problems.append(f"{prefix}_auth_scope_text_not_allowed")
++    return problems
++
++
+ def _classify_json_record(r, declared_synthetic=False):
+     """JSON 记录逐条分类. 返回 (class, reasons)."""
+     markers = []
+@@ -58,7 +169,12 @@ def _classify_json_record(r, declared_synthetic=False):
+     for field in ("source_license", "source_authorization_proof",
+                   "auth_proof_ref", "consent_document_ref",
+                   "admin_data_version", "point_name", "audio_ref",
+-                  "verification_comment", "source_name"):
++                  "verification_comment", "source_name",
++                  "point_source_license", "point_source_proof",
++                  "point_source_name", "admin_source_license",
++                  "admin_source_proof", "admin_source_name",
++                  "class_source_license", "class_source_proof",
++                  "class_source_name"):
+         if _synthetic_text(r.get(field)):
+             markers.append(f"synthetic_marker:{field}")
+     if r.get("corpus_origin") == "ai_draft":
+@@ -79,6 +195,9 @@ def _classify_json_record(r, declared_synthetic=False):
+         missing.append("auth_scope_text_not_allowed")
+     if r.get("authorization_status") != "granted":
+         missing.append("authorization_not_granted")
++    # fix12: 方言点/区划/分类来源链分别核验, 缺失不得认定真实.
++    for prefix in ("point", "admin", "class"):
++        missing.extend(_json_chain_problems(prefix, r))
+     if r.get("authenticity_grade") not in ("A", "B", "C"):
+         missing.append("grade_not_ABC")
+     if r.get("authenticity_grade") == "A" \
+@@ -106,7 +225,8 @@ def _classify_json_record(r, declared_synthetic=False):
+         return "real", ["complete_provenance_chain"]
+     provenance_fields = ("source_id", "admin_code", "class_id",
+                          "source_license", "consent_id",
+-                         "source_authorization_id")
++                         "source_authorization_id", "point_source_id",
++                         "admin_source_id", "class_source_id")
+     if declared_synthetic and not any(r.get(f) for f in provenance_fields):
+         return "synthetic", ["declared_synthetic_fixture_no_provenance"]
+     return "unknown", missing
+@@ -233,6 +353,9 @@ def check(records, synthetic_fixture=False):
+         classification[r["record_id"]] = {
+             "class": cls, "reasons": reasons,
+             "source_id": r.get("source_id"),
++            "point_source_id": r.get("point_source_id"),
++            "admin_source_id": r.get("admin_source_id"),
++            "class_source_id": r.get("class_source_id"),
+             "point_id": r.get("point_id"),
+             "admin_code": r.get("admin_code"),
+             "class_id": r.get("class_id"),
+@@ -248,6 +371,22 @@ def check(records, synthetic_fixture=False):
+     real_cov = _coverage_counts(classified["real"])
+     synth_cov = _coverage_counts(classified["synthetic"])
+     unknown_cov = _coverage_counts(classified["unknown"])
++    # fix12: JSON 同样输出点分类/来源计数, 与 DB 口径一致可核对.
++    point_classes = {}
++    for r in active:
++        if r.get("point_id"):
++            point_classes.setdefault(r["point_id"], set()).add(
++                classification[r["record_id"]]["class"])
++    point_classes = {k: sorted(v) for k, v in point_classes.items()}
++
++    def _src_counts(field):
++        out = {}
++        for c in CLASSES:
++            counter = collections.Counter(
++                r.get(field) for r in classified[c])
++            out[c] = {str(k): v for k, v in sorted(
++                counter.items(), key=lambda kv: str(kv[0]))}
++        return out
+     report = {
+         "synthetic_fixture": bool(synthetic_fixture
+                                   or classified["synthetic"]),
+@@ -265,6 +404,25 @@ def check(records, synthetic_fixture=False):
+         "unknown_records": len(classified["unknown"]),
+         "classification_counts": {c: len(classified[c]) for c in CLASSES},
+         "classification": classification,
++        "point_classification": point_classes,
++        "point_classification_counts": {
++            c: sum(1 for v in point_classes.values() if c in v)
++            for c in CLASSES},
++        "coverage_summary_points": {
++            "total_points": sum(
++                1 for v in point_classes.values() if "real" in v),
++            "real_corpus_points_AB":
++                real_cov["real_coverage_points_AB_only"],
++            "locally_verified_points_A":
++                real_cov["verified_points_A_only"],
++            "archived_points_ABC": real_cov["archived_points_ABC"]},
++        "source_counts_by_classification": _src_counts("source_id"),
++        "point_source_counts_by_classification":
++            _src_counts("point_source_id"),
++        "admin_source_counts_by_classification":
++            _src_counts("admin_source_id"),
++        "class_source_counts_by_classification":
++            _src_counts("class_source_id"),
+         "total_active": len(active),
+         "grade_counts": dict(sorted(grades.items(),
+                                     key=lambda kv: str(kv[0]))),
+@@ -298,16 +456,15 @@ def check(records, synthetic_fixture=False):
+ 
+ 
+ def _classify_db_record(r):
+-    """DB 记录逐条分类 (r 为多表 JOIN 行 dict). 返回 (class, reasons)."""
++    """DB 记录逐条分类 (r 为多表 JOIN 行 dict). 返回 (class, reasons).
++
++    fix12: corpus/point/admin/class 四条来源链分别核验; 任一链
++    缺失/不存在/权利未确认/授权无效 -> unknown 并给出具体原因.
++    不同链允许不同 source_id, 但不得假设相同而跳过核验.
++    """
+     markers = []
+     if _synthetic_text(r.get("admin_data_version")):
+         markers.append("synthetic_marker:admin_division.data_version")
+-    if _synthetic_text(r.get("source_license")):
+-        markers.append("synthetic_marker:data_source.license")
+-    if _synthetic_text(r.get("source_proof")):
+-        markers.append("synthetic_marker:data_source.authorization_proof")
+-    if _synthetic_text(r.get("source_name")):
+-        markers.append("synthetic_marker:data_source.name")
+     if _synthetic_text(r.get("auth_license")):
+         markers.append("synthetic_marker:source_authorization.license_name")
+     if _synthetic_text(r.get("auth_proof")):
+@@ -319,15 +476,17 @@ def _classify_db_record(r):
+         markers.append("synthetic_marker:dialect_point.point_name")
+     if _synthetic_text(r.get("class_name")):
+         markers.append("synthetic_marker:dialect_classification.name")
++    for prefix in CHAIN_PREFIXES:
++        markers.extend(_chain_markers(prefix, _chain_of(r, prefix)))
+     if r.get("corpus_origin") == "ai_draft":
+         markers.append("synthetic_marker:corpus_origin=ai_draft")
+-    if r.get("source_type") == "ai_generated":
+-        markers.append("synthetic_marker:source_type=ai_generated")
+     if markers:
+         return "synthetic", markers
+     missing = []
+     if not r.get("point_id") or not r.get("point_admin_code"):
+         missing.append("missing:dialect_point")
++    if not r.get("admin_division_code"):
++        missing.append("admin_division_missing")
+     if not r.get("admin_code") or r.get("admin_code") != r.get(
+             "point_admin_code"):
+         missing.append("admin_code_mismatch_or_missing")
+@@ -338,16 +497,11 @@ def _classify_db_record(r):
+     elif r.get("class_review_status") != "approved" \
+             or r.get("class_credibility") not in ("verified", "sourced"):
+         missing.append("classification_not_approved_or_unsourced")
+-    elif r.get("class_source_id") != r.get("source_id"):
+-        missing.append("classification_source_mismatch")
+-    if not r.get("source_id") or not r.get("source_name"):
+-        missing.append("missing:data_source")
+-    if not r.get("source_license"):
+-        missing.append("missing:data_source.license")
+-    if not r.get("source_proof"):
+-        missing.append("missing:data_source.authorization_proof")
+-    if r.get("source_rights_status") != "confirmed":
+-        missing.append("source_rights_not_confirmed")
++    # 四条来源链逐条核验 (corpus 授权另须与记录绑定, 见下).
++    for prefix in CHAIN_PREFIXES:
++        missing.extend(_chain_problems(
++            prefix, _chain_of(r, prefix),
++            require_auth=(prefix != "corpus")))
+     if not r.get("source_authorization_id") or not r.get("auth_id"):
+         missing.append("missing:source_authorization")
+     elif r.get("auth_source_id") != r.get("source_id"):
+@@ -356,6 +510,14 @@ def _classify_db_record(r):
+             or r.get("auth_review_text") != "approved" \
+             or r.get("auth_scope_text") != "allowed":
+         missing.append("auth_text_not_granted_approved_allowed")
++    else:
++        today = datetime.date.today().isoformat()
++        if r.get("auth_revoked_at") or r.get("auth_pending_text") \
++                or (r.get("auth_valid_from")
++                    and str(r["auth_valid_from"])[:10] > today) \
++                or (r.get("auth_valid_to")
++                    and str(r["auth_valid_to"])[:10] < today):
++            missing.append("auth_not_currently_valid")
+     if r.get("authorization_status") != "granted":
+         missing.append("authorization_not_granted")
+     if r.get("authenticity_grade") not in ("A", "B", "C"):
+@@ -388,6 +550,65 @@ def _classify_db_record(r):
+     return "real", ["complete_provenance_chain"]
+ 
+ 
++def _classify_orphan_point(p):
++    """无 (未撤回) 记录的方言点分类. 返回 (class, reasons).
++
++    fix12: 不得仅凭 admin_data_version 认定 real; 方言点与区划
++    (及已登记分类) 来源链完整可追溯才可计真实方言点, 否则
++    unknown; 合成标记只进 synthetic.
++    """
++    markers = []
++    if _synthetic_text(p.get("admin_data_version")):
++        markers.append("synthetic_marker:admin_division.data_version")
++    if _synthetic_text(p.get("point_name")) or "非真实" in str(
++            p.get("point_name") or ""):
++        markers.append("synthetic_marker:dialect_point.point_name")
++    if _synthetic_text(p.get("class_name")):
++        markers.append("synthetic_marker:dialect_classification.name")
++    for prefix in ("point", "admin", "class"):
++        markers.extend(_chain_markers(prefix, _chain_of(p, prefix)))
++    if markers:
++        return "synthetic", markers
++    problems = []
++    if not p.get("admin_division_code"):
++        problems.append("admin_division_missing")
++    if not p.get("admin_data_version"):
++        problems.append("missing:admin_division.data_version")
++    problems.extend(_chain_problems("point", _chain_of(p, "point")))
++    problems.extend(_chain_problems("admin", _chain_of(p, "admin")))
++    if p.get("class_id"):
++        if not p.get("class_name"):
++            problems.append("missing:dialect_classification")
++        elif p.get("class_review_status") != "approved" \
++                or p.get("class_credibility") not in (
++                    "verified", "sourced"):
++            problems.append(
++                "classification_not_approved_or_unsourced")
++        problems.extend(_chain_problems(
++            "class", _chain_of(p, "class")))
++    if problems:
++        if p.get("admin_data_version") and not p.get("point_source_id"):
++            problems.append(
++                "admin_data_version_alone_does_not_prove_real_point")
++        return "unknown", problems
++    return "real", ["complete_point_admin_source_chain"]
++
++
++def _valid_auth_sql(source_expr):
++    """某来源有效授权子查询: granted+文本复审 approved+scope allowed+无待复审+未撤销+在有效期内, 返回 auth_id."""
++    return ("(SELECT va.auth_id FROM source_authorization va"
++            f" WHERE va.source_id = {source_expr}"
++            " AND va.status = 'granted'"
++            " AND va.review_status_text = 'approved'"
++            " AND va.scope_text = 'allowed'"
++            " AND va.pending_text = 0 AND va.revoked_at IS NULL"
++            " AND (va.valid_from IS NULL"
++            "      OR va.valid_from <= date('now'))"
++            " AND (va.valid_to IS NULL"
++            "      OR va.valid_to >= date('now'))"
++            " ORDER BY va.auth_id LIMIT 1)")
++
++
+ def check_db(path, synthetic_fixture=False):
+     """读 schema 文件库: 逐条分类隔离统计 + 一致性/审计/墓碑/复审检查."""
+     import sqlite3
+@@ -401,6 +622,10 @@ def check_db(path, synthetic_fixture=False):
+         return [dict(r) for r in db.execute(sql)]
+ 
+     # ===== 逐条记录分类 (来源/区划/分类/发音人/同意/授权可追溯) =====
++    # fix12: corpus/point/admin/class 四条来源链分别 JOIN 获取各自
++    # 来源名称/许可证/授权证明/权利状态/撤销过期/待复审, 并分别
++    # 子查询各自有效的授权记录 (granted+approved+allowed+有效期),
++    # 不把四者混为一个来源, 不假设同一 source_id.
+     records = rows("""
+         SELECT c.record_id, c.point_id, c.admin_code, c.class_id,
+                c.speaker_id, c.consent_id, c.source_id,
+@@ -409,19 +634,56 @@ def check_db(path, synthetic_fixture=False):
+                c.corpus_origin, c.collected_at, c.withdrawn,
+                p.point_name, p.admin_code AS point_admin_code,
+                p.source_id AS point_source_id,
++               pds.name AS point_source_name,
++               pds.source_type AS point_source_type,
++               pds.license AS point_source_license,
++               pds.authorization_proof AS point_source_proof,
++               pds.rights_status AS point_source_rights_status,
++               pds.revoked_at AS point_source_revoked_at,
++               pds.expires_at AS point_source_expires_at,
++               pds.pending_text AS point_source_pending_text,
++               __POINT_VALID_AUTH__ AS point_source_valid_auth_id,
++               ad.code AS admin_division_code,
+                ad.data_version AS admin_data_version,
++               ad.source_id AS admin_source_id,
++               ads.name AS admin_source_name,
++               ads.source_type AS admin_source_type,
++               ads.license AS admin_source_license,
++               ads.authorization_proof AS admin_source_proof,
++               ads.rights_status AS admin_source_rights_status,
++               ads.revoked_at AS admin_source_revoked_at,
++               ads.expires_at AS admin_source_expires_at,
++               ads.pending_text AS admin_source_pending_text,
++               __ADMIN_VALID_AUTH__ AS admin_source_valid_auth_id,
+                dc.name AS class_name, dc.source_id AS class_source_id,
+                dc.credibility AS class_credibility,
+                dc.review_status AS class_review_status,
++               cds.name AS class_source_name,
++               cds.source_type AS class_source_type,
++               cds.license AS class_source_license,
++               cds.authorization_proof AS class_source_proof,
++               cds.rights_status AS class_source_rights_status,
++               cds.revoked_at AS class_source_revoked_at,
++               cds.expires_at AS class_source_expires_at,
++               cds.pending_text AS class_source_pending_text,
++               __CLASS_VALID_AUTH__ AS class_source_valid_auth_id,
+                ds.name AS source_name, ds.source_type,
+                ds.license AS source_license,
+                ds.authorization_proof AS source_proof,
+                ds.rights_status AS source_rights_status,
++               ds.revoked_at AS source_revoked_at,
++               ds.expires_at AS source_expires_at,
++               ds.pending_text AS source_pending_text,
++               __CORPUS_VALID_AUTH__ AS corpus_source_valid_auth_id,
+                sa.auth_id, sa.source_id AS auth_source_id,
+                sa.license_name AS auth_license,
+                sa.proof_ref AS auth_proof, sa.status AS auth_status,
+                sa.scope_text AS auth_scope_text,
+                sa.review_status_text AS auth_review_text,
++               sa.valid_from AS auth_valid_from,
++               sa.valid_to AS auth_valid_to,
++               sa.revoked_at AS auth_revoked_at,
++               sa.pending_text AS auth_pending_text,
+                sp.point_id AS speaker_point_id,
+                k.speaker_id AS consent_speaker_id,
+                k.scope_text AS consent_scope_text,
+@@ -438,10 +700,17 @@ def check_db(path, synthetic_fixture=False):
+           LEFT JOIN admin_division ad ON ad.code = p.admin_code
+           LEFT JOIN dialect_classification dc ON dc.class_id = c.class_id
+           LEFT JOIN data_source ds ON ds.source_id = c.source_id
++          LEFT JOIN data_source pds ON pds.source_id = p.source_id
++          LEFT JOIN data_source ads ON ads.source_id = ad.source_id
++          LEFT JOIN data_source cds ON cds.source_id = dc.source_id
+           LEFT JOIN source_authorization sa
+                  ON sa.auth_id = c.source_authorization_id
+           LEFT JOIN speaker sp ON sp.speaker_id = c.speaker_id
+-          LEFT JOIN consent_record k ON k.consent_id = c.consent_id""")
++          LEFT JOIN consent_record k ON k.consent_id = c.consent_id"""
++        .replace("__POINT_VALID_AUTH__", _valid_auth_sql("p.source_id"))
++        .replace("__ADMIN_VALID_AUTH__", _valid_auth_sql("ad.source_id"))
++        .replace("__CLASS_VALID_AUTH__", _valid_auth_sql("dc.source_id"))
++        .replace("__CORPUS_VALID_AUTH__", _valid_auth_sql("c.source_id")))
+     classification = {}
+     class_of = {}
+     for r in records:
+@@ -449,7 +718,12 @@ def check_db(path, synthetic_fixture=False):
+         class_of[r["record_id"]] = cls
+         classification[r["record_id"]] = {
+             "class": cls, "reasons": reasons, "withdrawn": r["withdrawn"],
+-            "source_id": r["source_id"], "point_id": r["point_id"],
++            "source_id": r["source_id"],
++            "point_source_id": r["point_source_id"],
++            "admin_source_id": r["admin_source_id"],
++            "class_source_id": r["class_source_id"],
++            "source_chain": _source_chain_detail(r),
++            "point_id": r["point_id"],
+             "admin_code": r["admin_code"], "class_id": r["class_id"],
+             "speaker_id": r["speaker_id"], "consent_id": r["consent_id"],
+             "source_authorization_id": r["source_authorization_id"],
+@@ -507,33 +781,79 @@ def check_db(path, synthetic_fixture=False):
+             "export": rp(views["export"]),
+         }
+ 
+-    # 方言点分类: 有记录的点按记录分类集合; 无记录点按区划/来源内在性质.
++    # 方言点分类: 有未撤回记录的点按记录分类集合 (记录分类已含
++    # 点/区划/分类来源链核验); 无记录孤立点按 _classify_orphan_point
++    # 分别核验点/区划/分类来源链, 不得仅凭 data_version 认定 real.
+     points = rows("""
+-        SELECT p.point_id, p.point_name, p.source_id AS point_source_id,
++        SELECT p.point_id, p.point_name, p.admin_code,
++               p.class_id, p.source_id AS point_source_id,
++               pds.name AS point_source_name,
++               pds.source_type AS point_source_type,
++               pds.license AS point_source_license,
++               pds.authorization_proof AS point_source_proof,
++               pds.rights_status AS point_source_rights_status,
++               pds.revoked_at AS point_source_revoked_at,
++               pds.expires_at AS point_source_expires_at,
++               pds.pending_text AS point_source_pending_text,
++               __POINT_VALID_AUTH__ AS point_source_valid_auth_id,
++               ad.code AS admin_division_code,
+                ad.data_version AS admin_data_version,
+-               ds.license AS source_license, ds.name AS source_name,
+-               ds.rights_status AS source_rights_status
++               ad.source_id AS admin_source_id,
++               ads.name AS admin_source_name,
++               ads.source_type AS admin_source_type,
++               ads.license AS admin_source_license,
++               ads.authorization_proof AS admin_source_proof,
++               ads.rights_status AS admin_source_rights_status,
++               ads.revoked_at AS admin_source_revoked_at,
++               ads.expires_at AS admin_source_expires_at,
++               ads.pending_text AS admin_source_pending_text,
++               __ADMIN_VALID_AUTH__ AS admin_source_valid_auth_id,
++               dc.name AS class_name, dc.source_id AS class_source_id,
++               dc.credibility AS class_credibility,
++               dc.review_status AS class_review_status,
++               cds.name AS class_source_name,
++               cds.source_type AS class_source_type,
++               cds.license AS class_source_license,
++               cds.authorization_proof AS class_source_proof,
++               cds.rights_status AS class_source_rights_status,
++               cds.revoked_at AS class_source_revoked_at,
++               cds.expires_at AS class_source_expires_at,
++               cds.pending_text AS class_source_pending_text,
++               __CLASS_VALID_AUTH__ AS class_source_valid_auth_id
+           FROM dialect_point p
+           LEFT JOIN admin_division ad ON ad.code = p.admin_code
+-          LEFT JOIN data_source ds ON ds.source_id = p.source_id""")
++          LEFT JOIN dialect_classification dc ON dc.class_id = p.class_id
++          LEFT JOIN data_source pds ON pds.source_id = p.source_id
++          LEFT JOIN data_source ads ON ads.source_id = ad.source_id
++          LEFT JOIN data_source cds ON cds.source_id = dc.source_id"""
++        .replace("__POINT_VALID_AUTH__", _valid_auth_sql("p.source_id"))
++        .replace("__ADMIN_VALID_AUTH__", _valid_auth_sql("ad.source_id"))
++        .replace("__CLASS_VALID_AUTH__", _valid_auth_sql("dc.source_id")))
+     point_classes = {}
++    point_detail = {}
+     for p in points:
+-        cls_set = {class_of[r["record_id"]] for r in active
+-                   if r["point_id"] == p["point_id"]}
+-        if not cls_set:
+-            if _synthetic_text(p["admin_data_version"]) \
+-                    or _synthetic_text(p["point_name"]) \
+-                    or _synthetic_text(p["source_license"]) \
+-                    or _synthetic_text(p["source_name"]):
+-                cls_set = {"synthetic"}
+-            elif p["admin_data_version"] and (
+-                    p["point_source_id"] is None
+-                    or (p["source_license"]
+-                        and p["source_rights_status"] == "confirmed")):
+-                cls_set = {"real"}
+-            else:
+-                cls_set = {"unknown"}
++        record_ids = [r["record_id"] for r in active
++                      if r["point_id"] == p["point_id"]]
++        cls_set = {class_of[i] for i in record_ids}
++        orphan = not cls_set
++        if orphan:
++            cls, reasons = _classify_orphan_point(p)
++            cls_set = {cls}
++        else:
++            reasons = sorted({
++                reason for i in record_ids
++                for reason in classification[i]["reasons"]})
+         point_classes[p["point_id"]] = sorted(cls_set)
++        point_detail[p["point_id"]] = {
++            "classes": sorted(cls_set), "orphan": orphan,
++            "reasons": reasons, "record_ids": record_ids,
++            "admin_code": p["admin_code"],
++            "admin_data_version": p["admin_data_version"],
++            "point_source_id": p["point_source_id"],
++            "admin_source_id": p["admin_source_id"],
++            "class_source_id": p["class_source_id"],
++            "source_chain": _source_chain_detail(
++                p, ("point", "admin", "class"))}
+ 
+     def summary_for(cls, counts):
+         return {
+@@ -598,6 +918,10 @@ def check_db(path, synthetic_fixture=False):
+                    if class_of[r["record_id"]] == "unknown"]
+     if unknown_ids:
+         issues["unknown_provenance"] = unknown_ids
++    unknown_point_ids = sorted(
++        pid for pid, v in point_classes.items() if "unknown" in v)
++    if unknown_point_ids:
++        issues["unknown_point_provenance"] = unknown_point_ids
+     synthetic_markers = {
+         "admin_division_data_version_synthetic": one(
+             "SELECT COUNT(*) FROM admin_division WHERE data_version='synthetic'"),
+@@ -611,23 +935,42 @@ def check_db(path, synthetic_fixture=False):
+     class_counts = {c: sum(1 for r in active
+                            if class_of[r["record_id"]] == c)
+                     for c in CLASSES}
+-    source_counts = {}
+-    for c in CLASSES:
+-        per_source = collections.Counter(
+-            r["source_id"] for r in active
+-            if class_of[r["record_id"]] == c)
+-        source_counts[c] = {str(k): v for k, v in sorted(
+-            per_source.items(), key=lambda kv: str(kv[0]))}
++    def _record_source_counts(field):
++        out = {}
++        for c in CLASSES:
++            counter = collections.Counter(
++                r[field] for r in active
++                if class_of[r["record_id"]] == c)
++            out[c] = {str(k): v for k, v in sorted(
++                counter.items(), key=lambda kv: str(kv[0]))}
++        return out
++
++    def _point_source_counts(field):
++        out = {}
++        for c in CLASSES:
++            counter = collections.Counter(
++                p[field] for p in points
++                if c in point_classes[p["point_id"]])
++            out[c] = {str(k): v for k, v in sorted(
++                counter.items(), key=lambda kv: str(kv[0]))}
++        return out
++
++    source_counts = _record_source_counts("source_id")
++    point_class_counts = {
++        c: sum(1 for v in point_classes.values() if c in v)
++        for c in CLASSES}
++    present_classes = {c for c in CLASSES
++                       if class_counts[c] or point_class_counts[c]}
+     report = {
+         "mode": "db",
+         # 声明只作标记; 合成存在性按逐条分类判定, 真实不被清零.
+         "synthetic_fixture": bool(synthetic_fixture
+-                                  or class_counts["synthetic"]),
++                                  or "synthetic" in present_classes),
+         "synthetic_fixture_declared": bool(synthetic_fixture),
+-        "contains_synthetic_fixture": bool(class_counts["synthetic"]),
+-        "contains_real_data": bool(class_counts["real"]),
+-        "contains_unknown_data": bool(class_counts["unknown"]),
+-        "mixed_data": sum(1 for c in CLASSES if class_counts[c]) > 1,
++        "contains_synthetic_fixture": "synthetic" in present_classes,
++        "contains_real_data": "real" in present_classes,
++        "contains_unknown_data": "unknown" in present_classes,
++        "mixed_data": len(present_classes) > 1,
+         "synthetic_markers_detected": synthetic_markers,
+         "real_dialect_data": counts["real"]["real_AB"]["records"],
+         "real_dialect_data_records": counts["real"]["real_AB"]["records"],
+@@ -637,7 +980,19 @@ def check_db(path, synthetic_fixture=False):
+         "classification_counts": class_counts,
+         "classification": classification,
+         "source_counts_by_classification": source_counts,
++        "point_source_counts_by_classification":
++            _record_source_counts("point_source_id"),
++        "admin_source_counts_by_classification":
++            _record_source_counts("admin_source_id"),
++        "class_source_counts_by_classification":
++            _record_source_counts("class_source_id"),
++        "point_source_counts_by_point_classification":
++            _point_source_counts("point_source_id"),
++        "admin_source_counts_by_point_classification":
++            _point_source_counts("admin_source_id"),
+         "point_classification": point_classes,
++        "point_classification_counts": point_class_counts,
++        "point_classification_detail": point_detail,
+         "pending_authorization_reviews": pending_reviews,
+         "pending_rights_entities": pending_rights,
+         "issues": issues,

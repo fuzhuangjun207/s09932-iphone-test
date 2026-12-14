@@ -1,0 +1,80 @@
+PASS A1 Python基准日只由UTC时钟取得无本地日期读取 
+PASS A2 SQL候选集缺省date('now')为UTC且可注入:as_of_date命名参数 
+PASS A3 check/check_db提供可注入as_of_date且报告标注UTC基准 
+PASS A4 fix11/fix12/fix13/fix14/fix15机制标记不回退 
+PASS A5 schema v7三日期字段可空未改且视图date('now')为UTC 
+PASS B1 UTC 23:59:59未切换基准日为当日 {'instant_utc': '2027-01-14T23:59:59+00:00', 'instant_plus8': '2027-01-15T07:59:59+08:00', 'resolved_as_of': '2027-01-14', 'plus8_local_date': '2027-01-15'}
+PASS B2 UTC 00:00:00已切换基准日进下一天 {'instant_utc': '2027-01-15T00:00:00+00:00', 'instant_plus8': '2027-01-15T08:00:00+08:00', 'resolved_as_of': '2027-01-15', 'plus8_local_date': '2027-01-15'}
+PASS B3 UTC15:59:59时UTC+8 23:59:59同日未切换 {'instant_utc': '2027-01-14T15:59:59+00:00', 'instant_plus8': '2027-01-14T23:59:59+08:00', 'resolved_as_of': '2027-01-14', 'plus8_local_date': '2027-01-14'}
+PASS B4 UTC未切换但UTC+8已进下一天(UTC16:00=+8次日00:00)基准仍UTC日 {'instant_utc': '2027-01-14T16:00:00+00:00', 'instant_plus8': '2027-01-15T00:00:00+08:00', 'resolved_as_of': '2027-01-14', 'plus8_local_date': '2027-01-15'}
+PASS B5 UTC20:00时UTC+8次日04:00基准仍UTC日不随本地进位 {'instant_utc': '2027-01-14T20:00:00+00:00', 'instant_plus8': '2027-01-15T04:00:00+08:00', 'resolved_as_of': '2027-01-14', 'plus8_local_date': '2027-01-15'}
+PASS B6 UTC刚切换00:00时UTC+8已08:00日期未再变且与UTC一致 {'instant_utc': '2027-01-15T00:00:00+00:00', 'instant_plus8': '2027-01-15T08:00:00+08:00', 'resolved_as_of': '2027-01-15', 'plus8_local_date': '2027-01-15'}
+PASS B7 UTC+8 07:59:59(UTC前日23:59:59)基准为UTC前日 {'instant_utc': '2027-01-14T23:59:59+00:00', 'instant_plus8': '2027-01-15T07:59:59+08:00', 'resolved_as_of': '2027-01-14', 'plus8_local_date': '2027-01-15'}
+PASS B8 UTC+8 08:00:00(UTC 00:00:00)基准进UTC当日 {'instant_utc': '2027-01-15T00:00:00+00:00', 'instant_plus8': '2027-01-15T08:00:00+08:00', 'resolved_as_of': '2027-01-15', 'plus8_local_date': '2027-01-15'}
+PASS B9 UTC+8本地午夜00:00不触发基准切换(UTC仍前日16:00) {'instant_utc': '2027-01-14T16:00:00+00:00', 'instant_plus8': '2027-01-15T00:00:00+08:00', 'resolved_as_of': '2027-01-14', 'plus8_local_date': '2027-01-15'}
+PASS B10 as_of_date的date/严格字符串/带时区datetime解析一致 
+PASS B11 as_of_date不存在日历日期拒绝不回落本地日期 2027-02-30
+PASS B12 as_of_date非日期字符串拒绝 not-a-date
+PASS B13 缺省Python UTC日期与SQLite date('now')同基准 {'python_utc': '2026-12-13', 'sqlite_date_now_before': '2026-12-13', 'sqlite_date_now_after': '2026-12-13'}
+PASS B14 Python expires_at/valid_to等于基准日未过期前一日过期 
+PASS B15 Python valid_from等于基准日已生效晚于基准未生效 
+PASS B16 Python三日期NULL可空在任意基准日均放行 
+PASS C1 SQL候选valid_from=基准日选中晚于基准排除与Python一致 {'AUTH-FROM-EQ': {'valid_from': '2027-01-15', 'valid_to': None, 'candidate_at_as_of': 'AUTH-FROM-EQ'}, 'AUTH-FROM-LATE': {'valid_from': '2027-01-16', 'valid_to': None, 'candidate_at_as_of': None}, 'AUTH-TO-EQ': {'valid_from': None, 'valid_to': '2027-01-15', 'candidate_at_as_of': 'AUTH-TO-EQ'}, 'AUTH
+PASS C2 SQL候选valid_to=基准日选中早于基准排除与Python一致 {'AUTH-FROM-EQ': {'valid_from': '2027-01-15', 'valid_to': None, 'candidate_at_as_of': 'AUTH-FROM-EQ'}, 'AUTH-FROM-LATE': {'valid_from': '2027-01-16', 'valid_to': None, 'candidate_at_as_of': None}, 'AUTH-TO-EQ': {'valid_from': None, 'valid_to': '2027-01-15', 'candidate_at_as_of': 'AUTH-TO-EQ'}, 'AUTH
+PASS C3 SQL候选NULL可空选中且非法日期2027-02-30仍排除(fix15保留) {'AUTH-FROM-EQ': {'valid_from': '2027-01-15', 'valid_to': None, 'candidate_at_as_of': 'AUTH-FROM-EQ'}, 'AUTH-FROM-LATE': {'valid_from': '2027-01-16', 'valid_to': None, 'candidate_at_as_of': None}, 'AUTH-TO-EQ': {'valid_from': None, 'valid_to': '2027-01-15', 'candidate_at_as_of': 'AUTH-TO-EQ'}, 'AUTH
+PASS C4 SQL候选随注入基准日翻转(前日排除/当日后选中) {'2027-01-14': None, '2027-01-15': 'AUTH-FROM-EQ', '2027-01-16': 'AUTH-FROM-EQ'}
+PASS D1 DB valid_from晚于基准日(基准前日)unknown候选为空total不污染 ['point_source_authorization_missing_or_invalid', 'point_authorization_valid_from_not_yet_effective:2027-01-15']
+PASS D2 DB valid_from=基准日real候选选中total=1 ['complete_provenance_chain']
+PASS D3 DB valid_from早于基准日(基准次日)仍real 
+PASS D4 DB valid_to=基准日前日未过期real候选选中 ['complete_provenance_chain']
+PASS D5 DB valid_to=基准日当日未过期real候选选中 ['complete_provenance_chain']
+PASS D6 DB valid_to早于基准日(基准次日)unknown过期候选为空total=0 ['point_source_authorization_missing_or_invalid', 'point_authorization_valid_to_expired:2027-01-15']
+PASS D7 DB来源expires_at=基准日当日未过期real 
+PASS D8 DB来源expires_at早于基准日unknown过期total不污染 ['point_source_expired:2027-01-15']
+PASS D9 DB三日期NULL可空在基准日2020-01-01real候选选中 ['complete_provenance_chain']
+PASS D10 DB三日期NULL可空在基准日2030-01-01real候选选中 ['complete_provenance_chain']
+PASS E1 DB point链valid_from晚于基准unknown其余三链无问题 ['point_source_authorization_missing_or_invalid', 'point_authorization_valid_from_not_yet_effective:2027-01-15']
+PASS E2 DB point链valid_from=基准日real四链全过 ['complete_provenance_chain']
+PASS E3 DB admin链valid_from晚于基准unknown其余三链无问题 ['admin_source_authorization_missing_or_invalid', 'admin_authorization_valid_from_not_yet_effective:2027-01-15']
+PASS E4 DB admin链valid_from=基准日real四链全过 ['complete_provenance_chain']
+PASS E5 DB class链valid_from晚于基准unknown其余三链无问题 ['class_source_authorization_missing_or_invalid', 'class_authorization_valid_from_not_yet_effective:2027-01-15']
+PASS E6 DB class链valid_from=基准日real四链全过 ['complete_provenance_chain']
+PASS E7 DB corpus链valid_from晚于注入基准unknown其余三链无问题 ['corpus_authorization_valid_from_not_yet_effective:2026-01-15', 'auth_not_currently_valid']
+PASS E8 DB corpus链valid_from=注入基准日real四链全过 ['complete_provenance_chain']
+PASS E9 DB corpus链valid_to=基准日real可用集同基准 
+PASS E10 DB corpus链valid_to早于基准unknown过期可用集total=0 ['corpus_authorization_valid_to_expired:2027-01-15', 'auth_not_currently_valid']
+PASS E11 DB corpus链expires_at早于基准unknown其余三链无问题 ['corpus_source_expired:2027-01-15']
+PASS E12 DB point链expires_at早于基准unknown其余三链无问题 ['point_source_expired:2027-01-15']
+PASS E13 DB admin链expires_at早于基准unknown其余三链无问题 ['admin_source_expired:2027-01-15']
+PASS E14 DB class链expires_at早于基准unknown其余三链无问题 ['class_source_expired:2027-01-15']
+PASS E15 DB admin链valid_to早于基准unknown候选为空 ['admin_source_authorization_missing_or_invalid', 'admin_authorization_valid_to_expired:2027-01-15']
+PASS E16 DB class链valid_to早于基准unknown候选为空 ['class_source_authorization_missing_or_invalid', 'class_authorization_valid_to_expired:2027-01-15']
+PASS F1 JSON/DB同注入基准2027-01-14分类一致(unknown) (['point_source_authorization_missing_or_invalid', 'point_authorization_valid_from_not_yet_effective:2027-01-15'], ['point_authorization_valid_from_not_yet_effective:2027-01-15'])
+PASS F2 JSON/DB同注入基准2027-01-15分类一致(real) (['complete_provenance_chain'], ['complete_provenance_chain', 'json_registry_verified_source_chains'])
+PASS F3 JSON/DB同注入基准2027-01-15分类一致(real) (['complete_provenance_chain'], ['complete_provenance_chain', 'json_registry_verified_source_chains'])
+PASS F4 JSON/DB同注入基准2027-01-16分类一致(unknown) (['point_source_authorization_missing_or_invalid', 'point_authorization_valid_to_expired:2027-01-15'], ['point_authorization_valid_to_expired:2027-01-15'])
+PASS F5 JSON/DB同注入基准2027-01-15分类一致(real) (['complete_provenance_chain'], ['complete_provenance_chain', 'json_registry_verified_source_chains'])
+PASS F6 JSON/DB同注入基准2027-01-16分类一致(unknown) (['point_source_expired:2027-01-15'], ['point_source_expired:2027-01-15'])
+PASS F7 JSON/DB同注入基准2030-01-01分类一致(real) (['complete_provenance_chain'], ['complete_provenance_chain', 'json_registry_verified_source_chains'])
+PASS F8 JSON/DB同注入基准2026-01-14分类一致(unknown) (['corpus_authorization_valid_from_not_yet_effective:2026-01-15', 'auth_not_currently_valid'], ['corpus_authorization_valid_from_not_yet_effective:2026-01-15'])
+PASS G1 DB时刻注入2027-01-14T23:59:59+00:00按UTC基准2027-01-14分类 {'real': 0, 'synthetic': 0, 'unknown': 1}
+PASS G2 DB时刻注入2027-01-15T00:00:00+00:00按UTC基准2027-01-15分类 {'real': 1, 'synthetic': 0, 'unknown': 0}
+PASS G3 DB时刻注入2027-01-15T07:59:59+08:00按UTC基准2027-01-14分类 {'real': 0, 'synthetic': 0, 'unknown': 1}
+PASS G4 DB时刻注入2027-01-15T08:00:00+08:00按UTC基准2027-01-15分类 {'real': 1, 'synthetic': 0, 'unknown': 0}
+PASS G5 JSON时刻注入2027-01-15T07:59:59+08:00按UTC基准2027-01-14分类 {'real': 0, 'synthetic': 0, 'unknown': 1}
+PASS G6 JSON时刻注入2027-01-15T08:00:00+08:00按UTC基准2027-01-15分类 {'real': 1, 'synthetic': 0, 'unknown': 0}
+PASS H1 DB孤立点valid_from晚于基准unknown不计真实total_points ['point_source_authorization_missing_or_invalid', 'point_authorization_valid_from_not_yet_effective:2027-01-15']
+PASS H2 DB孤立点valid_from=基准日计真实total_points 
+PASS H3 DB孤立点admin链expires_at早于基准unknown不计total ['admin_source_expired:2027-01-15']
+PASS H4 DB孤立点三链NULL可空远期基准仍计真实total_points 
+PASS I1 DB混合真实/未生效未知/合成隔离真实total_points不被污染 {'real': 1, 'synthetic': 1, 'unknown': 1}
+PASS I2 DB同一混合库基准日到达后未知转真实total_points=2合成仍隔离 {'real': 2, 'synthetic': 1, 'unknown': 0}
+PASS J1 CLI DB --as-of-date 2027-01-14分类unknowntotal=0标注UTC 0
+PASS J2 CLI DB --as-of-date 2027-01-15分类realtotal=1标注UTC 0
+PASS J3 CLI JSON --as-of-date=基准前日unknown标注UTC基准 0
+PASS J4 DB缺省基准为当前UTC日期并标注date_basis=UTC {'as_of_date': '2026-12-13', 'date_basis': 'UTC', 'python_utc_today': '2026-12-13'}
+PASS J5 JSON缺省基准为当前UTC日期并标注date_basis=UTC 2026-12-13
+PASS J6 非法as_of_date fail-closed抛错不回落本地日期 
+PASS J7 非法as_of_date fail-closed抛错不回落本地日期 
+
+78/78 PASS failed=0 blocked=0 json=/home/hatch/workspace/s04-fix16/dialect-stage2/evidence/stage2_fix16_results.json

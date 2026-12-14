@@ -1,0 +1,56 @@
+{
+  "mode": "db",
+  "coverage_summary_points": {
+    "total_points": 1,
+    "candidate_points": 0,
+    "archived_points": 1,
+    "real_corpus_points_AB": 1,
+    "locally_verified_points_A": 0,
+    "audio_points": 0,
+    "unverified_authorized_points_C": 0,
+    "commercial_points": 0,
+    "training_points": 1,
+    "export_points": 1
+  },
+  "counts_records_vs_points": {
+    "candidate": {
+      "records": 0,
+      "points": 0
+    },
+    "archived": {
+      "records": 1,
+      "points": 1
+    },
+    "real_AB": {
+      "records": 1,
+      "points": 1
+    },
+    "verified_A": {
+      "records": 0,
+      "points": 0
+    },
+    "audio": {
+      "records": 0,
+      "points": 0
+    },
+    "commercial": {
+      "records": 0,
+      "points": 0
+    },
+    "training": {
+      "records": 1,
+      "points": 1
+    },
+    "export": {
+      "records": 1,
+      "points": 1
+    }
+  },
+  "pending_authorization_reviews": 1,
+  "pending_rights_entities": {
+    "data_source": 0,
+    "source_authorization": 1
+  },
+  "issues": {},
+  "issue_counts": {}
+}

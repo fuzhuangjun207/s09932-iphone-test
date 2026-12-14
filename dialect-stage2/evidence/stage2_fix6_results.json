@@ -1,0 +1,208 @@
+{
+ "total": 40,
+ "passed": 40,
+ "results": [
+  {
+   "name": "前置:五用途可用",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "A1 直接置internal_audit_write=1被拒(authorizer)",
+   "pass": true,
+   "detail": "sqlite3.DatabaseError: not authorized"
+  },
+  {
+   "name": "A2 直接改scratch_cycle被拒",
+   "pass": true,
+   "detail": "sqlite3.DatabaseError: not authorized"
+  },
+  {
+   "name": "A3 删除session_context行被拒",
+   "pass": true,
+   "detail": "sqlite3.DatabaseError: not authorized"
+  },
+  {
+   "name": "A4 插入伪造session行(internal=1)被拒",
+   "pass": true,
+   "detail": "sqlite3.DatabaseError: not authorized"
+  },
+  {
+   "name": "A5 攻击后internal_audit_write仍为0",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "A6 直接INSERT audit_log被拒",
+   "pass": true,
+   "detail": "sqlite3.DatabaseError: not authorized"
+  },
+  {
+   "name": "A7 直接INSERT record_version_log被拒",
+   "pass": true,
+   "detail": "sqlite3.DatabaseError: not authorized"
+  },
+  {
+   "name": "A8 DROP守卫触发器被拒(DDL authorizer)",
+   "pass": true,
+   "detail": "sqlite3.DatabaseError: not authorized"
+  },
+  {
+   "name": "A9 CREATE触发器被拒(DDL authorizer)",
+   "pass": true,
+   "detail": "sqlite3.DatabaseError: not authorized"
+  },
+  {
+   "name": "A10 PRAGMA writable_schema被拒",
+   "pass": true,
+   "detail": "sqlite3.DatabaseError: not authorized"
+  },
+  {
+   "name": "A11 ATTACH被拒",
+   "pass": true,
+   "detail": "sqlite3.DatabaseError: not authorized"
+  },
+  {
+   "name": "A12 原始连接置internal_audit_write=1失败(宿主函数缺失)",
+   "pass": true,
+   "detail": "sqlite3.OperationalError: no such function: dialect_trusted_connection"
+  },
+  {
+   "name": "A13 原始连接改scratch_cycle失败(宿主函数缺失)",
+   "pass": true,
+   "detail": "sqlite3.OperationalError: no such function: dialect_trusted_connection"
+  },
+  {
+   "name": "A14 原始连接攻击后internal_audit_write仍为0",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "B0 权利变更生成队列且created_by=权利变更人",
+   "pass": true,
+   "detail": "('RQ-8a26bacf1b449098', 'RC-af2c9c8c89ff171e', 'pending', 'rights-admin', 'fix6 commercial scope change synthetic')"
+  },
+  {
+   "name": "B1 篡改队列created_by被拒",
+   "pass": true,
+   "detail": "sqlite3.DatabaseError: not authorized"
+  },
+  {
+   "name": "B2 篡改队列created_basis被拒",
+   "pass": true,
+   "detail": "sqlite3.DatabaseError: not authorized"
+  },
+  {
+   "name": "B3 篡改队列cycle_id被拒",
+   "pass": true,
+   "detail": "sqlite3.DatabaseError: not authorized"
+  },
+  {
+   "name": "B4 篡改队列affected_scopes被拒",
+   "pass": true,
+   "detail": "sqlite3.DatabaseError: not authorized"
+  },
+  {
+   "name": "B5 权利变更人自批凭证被拒",
+   "pass": true,
+   "detail": "sqlite3.IntegrityError: review approval must bind current per-purpose cycle, pending purpose and open queue row"
+  },
+  {
+   "name": "B6 先置内部标志再篡改created_by组合攻击被拒",
+   "pass": true,
+   "detail": "sqlite3.DatabaseError: not authorized"
+  },
+  {
+   "name": "B7 攻击后队列created_by未变",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "C0 新权利变更生成新周期pending",
+   "pass": true,
+   "detail": "(1, 'RC-ea9421d5e337a01f', 'pending_review')"
+  },
+  {
+   "name": "C1 改pending_cycle_commercial回旧周期被拒",
+   "pass": true,
+   "detail": "sqlite3.DatabaseError: not authorized"
+  },
+  {
+   "name": "C2 改review_status_commercial=approved被拒",
+   "pass": true,
+   "detail": "sqlite3.DatabaseError: not authorized"
+  },
+  {
+   "name": "C3 改pending_commercial=1(伪造pending)被拒",
+   "pass": true,
+   "detail": "sqlite3.IntegrityError: pending flags/per-purpose cycle/status only set by rights-change or approval-credential trigger"
+  },
+  {
+   "name": "C4 借旧凭证直接清新周期pending被拒",
+   "pass": true,
+   "detail": "sqlite3.IntegrityError: pending clear requires current-cycle per-purpose approval credential + resolved queue (commercial)"
+  },
+  {
+   "name": "C5 改已结案旧队列身份字段被拒",
+   "pass": true,
+   "detail": "sqlite3.DatabaseError: not authorized"
+  },
+  {
+   "name": "C6 改已结案旧队列状态被拒",
+   "pass": true,
+   "detail": "sqlite3.IntegrityError: review queue transition/identity invalid"
+  },
+  {
+   "name": "D1 修改审批凭证approved_by被拒",
+   "pass": true,
+   "detail": "sqlite3.DatabaseError: not authorized"
+  },
+  {
+   "name": "D2 删除审批凭证被拒",
+   "pass": true,
+   "detail": "sqlite3.DatabaseError: not authorized"
+  },
+  {
+   "name": "D3 伪造内部权限后删凭证组合攻击被拒",
+   "pass": true,
+   "detail": "sqlite3.DatabaseError: not authorized"
+  },
+  {
+   "name": "D4 删除队列行被拒",
+   "pass": true,
+   "detail": "sqlite3.DatabaseError: not authorized"
+  },
+  {
+   "name": "D5 凭证与队列完好",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "E1 独立批准+结案+独立清除后商业恢复且其他用途可用",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "E2 全用途变更五pending",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "E3 五用途分别批准恢复后全部可用",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "E4 审计记录完整(触发器内部写入未被authorizer误伤)",
+   "pass": true,
+   "detail": "11"
+  },
+  {
+   "name": "E5 流程结束internal_audit_write复位0",
+   "pass": true,
+   "detail": ""
+  }
+ ],
+ "db_sha256": "089523b7cac697ab8590e46df8283f21f89382ccdf7d952e6d5cb58e333117fe",
+ "note": "synthetic data only; real dialect data = 0"
+}

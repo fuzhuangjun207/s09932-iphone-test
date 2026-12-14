@@ -1,0 +1,64 @@
+PASS 官话 vocab 太阳 total=20 top=北京/tʰai⁵¹iaŋ⁰
+PASS 官话 region 北京 total=2
+PASS 官话 pronunciation 月亮 北京 IPA=ye⁵¹liaŋ⁰ src=beidasinitic
+PASS 官话 sentence aux=月亮,太阳 convert(谢谢)=谢谢 hit=0
+PASS 官话 no_match total=0
+PASS 官话 wrong_selection 官话+广州 total=0
+PASS 吴语 vocab 太阳 total=5 top=苏州/tʰɒ⁵¹³₄₄iaŋ²⁴₂₁
+PASS 吴语 region 苏州 total=3
+PASS 吴语 pronunciation 月亮 苏州 IPA=ŋɣʔ²³liaŋ³¹₂₁ src=beidasinitic
+PASS 吴语 sentence aux=月亮,太阳 convert(谢谢)=谢谢侬 hit=1
+PASS 吴语 no_match total=0
+PASS 吴语 wrong_selection 吴语+广州 total=0
+PASS 闽语 vocab 太阳 total=7 top=厦门/lit³²
+PASS 闽语 region 厦门 total=3
+PASS 闽语 pronunciation 月亮 厦门 IPA=geʔ⁵ src=beidasinitic
+PASS 闽语 sentence aux=月亮,太阳 convert(谢谢)=多谢 hit=1
+PASS 闽语 no_match total=0
+PASS 闽语 wrong_selection 闽语+广州 total=0
+PASS 粤语 vocab 太阳 total=3 top=广州/jit²²tʰɐu²¹₃₅
+PASS 粤语 region 广州 total=2
+PASS 粤语 pronunciation 月亮 广州 IPA=jyt²²kwɔŋ⁵⁵ src=beidasinitic
+PASS 粤语 sentence aux=月亮,太阳 convert(谢谢)=唔该 hit=1
+PASS 粤语 no_match total=0
+PASS 粤语 wrong_selection 晋语+广州 total=0
+PASS 客家话 vocab 太阳 total=2 top=梅县/ȵiat⁴tʰɛu¹²
+PASS 客家话 region 梅县 total=2
+PASS 客家话 pronunciation 月亮 梅县 IPA=ȵiat⁴kuɔŋ⁴⁴ src=beidasinitic
+PASS 客家话 sentence aux=月亮,太阳 convert(谢谢)=多谢 hit=1
+PASS 客家话 no_match total=0
+PASS 客家话 wrong_selection 客家话+广州 total=0
+PASS 赣语 vocab 太阳 total=2 top=南昌/ȵit⁵tʰɛu²⁴
+PASS 赣语 region 南昌 total=2
+PASS 赣语 pronunciation 月亮 南昌 IPA=ȵiɔt⁵kuɔŋ⁴² src=beidasinitic
+PASS 赣语 sentence aux=月亮,太阳 convert(谢谢)=谢谢 hit=0
+PASS 赣语 no_match total=0
+PASS 赣语 wrong_selection 赣语+广州 total=0
+PASS 湘语 vocab 太阳 total=5 top=长沙/tʰai⁵⁵ian¹³
+PASS 湘语 region 长沙 total=3
+PASS 湘语 pronunciation 月亮 长沙 IPA=ye²⁴lian²¹ src=beidasinitic
+PASS 湘语 sentence aux=月亮,太阳 convert(谢谢)=谢谢 hit=0
+PASS 湘语 no_match total=0
+PASS 湘语 wrong_selection 湘语+广州 total=0
+PASS 晋语 vocab 太阳 total=1 top=太原/tʰai⁴⁵ ɪɒ̃⁰
+PASS 晋语 region 太原 total=1
+PASS 晋语 pronunciation 月亮 太原 IPA=yəʔ² lɪɒ̃⁴⁵ src=liusinitic
+PASS 晋语 sentence aux=月亮,太阳 convert(谢谢)=谢谢 hit=0
+PASS 晋语 no_match total=0
+PASS 晋语 wrong_selection 晋语+广州 total=0
+PASS 徽语 vocab 太阳 total=1 top=绩溪/tʰɔ³⁵⁻⁵³ iɔ⁴⁴
+PASS 徽语 region 绩溪 total=1
+PASS 徽语 pronunciation 月亮 绩溪 IPA=yaʔ³²*⁻²³ ȵiɑ̃³¹ src=liusinitic
+PASS 徽语 sentence aux=月亮,太阳 无正式页方言键：仅词级辅助，整句走原普通话/英文通道，不冒充方言整句翻译
+PASS 徽语 no_match total=0
+PASS 徽语 wrong_selection 徽语+广州 total=0
+PASS 平话 vocab 太阳 total=1 top=桂林/lie⁵⁵ tai²²
+PASS 平话 region 桂林 total=1
+PASS 平话 pronunciation 月亮 桂林 IPA=lye⁵⁵ liɑŋ²¹ src=liusinitic
+PASS 平话 sentence aux=月亮,太阳 无正式页方言键：仅词级辅助，整句走原普通话/英文通道，不冒充方言整句翻译
+PASS 平话 no_match total=0
+PASS 平话 wrong_selection 平话+南宁 total=0（桂南南宁无数据，未以桂林冒充）
+PASS preferred-region 广州 first 广州,广州,阳江
+PASS mapping honesty anhui/guangxi/yushan
+lexical 50/50 sentence-channel 10/10
+FORMAL PAGE TEST PASS

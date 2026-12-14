@@ -1,0 +1,41 @@
+{
+  "name": "AI 全场景智能翻译",
+  "short_name": "智能翻译",
+  "lang": "zh-CN",
+  "description": "AI 全场景智能翻译（作者：MR FU）：文本、语音对话、拍照 OCR、双语字幕、朗读、历史记录与生词本",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#060a12",
+  "theme_color": "#060a12",
+  "icons": [
+    {
+      "src": "./icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icons/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "share_target": {
+    "action": "./",
+    "method": "GET",
+    "params": {
+      "text": "text",
+      "title": "title"
+    }
+  },
+  "author": "MR FU"
+}

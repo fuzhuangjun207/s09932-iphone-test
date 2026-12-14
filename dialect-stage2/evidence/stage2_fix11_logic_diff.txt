@@ -1,0 +1,1423 @@
+diff --git a/dialect-stage2/deploy/dialect-init.service b/dialect-stage2/deploy/dialect-init.service
+index b66a8d7..bdef5e0 100644
+--- a/dialect-stage2/deploy/dialect-init.service
++++ b/dialect-stage2/deploy/dialect-init.service
+@@ -11,6 +11,7 @@ User=dialect-operator
+ # 运维组仅作服务进程补充组, 运行时用户不得加入运维组.
+ Group=dialect-runtime
+ SupplementaryGroups=dialect-operator
++Environment=PYTHONDONTWRITEBYTECODE=1
+ ExecStart=/usr/bin/python3 /opt/dialect-operator/tools/init_service.py serve --socket /run/dialect-operator/init.sock --db-dir /var/lib/dialect --runtime-group dialect-runtime
+ RuntimeDirectory=dialect-operator
+ RuntimeDirectoryMode=0700
+diff --git a/dialect-stage2/tests/_deployment_guard.py b/dialect-stage2/tests/_deployment_guard.py
+index e7ef9ac..5aa27b3 100644
+--- a/dialect-stage2/tests/_deployment_guard.py
++++ b/dialect-stage2/tests/_deployment_guard.py
+@@ -1,23 +1,24 @@
+ #!/usr/bin/env python3
+-# S04 第二阶段 fix10: 真实 systemd 部署测试的防误删守卫.
++# S04 第二阶段 fix10/fix11: 真实 systemd 部署测试的防误删守卫.
+ #
+-# 背景: fix9 测试在开始与结束时无条件 teardown(), 递归删除固定
+-# 路径 /var/lib/dialect、/opt/dialect-operator、/opt/dialect-runtime、
+-# /run/dialect-operator 与 unit 文件. 若在已有真实部署的机器上误跑,
+-# 会先停服再删库. fix10 彻底消除该风险:
++# fix10: 入口只读 preflight, 专用一次性 VM 授权标记, 既有部署一律
++# BLOCKED, 清理只针对本次创建资源.
++# fix11 P1-1 目录清理完整所有权: 注册目录时递归记录完整目录树
++# (每层目录/普通文件/符号链接/其他类型: 相对路径/类型/dev/inode/
++# uid/gid/权限, 普通文件加 SHA256+size, 符号链接记链接目标, 其他
++# 类型记 rdev). 清理前重新扫描与清单逐项比较; 新增/缺失/内容变化/
++# 权限/属主/inode 变化/符号链接替换/结构变化任一发生, 拒绝清理
++# 整个受影响目录, 不得部分递归删除、不得忽略异常. 确认归属后
++# 逐项按清单逆序 (深层优先) 删除, 全程目录 fd + O_NOFOLLOW,
++# 每项删除前在父目录 fd 下复核身份, 不得仅凭顶层 inode 递归删除.
++# 无法证明归属者保留并列入 refused.
+ #
+-#   1. 测试入口先做只读 preflight, 任何一项不满足立即 BLOCKED 退出,
+-#      不停服、不删文件、不覆盖数据库、不 daemon-reload.
+-#   2. 只允许在明确标记的专用一次性 VM 运行: 必须同时具备显式环境
+-#      授权标记与 root 所有的标记文件 (测试自身永不创建标记文件).
+-#   3. 固定路径 (unit/数据库目录/运维目录/运行时目录/运行目录) 任一
+-#      已存在, 或 systemd 已知该 unit (已加载/已启用/有 wants 链接),
+-#      一律 BLOCKED. 原有目录永不被当作测试临时目录.
+-#   4. 清理只针对本次测试创建且能证明归本次测试所有的资源: 创建时
+-#      记录 (st_dev, st_ino) 与文件 SHA256, 清理前逐项复核; inode 或
+-#      哈希不符 (已被替换/不属于本次测试) 时拒绝删除并如实报告,
+-#      不以递归删除掩盖状态.
+-#   5. 服务只在本测试确实启动过、且 unit 文件哈希与创建时一致时才停.
++# 生命周期: 目录须在内容最终确定后 register() 封存完整清单.
++# 创建后内容还会合法变化的目录 (如 systemd StateDirectory 内的
++# 数据库) 先 register_identity() 记录顶层身份, 内容最终确定后
++# seal(path, allowed_relpaths=...) 校验顶层 inode 未变且实际条目
++# 是允许集的子集才封存清单; 未封存或封存被拒者清理一律拒绝保留,
++# 封存不得把无关文件洗白为自有资源.
+ import hashlib, os, stat, subprocess
+ 
+ UNIT_NAME = "dialect-init.service"
+@@ -30,7 +31,6 @@ RUNTIME_DIR = "/opt/dialect-runtime"
+ RUN_DIR = "/run/dialect-operator"
+ FIXED_PATHS = (UNIT_PATH, WANTS_PATH, DB_DIR, OPERATOR_DIR,
+                RUNTIME_DIR, RUN_DIR)
+-# 固定路径的父目录不得是符号链接, 否则固定路径可能被重定向.
+ PARENT_PATHS = ("/etc/systemd/system", "/var/lib", "/opt", "/run")
+ 
+ AUTH_ENV = "DIALECT_STAGE2_DISPOSABLE_VM"
+@@ -38,17 +38,156 @@ AUTH_ENV_VALUE = "I-UNDERSTAND-THIS-IS-A-DISPOSABLE-VM"
+ MARKER_PATH = "/etc/dialect-stage2-disposable-vm"
+ MARKER_TOKEN = "dialect-stage2-disposable-vm"
+ 
++_O_NOFOLLOW = getattr(os, "O_NOFOLLOW", 0)
++_O_DIRECTORY = getattr(os, "O_DIRECTORY", 0)
++_O_CLOEXEC = getattr(os, "O_CLOEXEC", 0)
++
+ 
+ def sha256_file(path):
+     h = hashlib.sha256()
+-    with open(path, "rb") as f:
+-        for chunk in iter(lambda: f.read(65536), b""):
++    fd = os.open(path, os.O_RDONLY | _O_NOFOLLOW | _O_CLOEXEC)
++    try:
++        while True:
++            chunk = os.read(fd, 65536)
++            if not chunk:
++                break
+             h.update(chunk)
++    finally:
++        os.close(fd)
++    return h.hexdigest()
++
++
++def _entry_type(mode):
++    if stat.S_ISDIR(mode):
++        return "dir"
++    if stat.S_ISREG(mode):
++        return "file"
++    if stat.S_ISLNK(mode):
++        return "symlink"
++    if stat.S_ISFIFO(mode):
++        return "other:fifo"
++    if stat.S_ISSOCK(mode):
++        return "other:socket"
++    if stat.S_ISCHR(mode):
++        return "other:char-device"
++    if stat.S_ISBLK(mode):
++        return "other:block-device"
++    return "other:unknown"
++
++
++def _hash_fd(fd):
++    h = hashlib.sha256()
++    os.lseek(fd, 0, os.SEEK_SET)
++    while True:
++        chunk = os.read(fd, 65536)
++        if not chunk:
++            break
++        h.update(chunk)
+     return h.hexdigest()
+ 
+ 
++def _entry_from_stat(relpath, st):
++    return {"relpath": relpath, "type": _entry_type(st.st_mode),
++            "dev": st.st_dev, "ino": st.st_ino,
++            "uid": st.st_uid, "gid": st.st_gid,
++            "mode": oct(stat.S_IMODE(st.st_mode))}
++
++
++def scan_tree(path):
++    """递归扫描完整目录树 (目录 fd + O_NOFOLLOW, 不跟随符号链接).
++
++    返回条目列表, 根条目 relpath='.', 其余为相对路径, 按 relpath
++    排序. 任一层无法扫描/哈希/读链接目标即抛异常 (fail-closed),
++    调用方不得忽略.
++    """
++    root_st = os.lstat(path)
++    root = _entry_from_stat(".", root_st)
++    if root["type"] == "file":
++        root["size"] = root_st.st_size
++        root["sha256"] = sha256_file(path)
++        return [root]
++    if root["type"] == "symlink":
++        root["link_target"] = os.readlink(path)
++        return [root]
++    if root["type"] != "dir":
++        root["rdev"] = root_st.st_rdev
++        return [root]
++    entries = [root]
++    root_fd = os.open(path, os.O_RDONLY | _O_DIRECTORY | _O_NOFOLLOW
++                      | _O_CLOEXEC)
++    try:
++        fst = os.fstat(root_fd)
++        if (fst.st_dev, fst.st_ino) != (root_st.st_dev, root_st.st_ino):
++            raise OSError(f"directory replaced during scan: {path}")
++        _scan_dir(root_fd, "", entries)
++    finally:
++        os.close(root_fd)
++    entries.sort(key=lambda e: e["relpath"])
++    return entries
++
++
++def _scan_dir(dir_fd, prefix, entries):
++    for name in sorted(os.listdir(dir_fd)):
++        rel = f"{prefix}{name}"
++        st = os.stat(name, dir_fd=dir_fd, follow_symlinks=False)
++        entry = _entry_from_stat(rel, st)
++        if entry["type"] == "dir":
++            entries.append(entry)
++            child_fd = os.open(name, os.O_RDONLY | _O_DIRECTORY
++                               | _O_NOFOLLOW | _O_CLOEXEC, dir_fd=dir_fd)
++            try:
++                fst = os.fstat(child_fd)
++                if (fst.st_dev, fst.st_ino) != (st.st_dev, st.st_ino):
++                    raise OSError(f"directory replaced during scan: {rel}")
++                _scan_dir(child_fd, rel + "/", entries)
++            finally:
++                os.close(child_fd)
++        elif entry["type"] == "file":
++            fd = os.open(name, os.O_RDONLY | _O_NOFOLLOW | _O_CLOEXEC,
++                         dir_fd=dir_fd)
++            try:
++                fst = os.fstat(fd)
++                if (fst.st_dev, fst.st_ino) != (st.st_dev, st.st_ino) \
++                        or not stat.S_ISREG(fst.st_mode):
++                    raise OSError(f"file replaced during scan: {rel}")
++                entry["size"] = fst.st_size
++                entry["sha256"] = _hash_fd(fd)
++            finally:
++                os.close(fd)
++            entries.append(entry)
++        elif entry["type"] == "symlink":
++            entry["link_target"] = os.readlink(name, dir_fd=dir_fd)
++            entries.append(entry)
++        else:
++            entry["rdev"] = st.st_rdev
++            entries.append(entry)
++
++
++def diff_entries(expected, actual):
++    """逐项比较清单; 返回差异列表 (空表示完全一致)."""
++    diffs = []
++    exp = {e["relpath"]: e for e in expected}
++    act = {e["relpath"]: e for e in actual}
++    for rel in sorted(set(act) - set(exp)):
++        diffs.append({"relpath": rel, "change": "added",
++                      "actual_type": act[rel]["type"]})
++    for rel in sorted(set(exp) - set(act)):
++        diffs.append({"relpath": rel, "change": "missing",
++                      "expected_type": exp[rel]["type"]})
++    for rel in sorted(set(exp) & set(act)):
++        e, a = exp[rel], act[rel]
++        for field in ("type", "dev", "ino", "uid", "gid", "mode",
++                      "size", "sha256", "link_target", "rdev"):
++            if e.get(field) != a.get(field):
++                diffs.append({"relpath": rel, "change": "changed",
++                              "field": field,
++                              "expected": e.get(field),
++                              "actual": a.get(field)})
++    return diffs
++
++
+ def snapshot_path(path):
+-    """只读快照: 存在性/类型/属主/权限/inode/文件哈希/目录清单."""
++    """只读快照: 存在性 + 完整目录树清单 (fix11 递归)."""
+     if not os.path.lexists(path):
+         return {"path": path, "exists": False}
+     st = os.lstat(path)
+@@ -58,24 +197,10 @@ def snapshot_path(path):
+             "is_symlink": stat.S_ISLNK(st.st_mode),
+             "is_dir": stat.S_ISDIR(st.st_mode),
+             "is_file": stat.S_ISREG(st.st_mode)}
+-    if info["is_symlink"]:
+-        info["link_target"] = os.readlink(path)
+-    elif info["is_file"]:
+-        info["size"] = st.st_size
+-        info["sha256"] = sha256_file(path)
+-    elif info["is_dir"]:
+-        entries = []
+-        for name in sorted(os.listdir(path)):
+-            child = os.path.join(path, name)
+-            cst = os.lstat(child)
+-            entry = {"name": name, "mode": oct(stat.S_IMODE(cst.st_mode)),
+-                     "uid": cst.st_uid, "gid": cst.st_gid,
+-                     "is_dir": stat.S_ISDIR(cst.st_mode),
+-                     "is_file": stat.S_ISREG(cst.st_mode)}
+-            if entry["is_file"]:
+-                entry["sha256"] = sha256_file(child)
+-            entries.append(entry)
+-        info["entries"] = entries
++    try:
++        info["entries"] = scan_tree(path)
++    except Exception as exc:  # 快照失败如实记录, 不掩盖
++        info["scan_error"] = f"{type(exc).__name__}: {exc}"
+     return info
+ 
+ 
+@@ -102,11 +227,7 @@ def unit_load_state():
+ 
+ 
+ def check_authorization(env=None, marker_path=MARKER_PATH):
+-    """显式授权: 环境标记精确匹配 + root 所有的标记文件含令牌.
+-
+-    测试自身永不创建标记文件; 标记须由运维在专用一次性 VM 上预先
+-    放置. 任一缺失/不符即未授权.
+-    """
++    """显式授权: 环境标记精确匹配 + root 所有的标记文件含令牌."""
+     env = os.environ if env is None else env
+     reasons = []
+     if env.get(AUTH_ENV) != AUTH_ENV_VALUE:
+@@ -156,81 +277,271 @@ def preflight(env=None, marker_path=MARKER_PATH):
+ 
+ 
+ class OwnedResources:
+-    """本次测试创建资源的清单; 清理前逐项证明所有权.
++    """本次测试创建资源的完整所有权清单; 清理前逐项证明所有权.
+ 
+-    register() 在创建后立即记录 (dev, ino) 与文件 SHA256.
+-    cleanup() 只删除复核通过的资源; 不符者保留并报告 refused,
+-    绝不无条件递归删除固定路径.
++    register(path): 内容最终确定后调用, 递归封存完整目录树清单.
++    register_identity(path): 创建后立即记录顶层身份, 待 seal().
++    seal(path, allowed_relpaths): 内容最终确定后封存; 顶层 inode
++      必须与创建时一致, 实际条目必须是允许集子集, 否则封存被拒,
++      清理时整目录拒绝保留 (无关文件不得被洗白).
++    cleanup(): 只删除复核完全通过的资源, 逐项逆序 fd 安全删除;
++      不符者整目录保留并报告 refused + 逐项差异, 绝不递归删除.
+     """
+ 
+     def __init__(self):
+-        self.records = []          # [{path, dev, ino, is_dir, sha256}]
++        self.records = []
+         self.service_started = False
+         self.unit_record = None
+ 
++    def _find(self, path):
++        for record in self.records:
++            if record["path"] == path:
++                return record
++        return None
++
+     def register(self, path):
++        if self._find(path) is not None:
++            raise ValueError(f"already registered: {path}")
++        entries = scan_tree(path)
++        root = next(e for e in entries if e["relpath"] == ".")
++        record = {"path": path, "dev": root["dev"], "ino": root["ino"],
++                  "uid": root["uid"], "gid": root["gid"],
++                  "mode": root["mode"],
++                  "is_dir": root["type"] == "dir",
++                  "type": root["type"],
++                  "sha256": root.get("sha256"),
++                  "entries": entries, "sealed": True,
++                  "seal_refused": None}
++        self.records.append(record)
++        if path == UNIT_PATH:
++            self.unit_record = record
++        return record
++
++    def register_identity(self, path):
++        if self._find(path) is not None:
++            raise ValueError(f"already registered: {path}")
+         st = os.lstat(path)
+         record = {"path": path, "dev": st.st_dev, "ino": st.st_ino,
++                  "uid": st.st_uid, "gid": st.st_gid,
++                  "mode": oct(stat.S_IMODE(st.st_mode)),
+                   "is_dir": stat.S_ISDIR(st.st_mode),
+-                  "sha256": sha256_file(path)
+-                  if stat.S_ISREG(st.st_mode) else None}
++                  "type": _entry_type(st.st_mode),
++                  "sha256": None, "entries": None, "sealed": False,
++                  "seal_refused": None}
+         self.records.append(record)
+         if path == UNIT_PATH:
+             self.unit_record = record
+         return record
+ 
++    def seal(self, path, allowed_relpaths=None):
++        record = self._find(path)
++        if record is None:
++            raise ValueError(f"seal without register_identity: {path}")
++        if record["sealed"]:
++            return record
++        try:
++            entries = scan_tree(path)
++        except Exception as exc:
++            record["seal_refused"] = (
++                f"seal-scan-failed:{type(exc).__name__}:{exc}")
++            return record
++        root = next(e for e in entries if e["relpath"] == ".")
++        if (root["dev"], root["ino"]) != (record["dev"], record["ino"]):
++            record["seal_refused"] = (
++                "seal-refused:inode-mismatch-not-owned-by-this-test")
++            return record
++        if root["type"] != record["type"]:
++            record["seal_refused"] = (
++                "seal-refused:type-changed-not-owned-by-this-test")
++            return record
++        if allowed_relpaths is not None:
++            allowed = set(allowed_relpaths) | {"."}
++            actual = {e["relpath"] for e in entries}
++            extra = sorted(actual - allowed)
++            if extra:
++                record["seal_refused"] = (
++                    "seal-refused:unexpected-entries-not-owned:"
++                    + ",".join(extra))
++                record["seal_extra_entries"] = extra
++                return record
++        record.update({"uid": root["uid"], "gid": root["gid"],
++                       "mode": root["mode"], "entries": entries,
++                       "sha256": root.get("sha256"), "sealed": True,
++                       "seal_refused": None})
++        return record
++
+     def _verify(self, record):
++        """返回 (verdict, diffs). verdict: verified/already-absent/refused:*"""
+         path = record["path"]
++        if record.get("seal_refused"):
++            return f"refused:{record['seal_refused']}", [
++                {"relpath": ".", "change": "seal-refused",
++                 "detail": record["seal_refused"]}]
++        if not record.get("sealed") or record.get("entries") is None:
++            return ("refused:unsealed-manifest-incomplete-"
++                    "ownership-not-proven"), [
++                {"relpath": ".", "change": "unsealed"}]
+         if not os.path.lexists(path):
+-            return "already-absent"
+-        st = os.lstat(path)
+-        if (st.st_dev, st.st_ino) != (record["dev"], record["ino"]):
+-            return "refused:inode-mismatch-not-owned-by-this-test"
+-        if stat.S_ISLNK(st.st_mode):
+-            return "refused:replaced-by-symlink"
+-        if record["sha256"] is not None:
+-            if not stat.S_ISREG(st.st_mode) or \
+-                    sha256_file(path) != record["sha256"]:
+-                return "refused:content-mismatch-not-owned-by-this-test"
+-        return "verified"
++            return "already-absent", []
++        try:
++            actual = scan_tree(path)
++        except Exception as exc:
++            return (f"refused:scan-failed:{type(exc).__name__}:{exc}",
++                    [{"relpath": ".", "change": "scan-failed",
++                      "detail": str(exc)}])
++        diffs = diff_entries(record["entries"], actual)
++        if not diffs:
++            return "verified", []
++        root_diffs = [d for d in diffs if d["relpath"] == "."]
++        if any(d.get("field") in ("dev", "ino") for d in root_diffs):
++            verdict = "refused:inode-mismatch-not-owned-by-this-test"
++        elif any(d.get("field") == "sha256" for d in diffs):
++            verdict = "refused:content-mismatch-not-owned-by-this-test"
++        elif any(d.get("field") == "type" for d in diffs):
++            verdict = "refused:type-changed-not-owned-by-this-test"
++        else:
++            verdict = "refused:tree-mismatch-not-owned-by-this-test"
++        return verdict, diffs
++
++    def _open_parent(self, record, relpath):
++        """打开 relpath 父目录 fd 并复核沿途每层目录身份.
++
++        relpath='.' 表示根自身, 返回 (根父目录fd, 根目录名).
++        其余返回 (父目录fd, 条目名). 调用方负责关闭 fd.
++        """
++        entries = {e["relpath"]: e for e in record["entries"]}
++        root_path = record["path"].rstrip("/") or "/"
++        parent_path, root_name = os.path.split(root_path)
++        if not root_name:
++            raise OSError(f"refusing to delete filesystem root: {root_path}")
++        fd = os.open(parent_path or "/",
++                     os.O_RDONLY | _O_DIRECTORY | _O_NOFOLLOW | _O_CLOEXEC)
++        try:
++            if relpath == ".":
++                return fd, root_name
++            # 进入根目录并复核根身份
++            root_fd = os.open(root_name,
++                              os.O_RDONLY | _O_DIRECTORY | _O_NOFOLLOW
++                              | _O_CLOEXEC, dir_fd=fd)
++            os.close(fd)
++            fd = root_fd
++            fst = os.fstat(fd)
++            root = entries["."]
++            if (fst.st_dev, fst.st_ino) != (root["dev"], root["ino"]):
++                raise OSError("root directory replaced during cleanup")
++            parts = relpath.split("/")
++            for i, part in enumerate(parts[:-1]):
++                sub_rel = "/".join(parts[:i + 1])
++                child = os.open(part, os.O_RDONLY | _O_DIRECTORY
++                                | _O_NOFOLLOW | _O_CLOEXEC, dir_fd=fd)
++                os.close(fd)
++                fd = child
++                fst = os.fstat(fd)
++                exp = entries[sub_rel]
++                if (fst.st_dev, fst.st_ino) != (exp["dev"], exp["ino"]) \
++                        or fst.st_uid != exp["uid"] \
++                        or fst.st_gid != exp["gid"] \
++                        or oct(stat.S_IMODE(fst.st_mode)) != exp["mode"]:
++                    raise OSError(
++                        f"parent directory changed during cleanup: {sub_rel}")
++            return fd, parts[-1]
++        except Exception:
++            os.close(fd)
++            raise
++
++    def _delete_entry(self, record, entry):
++        """在父目录 fd 下复核身份后删除单个条目 (防检查-删除竞态)."""
++        parent_fd, name = self._open_parent(record, entry["relpath"])
++        try:
++            st = os.stat(name, dir_fd=parent_fd, follow_symlinks=False)
++            now = _entry_from_stat(entry["relpath"], st)
++            if entry["type"] == "symlink":
++                now["link_target"] = os.readlink(name, dir_fd=parent_fd)
++            if entry["type"].startswith("other:"):
++                now["rdev"] = st.st_rdev
++            if entry["type"] == "file":
++                fd = os.open(name, os.O_RDONLY | _O_NOFOLLOW | _O_CLOEXEC,
++                             dir_fd=parent_fd)
++                try:
++                    fst = os.fstat(fd)
++                    if (fst.st_dev, fst.st_ino) != (st.st_dev, st.st_ino):
++                        raise OSError("file replaced during cleanup: "
++                                      + entry["relpath"])
++                    now["size"] = fst.st_size
++                    now["sha256"] = _hash_fd(fd)
++                finally:
++                    os.close(fd)
++            diffs = diff_entries([entry], [now])
++            if diffs:
++                raise OSError(f"entry changed during cleanup: "
++                              f"{entry['relpath']}: {diffs}")
++            if entry["type"] == "dir":
++                os.rmdir(name, dir_fd=parent_fd)
++            else:
++                os.unlink(name, dir_fd=parent_fd)
++        finally:
++            os.close(parent_fd)
+ 
+     def cleanup(self, run=None):
+-        """只清理本次创建且复核通过的资源; 返回逐项报告."""
+-        import shutil
++        """只清理本次创建且完整复核通过的资源; 返回逐项报告."""
+         run = run or (lambda cmd: subprocess.run(
+             cmd, capture_output=True, text=True, timeout=120))
+         report = {"service_stop": "not-started-by-this-test",
+-                  "daemon_reload": "skipped", "paths": {}}
+-        # 停服: 仅当本测试启动过服务且 unit 文件仍为本测试所写.
++                  "daemon_reload": "skipped", "paths": {}, "details": {}}
+         if self.service_started:
+-            if self.unit_record is not None and \
+-                    self._verify(self.unit_record) == "verified":
++            verdict, diffs = (self._verify(self.unit_record)
++                              if self.unit_record is not None
++                              else ("refused:no-unit-record", []))
++            if verdict == "verified":
+                 r = run(["systemctl", "stop", UNIT_NAME])
+-                report["service_stop"] = (
+-                    f"stopped rc={r.returncode}")
++                report["service_stop"] = f"stopped rc={r.returncode}"
++                if r.returncode != 0:
++                    report["details"]["service-stop"] = {
++                        "verdict": report["service_stop"],
++                        "stderr": getattr(r, "stderr", "")[-300:]}
+             else:
+                 report["service_stop"] = (
+                     "refused:unit-file-not-owned-by-this-test")
+-        # 逆序删除: 先文件后目录, 每项先证明所有权.
++                report["details"]["service-stop"] = {
++                    "verdict": verdict, "diffs": diffs}
+         unit_removed = False
+         for record in reversed(self.records):
+             path = record["path"]
+-            verdict = self._verify(record)
++            verdict, diffs = self._verify(record)
+             if verdict == "already-absent":
+                 report["paths"][path] = verdict
+                 continue
+             if verdict != "verified":
++                # 整目录拒绝: 不删除其中任何条目.
+                 report["paths"][path] = verdict
++                report["details"][path] = {"verdict": verdict,
++                                           "diffs": diffs}
++                continue
++            # 逐项逆序删除: 深层优先, 根最后; 任一项竞态变化即停,
++            # 剩余条目保留并报告, 不继续递归删除.
++            ordered = sorted(
++                record["entries"],
++                key=lambda e: (e["relpath"].count("/"), e["relpath"]),
++                reverse=True)
++            deleted = []
++            try:
++                for entry in ordered:
++                    self._delete_entry(record, entry)
++                    deleted.append(entry["relpath"])
++            except Exception as exc:
++                report["paths"][path] = (
++                    f"refused:cleanup-failed:{type(exc).__name__}:{exc}")
++                report["details"][path] = {
++                    "verdict": report["paths"][path],
++                    "deleted_before_failure": deleted,
++                    "remaining_entries": [
++                        e["relpath"] for e in ordered
++                        if e["relpath"] not in deleted]}
+                 continue
+-            if record["is_dir"]:
+-                shutil.rmtree(path)
+-            else:
+-                os.remove(path)
+-                if path == UNIT_PATH:
+-                    unit_removed = True
+             report["paths"][path] = "removed-owned-resource"
+-        # 仅当本测试的 unit 文件确已移除才 daemon-reload, 让 systemd
+-        # 忘记本测试的 unit; 未移除 (被拒绝) 时不触碰 systemd 状态.
++            report["details"][path] = {"deleted_entries": deleted}
++            if path == UNIT_PATH:
++                unit_removed = True
+         if unit_removed:
+             r = run(["systemctl", "daemon-reload"])
+             report["daemon_reload"] = f"done rc={r.returncode}"
+@@ -238,4 +549,7 @@ class OwnedResources:
+                              if v.startswith("refused")]
+         if report["service_stop"].startswith("refused"):
+             report["refused"].append("service-stop")
++        elif self.service_started and \
++                not report["service_stop"].startswith("stopped rc=0"):
++            report["refused"].append("service-stop")
+         return report
+diff --git a/dialect-stage2/tests/test_stage2_fix10.py b/dialect-stage2/tests/test_stage2_fix10.py
+index 5a19680..c718178 100644
+--- a/dialect-stage2/tests/test_stage2_fix10.py
++++ b/dialect-stage2/tests/test_stage2_fix10.py
+@@ -9,7 +9,7 @@
+ # 任务二: 合成数据质量统计与真实覆盖隔离 (声明/自动判定/CLI).
+ # 全部合成数据, 真实方言数据仍为 0.
+ # 用法: python3 tests/test_stage2_fix10.py [json_path]
+-import hashlib, json, os, shutil, subprocess, sys, tempfile, uuid
++import hashlib, json, os, subprocess, sys, tempfile, uuid
+ 
+ ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
+ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+@@ -105,12 +105,21 @@ try:
+            reasons == ["disposable-VM marker is not owned by root"],
+            reasons)
+ finally:
+-    shutil.rmtree(tmp, ignore_errors=True)
++    # fix11: harness 自身遵守完整所有权: 逐项登记最终状态后按清单
++    # 清理, 禁止无条件递归删除临时目录.
++    for _name in sorted(os.listdir(tmp)):
++        _o = OwnedResources(); _o.register(os.path.join(tmp, _name))
++        _rep = _o.cleanup()
++        assert not _rep["refused"], _rep
++    _o = OwnedResources(); _o.register(tmp)
++    assert not _o.cleanup()["refused"]
+ 
+ # ===== C. 破坏性回归: 预置既有部署, 入口必须 BLOCKED 且零变化 =====
+ SENTINEL = "fix10-sentinel-" + uuid.uuid4().hex
+-simulated = {}      # path -> sha256 of sentinel file (harness 所有权证明)
++simulated = {}      # path -> sha256 of sentinel file (附加哨兵校验)
++simulated_owned = OwnedResources()   # fix11 完整目录树所有权清单
+ marker_created = False
++marker_owned = OwnedResources()
+ 
+ 
+ def place_simulated(paths):
+@@ -141,16 +150,21 @@ def place_simulated(paths):
+                     f.write((SENTINEL + "journal").encode())
+                 os.chmod(fp + "-journal", 0o640)
+             simulated[d] = hashlib.sha256(open(fp, "rb").read()).hexdigest()
++    # fix11: 模拟部署内容最终确定后逐项登记完整目录树清单
++    for _path in paths:
++        simulated_owned.register(_path)
+ 
+ 
+ def remove_simulated():
+-    """只清理本 harness 创建且哨兵哈希复核通过的模拟部署."""
++    """只清理本 harness 创建且完整所有权复核通过的模拟部署.
++
++    fix11: 哨兵哈希只是附加校验; 删除由 OwnedResources 按完整
++    目录树清单逐项执行, 任一新增/变化条目使整目录拒绝保留.
++    """
+     for path, sha in list(simulated.items()):
+         if path == UNIT_PATH:
+             assert hashlib.sha256(open(path, "rb").read()).hexdigest() == sha
+-            os.remove(path)
+         else:
+-            # 找到哨兵文件并复核哈希后才递归删除该模拟目录
+             ok = False
+             for name in os.listdir(path):
+                 fp = os.path.join(path, name)
+@@ -158,9 +172,10 @@ def remove_simulated():
+                         open(fp, "rb").read()).hexdigest() == sha:
+                     ok = True
+             assert ok, f"sentinel mismatch, refuse to remove {path}"
+-            shutil.rmtree(path)
+-        del simulated[path]
+-    run(["systemctl", "daemon-reload"])
++    rep = simulated_owned.cleanup(run)
++    assert not rep["refused"], rep
++    simulated.clear()
++    simulated_owned.records.clear()
+ 
+ 
+ def invoke_fix9(authorized):
+@@ -177,6 +192,9 @@ def invoke_fix9(authorized):
+     payload = {}
+     if os.path.exists(out_json):
+         payload = json.load(open(out_json, encoding="utf-8"))
++    _o = OwnedResources()
++    _o.register(os.path.dirname(out_json))
++    assert not _o.cleanup()["refused"]
+     return r, payload
+ 
+ 
+@@ -195,6 +213,7 @@ else:
+             with open(MARKER_PATH, "w") as f:
+                 f.write(MARKER_TOKEN + "\n")
+             os.chmod(MARKER_PATH, 0o600)
++            marker_owned.register(MARKER_PATH)
+             marker_created = True
+         evidence["marker_created_by_harness"] = marker_created
+ 
+@@ -258,9 +277,9 @@ else:
+     finally:
+         if simulated:
+             remove_simulated()
+-        if marker_created and os.path.lexists(MARKER_PATH) and \
+-                MARKER_TOKEN in open(MARKER_PATH).read():
+-            os.remove(MARKER_PATH)
++        if marker_created and os.path.lexists(MARKER_PATH):
++            _rep = marker_owned.cleanup()
++            assert not _rep["refused"], _rep
+ 
+ # ===== D. 合成数据质量统计隔离 =====
+ fix9_db = os.path.join(ROOT, "evidence", "stage2_fix9.sqlite")
+@@ -308,7 +327,13 @@ check_("D6 JSON 合成夹具真实覆盖清零且合成计数隔离",
+        and rep3["real_coverage_records_AB_only"] == 0
+        and rep3["synthetic_fixture_coverage"]
+        ["synthetic_real_coverage_records_AB_only"] == 1)
+-rep4 = check(fixture)        # 真实口径逻辑不被误清零
++real_fixture = [dict(fixture[0], record_id="r1", point_id="RP",
++                     admin_code="361123", class_id="CLS-R",
++                     source_id="SRC-R", source_authorization_id="AUTH-R",
++                     source_license="Test-Constructed-License-1.0",
++                     source_rights_status="confirmed",
++                     auth_scope_text="allowed", corpus_origin="public_dataset")]
++rep4 = check(real_fixture)   # 来源链完整的真实口径不被误清零
+ check_("D7 无合成声明时真实口径逻辑保持原断言强度",
+        rep4["synthetic_fixture"] is False
+        and rep4["real_coverage_records_AB_only"] == 1)
+diff --git a/dialect-stage2/tests/test_stage2_fix9.py b/dialect-stage2/tests/test_stage2_fix9.py
+index dba3782..0a6263c 100644
+--- a/dialect-stage2/tests/test_stage2_fix9.py
++++ b/dialect-stage2/tests/test_stage2_fix9.py
+@@ -102,7 +102,7 @@ try:
+ 
+     # 部署运维代码 (0700/0600) 与运行时代码 (仅客户端+可信连接)
+     os.makedirs("/opt/dialect-operator/tools")
+-    owned.register("/opt/dialect-operator")
++    owned.register_identity("/opt/dialect-operator")
+     for name in ("init_service.py", "init_database.py", "trusted_connection.py"):
+         dst = f"/opt/dialect-operator/tools/{name}"
+         shutil.copyfile(os.path.join(ROOT, "tools", name), dst)
+@@ -113,8 +113,12 @@ try:
+     os.chmod("/opt/dialect-operator/schema.sql", 0o600)
+     for d in ("/opt/dialect-operator", "/opt/dialect-operator/tools"):
+         os.chown(d, op.pw_uid, op.pw_gid); os.chmod(d, 0o700)
++    # fix11: 内容最终确定后封存完整目录树清单 (允许集外条目拒绝)
++    owned.seal("/opt/dialect-operator", allowed_relpaths={
++        "tools", "tools/init_service.py", "tools/init_database.py",
++        "tools/trusted_connection.py", "schema.sql"})
+     os.makedirs("/opt/dialect-runtime/tools")
+-    owned.register("/opt/dialect-runtime")
++    owned.register_identity("/opt/dialect-runtime")
+     os.chmod("/opt/dialect-runtime", 0o755)
+     os.chmod("/opt/dialect-runtime/tools", 0o755)
+     for name in ("init_database.py", "trusted_connection.py"):
+@@ -122,7 +126,7 @@ try:
+         shutil.copyfile(os.path.join(ROOT, "tools", name), dst)
+         os.chmod(dst, 0o644)
+     # 预置 fix8 错误归属目录, 验证 systemd 启动校正
+-    os.makedirs(DB_DIR); owned.register(DB_DIR)
++    os.makedirs(DB_DIR); owned.register_identity(DB_DIR)
+     os.chown(DB_DIR, 0, 0); os.chmod(DB_DIR, 0o755)
+     shutil.copyfile(os.path.join(ROOT, "deploy", "dialect-init.service"), UNIT)
+     owned.register(UNIT)
+@@ -245,6 +249,9 @@ db.close(); print(json.dumps(out))
+     with open("/opt/dialect-runtime/flow.py", "w") as f:
+         f.write(flow)
+     os.chmod("/opt/dialect-runtime/flow.py", 0o644)
++    owned.seal("/opt/dialect-runtime", allowed_relpaths={
++        "tools", "tools/init_database.py", "tools/trusted_connection.py",
++        "flow.py"})
+     r = run(["runuser", "-u", RT, "--", "/usr/bin/python3",
+              "/opt/dialect-runtime/flow.py"], env=env)
+     try:
+@@ -320,6 +327,20 @@ db.close(); print(json.dumps(out))
+           and stat_info(DB_DIR)["group"] == RT,
+           stat_info(DB_DIR) if os.path.isdir(DB_DIR) else "missing")
+ finally:
++    # fix11: 内容最终确定后封存完整清单; 允许集外条目 (无关文件)
++    # 使封存被拒, 清理整目录拒绝保留, 不得洗白为自有资源.
++    for _path, _allowed in (
++            ("/opt/dialect-operator",
++             {"tools", "tools/init_service.py", "tools/init_database.py",
++              "tools/trusted_connection.py", "schema.sql"}),
++            ("/opt/dialect-runtime",
++             {"tools", "tools/init_database.py",
++              "tools/trusted_connection.py", "flow.py"}),
++            (DB_DIR, {"dialect.sqlite", "dialect.sqlite-journal"})):
++        _rec = owned._find(_path)
++        if _rec is not None and not _rec["sealed"] \
++                and os.path.lexists(_path):
++            owned.seal(_path, allowed_relpaths=_allowed)
+     # 只清理本次创建且所有权复核通过的资源; 拒绝项保留并报告,
+     # 异常退出同样不无条件递归删除固定路径掩盖状态.
+     cleanup_report = owned.cleanup(run)
+diff --git a/dialect-stage2/tools/dialect_quality_check.py b/dialect-stage2/tools/dialect_quality_check.py
+index 54d5592..df55212 100644
+--- a/dialect-stage2/tools/dialect_quality_check.py
++++ b/dialect-stage2/tools/dialect_quality_check.py
+@@ -1,25 +1,31 @@
+ #!/usr/bin/env python3
+-"""方言语料数据质量检查 (stdlib only; S04 第二阶段整改版).
++"""方言语料数据质量检查 (stdlib only; S04 第二阶段 fix11 版).
+ 
+ 两种输入:
+   1) JSON 数组文件: 每条语料 dict, 字段见 schema.sql corpus_record, 可选
+-     lexicon_key(共用词库检测), 以及权利/同意字段(有则查, 无则标 missing):
+-     source_license, source_commercial_use, source_redistribution,
+-     source_rights_status, auth_scope_text/audio/commercial/ai_training/redistribution,
+-     consent_scope_text/audio/commercial/ai_training/redistribution,
+-     consent_withdrawn, usable_text/commercial/training/export/audio(用途标记).
+-  2) --db <sqlite>: 直接读 schema v2 的可用视图/覆盖视图/审计/墓碑做一致性检查.
+-
+-核心口径: 条数(records)与点数(points, COUNT DISTINCT point_id)永远分开报告,
+-同点多条只算 1 个点; D/E 永不计真实覆盖; 候选/建档/真实/核验/录音分开.
+-
+-fix10 合成数据隔离: 合成测试夹具 (--synthetic-fixture 显式声明, 或库内
+-检出明确合成标记时自动判定, fail-closed) 的统计与真实方言覆盖严格隔离:
+-输出 synthetic_fixture=true 与独立字段 real_dialect_data=0, 旧口径的
+-真实覆盖字段 (coverage_summary_points / counts_records_vs_points /
+-real_coverage_*) 一律为 0, 合成计数只出现在 synthetic_fixture_* 字段下,
+-不得统计为真实采集、当地核验或真实方言覆盖. 业务流程一致性检查
+-(issues/待审队列等) 照常保留, 不为消除统计数字删除安全测试.
++     lexicon_key, 权利/同意字段, 以及来源性质追溯字段 (source_id/
++     source_authorization_id/admin_code/class_id/source_license/
++     source_rights_status/auth_scope_*/consent_id/consent_document_ref/
++     speaker_point_id/collected_at/corpus_origin 等).
++  2) --db <sqlite>: 读 schema 库的可用视图/覆盖视图/审计/墓碑做一致性检查.
++
++fix11 P1-2 混合数据统计隔离 (逐条记录/逐数据来源, 不再整库清零):
++  每条记录按其自身来源链分类为 synthetic / real / unknown:
++   - synthetic: 任一明确合成标记 (合成许可证/证明/同意文档/区划
++     data_version/方言点名/音频 synthetic:// 引用/AI 草稿等);
++     只进 synthetic_fixture_* 统计, 永不进真实采集/覆盖/当地
++     核验/真实录音/训练/导出.
++   - real: 来源/区划/方言点/语料分类/发音人/同意/授权关系完整
++     可追溯且无合成标记; 按原授权/真实性等级/当地核验/用途规则
++     正常统计, 混合库中不被合成记录清零.
++   - unknown: 无法证明来源性质 (来源链缺失/不完整); 标未知/待
++     核验, 只进 unknown_* 统计, 不冒充真实, 也不冒充合成.
++  --synthetic-fixture 语义: 调用方声明输入含合成夹具. 它只影响
++  JSON 输入中完全无来源追溯字段的记录 (按声明归合成) 与报告的
++  synthetic_fixture_declared 标记; 不能掩盖混合库中来源链完整的
++  真实记录, 也不能把来源不明的记录洗成合成或真实.
++  real_dialect_data 按实际符合真实统计条件的记录计算, 不写死 0.
++  业务一致性/授权/待审/撤回/权限检查全部保留.
+ """
+ import json, sys, collections, hashlib
+ 
+@@ -28,12 +34,103 @@ SCOPES = ["text", "audio", "commercial", "ai_training", "redistribution"]
+ PURPOSE_OF_SCOPE = {"text": "usable_text", "audio": "usable_audio",
+                     "commercial": "usable_commercial", "ai_training": "usable_training",
+                     "redistribution": "usable_export"}
++CLASSES = ("real", "synthetic", "unknown")
+ 
+ 
+ def _points(records):
+     return len({r.get("point_id") for r in records if r.get("point_id")})
+ 
+ 
++def _synthetic_text(value):
++    if value is None:
++        return False
++    text = str(value).lower()
++    return "synthetic" in text or "合成" in text
++
++
++def _classify_json_record(r, declared_synthetic=False):
++    """JSON 记录逐条分类. 返回 (class, reasons)."""
++    markers = []
++    if r.get("synthetic_fixture") or r.get("is_synthetic") \
++            or r.get("data_origin") == "synthetic" \
++            or r.get("provenance_class") == "synthetic":
++        markers.append("explicit_synthetic_flag")
++    for field in ("source_license", "source_authorization_proof",
++                  "auth_proof_ref", "consent_document_ref",
++                  "admin_data_version", "point_name", "audio_ref",
++                  "verification_comment", "source_name"):
++        if _synthetic_text(r.get(field)):
++            markers.append(f"synthetic_marker:{field}")
++    if r.get("corpus_origin") == "ai_draft":
++        markers.append("synthetic_marker:corpus_origin=ai_draft")
++    if r.get("source_type") == "ai_generated":
++        markers.append("synthetic_marker:source_type=ai_generated")
++    if markers:
++        return "synthetic", markers
++    missing = []
++    for field in ("point_id", "admin_code", "class_id", "source_id",
++                  "source_authorization_id", "source_license",
++                  "source_rights_status"):
++        if not r.get(field):
++            missing.append(f"missing:{field}")
++    if r.get("source_rights_status") not in (None, "confirmed"):
++        missing.append("source_rights_not_confirmed")
++    if r.get("auth_scope_text") != "allowed":
++        missing.append("auth_scope_text_not_allowed")
++    if r.get("authorization_status") != "granted":
++        missing.append("authorization_not_granted")
++    if r.get("authenticity_grade") not in ("A", "B", "C"):
++        missing.append("grade_not_ABC")
++    if r.get("authenticity_grade") == "A" \
++            and r.get("verification_status") != "locally_verified":
++        missing.append("grade_A_without_local_verification")
++    origin = r.get("corpus_origin")
++    if r.get("speaker_id"):
++        if origin not in (None, "speaker_field"):
++            missing.append("speaker_origin_mismatch")
++        if not r.get("consent_id"):
++            missing.append("missing:consent_id")
++        if r.get("consent_scope_text") != 1:
++            missing.append("consent_scope_text_not_granted")
++        if r.get("consent_withdrawn"):
++            missing.append("consent_withdrawn")
++        if not r.get("consent_document_ref"):
++            missing.append("missing:consent_document_ref")
++        if r.get("speaker_point_id") != r.get("point_id"):
++            missing.append("speaker_point_mismatch")
++        if not r.get("collected_at"):
++            missing.append("missing:collected_at")
++    elif origin not in (None, "public_dataset"):
++        missing.append("origin_without_speaker_not_public_dataset")
++    if not missing:
++        return "real", ["complete_provenance_chain"]
++    provenance_fields = ("source_id", "admin_code", "class_id",
++                         "source_license", "consent_id",
++                         "source_authorization_id")
++    if declared_synthetic and not any(r.get(f) for f in provenance_fields):
++        return "synthetic", ["declared_synthetic_fixture_no_provenance"]
++    return "unknown", missing
++
++
++def _coverage_counts(records):
++    """同一分类内按原口径计数 (条数/点数分开)."""
++    real = [r for r in records if r.get("authenticity_grade") in REAL_GRADES
++            and r.get("authorization_status") == "granted"]
++    verified_a = [r for r in records if r.get("authenticity_grade") == "A"
++                  and r.get("verification_status") == "locally_verified"
++                  and r.get("authorization_status") == "granted"]
++    archived = [r for r in records
++                if r.get("authenticity_grade") in ("A", "B", "C")]
++    return {
++        "real_coverage_records_AB_only": len(real),
++        "real_coverage_points_AB_only": _points(real),
++        "verified_records_A_only": len(verified_a),
++        "verified_points_A_only": _points(verified_a),
++        "archived_records_ABC": len(archived),
++        "archived_points_ABC": _points(archived),
++    }
++
++
+ def check(records, synthetic_fixture=False):
+     issues = collections.defaultdict(list)
+     active = [r for r in records if not r.get("withdrawn")]
+@@ -127,27 +224,69 @@ def check(records, synthetic_fixture=False):
+         sig.setdefault(h, []).append(key)
+     shared = [sorted(v) for v in sig.values() if len(v) > 1]
+ 
++    # ===== fix11 逐条分类隔离统计 =====
++    classified = {c: [] for c in CLASSES}
++    classification = {}
++    for r in active:
++        cls, reasons = _classify_json_record(r, synthetic_fixture)
++        classified[cls].append(r)
++        classification[r["record_id"]] = {
++            "class": cls, "reasons": reasons,
++            "source_id": r.get("source_id"),
++            "point_id": r.get("point_id"),
++            "admin_code": r.get("admin_code"),
++            "class_id": r.get("class_id"),
++            "speaker_id": r.get("speaker_id"),
++            "consent_id": r.get("consent_id")}
++    if classified["unknown"]:
++        issues["unknown_provenance"] = [
++            r["record_id"] for r in classified["unknown"]]
+     grades = collections.Counter(r.get("authenticity_grade") for r in active)
+-    grade_points = {g: _points([r for r in active if r.get("authenticity_grade") == g])
+-                    for g in sorted(grades)}
+-    real = [r for r in active if r.get("authenticity_grade") in REAL_GRADES
+-            and r.get("authorization_status") == "granted"]
+-    verified_a = [r for r in active if r.get("authenticity_grade") == "A"
+-                  and r.get("verification_status") == "locally_verified"
+-                  and r.get("authorization_status") == "granted"]
+-    archived = [r for r in active if r.get("authenticity_grade") in ("A", "B", "C")]
++    grade_points = {g: _points([r for r in active
++                                if r.get("authenticity_grade") == g])
++                    for g in sorted(grades, key=lambda x: str(x))}
++    real_cov = _coverage_counts(classified["real"])
++    synth_cov = _coverage_counts(classified["synthetic"])
++    unknown_cov = _coverage_counts(classified["unknown"])
+     report = {
+-        "synthetic_fixture": bool(synthetic_fixture),
+-        "real_dialect_data": 0 if synthetic_fixture else None,
++        "synthetic_fixture": bool(synthetic_fixture
++                                  or classified["synthetic"]),
++        "synthetic_fixture_declared": bool(synthetic_fixture),
++        "contains_synthetic_fixture": bool(classified["synthetic"]),
++        "contains_real_data": bool(classified["real"]),
++        "contains_unknown_data": bool(classified["unknown"]),
++        "mixed_data": sum(1 for c in CLASSES if classified[c]) > 1,
++        "real_dialect_data": real_cov["real_coverage_records_AB_only"],
++        "real_dialect_data_records":
++            real_cov["real_coverage_records_AB_only"],
++        "real_dialect_data_points":
++            real_cov["real_coverage_points_AB_only"],
++        "synthetic_fixture_records": len(classified["synthetic"]),
++        "unknown_records": len(classified["unknown"]),
++        "classification_counts": {c: len(classified[c]) for c in CLASSES},
++        "classification": classification,
+         "total_active": len(active),
+-        "grade_counts": dict(sorted(grades.items())),          # 条数
+-        "grade_points": grade_points,                          # 点数(DISTINCT)
+-        "real_coverage_records_AB_only": sum(grades.get(g, 0) for g in REAL_GRADES),
+-        "real_coverage_points_AB_only": _points(real),
+-        "verified_records_A_only": len(verified_a),
+-        "verified_points_A_only": _points(verified_a),
+-        "archived_records_ABC": len(archived),
+-        "archived_points_ABC": _points(archived),
++        "grade_counts": dict(sorted(grades.items(),
++                                    key=lambda kv: str(kv[0]))),
++        "grade_points": grade_points,
++        "grade_counts_by_classification": {
++            c: dict(sorted(collections.Counter(
++                r.get("authenticity_grade")
++                for r in classified[c]).items(),
++                key=lambda kv: str(kv[0]))) for c in CLASSES},
++        # 真实口径只含 real 分类记录; 合成/未知不混入, 真实不被清零.
++        "real_coverage_records_AB_only":
++            real_cov["real_coverage_records_AB_only"],
++        "real_coverage_points_AB_only":
++            real_cov["real_coverage_points_AB_only"],
++        "verified_records_A_only": real_cov["verified_records_A_only"],
++        "verified_points_A_only": real_cov["verified_points_A_only"],
++        "archived_records_ABC": real_cov["archived_records_ABC"],
++        "archived_points_ABC": real_cov["archived_points_ABC"],
++        "synthetic_fixture_coverage": {
++            "synthetic_" + k: v for k, v in synth_cov.items()},
++        "unknown_coverage": {
++            "unknown_" + k: v for k, v in unknown_cov.items()},
+         "draft_or_legacy_DE_excluded": grades.get("D", 0) + grades.get("E", 0),
+         "draft_or_legacy_DE_points_excluded": _points(
+             [r for r in active if r.get("authenticity_grade") in ("D", "E")]),
+@@ -155,22 +294,102 @@ def check(records, synthetic_fixture=False):
+         "issues": {k: v for k, v in issues.items()},
+         "issue_counts": {k: len(v) for k, v in issues.items()},
+     }
+-    if synthetic_fixture:
+-        # 合成计数移入 synthetic_fixture_*; 真实覆盖口径清零.
+-        keys = ("real_coverage_records_AB_only",
+-                "real_coverage_points_AB_only",
+-                "verified_records_A_only", "verified_points_A_only",
+-                "archived_records_ABC", "archived_points_ABC")
+-        # 内层键名同样加 synthetic_ 前缀, 杜绝被误读为真实覆盖.
+-        report["synthetic_fixture_coverage"] = {
+-            "synthetic_" + k: report[k] for k in keys}
+-        for k in keys:
+-            report[k] = 0
+     return report
+ 
+ 
++def _classify_db_record(r):
++    """DB 记录逐条分类 (r 为多表 JOIN 行 dict). 返回 (class, reasons)."""
++    markers = []
++    if _synthetic_text(r.get("admin_data_version")):
++        markers.append("synthetic_marker:admin_division.data_version")
++    if _synthetic_text(r.get("source_license")):
++        markers.append("synthetic_marker:data_source.license")
++    if _synthetic_text(r.get("source_proof")):
++        markers.append("synthetic_marker:data_source.authorization_proof")
++    if _synthetic_text(r.get("source_name")):
++        markers.append("synthetic_marker:data_source.name")
++    if _synthetic_text(r.get("auth_license")):
++        markers.append("synthetic_marker:source_authorization.license_name")
++    if _synthetic_text(r.get("auth_proof")):
++        markers.append("synthetic_marker:source_authorization.proof_ref")
++    if _synthetic_text(r.get("consent_document_ref")):
++        markers.append("synthetic_marker:consent_record.document_ref")
++    if _synthetic_text(r.get("point_name")) or "非真实" in str(
++            r.get("point_name") or ""):
++        markers.append("synthetic_marker:dialect_point.point_name")
++    if _synthetic_text(r.get("class_name")):
++        markers.append("synthetic_marker:dialect_classification.name")
++    if r.get("corpus_origin") == "ai_draft":
++        markers.append("synthetic_marker:corpus_origin=ai_draft")
++    if r.get("source_type") == "ai_generated":
++        markers.append("synthetic_marker:source_type=ai_generated")
++    if markers:
++        return "synthetic", markers
++    missing = []
++    if not r.get("point_id") or not r.get("point_admin_code"):
++        missing.append("missing:dialect_point")
++    if not r.get("admin_code") or r.get("admin_code") != r.get(
++            "point_admin_code"):
++        missing.append("admin_code_mismatch_or_missing")
++    if not r.get("admin_data_version"):
++        missing.append("missing:admin_division.data_version")
++    if not r.get("class_id") or not r.get("class_name"):
++        missing.append("missing:dialect_classification")
++    elif r.get("class_review_status") != "approved" \
++            or r.get("class_credibility") not in ("verified", "sourced"):
++        missing.append("classification_not_approved_or_unsourced")
++    elif r.get("class_source_id") != r.get("source_id"):
++        missing.append("classification_source_mismatch")
++    if not r.get("source_id") or not r.get("source_name"):
++        missing.append("missing:data_source")
++    if not r.get("source_license"):
++        missing.append("missing:data_source.license")
++    if not r.get("source_proof"):
++        missing.append("missing:data_source.authorization_proof")
++    if r.get("source_rights_status") != "confirmed":
++        missing.append("source_rights_not_confirmed")
++    if not r.get("source_authorization_id") or not r.get("auth_id"):
++        missing.append("missing:source_authorization")
++    elif r.get("auth_source_id") != r.get("source_id"):
++        missing.append("auth_source_mismatch")
++    elif r.get("auth_status") != "granted" \
++            or r.get("auth_review_text") != "approved" \
++            or r.get("auth_scope_text") != "allowed":
++        missing.append("auth_text_not_granted_approved_allowed")
++    if r.get("authorization_status") != "granted":
++        missing.append("authorization_not_granted")
++    if r.get("authenticity_grade") not in ("A", "B", "C"):
++        missing.append("grade_not_ABC")
++    if r.get("authenticity_grade") == "A":
++        if r.get("verification_status") != "locally_verified":
++            missing.append("grade_A_without_local_verification")
++        if not r.get("verification_ok"):
++            missing.append("missing:verification_record_correct")
++    if r.get("speaker_id"):
++        if r.get("corpus_origin") != "speaker_field":
++            missing.append("speaker_origin_mismatch")
++        if r.get("speaker_point_id") != r.get("point_id"):
++            missing.append("speaker_point_mismatch")
++        if not r.get("consent_id") or not r.get("consent_speaker_id"):
++            missing.append("missing:consent_record")
++        elif r.get("consent_speaker_id") != r.get("speaker_id"):
++            missing.append("consent_speaker_mismatch")
++        elif r.get("consent_scope_text") != 1 \
++                or r.get("consent_withdrawn_at"):
++            missing.append("consent_text_not_granted_or_withdrawn")
++        if not r.get("consent_document_ref"):
++            missing.append("missing:consent_record.document_ref")
++        if not r.get("collected_at"):
++            missing.append("missing:collected_at")
++    elif r.get("corpus_origin") != "public_dataset":
++        missing.append("origin_without_speaker_not_public_dataset")
++    if missing:
++        return "unknown", missing
++    return "real", ["complete_provenance_chain"]
++
++
+ def check_db(path, synthetic_fixture=False):
+-    """读 schema v2 文件库: 条数/点数分开, 可用视图一致性, 审计/墓碑/复审队列."""
++    """读 schema 文件库: 逐条分类隔离统计 + 一致性/审计/墓碑/复审检查."""
+     import sqlite3
+     db = sqlite3.connect(f"file:{path}?mode=ro", uri=True)
+     db.row_factory = sqlite3.Row
+@@ -181,26 +400,163 @@ def check_db(path, synthetic_fixture=False):
+     def rows(sql):
+         return [dict(r) for r in db.execute(sql)]
+ 
+-    summary = dict(db.execute("SELECT * FROM coverage_summary").fetchone())
+-    counts = {
+-        "candidate": {"records": one("SELECT COUNT(*) FROM candidate_corpus"),
+-                      "points": summary["candidate_points"]},
+-        "archived": {"records": one("SELECT COUNT(*) FROM archived_corpus"),
+-                     "points": summary["archived_points"]},
+-        "real_AB": {"records": one("SELECT COUNT(*) FROM usable_text_corpus "
+-                                   "WHERE authenticity_grade IN ('A','B')"),
+-                    "points": summary["real_corpus_points_AB"]},
+-        "verified_A": {"records": one("SELECT COUNT(*) FROM verified_corpus"),
+-                       "points": summary["locally_verified_points_A"]},
+-        "audio": {"records": one("SELECT COUNT(*) FROM usable_audio"),
+-                  "points": summary["audio_points"]},
+-        "commercial": {"records": one("SELECT COUNT(*) FROM usable_commercial_corpus"),
+-                       "points": summary["commercial_points"]},
+-        "training": {"records": one("SELECT COUNT(*) FROM usable_training_corpus"),
+-                     "points": summary["training_points"]},
+-        "export": {"records": one("SELECT COUNT(*) FROM usable_export_corpus"),
+-                   "points": summary["export_points"]},
++    # ===== 逐条记录分类 (来源/区划/分类/发音人/同意/授权可追溯) =====
++    records = rows("""
++        SELECT c.record_id, c.point_id, c.admin_code, c.class_id,
++               c.speaker_id, c.consent_id, c.source_id,
++               c.source_authorization_id, c.authenticity_grade,
++               c.authorization_status, c.verification_status,
++               c.corpus_origin, c.collected_at, c.withdrawn,
++               p.point_name, p.admin_code AS point_admin_code,
++               p.source_id AS point_source_id,
++               ad.data_version AS admin_data_version,
++               dc.name AS class_name, dc.source_id AS class_source_id,
++               dc.credibility AS class_credibility,
++               dc.review_status AS class_review_status,
++               ds.name AS source_name, ds.source_type,
++               ds.license AS source_license,
++               ds.authorization_proof AS source_proof,
++               ds.rights_status AS source_rights_status,
++               sa.auth_id, sa.source_id AS auth_source_id,
++               sa.license_name AS auth_license,
++               sa.proof_ref AS auth_proof, sa.status AS auth_status,
++               sa.scope_text AS auth_scope_text,
++               sa.review_status_text AS auth_review_text,
++               sp.point_id AS speaker_point_id,
++               k.speaker_id AS consent_speaker_id,
++               k.scope_text AS consent_scope_text,
++               k.document_ref AS consent_document_ref,
++               k.withdrawn_at AS consent_withdrawn_at,
++               EXISTS (SELECT 1 FROM verification_record v
++                       WHERE v.record_id = c.record_id
++                         AND v.verdict = 'correct'
++                         AND v.comment NOT LIKE '%synthetic%'
++                         AND v.comment NOT LIKE '%合成%')
++                   AS verification_ok
++          FROM corpus_record c
++          LEFT JOIN dialect_point p ON p.point_id = c.point_id
++          LEFT JOIN admin_division ad ON ad.code = p.admin_code
++          LEFT JOIN dialect_classification dc ON dc.class_id = c.class_id
++          LEFT JOIN data_source ds ON ds.source_id = c.source_id
++          LEFT JOIN source_authorization sa
++                 ON sa.auth_id = c.source_authorization_id
++          LEFT JOIN speaker sp ON sp.speaker_id = c.speaker_id
++          LEFT JOIN consent_record k ON k.consent_id = c.consent_id""")
++    classification = {}
++    class_of = {}
++    for r in records:
++        cls, reasons = _classify_db_record(r)
++        class_of[r["record_id"]] = cls
++        classification[r["record_id"]] = {
++            "class": cls, "reasons": reasons, "withdrawn": r["withdrawn"],
++            "source_id": r["source_id"], "point_id": r["point_id"],
++            "admin_code": r["admin_code"], "class_id": r["class_id"],
++            "speaker_id": r["speaker_id"], "consent_id": r["consent_id"],
++            "source_authorization_id": r["source_authorization_id"],
++            "authenticity_grade": r["authenticity_grade"]}
++    active = [r for r in records if not r["withdrawn"]]
++
++    # 音频逐条分类: 父记录分类 + 音频自身合成标记.
++    audios = rows("SELECT audio_id, record_id, file_ref FROM audio_file")
++    audio_class = {}
++    for a in audios:
++        if _synthetic_text(a["file_ref"]):
++            audio_class[a["audio_id"]] = "synthetic"
++        else:
++            audio_class[a["audio_id"]] = class_of.get(
++                a["record_id"], "unknown")
++    audio_point = {a["audio_id"]: next(
++        (r["point_id"] for r in records
++         if r["record_id"] == a["record_id"]), None) for a in audios}
++
++    def id_set(view, col="record_id"):
++        return {r[0] for r in db.execute(f"SELECT {col} FROM {view}")}
++
++    views = {
++        "candidate": id_set("candidate_corpus"),
++        "archived": id_set("archived_corpus"),
++        "usable_text": id_set("usable_text_corpus"),
++        "verified": id_set("verified_corpus"),
++        "commercial": id_set("usable_commercial_corpus"),
++        "training": id_set("usable_training_corpus"),
++        "export": id_set("usable_export_corpus"),
+     }
++    usable_audio_ids = id_set("usable_audio", "audio_id")
++    point_of = {r["record_id"]: r["point_id"] for r in records}
++    grade_of = {r["record_id"]: r["authenticity_grade"] for r in records}
++
++    def counts_for(cls):
++        def rp(record_ids):
++            ids = [i for i in record_ids if class_of.get(i) == cls]
++            return {"records": len(ids),
++                    "points": len({point_of[i] for i in ids
++                                   if point_of.get(i)})}
++        audio_ids = [i for i in usable_audio_ids
++                     if audio_class.get(i) == cls]
++        return {
++            "candidate": rp(views["candidate"]),
++            "archived": rp(views["archived"]),
++            "real_AB": rp([i for i in views["usable_text"]
++                           if grade_of.get(i) in REAL_GRADES]),
++            "verified_A": rp(views["verified"]),
++            "audio": {"records": len(audio_ids),
++                      "points": len({audio_point[i] for i in audio_ids
++                                     if audio_point.get(i)})},
++            "commercial": rp(views["commercial"]),
++            "training": rp(views["training"]),
++            "export": rp(views["export"]),
++        }
++
++    # 方言点分类: 有记录的点按记录分类集合; 无记录点按区划/来源内在性质.
++    points = rows("""
++        SELECT p.point_id, p.point_name, p.source_id AS point_source_id,
++               ad.data_version AS admin_data_version,
++               ds.license AS source_license, ds.name AS source_name,
++               ds.rights_status AS source_rights_status
++          FROM dialect_point p
++          LEFT JOIN admin_division ad ON ad.code = p.admin_code
++          LEFT JOIN data_source ds ON ds.source_id = p.source_id""")
++    point_classes = {}
++    for p in points:
++        cls_set = {class_of[r["record_id"]] for r in active
++                   if r["point_id"] == p["point_id"]}
++        if not cls_set:
++            if _synthetic_text(p["admin_data_version"]) \
++                    or _synthetic_text(p["point_name"]) \
++                    or _synthetic_text(p["source_license"]) \
++                    or _synthetic_text(p["source_name"]):
++                cls_set = {"synthetic"}
++            elif p["admin_data_version"] and (
++                    p["point_source_id"] is None
++                    or (p["source_license"]
++                        and p["source_rights_status"] == "confirmed")):
++                cls_set = {"real"}
++            else:
++                cls_set = {"unknown"}
++        point_classes[p["point_id"]] = sorted(cls_set)
++
++    def summary_for(cls, counts):
++        return {
++            "total_points": sum(1 for v in point_classes.values()
++                                if cls in v),
++            "candidate_points": counts["candidate"]["points"],
++            "archived_points": counts["archived"]["points"],
++            "real_corpus_points_AB": counts["real_AB"]["points"],
++            "locally_verified_points_A": counts["verified_A"]["points"],
++            "audio_points": counts["audio"]["points"],
++            "unverified_authorized_points_C": len({
++                point_of[i] for i in views["usable_text"]
++                if class_of.get(i) == cls and grade_of.get(i) == "C"
++                and point_of.get(i)}),
++            "commercial_points": counts["commercial"]["points"],
++            "training_points": counts["training"]["points"],
++            "export_points": counts["export"]["points"],
++        }
++
++    counts = {c: counts_for(c) for c in CLASSES}
++    summaries = {c: summary_for(c, counts[c]) for c in CLASSES}
++
++    # ===== 业务一致性检查 (保留, 不按分类过滤) =====
+     issues = {}
+     violations = rows("SELECT * FROM tombstone_violations")
+     if violations:
+@@ -229,7 +585,6 @@ def check_db(path, synthetic_fixture=False):
+         "source_authorization": one("SELECT COUNT(*) FROM source_authorization WHERE pending_text+"
+                                     "pending_audio+pending_commercial+pending_ai_training+"
+                                     "pending_redistribution>0")}
+-    # 用途集成员若已因撤回/撤销退出可用集, 必须清理(成员表本身不自动删)
+     stale = rows("""
+         SELECT membership_id, purpose, record_id, audio_id FROM dataset_membership m
+         WHERE (purpose='text' AND record_id NOT IN (SELECT record_id FROM usable_text_corpus))
+@@ -239,8 +594,10 @@ def check_db(path, synthetic_fixture=False):
+            OR (purpose='audio' AND audio_id NOT IN (SELECT audio_id FROM usable_audio))""")
+     if stale:
+         issues["stale_dataset_membership"] = stale
+-    # 合成标记自动判定 (fail-closed): 明确合成夹具标记任一存在即按
+-    # 合成隔离, 即使调用方忘记声明, 也不得污染真实覆盖统计.
++    unknown_ids = [r["record_id"] for r in active
++                   if class_of[r["record_id"]] == "unknown"]
++    if unknown_ids:
++        issues["unknown_provenance"] = unknown_ids
+     synthetic_markers = {
+         "admin_division_data_version_synthetic": one(
+             "SELECT COUNT(*) FROM admin_division WHERE data_version='synthetic'"),
+@@ -250,33 +607,58 @@ def check_db(path, synthetic_fixture=False):
+             "SELECT COUNT(*) FROM consent_record WHERE document_ref='synthetic-doc'"),
+     }
+     db.close()
+-    detected = any(synthetic_markers.values())
+-    is_synthetic = bool(synthetic_fixture or detected)
+-    report = {"mode": "db",
+-              "synthetic_fixture": is_synthetic,
+-              "synthetic_fixture_declared": bool(synthetic_fixture),
+-              "synthetic_markers_detected": synthetic_markers,
+-              "real_dialect_data": 0 if is_synthetic else None,
+-              "pending_authorization_reviews": pending_reviews,
+-              "pending_rights_entities": pending_rights,
+-              "issues": issues,
+-              "issue_counts": {k: (len(v) if isinstance(v, list) else v)
+-                               for k, v in issues.items()}}
+-    if is_synthetic:
+-        # 真实口径清零; 合成计数只在 synthetic_fixture_* 下报告.
+-        report["coverage_summary_points"] = {k: 0 for k in summary}
+-        report["counts_records_vs_points"] = {
+-            k: {"records": 0, "points": 0} for k in counts}
+-        # 内层键名同样加 synthetic_ 前缀 (real_AB -> synthetic_grade_AB),
+-        # 杜绝合成计数被任何口径误读为真实采集/核验/覆盖.
+-        report["synthetic_fixture_coverage_summary_points"] = {
+-            "synthetic_" + k: v for k, v in summary.items()}
+-        report["synthetic_fixture_counts_records_vs_points"] = {
++
++    class_counts = {c: sum(1 for r in active
++                           if class_of[r["record_id"]] == c)
++                    for c in CLASSES}
++    source_counts = {}
++    for c in CLASSES:
++        per_source = collections.Counter(
++            r["source_id"] for r in active
++            if class_of[r["record_id"]] == c)
++        source_counts[c] = {str(k): v for k, v in sorted(
++            per_source.items(), key=lambda kv: str(kv[0]))}
++    report = {
++        "mode": "db",
++        # 声明只作标记; 合成存在性按逐条分类判定, 真实不被清零.
++        "synthetic_fixture": bool(synthetic_fixture
++                                  or class_counts["synthetic"]),
++        "synthetic_fixture_declared": bool(synthetic_fixture),
++        "contains_synthetic_fixture": bool(class_counts["synthetic"]),
++        "contains_real_data": bool(class_counts["real"]),
++        "contains_unknown_data": bool(class_counts["unknown"]),
++        "mixed_data": sum(1 for c in CLASSES if class_counts[c]) > 1,
++        "synthetic_markers_detected": synthetic_markers,
++        "real_dialect_data": counts["real"]["real_AB"]["records"],
++        "real_dialect_data_records": counts["real"]["real_AB"]["records"],
++        "real_dialect_data_points": counts["real"]["real_AB"]["points"],
++        "synthetic_fixture_records": class_counts["synthetic"],
++        "unknown_records": class_counts["unknown"],
++        "classification_counts": class_counts,
++        "classification": classification,
++        "source_counts_by_classification": source_counts,
++        "point_classification": point_classes,
++        "pending_authorization_reviews": pending_reviews,
++        "pending_rights_entities": pending_rights,
++        "issues": issues,
++        "issue_counts": {k: (len(v) if isinstance(v, list) else v)
++                         for k, v in issues.items()},
++        # 真实口径只含 real 分类; 合成/未知各入其隔离字段.
++        "coverage_summary_points": summaries["real"],
++        "counts_records_vs_points": counts["real"],
++        "synthetic_fixture_coverage_summary_points": {
++            "synthetic_" + k: v for k, v in summaries["synthetic"].items()},
++        "synthetic_fixture_counts_records_vs_points": {
+             ("synthetic_grade_AB" if k == "real_AB"
+-             else "synthetic_" + k): v for k, v in counts.items()}
+-    else:
+-        report["coverage_summary_points"] = summary
+-        report["counts_records_vs_points"] = counts
++             else "synthetic_" + k): v
++            for k, v in counts["synthetic"].items()},
++        "unknown_coverage_summary_points": {
++            "unknown_" + k: v for k, v in summaries["unknown"].items()},
++        "unknown_counts_records_vs_points": {
++            ("unknown_grade_AB" if k == "real_AB"
++             else "unknown_" + k): v
++            for k, v in counts["unknown"].items()},
++    }
+     return report
+ 
+ 

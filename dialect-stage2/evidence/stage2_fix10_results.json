@@ -1,0 +1,505 @@
+{
+ "total": 22,
+ "passed": 22,
+ "failed": 0,
+ "blocked": 0,
+ "synthetic_fixture": true,
+ "real_dialect_data": 0,
+ "evidence": {
+  "marker_created_by_harness": true,
+  "full_existing_deployment": {
+   "exit": 2,
+   "stdout": "BLOCKED existing deployment path present: /etc/systemd/system/dialect-init.service\nBLOCKED existing deployment path present: /var/lib/dialect\nBLOCKED existing deployment path present: /opt/dialect-operator\nBLOCKED existing deployment path present: /opt/dialect-runtime\nBLOCKED existing deployment path present: /run/dialect-operator\nBLOCKED systemd already knows dialect-init.service: LoadState=loaded ActiveState=inactive\n",
+   "blocked_reasons": [
+    "existing deployment path present: /etc/systemd/system/dialect-init.service",
+    "existing deployment path present: /var/lib/dialect",
+    "existing deployment path present: /opt/dialect-operator",
+    "existing deployment path present: /opt/dialect-runtime",
+    "existing deployment path present: /run/dialect-operator",
+    "systemd already knows dialect-init.service: LoadState=loaded ActiveState=inactive"
+   ],
+   "snapshot_before": {
+    "/etc/systemd/system/dialect-init.service": {
+     "path": "/etc/systemd/system/dialect-init.service",
+     "exists": true,
+     "dev": 42,
+     "ino": 8306,
+     "uid": 0,
+     "gid": 0,
+     "mode": "0o644",
+     "is_symlink": false,
+     "is_dir": false,
+     "is_file": true,
+     "size": 118,
+     "sha256": "60b50dd6ba7b194f214d9445b1d666cb8866f9c703ff75ac760127db1553e71b"
+    },
+    "/etc/systemd/system/multi-user.target.wants/dialect-init.service": {
+     "path": "/etc/systemd/system/multi-user.target.wants/dialect-init.service",
+     "exists": false
+    },
+    "/var/lib/dialect": {
+     "path": "/var/lib/dialect",
+     "exists": true,
+     "dev": 42,
+     "ino": 8307,
+     "uid": 0,
+     "gid": 0,
+     "mode": "0o710",
+     "is_symlink": false,
+     "is_dir": true,
+     "is_file": false,
+     "entries": [
+      {
+       "name": "dialect.sqlite",
+       "mode": "0o640",
+       "uid": 0,
+       "gid": 0,
+       "is_dir": false,
+       "is_file": true,
+       "sha256": "5faf8daf9264672c395dab20aefb6ca2e289ee959e66f194310929ac81d9fc71"
+      },
+      {
+       "name": "dialect.sqlite-journal",
+       "mode": "0o640",
+       "uid": 0,
+       "gid": 0,
+       "is_dir": false,
+       "is_file": true,
+       "sha256": "98c3274e0b3e09cfffbe7ac4c4718c200c1bd31cd00820d53b1193c4b997dfe0"
+      }
+     ]
+    },
+    "/opt/dialect-operator": {
+     "path": "/opt/dialect-operator",
+     "exists": true,
+     "dev": 42,
+     "ino": 8310,
+     "uid": 0,
+     "gid": 0,
+     "mode": "0o700",
+     "is_symlink": false,
+     "is_dir": true,
+     "is_file": false,
+     "entries": [
+      {
+       "name": "operator-sentinel",
+       "mode": "0o600",
+       "uid": 0,
+       "gid": 0,
+       "is_dir": false,
+       "is_file": true,
+       "sha256": "8bd820f04d9150cf04c3cb99b5e6f8d34bfff93e7afaaf1ee220e44d912328fd"
+      }
+     ]
+    },
+    "/opt/dialect-runtime": {
+     "path": "/opt/dialect-runtime",
+     "exists": true,
+     "dev": 42,
+     "ino": 8312,
+     "uid": 0,
+     "gid": 0,
+     "mode": "0o755",
+     "is_symlink": false,
+     "is_dir": true,
+     "is_file": false,
+     "entries": [
+      {
+       "name": "runtime-sentinel",
+       "mode": "0o644",
+       "uid": 0,
+       "gid": 0,
+       "is_dir": false,
+       "is_file": true,
+       "sha256": "ab1e54f324ab7db671ed308aa8f0a41fdbae3b673724a44487d57b057f347cf7"
+      }
+     ]
+    },
+    "/run/dialect-operator": {
+     "path": "/run/dialect-operator",
+     "exists": true,
+     "dev": 88,
+     "ino": 574,
+     "uid": 0,
+     "gid": 0,
+     "mode": "0o700",
+     "is_symlink": false,
+     "is_dir": true,
+     "is_file": false,
+     "entries": [
+      {
+       "name": "init.sock",
+       "mode": "0o600",
+       "uid": 0,
+       "gid": 0,
+       "is_dir": false,
+       "is_file": true,
+       "sha256": "6d188ba32d21552ed58627980b93d9c50eb51932d532a0e296eaf9abafca7855"
+      }
+     ]
+    }
+   },
+   "snapshot_after": {
+    "/etc/systemd/system/dialect-init.service": {
+     "path": "/etc/systemd/system/dialect-init.service",
+     "exists": true,
+     "dev": 42,
+     "ino": 8306,
+     "uid": 0,
+     "gid": 0,
+     "mode": "0o644",
+     "is_symlink": false,
+     "is_dir": false,
+     "is_file": true,
+     "size": 118,
+     "sha256": "60b50dd6ba7b194f214d9445b1d666cb8866f9c703ff75ac760127db1553e71b"
+    },
+    "/etc/systemd/system/multi-user.target.wants/dialect-init.service": {
+     "path": "/etc/systemd/system/multi-user.target.wants/dialect-init.service",
+     "exists": false
+    },
+    "/var/lib/dialect": {
+     "path": "/var/lib/dialect",
+     "exists": true,
+     "dev": 42,
+     "ino": 8307,
+     "uid": 0,
+     "gid": 0,
+     "mode": "0o710",
+     "is_symlink": false,
+     "is_dir": true,
+     "is_file": false,
+     "entries": [
+      {
+       "name": "dialect.sqlite",
+       "mode": "0o640",
+       "uid": 0,
+       "gid": 0,
+       "is_dir": false,
+       "is_file": true,
+       "sha256": "5faf8daf9264672c395dab20aefb6ca2e289ee959e66f194310929ac81d9fc71"
+      },
+      {
+       "name": "dialect.sqlite-journal",
+       "mode": "0o640",
+       "uid": 0,
+       "gid": 0,
+       "is_dir": false,
+       "is_file": true,
+       "sha256": "98c3274e0b3e09cfffbe7ac4c4718c200c1bd31cd00820d53b1193c4b997dfe0"
+      }
+     ]
+    },
+    "/opt/dialect-operator": {
+     "path": "/opt/dialect-operator",
+     "exists": true,
+     "dev": 42,
+     "ino": 8310,
+     "uid": 0,
+     "gid": 0,
+     "mode": "0o700",
+     "is_symlink": false,
+     "is_dir": true,
+     "is_file": false,
+     "entries": [
+      {
+       "name": "operator-sentinel",
+       "mode": "0o600",
+       "uid": 0,
+       "gid": 0,
+       "is_dir": false,
+       "is_file": true,
+       "sha256": "8bd820f04d9150cf04c3cb99b5e6f8d34bfff93e7afaaf1ee220e44d912328fd"
+      }
+     ]
+    },
+    "/opt/dialect-runtime": {
+     "path": "/opt/dialect-runtime",
+     "exists": true,
+     "dev": 42,
+     "ino": 8312,
+     "uid": 0,
+     "gid": 0,
+     "mode": "0o755",
+     "is_symlink": false,
+     "is_dir": true,
+     "is_file": false,
+     "entries": [
+      {
+       "name": "runtime-sentinel",
+       "mode": "0o644",
+       "uid": 0,
+       "gid": 0,
+       "is_dir": false,
+       "is_file": true,
+       "sha256": "ab1e54f324ab7db671ed308aa8f0a41fdbae3b673724a44487d57b057f347cf7"
+      }
+     ]
+    },
+    "/run/dialect-operator": {
+     "path": "/run/dialect-operator",
+     "exists": true,
+     "dev": 88,
+     "ino": 574,
+     "uid": 0,
+     "gid": 0,
+     "mode": "0o700",
+     "is_symlink": false,
+     "is_dir": true,
+     "is_file": false,
+     "entries": [
+      {
+       "name": "init.sock",
+       "mode": "0o600",
+       "uid": 0,
+       "gid": 0,
+       "is_dir": false,
+       "is_file": true,
+       "sha256": "6d188ba32d21552ed58627980b93d9c50eb51932d532a0e296eaf9abafca7855"
+      }
+     ]
+    }
+   },
+   "unit_state_before": {
+    "returncode": 0,
+    "fields": {
+     "LoadState": "loaded",
+     "ActiveState": "inactive",
+     "UnitFileState": "static"
+    },
+    "stderr": ""
+   },
+   "unit_state_after": {
+    "returncode": 0,
+    "fields": {
+     "LoadState": "loaded",
+     "ActiveState": "inactive",
+     "UnitFileState": "static"
+    },
+    "stderr": ""
+   }
+  },
+  "quality_synthetic_declared": {
+   "mode": "db",
+   "synthetic_fixture": true,
+   "synthetic_fixture_declared": true,
+   "synthetic_markers_detected": {
+    "admin_division_data_version_synthetic": 2,
+    "data_source_license_synthetic": 1,
+    "consent_document_ref_synthetic": 1
+   },
+   "real_dialect_data": 0,
+   "pending_authorization_reviews": 1,
+   "pending_rights_entities": {
+    "data_source": 0,
+    "source_authorization": 1
+   },
+   "issues": {},
+   "issue_counts": {},
+   "coverage_summary_points": {
+    "total_points": 0,
+    "candidate_points": 0,
+    "archived_points": 0,
+    "real_corpus_points_AB": 0,
+    "locally_verified_points_A": 0,
+    "audio_points": 0,
+    "unverified_authorized_points_C": 0,
+    "commercial_points": 0,
+    "training_points": 0,
+    "export_points": 0
+   },
+   "counts_records_vs_points": {
+    "candidate": {
+     "records": 0,
+     "points": 0
+    },
+    "archived": {
+     "records": 0,
+     "points": 0
+    },
+    "real_AB": {
+     "records": 0,
+     "points": 0
+    },
+    "verified_A": {
+     "records": 0,
+     "points": 0
+    },
+    "audio": {
+     "records": 0,
+     "points": 0
+    },
+    "commercial": {
+     "records": 0,
+     "points": 0
+    },
+    "training": {
+     "records": 0,
+     "points": 0
+    },
+    "export": {
+     "records": 0,
+     "points": 0
+    }
+   },
+   "synthetic_fixture_coverage_summary_points": {
+    "synthetic_total_points": 1,
+    "synthetic_candidate_points": 0,
+    "synthetic_archived_points": 1,
+    "synthetic_real_corpus_points_AB": 1,
+    "synthetic_locally_verified_points_A": 0,
+    "synthetic_audio_points": 0,
+    "synthetic_unverified_authorized_points_C": 0,
+    "synthetic_commercial_points": 0,
+    "synthetic_training_points": 1,
+    "synthetic_export_points": 1
+   },
+   "synthetic_fixture_counts_records_vs_points": {
+    "synthetic_candidate": {
+     "records": 0,
+     "points": 0
+    },
+    "synthetic_archived": {
+     "records": 1,
+     "points": 1
+    },
+    "synthetic_grade_AB": {
+     "records": 1,
+     "points": 1
+    },
+    "synthetic_verified_A": {
+     "records": 0,
+     "points": 0
+    },
+    "synthetic_audio": {
+     "records": 0,
+     "points": 0
+    },
+    "synthetic_commercial": {
+     "records": 0,
+     "points": 0
+    },
+    "synthetic_training": {
+     "records": 1,
+     "points": 1
+    },
+    "synthetic_export": {
+     "records": 1,
+     "points": 1
+    }
+   }
+  }
+ },
+ "results": [
+  {
+   "name": "A1 fix9 入口无 teardown 定义/调用且无 rmtree",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "A2 fix9 入口先 preflight 后变更且 BLOCKED 不停服不删文件",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "A3 守卫含授权标记/既有路径/unit 加载状态/所有权复核",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "B1 本次创建且复核通过的目录被清理",
+   "pass": true,
+   "detail": "{'service_stop': 'not-started-by-this-test', 'daemon_reload': 'skipped', 'paths': {'/tmp/fix10-guard-w0n5cgq5/owned-dir': 'removed-owned-resource'}, 'refused': []}"
+  },
+  {
+   "name": "B2 inode 不符的目录拒绝删除并保留",
+   "pass": true,
+   "detail": "{'service_stop': 'not-started-by-this-test', 'daemon_reload': 'skipped', 'paths': {'/tmp/fix10-guard-w0n5cgq5/replaced-dir': 'refused:inode-mismatch-not-owned-by-this-test'}, 'refused': ['/tmp/fix10-guard-w0n5cgq5/replaced-dir']}"
+  },
+  {
+   "name": "B3 内容哈希不符的文件拒绝删除并保留",
+   "pass": true,
+   "detail": "{'service_stop': 'not-started-by-this-test', 'daemon_reload': 'skipped', 'paths': {'/tmp/fix10-guard-w0n5cgq5/owned-file': 'refused:content-mismatch-not-owned-by-this-test'}, 'refused': ['/tmp/fix10-guard-w0n5cgq5/owned-file']}"
+  },
+  {
+   "name": "B4 无授权环境标记+无标记文件时未授权",
+   "pass": true,
+   "detail": "['missing explicit authorization env DIALECT_STAGE2_DISPOSABLE_VM', 'missing disposable-VM marker file /tmp/fix10-guard-w0n5cgq5/marker']"
+  },
+  {
+   "name": "B5 授权环境标记+合格标记文件时授权通过",
+   "pass": true,
+   "detail": "[]"
+  },
+  {
+   "name": "C1 既有完整部署+已授权时入口 BLOCKED 退出",
+   "pass": true,
+   "detail": "(2, ['existing deployment path present: /etc/systemd/system/dialect-init.service', 'existing deployment path present: /var/lib/dialect', 'existing deployment path present: /opt/dialect-operator', 'existing deployment path present: /opt/dialect-runtime', 'existing deployment path present: /run/dialect-operator', 'systemd already knows dialect-init.service: LoadState=loaded ActiveState=inactive'])"
+  },
+  {
+   "name": "C2 BLOCKED 后原文件内容/SHA256/权限/属主完全不变",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "C3 BLOCKED 后服务状态不变且未被启动",
+   "pass": true,
+   "detail": "({'LoadState': 'loaded', 'ActiveState': 'inactive', 'UnitFileState': 'static'}, {'LoadState': 'loaded', 'ActiveState': 'inactive', 'UnitFileState': 'static'})"
+  },
+  {
+   "name": "C4 无显式授权标记时入口 BLOCKED 且零变化",
+   "pass": true,
+   "detail": "['missing explicit authorization env DIALECT_STAGE2_DISPOSABLE_VM', 'existing deployment path present: /etc/systemd/system/dialect-init.service', 'existing deployment path present: /var/lib/dialect', 'existing deployment path present: /opt/dialect-operator', 'existing deployment path present: /opt/dialect-runtime', 'existing deployment path present: /run/dialect-operator', 'systemd already knows dialect-init.service: LoadState=loaded ActiveState=inactive']"
+  },
+  {
+   "name": "C5 仅既有数据库目录时 BLOCKED 且数据库零变化",
+   "pass": true,
+   "detail": "['existing deployment path present: /var/lib/dialect']"
+  },
+  {
+   "name": "C6 仅既有 unit 时 BLOCKED 且 unit 零变化",
+   "pass": true,
+   "detail": "['existing deployment path present: /etc/systemd/system/dialect-init.service', 'systemd already knows dialect-init.service: LoadState=loaded ActiveState=inactive']"
+  },
+  {
+   "name": "C7 harness 模拟部署清理后固定路径全 absent 且 unit 未知",
+   "pass": true,
+   "detail": "{'LoadState': 'not-found', 'ActiveState': 'inactive', 'UnitFileState': ''}"
+  },
+  {
+   "name": "D1 合成声明: synthetic_fixture=true 且 real_dialect_data=0",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "D2 合成声明: 真实覆盖口径全零 (real_AB/training/export)",
+   "pass": true,
+   "detail": "{'total_points': 0, 'candidate_points': 0, 'archived_points': 0, 'real_corpus_points_AB': 0, 'locally_verified_points_A': 0, 'audio_points': 0, 'unverified_authorized_points_C': 0, 'commercial_points': 0, 'training_points': 0, 'export_points': 0}"
+  },
+  {
+   "name": "D3 合成计数只在 synthetic_fixture_* 且业务检查保留",
+   "pass": true,
+   "detail": "dict_keys(['mode', 'synthetic_fixture', 'synthetic_fixture_declared', 'synthetic_markers_detected', 'real_dialect_data', 'pending_authorization_reviews', 'pending_rights_entities', 'issues', 'issue_counts', 'coverage_summary_points', 'counts_records_vs_points', 'synthetic_fixture_coverage_summary_points', 'synthetic_fixture_counts_records_vs_points'])"
+  },
+  {
+   "name": "D4 未声明但含合成标记时自动隔离不污染真实统计",
+   "pass": true,
+   "detail": "{'admin_division_data_version_synthetic': 2, 'data_source_license_synthetic': 1, 'consent_document_ref_synthetic': 1}"
+  },
+  {
+   "name": "D5 CLI --synthetic-fixture 输出隔离统计",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "D6 JSON 合成夹具真实覆盖清零且合成计数隔离",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "D7 无合成声明时真实口径逻辑保持原断言强度",
+   "pass": true,
+   "detail": ""
+  }
+ ]
+}

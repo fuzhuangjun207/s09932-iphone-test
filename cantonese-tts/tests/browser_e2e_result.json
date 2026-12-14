@@ -1,0 +1,107 @@
+{
+  "date": "2026-12-14T03:01:14.814Z",
+  "total": 20,
+  "passed": 20,
+  "rows": [
+    {
+      "name": "A status shows Mandarin + Cantonese voices",
+      "ok": true,
+      "detail": "普通话声线：Ting-Ting（zh-CN） · 粤语声线：Sin-ji（zh-HK）"
+    },
+    {
+      "name": "A Cantonese button enabled label",
+      "ok": true,
+      "detail": "广州粤语朗读"
+    },
+    {
+      "name": "A getCantoneseVoice=Sin-ji zh-HK",
+      "ok": true,
+      "detail": "{\"name\":\"Sin-ji\",\"lang\":\"zh-HK\",\"voiceURI\":\"sinji\",\"localService\":true,\"default\":false}"
+    },
+    {
+      "name": "A getMandarinVoice=Ting-Ting zh-CN (not Sin-ji)",
+      "ok": true,
+      "detail": "{\"name\":\"Ting-Ting\",\"lang\":\"zh-CN\",\"voiceURI\":\"tingting\",\"localService\":true,\"default\":false}"
+    },
+    {
+      "name": "A voice classification strict",
+      "ok": true,
+      "detail": "{\"cantonese\":{\"name\":\"Sin-ji\",\"lang\":\"zh-HK\",\"voiceURI\":\"sinji\",\"localService\":true,\"default\":false},\"mandarin\":{\"name\":\"Ting-Ting\",\"lang\":\"zh-CN\",\"voiceURI\":\"tingting\",\"localService\":true,\"default\":false},\"tingIsCantonese\":false,\"sinjiIsCantonese\":true,\"meijiaIsCantonese\":false}"
+    },
+    {
+      "name": "A auto-speak Cantonese result uses Sin-ji/zh-HK",
+      "ok": true,
+      "detail": "{\"text\":\"唔该你，呢个几多钱？\",\"lang\":\"zh-HK\",\"voiceName\":\"Sin-ji\",\"voiceLang\":\"zh-HK\"}"
+    },
+    {
+      "name": "A 普通话朗读 uses Ting-Ting/zh-CN",
+      "ok": true,
+      "detail": "{\"text\":\"唔该你，呢个几多钱？\",\"lang\":\"zh-CN\",\"voiceName\":\"Ting-Ting\",\"voiceLang\":\"zh-CN\"}"
+    },
+    {
+      "name": "A 广州粤语朗读 uses Sin-ji/zh-HK",
+      "ok": true,
+      "detail": "{\"text\":\"唔该你，呢个几多钱？\",\"lang\":\"zh-HK\",\"voiceName\":\"Sin-ji\",\"voiceLang\":\"zh-HK\"}"
+    },
+    {
+      "name": "A TTSManager.speak(yue) ok system-cantonese",
+      "ok": true,
+      "detail": "{\"ok\":true,\"engine\":\"system-cantonese\",\"lang\":\"zh-HK\",\"voice\":{\"name\":\"Sin-ji\",\"lang\":\"zh-HK\",\"voiceURI\":\"sinji\",\"localService\":true,\"default\":false}}"
+    },
+    {
+      "name": "A synthesizeSpeech(yue) ok with Cantonese voice, no Mandarin audio",
+      "ok": true,
+      "detail": "{\"ok\":true,\"voice\":{\"name\":\"Sin-ji\",\"lang\":\"zh-HK\",\"voiceURI\":\"sinji\",\"localService\":true,\"default\":false}}"
+    },
+    {
+      "name": "A no pageerror",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "B status honestly reports no Cantonese voice",
+      "ok": true,
+      "detail": "普通话声线：Ting-Ting（zh-CN） · 粤语声线：未检测到。广州粤语朗读不可用，不会用普通话代替；请在系统设置中下载粤语（香港）语音后再试。"
+    },
+    {
+      "name": "B Cantonese button labelled 不可用",
+      "ok": true,
+      "detail": "广州粤语朗读（不可用）"
+    },
+    {
+      "name": "B auto-speak does NOT downgrade to Mandarin",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "name": "B status after translate shows unavailable",
+      "ok": true,
+      "detail": "普通话声线：Ting-Ting（zh-CN） · 粤语声线：未检测到。广州粤语朗读不可用，不会用普通话代替；请在系统设置中下载粤语（香港）语音后再试。 广州粤语朗读不可用：当前设备没有可用的粤语语音，未改用普通话朗读。"
+    },
+    {
+      "name": "B clicking Cantonese button speaks nothing (no impersonation)",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "name": "B TTSManager.speak(yue) returns unavailable",
+      "ok": true,
+      "detail": "{\"ok\":false,\"engine\":\"none\",\"lang\":\"yue\",\"voice\":null,\"error\":\"cantonese-voice-unavailable\"}"
+    },
+    {
+      "name": "B synthesizeSpeech(yue) honest failure, no Mandarin audio",
+      "ok": true,
+      "detail": "{\"ok\":false,\"audioBase64\":\"\",\"mimeType\":\"\",\"error\":\"当前设备没有可用的粤语语音，粤语朗读不可用（未用普通话代替）\"}"
+    },
+    {
+      "name": "B 普通话朗读 still works Ting-Ting/zh-CN",
+      "ok": true,
+      "detail": "{\"text\":\"唔该你，呢个几多钱？\",\"lang\":\"zh-CN\",\"voiceName\":\"Ting-Ting\",\"voiceLang\":\"zh-CN\"}"
+    },
+    {
+      "name": "B no pageerror",
+      "ok": true,
+      "detail": ""
+    }
+  ]
+}

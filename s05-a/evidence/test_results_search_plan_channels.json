@@ -1,0 +1,52 @@
+{
+  "suite": "search_plan_channels",
+  "run_id": "run-7b3e023c755941fa8de9c5cf5df1a12f",
+  "commit_sha": "3a0f14152e53f5a9978236ca7619041f59f4ebd3",
+  "total": 8,
+  "passed": 8,
+  "failed": 0,
+  "blocked": 0,
+  "results": [
+    {
+      "name": "01_channel_catalog_20_complete",
+      "result": "PASS",
+      "detail": "20 channels complete incl HF separate"
+    },
+    {
+      "name": "02_nationwide_search_plan_generation",
+      "result": "PASS",
+      "detail": "national provincial tasks=8840"
+    },
+    {
+      "name": "03_region_hierarchy_province_city_county_township",
+      "result": "PASS",
+      "detail": "{'province': 34, 'city': 6, 'county': 12, 'township': 12, 'dialect_point': 6}"
+    },
+    {
+      "name": "04_keyword_combinations",
+      "result": "PASS",
+      "detail": "13 keywords + pair combinations"
+    },
+    {
+      "name": "05_jiangxi_sample_priority_and_candidate_label",
+      "result": "PASS",
+      "detail": "default plan 18200, Jiangxi sample candidate-only"
+    },
+    {
+      "name": "06_plan_filters",
+      "result": "PASS",
+      "detail": "channel/region filters"
+    },
+    {
+      "name": "07_search_records_persisted_in_sqlite_file",
+      "result": "PASS",
+      "detail": "search records persisted, tasks != candidates"
+    },
+    {
+      "name": "08_public_visibility_not_a_license",
+      "result": "PASS",
+      "detail": "public visibility != download/training rights"
+    }
+  ],
+  "note": "fixtures synthetic/labelled; production real data = 0"
+}

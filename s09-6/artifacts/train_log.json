@@ -1,0 +1,37 @@
+{
+  "seed": 42,
+  "python": "3.12.3",
+  "numpy": "1.26.4",
+  "config": {
+    "ctx": 4,
+    "emb_dim": 24,
+    "hidden": 64,
+    "epochs": 3,
+    "batch": 512,
+    "lr": 0.005,
+    "vocab": 2414,
+    "optimizer": "Adam"
+  },
+  "data_sha256": {
+    "train": "9c8640af80dfcc22c1f75f45b6668c799d0cd93ab0df79930e1d3cb3fc81c364",
+    "val": "43dd05812395c31f8b99f1e48aac67556d07ef879e2e5b3a0edd2f193d859ca9",
+    "test": "72c04ec6f93edbb34ad7f33353d40e4626392355d45bf746f83fa22609e618ce"
+  },
+  "samples": {
+    "train": 165881,
+    "val": 19868,
+    "test": 25143
+  },
+  "init_val_ppl": 2415.828986272584,
+  "init_test_ppl": 2416.623668969419,
+  "epoch_val_ppl": [
+    165.94542320141377,
+    124.00699170376885,
+    110.27276973624893
+  ],
+  "final_val_ppl": 110.27276973624893,
+  "final_test_ppl": 96.11251672000672,
+  "train_seconds": 195.13098049163818,
+  "artifact": "artifacts/tiny_neural_lm.npz",
+  "artifact_sha256": "48ac74f435db219a68b87c2a5c11aef09d52ff87c19610a8f536f298fac0b9ec"
+}

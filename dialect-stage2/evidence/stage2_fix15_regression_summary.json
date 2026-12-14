@@ -1,0 +1,366 @@
+{
+ "note": "test-constructed records/points/registries only; real-provenance chains verify statistics logic, not real dialect coverage; real dialect data collected = 0",
+ "real_dialect_data_collected": 0,
+ "baseline_fix14_sha": "1749f98460db00c6f53d0fbba1123ed5c4a9339d",
+ "gh_pages_sha_unchanged": "853ef7499a53b64f6c7134401d36a51ae410230e",
+ "deploy_candidate_v79_sha_unchanged": "7a9cf84b968229401a32782a6037f293607b25bf",
+ "schema_v7_unchanged": true,
+ "sqlite_version_current_python": "3.45.1",
+ "sqlite_version_current_cli": "3.45.1 2024-01-30 16:01:20 e876e51a0ed5c5b3126f52e532044363a014bc594cfefa87ffb5b82257ccalt1 (64-bit)",
+ "sqlite_old_version_tested": "3.37.2 2022-01-06 13:25:41 872ba256cbf61d9290b571c0e6d82a20c224ca3ad82971edc46b29818d5d17a0 (official sqlite-amalgamation-3370200.zip compiled locally, zip sha256 cb25df0fb90b77be6660f6ace641bbea88f3d0441110d394ce418f35f7561bb0)",
+ "old_sqlite_finding": "3.37.2 date('2026-02-30')='2026-02-30' (no normalization; fix14 expr passes=1), date('2026-02-30','+0 days')='2026-03-02' (fix15 strict expr=0); legal 2024-02-29/2026-02-28/2028-02-29 strict expr=1 on both versions; see evidence/stage2_fix15_old_sqlite_compat.txt",
+ "strict_date_sql": "(length(x) = 10 AND date(x) = x AND date(x, '+0 days') = x AND substr(x, 1, 4) <> '0000')",
+ "date_null_semantics": "data_source.expires_at, source_authorization.valid_from, source_authorization.valid_to are nullable TEXT in schema v7; NULL allowed, empty/blank string invalid",
+ "fix15_new_tests": {
+  "passed": 82,
+  "total": 82,
+  "failed": 0,
+  "blocked": 0
+ },
+ "regression_suites": {
+  "stage2_fix15_test_stage2_log.txt": {
+   "passed": 16,
+   "total": 16,
+   "expected": 16,
+   "failed": 0,
+   "blocked": 0,
+   "exit_code": 0,
+   "ok": true
+  },
+  "stage2_fix15_test_stage2_remediation_log.txt": {
+   "passed": 81,
+   "total": 81,
+   "expected": 81,
+   "failed": 0,
+   "blocked": 0,
+   "exit_code": 0,
+   "ok": true
+  },
+  "stage2_fix15_test_db_hard_constraints_log.txt": {
+   "passed": 21,
+   "total": 21,
+   "expected": 21,
+   "failed": 0,
+   "blocked": 0,
+   "exit_code": 0,
+   "ok": true
+  },
+  "stage2_fix15_test_stage2_fix2_log.txt": {
+   "passed": 39,
+   "total": 39,
+   "expected": 39,
+   "failed": 0,
+   "blocked": 0,
+   "exit_code": 0,
+   "ok": true
+  },
+  "stage2_fix15_test_stage2_fix3_log.txt": {
+   "passed": 16,
+   "total": 16,
+   "expected": 16,
+   "failed": 0,
+   "blocked": 0,
+   "exit_code": 0,
+   "ok": true
+  },
+  "stage2_fix15_test_stage2_fix4_log.txt": {
+   "passed": 32,
+   "total": 32,
+   "expected": 32,
+   "failed": 0,
+   "blocked": 0,
+   "exit_code": 0,
+   "ok": true
+  },
+  "stage2_fix15_test_stage2_fix5_log.txt": {
+   "passed": 114,
+   "total": 114,
+   "expected": 114,
+   "failed": 0,
+   "blocked": 0,
+   "exit_code": 0,
+   "ok": true
+  },
+  "stage2_fix15_test_stage2_fix6_log.txt": {
+   "passed": 40,
+   "total": 40,
+   "expected": 40,
+   "failed": 0,
+   "blocked": 0,
+   "exit_code": 0,
+   "ok": true
+  },
+  "stage2_fix15_test_stage2_fix7_log.txt": {
+   "passed": 44,
+   "total": 44,
+   "expected": 44,
+   "failed": 0,
+   "blocked": 0,
+   "exit_code": 0,
+   "ok": true
+  },
+  "stage2_fix15_test_stage2_fix8_log.txt": {
+   "passed": 24,
+   "total": 24,
+   "expected": 24,
+   "failed": 0,
+   "blocked": 0,
+   "exit_code": 0,
+   "ok": true
+  },
+  "stage2_fix15_test_stage2_fix9_log.txt": {
+   "passed": 24,
+   "total": 24,
+   "expected": 24,
+   "failed": 0,
+   "blocked": 0,
+   "exit_code": 0,
+   "ok": true
+  },
+  "stage2_fix15_test_stage2_fix10_log.txt": {
+   "passed": 22,
+   "total": 22,
+   "expected": 22,
+   "failed": 0,
+   "blocked": 0,
+   "exit_code": 0,
+   "ok": true
+  },
+  "stage2_fix15_test_stage2_fix11_log.txt": {
+   "passed": 40,
+   "total": 40,
+   "expected": 40,
+   "failed": 0,
+   "blocked": 0,
+   "exit_code": 0,
+   "ok": true
+  },
+  "stage2_fix15_test_stage2_fix12_log.txt": {
+   "passed": 19,
+   "total": 19,
+   "expected": 19,
+   "failed": 0,
+   "blocked": 0,
+   "exit_code": 0,
+   "ok": true
+  },
+  "stage2_fix15_test_stage2_fix13_log.txt": {
+   "passed": 41,
+   "total": 41,
+   "expected": 41,
+   "failed": 0,
+   "blocked": 0,
+   "exit_code": 0,
+   "ok": true
+  },
+  "stage2_fix15_test_stage2_fix14_log.txt": {
+   "passed": 49,
+   "total": 49,
+   "expected": 49,
+   "failed": 0,
+   "blocked": 0,
+   "exit_code": 0,
+   "ok": true
+  },
+  "stage2_fix15_test_stage2_fix15_log.txt": {
+   "passed": 82,
+   "total": 82,
+   "expected": 82,
+   "failed": 0,
+   "blocked": 0,
+   "exit_code": 0,
+   "ok": true
+  }
+ },
+ "all_ok": true,
+ "failures": [],
+ "statistics": {
+  "mixed_real_feb30_unknown_synthetic": {
+   "real": 1,
+   "synthetic": 1,
+   "unknown": 1
+  },
+  "mixed_total_points": 1,
+  "mixed_real_dialect_data": 1
+ },
+ "sql_python_matrix_current_sqlite": {
+  "2026-02-30": {
+   "sql": 0,
+   "python_strict_ok": false,
+   "date_default": "2026-03-02",
+   "date_plus0": "2026-03-02"
+  },
+  "2026-02-31": {
+   "sql": 0,
+   "python_strict_ok": false,
+   "date_default": "2026-03-03",
+   "date_plus0": "2026-03-03"
+  },
+  "2026-04-31": {
+   "sql": 0,
+   "python_strict_ok": false,
+   "date_default": "2026-05-01",
+   "date_plus0": "2026-05-01"
+  },
+  "2026-06-31": {
+   "sql": 0,
+   "python_strict_ok": false,
+   "date_default": "2026-07-01",
+   "date_plus0": "2026-07-01"
+  },
+  "2025-02-29": {
+   "sql": 0,
+   "python_strict_ok": false,
+   "date_default": "2025-03-01",
+   "date_plus0": "2025-03-01"
+  },
+  "not-a-date": {
+   "sql": null,
+   "python_strict_ok": false,
+   "date_default": null,
+   "date_plus0": null
+  },
+  "2026-13-40": {
+   "sql": null,
+   "python_strict_ok": false,
+   "date_default": null,
+   "date_plus0": null
+  },
+  "": {
+   "sql": 0,
+   "python_strict_ok": false,
+   "date_default": null,
+   "date_plus0": null
+  },
+  "   ": {
+   "sql": 0,
+   "python_strict_ok": false,
+   "date_default": null,
+   "date_plus0": null
+  },
+  "2026-02-28T00:00:00": {
+   "sql": 0,
+   "python_strict_ok": false,
+   "date_default": "2026-02-28",
+   "date_plus0": "2026-02-28"
+  },
+  "2024-02-29": {
+   "sql": 1,
+   "python_strict_ok": true,
+   "date_default": "2024-02-29",
+   "date_plus0": "2024-02-29"
+  },
+  "2026-02-28": {
+   "sql": 1,
+   "python_strict_ok": true,
+   "date_default": "2026-02-28",
+   "date_plus0": "2026-02-28"
+  },
+  "2028-02-29": {
+   "sql": 1,
+   "python_strict_ok": true,
+   "date_default": "2028-02-29",
+   "date_plus0": "2028-02-29"
+  },
+  "0000-01-01": {
+   "sql": 0,
+   "python_strict_ok": false,
+   "date_default": "0000-01-01",
+   "date_plus0": "0000-01-01"
+  },
+  "2026-00-10": {
+   "sql": null,
+   "python_strict_ok": false,
+   "date_default": null,
+   "date_plus0": null
+  },
+  "2026-01-00": {
+   "sql": null,
+   "python_strict_ok": false,
+   "date_default": null,
+   "date_plus0": null
+  },
+  "2099-02-30": {
+   "sql": 0,
+   "python_strict_ok": false,
+   "date_default": "2099-03-02",
+   "date_plus0": "2099-03-02"
+  }
+ },
+ "old_sqlite_matrix": {
+  "binary": "/tmp/sqlite-old/sqlite3-3.37.2",
+  "version": "3.37.2",
+  "matrix": {
+   "2026-02-30": {
+    "date_default": "2026-02-30",
+    "date_plus0": "2026-03-02",
+    "strict_expr": "0"
+   },
+   "2026-02-31": {
+    "date_default": "2026-02-31",
+    "date_plus0": "2026-03-03",
+    "strict_expr": "0"
+   },
+   "2026-04-31": {
+    "date_default": "2026-04-31",
+    "date_plus0": "2026-05-01",
+    "strict_expr": "0"
+   },
+   "2026-06-31": {
+    "date_default": "2026-06-31",
+    "date_plus0": "2026-07-01",
+    "strict_expr": "0"
+   },
+   "2025-02-29": {
+    "date_default": "2025-02-29",
+    "date_plus0": "2025-03-01",
+    "strict_expr": "0"
+   },
+   "not-a-date": {
+    "date_default": null,
+    "date_plus0": null,
+    "strict_expr": ""
+   },
+   "2026-13-40": {
+    "date_default": null,
+    "date_plus0": null,
+    "strict_expr": ""
+   },
+   "": {
+    "date_default": null,
+    "date_plus0": null,
+    "strict_expr": "0"
+   },
+   "   ": {
+    "date_default": null,
+    "date_plus0": null,
+    "strict_expr": "0"
+   },
+   "2026-02-28T00:00:00": {
+    "date_default": "2026-02-28",
+    "date_plus0": "2026-02-28",
+    "strict_expr": "0"
+   },
+   "2024-02-29": {
+    "date_default": "2024-02-29",
+    "date_plus0": "2024-02-29",
+    "strict_expr": "1"
+   },
+   "2026-02-28": {
+    "date_default": "2026-02-28",
+    "date_plus0": "2026-02-28",
+    "strict_expr": "1"
+   },
+   "2028-02-29": {
+    "date_default": "2028-02-29",
+    "date_plus0": "2028-02-29",
+    "strict_expr": "1"
+   },
+   "2099-02-30": {
+    "date_default": "2099-02-30",
+    "date_plus0": "2099-03-02",
+    "strict_expr": "0"
+   }
+  }
+ }
+}

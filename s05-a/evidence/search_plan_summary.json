@@ -1,0 +1,157 @@
+{
+  "default_plan": "province nationwide + Jiangxi sample refinement",
+  "search_tasks_generated": 18200,
+  "by_region_level": {
+    "province": 8840,
+    "city": 1560,
+    "county": 3120,
+    "dialect_point": 1560,
+    "township": 3120
+  },
+  "by_channel": {
+    "authorized_personal": 910,
+    "baidu_tieba": 910,
+    "bilibili": 910,
+    "douyin": 910,
+    "github": 910,
+    "government_culture": 910,
+    "huggingface_datasets": 910,
+    "kaggle_datasets": 910,
+    "kuaishou": 910,
+    "local_broadcast_tv": 910,
+    "local_forums_sites": 910,
+    "openslr": 910,
+    "podcast_platforms": 910,
+    "reddit": 910,
+    "search_engines": 910,
+    "universities_research": 910,
+    "wechat_channels": 910,
+    "x_twitter": 910,
+    "xiaohongshu": 910,
+    "zenodo": 910
+  },
+  "by_phase": {
+    "1": 8840,
+    "2": 1560,
+    "3": 3120,
+    "4": 4680
+  },
+  "note": "search task count only; not candidate resources, not authorized, not verified, not trainable data",
+  "sample_tasks": [
+    {
+      "task_id": "st-a06999413b8f07921b0b",
+      "region_id": "prov-14",
+      "region_path": "江西省",
+      "region_level": "province",
+      "province": "江西省",
+      "city": "unknown",
+      "county": "unknown",
+      "township": "unknown",
+      "keywords": [
+        "乡音"
+      ],
+      "query_text": "江西省 乡音",
+      "channel_id": "authorized_personal",
+      "platform_name": "获得授权的个人录音和视频贡献",
+      "official_entry": "项目授权贡献登记入口（本轮不实际征集）",
+      "search_method": "不公开搜索；仅经明确授权流程登记",
+      "manual_login_required": "贡献者身份核验需人工流程",
+      "phase": 1,
+      "priority_score": 45,
+      "status": "pending",
+      "note": "搜索任务仅为合法搜索入口与关键词，未执行采集；候选链接不等于真实方言数据。"
+    },
+    {
+      "task_id": "st-6b77bc051166523420ff",
+      "region_id": "prov-14",
+      "region_path": "江西省",
+      "region_level": "province",
+      "province": "江西省",
+      "city": "unknown",
+      "county": "unknown",
+      "township": "unknown",
+      "keywords": [
+        "口述历史"
+      ],
+      "query_text": "江西省 口述历史",
+      "channel_id": "authorized_personal",
+      "platform_name": "获得授权的个人录音和视频贡献",
+      "official_entry": "项目授权贡献登记入口（本轮不实际征集）",
+      "search_method": "不公开搜索；仅经明确授权流程登记",
+      "manual_login_required": "贡献者身份核验需人工流程",
+      "phase": 1,
+      "priority_score": 45,
+      "status": "pending",
+      "note": "搜索任务仅为合法搜索入口与关键词，未执行采集；候选链接不等于真实方言数据。"
+    },
+    {
+      "task_id": "st-98e032280e9292e47880",
+      "region_id": "prov-14",
+      "region_path": "江西省",
+      "region_level": "province",
+      "province": "江西省",
+      "city": "unknown",
+      "county": "unknown",
+      "township": "unknown",
+      "keywords": [
+        "土话"
+      ],
+      "query_text": "江西省 土话",
+      "channel_id": "authorized_personal",
+      "platform_name": "获得授权的个人录音和视频贡献",
+      "official_entry": "项目授权贡献登记入口（本轮不实际征集）",
+      "search_method": "不公开搜索；仅经明确授权流程登记",
+      "manual_login_required": "贡献者身份核验需人工流程",
+      "phase": 1,
+      "priority_score": 45,
+      "status": "pending",
+      "note": "搜索任务仅为合法搜索入口与关键词，未执行采集；候选链接不等于真实方言数据。"
+    },
+    {
+      "task_id": "st-9224209e90785699e8ff",
+      "region_id": "prov-14",
+      "region_path": "江西省",
+      "region_level": "province",
+      "province": "江西省",
+      "city": "unknown",
+      "county": "unknown",
+      "township": "unknown",
+      "keywords": [
+        "地方采访"
+      ],
+      "query_text": "江西省 地方采访",
+      "channel_id": "authorized_personal",
+      "platform_name": "获得授权的个人录音和视频贡献",
+      "official_entry": "项目授权贡献登记入口（本轮不实际征集）",
+      "search_method": "不公开搜索；仅经明确授权流程登记",
+      "manual_login_required": "贡献者身份核验需人工流程",
+      "phase": 1,
+      "priority_score": 45,
+      "status": "pending",
+      "note": "搜索任务仅为合法搜索入口与关键词，未执行采集；候选链接不等于真实方言数据。"
+    },
+    {
+      "task_id": "st-27d8c5625762dc2b7787",
+      "region_id": "prov-14",
+      "region_path": "江西省",
+      "region_level": "province",
+      "province": "江西省",
+      "city": "unknown",
+      "county": "unknown",
+      "township": "unknown",
+      "keywords": [
+        "方言"
+      ],
+      "query_text": "江西省 方言",
+      "channel_id": "authorized_personal",
+      "platform_name": "获得授权的个人录音和视频贡献",
+      "official_entry": "项目授权贡献登记入口（本轮不实际征集）",
+      "search_method": "不公开搜索；仅经明确授权流程登记",
+      "manual_login_required": "贡献者身份核验需人工流程",
+      "phase": 1,
+      "priority_score": 45,
+      "status": "pending",
+      "note": "搜索任务仅为合法搜索入口与关键词，未执行采集；候选链接不等于真实方言数据。"
+    }
+  ]
+}

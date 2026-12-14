@@ -1,0 +1,43 @@
+PASS A1 DB四链分别JOIN并提取各自review_status_text且_chain_problems检查 
+PASS A2 JSON注册表核验与无注册表fail-closed在生产检查器内 
+PASS A3 fix11目录所有权与fix12孤立点拒绝不回退 
+PASS B1 DB四链approved且source_id互异完整通过real {'class': 'real', 'reasons': ['complete_provenance_chain'], 'withdrawn': 0, 'source_id': 'SRC-CORPUS-B1', 'point_source_id': 'SRC-POINT-B1', 'admin_source_id': 'SRC-ADMIN-B1', 'class_source_id': 'SRC-CLASS-B1', 'source_chain': {'corpus': {'source_id': 'SRC-CORPUS-B1', 'name': '测试构造来源SRC-CORPUS-B1', 
+PASS B2 DB corpus链review_status_text=pending_review unknown不污染真实total ['corpus_source_review_status_text_not_approved:pending_review']
+PASS B3 DB point链review_status_text=pending_review unknown不污染真实total ['point_source_review_status_text_not_approved:pending_review']
+PASS B4 DB admin链review_status_text=pending_review unknown不污染真实total ['admin_source_review_status_text_not_approved:pending_review']
+PASS B5 DB class链review_status_text=pending_review unknown不污染真实total ['class_source_review_status_text_not_approved:pending_review']
+PASS B6 DB corpus链review_status_text=rejected不得real ['corpus_source_review_status_text_not_approved:rejected']
+PASS B7 DB point链review_status_text=rejected不得real ['point_source_review_status_text_not_approved:rejected']
+PASS B8 DB admin链review_status_text=rejected不得real ['admin_source_review_status_text_not_approved:rejected']
+PASS B9 DB class链review_status_text=rejected不得real ['class_source_review_status_text_not_approved:rejected']
+PASS B10 DB pending_text=1不得real {'class': 'unknown', 'reasons': ['point_source_review_status_text_not_approved:pending_review', 'point_source_pending_review_text'], 'withdrawn': 0, 'source_id': 'SRC-CORPUS-B10', 'point_source_id': 'SRC-POINT-B10', 'admin_source_id': 'SRC-ADMIN-B10', 'class_source_id': 'SRC-CLASS-B10', 'source_chai
+PASS B11 DB来源复审approved但授权文本待审不得real ['point_source_authorization_missing_or_invalid']
+PASS B12 DB授权expired不得real ['point_source_authorization_missing_or_invalid', 'point_authorization_valid_to_expired:2025-12-13']
+PASS B13 DB授权revoked不得real ['point_source_authorization_missing_or_invalid']
+PASS B14 DB授权not_yet不得real ['point_source_authorization_missing_or_invalid', 'point_authorization_valid_from_not_yet_effective:2027-12-13']
+PASS B15 DB corpus绑定授权过期不得real ['corpus_authorization_valid_to_expired:2025-12-13', 'auth_text_not_granted_approved_allowed', 'auth_not_currently_valid']
+PASS B16 DB孤立点point链待复审unknown不计真实total_points {'classes': ['unknown'], 'orphan': True, 'reasons': ['point_source_review_status_text_not_approved:pending_review'], 'record_ids': [], 'admin_code': 'ADM-B16', 'admin_data_version': 'test-constructed-admin-v1', 'point_source_id': 'SRC-POINT-B16', 'admin_source_id': 'SRC-ADMIN-B16', 'class_source_id'
+PASS B17 DB混合真实不受待审未知污染且未知不进真实total {'real': 1, 'synthetic': 0, 'unknown': 1}
+PASS B18 DB纯合成只进synthetic真实口径全零 {'mode': 'db', 'synthetic_fixture': True, 'synthetic_fixture_declared': False, 'contains_synthetic_fixture': True, 'contains_real_data': False, 'contains_unknown_data': False, 'mixed_data': False, 'synthetic_markers_detected': {'admin_division_data_version_synthetic': 1, 'data_source_license_synthet
+PASS B19 CLI DB corpus待复审unknown真实total=0 0
+PASS C1 JSON仅完整自填ID/许可证/证明/granted不能直接real ['json_source_registry_unverifiable', 'corpus_source_registry_unverifiable', 'point_source_registry_unverifiable', 'admin_source_registry_unverifiable', 'class_source_registry_unverifiable']
+PASS C2 JSON source_id在注册表不存在unknown ['corpus_source_not_found:SRC-GHOST-J13', 'corpus_authorization_source_mismatch:SRC-CORPUS-J13!=SRC-GHOST-J13']
+PASS C3 JSON authorization_id在注册表不存在unknown ['point_authorization_not_found:AUTH-GHOST-J13']
+PASS C4 JSON authorization_id属另一source_id unknown ['point_authorization_source_mismatch:SRC-ADMIN-J13!=SRC-POINT-J13']
+PASS C5 JSON point来源文本复审pending_review unknown ['point_source_review_status_text_not_approved:pending_review']
+PASS C6 JSON admin来源文本复审rejected unknown ['admin_source_review_status_text_not_approved:rejected']
+PASS C7 JSON point授权文本复审pending_review unknown ['point_authorization_review_status_text_not_approved:pending_review']
+PASS C8 JSON class授权文本复审rejected unknown ['class_authorization_review_status_text_not_approved:rejected']
+PASS C9 JSON授权point_authorization_valid_to_expired unknown不污染真实total ['point_authorization_valid_to_expired:2025-12-13']
+PASS C10 JSON授权point_authorization_revoked unknown不污染真实total ['point_authorization_not_granted:revoked', 'point_authorization_revoked', 'point_authorization_registry_mismatch:status']
+PASS C11 JSON授权point_authorization_valid_from_not_yet_effective unknown不污染真实total ['point_authorization_valid_from_not_yet_effective:2027-12-13']
+PASS C12 JSON授权point_auth_scope_text_not_allowed:forbidden unknown不污染真实total ['point_auth_scope_text_not_allowed:forbidden', 'point_authorization_registry_mismatch:scope_text']
+PASS C13 JSON四链独立完整授权正确绑定才real {'class': 'real', 'reasons': ['complete_provenance_chain', 'json_registry_verified_source_chains'], 'source_id': 'SRC-CORPUS-J13', 'point_source_id': 'SRC-POINT-J13', 'admin_source_id': 'SRC-ADMIN-J13', 'class_source_id': 'SRC-CLASS-J13', 'point_id': 'JP-J13', 'admin_code': 'ADM-J13', 'class_id': 'C
+PASS C14 JSON空注册表fail-closed实体不存在unknown ['corpus_source_not_found:SRC-CORPUS-J13', 'corpus_authorization_not_found:AUTH-CORPUS-J13', 'point_source_not_found:SRC-POINT-J13', 'point_authorization_not_found:AUTH-POINT-J13', 'admin_source_not_found:SRC-ADMIN-J13', 'admin_authorization_not_found:AUTH-ADMIN-J13', 'class_source_not_found:SRC-CLA
+PASS C15 JSON corpus授权与记录source_id绑定不符unknown ['corpus_authorization_source_mismatch:SRC-POINT-J13!=SRC-CORPUS-J13']
+PASS C16 JSON来源pending_text=1 unknown ['class_source_pending_review_text']
+PASS C17 JSON自填approved但注册表pending_review仍unknown ['point_source_review_status_text_not_approved:pending_review', 'point_source_registry_mismatch:review_status_text']
+PASS C18 JSON混合真实/未知/合成隔离未知不污染真实total_points {'real': 1, 'synthetic': 1, 'unknown': 1}
+PASS C19 CLI JSON带注册表real无注册表unknown (0, 0)
+
+41/41 PASS failed=0 blocked=0 json=/home/hatch/workspace/s04-fix14/dialect-stage2/evidence/stage2_fix14_fix13_results.json

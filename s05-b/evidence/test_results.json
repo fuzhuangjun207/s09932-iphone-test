@@ -1,0 +1,366 @@
+{
+  "run_id": "run-bfc5db84949c4f9cb609456fc7770e40",
+  "commit_sha": "ba81046a02468ccc18a79e1baa586f7f2a8c58f8",
+  "head_before": "ba81046a02468ccc18a79e1baa586f7f2a8c58f8",
+  "head_after": "ba81046a02468ccc18a79e1baa586f7f2a8c58f8",
+  "head_final": "ba81046a02468ccc18a79e1baa586f7f2a8c58f8",
+  "head_unchanged": true,
+  "source_tree_hash": "bd9e0740ed70852a94ef695c701cae3a9fbc94383b456bc2cdbec333bb0fd940",
+  "source_tree_file_count": 60,
+  "source_tree_hash_after": "bd9e0740ed70852a94ef695c701cae3a9fbc94383b456bc2cdbec333bb0fd940",
+  "evidence_stage": "precommit_baseline_bound",
+  "evidence_binding": "PRECOMMIT: commit_sha is the baseline parent; this is NOT final-HEAD verification. Authoritative evidence is the fresh-clone run bound to the final SHA with the same source_tree_hash, on the evidence branch.",
+  "working_tree_dirty": true,
+  "working_tree_changes": [
+    "M s05-b/02_DUAL_MODE_AND_RECOVERY.md",
+    " M s05-b/README.md",
+    " M s05-b/discovery_search/__init__.py",
+    " M s05-b/discovery_search/dual_mode.py",
+    " M s05-b/discovery_search/store.py",
+    " M s05-b/discovery_search/tasks.py",
+    " M s05-b/tests/run_all.py",
+    " M s05-b/tests/test_s05b2_dual_mode.py",
+    " M s05-b/tests/test_s05b_search.py",
+    "?? s05-b/03_BROWSER_HANDOFF_B21.md",
+    "?? s05-b/data/browser_handoff_status_2026-12-14.json",
+    "?? s05-b/discovery_search/browser_handoff.py",
+    "?? s05-b/tests/fixtures/",
+    "?? s05-b/tests/test_s05b21_browser_handoff.py"
+  ],
+  "parent_sha": "6ca922dceb3bb801c931a2dab1694f7819b25098",
+  "suite_count": 4,
+  "total": 144,
+  "passed": 144,
+  "failed": 0,
+  "blocked": 0,
+  "all_suites_accepted": true,
+  "suites": [
+    {
+      "suite": "s05b_search",
+      "exit_code": 0,
+      "run_id": "run-bfc5db84949c4f9cb609456fc7770e40",
+      "commit_sha": "ba81046a02468ccc18a79e1baa586f7f2a8c58f8",
+      "source_tree_hash": "bd9e0740ed70852a94ef695c701cae3a9fbc94383b456bc2cdbec333bb0fd940",
+      "total": 12,
+      "passed": 12,
+      "failed": 0,
+      "blocked": 0,
+      "accepted": true,
+      "results": [
+        {
+          "name": "01_channel_access_assessment",
+          "result": "PASS",
+          "detail": "19 channels assessed"
+        },
+        {
+          "name": "02_github_official_api_connector_mock",
+          "result": "PASS",
+          "detail": "https://github.com/example/gan-fixture"
+        },
+        {
+          "name": "03_hf_zenodo_official_api_connectors_mock",
+          "result": "PASS",
+          "detail": "hf+zenodo parsed"
+        },
+        {
+          "name": "04_no_lawful_api_channels_refuse_automation",
+          "result": "PASS",
+          "detail": "manual-only channels refuse automation"
+        },
+        {
+          "name": "05_rate_limit_recorded_as_failure",
+          "result": "PASS",
+          "detail": "github:rate_limited_http_429"
+        },
+        {
+          "name": "06_real_batch_import_gate_a_only",
+          "result": "PASS",
+          "detail": "runs=15 candidates=20 gateA only"
+        },
+        {
+          "name": "07_repeat_search_no_pollution",
+          "result": "PASS",
+          "detail": "re-import creates no duplicates"
+        },
+        {
+          "name": "08_unknown_region_preserved",
+          "result": "PASS",
+          "detail": "unknown stays unknown"
+        },
+        {
+          "name": "09_unauthorized_cannot_enter_download_or_training",
+          "result": "PASS",
+          "detail": "no B/training without authorization"
+        },
+        {
+          "name": "10_search_records_traceable_and_separate",
+          "result": "PASS",
+          "detail": "runs traceable, failures recorded, counts separate"
+        },
+        {
+          "name": "11_same_creator_not_independent_source",
+          "result": "PASS",
+          "detail": "claimed same creator never confirmed independent"
+        },
+        {
+          "name": "12_production_candidate_stats",
+          "result": "PASS",
+          "detail": "{\"search_runs_executed\": 15, \"candidate_resource_links\": 20, \"authorized_resources\": 0, \"trainable_data\": 0}"
+        }
+      ]
+    },
+    {
+      "suite": "s05b2_dual_mode",
+      "exit_code": 0,
+      "run_id": "run-bfc5db84949c4f9cb609456fc7770e40",
+      "commit_sha": "ba81046a02468ccc18a79e1baa586f7f2a8c58f8",
+      "source_tree_hash": "bd9e0740ed70852a94ef695c701cae3a9fbc94383b456bc2cdbec333bb0fd940",
+      "total": 12,
+      "passed": 12,
+      "failed": 0,
+      "blocked": 0,
+      "accepted": true,
+      "results": [
+        {
+          "name": "01_dual_mode_routing",
+          "result": "PASS",
+          "detail": "douyin/kuaishou/bilibili dual-mode"
+        },
+        {
+          "name": "02_login_takeover_handoff_flow",
+          "result": "PASS",
+          "detail": "takeover-c06767125a994540"
+        },
+        {
+          "name": "03_takeover_never_collects_credentials",
+          "result": "PASS",
+          "detail": "credentials rejected everywhere"
+        },
+        {
+          "name": "04_captcha_rate_limit_pause",
+          "result": "PASS",
+          "detail": "captcha/rate-limit pause, no bypass"
+        },
+        {
+          "name": "05_takeover_expiry",
+          "result": "PASS",
+          "detail": "expired ticket needs re-login"
+        },
+        {
+          "name": "06_task_enqueue_idempotent",
+          "result": "PASS",
+          "detail": "deterministic task_key dedup"
+        },
+        {
+          "name": "07_takeover_task_park_and_resume",
+          "result": "PASS",
+          "detail": "takeover task parks then resumes"
+        },
+        {
+          "name": "08_crash_recovery_persistent",
+          "result": "PASS",
+          "detail": "stale running recovered, completed untouched"
+        },
+        {
+          "name": "09_retry_backoff_and_exhaustion",
+          "result": "PASS",
+          "detail": "backoff + exhaustion"
+        },
+        {
+          "name": "10_platform_status_integrity",
+          "result": "PASS",
+          "detail": "19 platforms, 3 verified, takeover awaiting user"
+        },
+        {
+          "name": "11_verification_batch_import",
+          "result": "PASS",
+          "detail": "2 new gate-A candidates, kuaishou no-result recorded"
+        },
+        {
+          "name": "12_combined_candidate_stats",
+          "result": "PASS",
+          "detail": "22 candidates total, all gate A"
+        }
+      ]
+    },
+    {
+      "suite": "s05b21_browser_handoff",
+      "exit_code": 0,
+      "run_id": "run-bfc5db84949c4f9cb609456fc7770e40",
+      "commit_sha": "ba81046a02468ccc18a79e1baa586f7f2a8c58f8",
+      "source_tree_hash": "bd9e0740ed70852a94ef695c701cae3a9fbc94383b456bc2cdbec333bb0fd940",
+      "total": 20,
+      "passed": 20,
+      "failed": 0,
+      "blocked": 0,
+      "accepted": true,
+      "results": [
+        {
+          "name": "01_detect_logged_in_fixtures",
+          "result": "PASS",
+          "detail": "3 fixture platforms logged_in_accessible"
+        },
+        {
+          "name": "02_detect_walls_fail_closed",
+          "result": "PASS",
+          "detail": "login/captcha/rate/expired/unknown/wrong-host fail closed"
+        },
+        {
+          "name": "03_extract_dedup_region_clues",
+          "result": "PASS",
+          "detail": "extract dedup + region clues + unknown preserved"
+        },
+        {
+          "name": "04_secret_rejection_recursive",
+          "result": "PASS",
+          "detail": "nested credential fields rejected"
+        },
+        {
+          "name": "05_parent_work_orders_blocked",
+          "result": "PASS",
+          "detail": "9 parent work orders BLOCKED awaiting user login"
+        },
+        {
+          "name": "06_fixture_adapter_labelled",
+          "result": "PASS",
+          "detail": "fixture adapter labelled source=fixture"
+        },
+        {
+          "name": "07_playwright_cdp_blocked_not_fake",
+          "result": "PASS",
+          "detail": "CDP adapter unavailable honestly: playwright_not_installed:ModuleNotFoundError"
+        },
+        {
+          "name": "08_service_verify_ingest_fixture",
+          "result": "PASS",
+          "detail": "fixture verify+ingest gate A, completed not rerun"
+        },
+        {
+          "name": "09_production_rejects_fixture",
+          "result": "PASS",
+          "detail": "production callback rejects fixture + credentials"
+        },
+        {
+          "name": "10_captcha_pause_resume",
+          "result": "PASS",
+          "detail": "captcha pause -> re-verify resume -> complete"
+        },
+        {
+          "name": "11_login_expired_relogin",
+          "result": "PASS",
+          "detail": "login expiry -> new ticket same task -> re-verify"
+        },
+        {
+          "name": "12_stop_and_dedup_enqueue",
+          "result": "PASS",
+          "detail": "stop + normalized dedup + platform/mode separation"
+        },
+        {
+          "name": "13_ticket_task_persistence_restart",
+          "result": "PASS",
+          "detail": "ticket+task+verification survive restart"
+        },
+        {
+          "name": "14_atomic_multiworker_claim",
+          "result": "PASS",
+          "detail": "8 workers x 24 tasks, zero duplicate claims"
+        },
+        {
+          "name": "15_crash_recovery_backoff",
+          "result": "PASS",
+          "detail": "crash recovery backoff + exhaustion + completed safe"
+        },
+        {
+          "name": "16_fail_backoff_progression",
+          "result": "PASS",
+          "detail": "fail retry delays 60/120/240"
+        },
+        {
+          "name": "17_ingest_dedup_across_tasks",
+          "result": "PASS",
+          "detail": "same links across keywords deduped in store"
+        },
+        {
+          "name": "18_nine_handoffs_persisted",
+          "result": "PASS",
+          "detail": "9 handoffs persisted idempotently"
+        },
+        {
+          "name": "19_combined_production_stats_honest",
+          "result": "PASS",
+          "detail": "22 A-grade, authorized/verified/trainable/real=0, takeover BLOCKED"
+        },
+        {
+          "name": "20_status_file_blocked",
+          "result": "PASS",
+          "detail": "status file: 3 platforms BLOCKED, 9 work orders"
+        }
+      ]
+    },
+    {
+      "suite": "s05a_full_regression_isolated_copy",
+      "exit_code": 0,
+      "run_id": "run-bfc5db84949c4f9cb609456fc7770e40",
+      "commit_sha": "ba81046a02468ccc18a79e1baa586f7f2a8c58f8",
+      "source_tree_hash": "bd9e0740ed70852a94ef695c701cae3a9fbc94383b456bc2cdbec333bb0fd940",
+      "inner_run_id": "run-f443805cd3e0474bb4d5d33fcd2a5d08",
+      "inner_commit_sha": "a79a15a22b843e6aa862197345bf42d4827f72a0",
+      "inner_head_before": "a79a15a22b843e6aa862197345bf42d4827f72a0",
+      "inner_head_after": "a79a15a22b843e6aa862197345bf42d4827f72a0",
+      "inner_head_unchanged": true,
+      "total": 100,
+      "passed": 100,
+      "failed": 0,
+      "blocked": 0,
+      "accepted": true,
+      "note": "S05-A sources copied from outer HEAD into an isolated git repo; inner SHA is that copy's commit, recorded separately, never relabelled",
+      "results": []
+    }
+  ],
+  "production_stats": {
+    "search_runs_executed": 18,
+    "search_runs_by_status": {
+      "access_limited_manual_only": 3,
+      "searched_found_candidate": 10,
+      "searched_inconclusive": 1,
+      "searched_no_result": 4
+    },
+    "search_result_links_recorded": 22,
+    "candidate_resource_links": 22,
+    "candidate_links_by_channel": {
+      "douyin": 3,
+      "kuaishou": 0,
+      "bilibili": 6,
+      "wechat_channels": 0,
+      "xiaohongshu": 0,
+      "local_forums_sites": 3,
+      "podcast_platforms": 0,
+      "local_broadcast_tv": 0,
+      "universities_research": 3,
+      "government_culture": 0,
+      "authorized_personal": 0,
+      "github": 2,
+      "x_twitter": 0,
+      "reddit": 0,
+      "baidu_tieba": 0,
+      "search_engines": 4,
+      "huggingface_datasets": 1,
+      "kaggle_datasets": 0,
+      "zenodo": 0,
+      "openslr": 0
+    },
+    "deduped_resource_count": 22,
+    "authorized_resources": 0,
+    "verified_real_dialect_resources": 0,
+    "trainable_data": 0,
+    "real_dialect_points": 0,
+    "confirmed_independent_source_count": 0,
+    "note": "search runs and candidate links are NOT real dialect data; all candidates gate A, unauthorized for download/extract/transcribe/train",
+    "batch_candidates": 22,
+    "batch_search_runs": 18,
+    "browser_takeover_real_records": 0,
+    "browser_takeover_status": "BLOCKED_AWAITING_USER_LOGIN_AND_LIVE_BROWSER"
+  },
+  "real_platform_verification": "BLOCKED_AWAITING_USER_LOGIN_AND_LIVE_BROWSER",
+  "note": "22 candidate links gate A only; authorized/verified/trainable/real dialect points = 0; fixture browser tests are not real takeover success"
+}

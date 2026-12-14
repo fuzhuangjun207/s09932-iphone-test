@@ -1,0 +1,21 @@
+<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<base href="../"><title>S09.9.3 正式方言页词级接入演示（手机视口，非真机）</title>
+<body style="font-family:sans-serif;background:#0a0f1a;color:#e2e8f0">
+<p>演示页仅加载正式页 dialect.js 并打开其方言面板；正式入口仍是翻译页「☰ 更多 → 🗣 方言翻译」。iPhone真机待验。</p>
+<script>window.__dialectSpeak=function(){};</script>
+<script src="../dialect.js"></script>
+<script>
+window.addEventListener('load',function(){setTimeout(function(){
+  window.DialectTranslate.open();
+  setTimeout(function(){
+    document.getElementById('dLang').value='cantonese';
+    document.getElementById('dLang').dispatchEvent(new Event('change'));
+    document.getElementById('dIn').value='我想看太阳和月亮，谢谢你';
+    document.getElementById('dGo').click();
+    setTimeout(function(){
+      var q=document.getElementById('dLexQuery'); if(q){q.value='太阳';document.getElementById('dLexGo').click();}
+      setTimeout(function(){document.getElementById('dLexBox').scrollIntoView();},2500);
+    },2500);
+  },800);
+},800);});
+</script></body>

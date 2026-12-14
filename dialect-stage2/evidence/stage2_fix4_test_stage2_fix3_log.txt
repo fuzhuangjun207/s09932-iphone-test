@@ -1,0 +1,18 @@
+PASS 变更前R1进四用途集且AU1进usable_audio 
+PASS 本次变更确实由license_text_ref单独触发(其他权利字段不变,仅review_status被失效为pending_review) (('Synthetic-1.0', 'proof-AUTH1', 'allowed', 'allowed', 'allowed', 'allowed', 'allowed', 'granted', 'approved', '2025-12-13', '2027-12-13', None, 'synthetic-grantor', None), ('Synthetic-1.0', 'proof-AUTH1', 'allowed', 'allowed', 'allowed', 'allowed', 'allowed', 'granted', 'pending_review', '2025-12-13', '2027-12-13', None, 'synthetic-grantor', None))
+PASS 修改license_text_ref后五用途pending全=1 (1, 1, 1, 1, 1)
+PASS 修改license_text_ref后五种用途全部退出(含音频) 
+PASS 复审队列记录正确(逐用途五行覆盖全部五用途,pending) [('text', 'pending'), ('audio', 'pending'), ('commercial', 'pending'), ('ai_training', 'pending'), ('redistribution', 'pending')]
+PASS 审计记录包含修改前后的license_text_ref ('{"license_name":"Synthetic-1.0","license_text_ref":"license-text-v1","proof_ref":"proof-AUTH1","granted_by":"synthetic-grantor","supersedes_auth_id":null,"scope_text":"allowed","scope_audio":"allowed","scope_commercial":"allowed","scope_ai_training":"allowed","scope_redistribution":"allowed","status":"granted","review_status":"approved","valid_from":"2025-12-13","valid_to":"2027-12-13"}', '{"license_name":"Synthetic-1.0","license_text_ref":"license-text-v2","proof_ref":"proof-AUTH1","granted_by":"synthetic-grantor","supersedes_auth_id":null,"scope_text":"allowed","scope_audio":"allowed","scope_commercial":"allowed","scope_ai_training":"allowed","scope_redistribution":"allowed","status":"granted","review_status":"approved","valid_from":"2025-12-13","valid_to":"2027-12-13"}')
+PASS license_text_ref变更与清除pending同批被拒(复审批准须独立操作) sqlite3.IntegrityError: rights change / review approval / pending clear must be separate steps
+PASS 复审拒绝后五种用途仍不可用 
+PASS 复审批准后五用途恢复(真实授权范围均allowed) 
+PASS 复审批准入审计 
+PASS 变更前R2文字可用但商业因真实范围forbidden不可用 
+PASS license_text_ref由NULL变值同样五用途pending退出 
+PASS 复审批准后仍须满足真实授权范围(文字恢复,商业仍forbidden退出) 
+PASS granted_by变更同样五用途pending退出(同类证明字段无遗漏) 
+PASS data_source.authorization_proof变更五用途退出且审计含前后证明引用 ('{"license":"Synthetic-1.0","commercial_use":"allowed","redistribution":"allowed","rights_status":"confirmed","revoked_at":null,"expires_at":null,"authorization_proof":"proof-S1"}', '{"license":"Synthetic-1.0","commercial_use":"allowed","redistribution":"allowed","rights_status":"confirmed","revoked_at":null,"expires_at":null,"authorization_proof":"proof-S1-v2"}')
+PASS 全部复审批准后恢复可用 
+
+16/16 PASS db=/tmp/fix4-test_stage2_fix3.sqlite json=/tmp/fix4-test_stage2_fix3.json

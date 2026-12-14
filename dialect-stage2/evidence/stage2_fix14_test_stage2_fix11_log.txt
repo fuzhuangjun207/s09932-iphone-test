@@ -1,0 +1,42 @@
+PASS A1 守卫无递归删除且含完整清单/fd/O_NOFOLLOW/seal 
+PASS A2 fix9/fix10 harness 无无条件递归删除且用完整所有权 
+PASS A3 质量检查无整库合成清零逻辑且逐条分类 
+PASS B1a 清单记录每层条目完整字段 [{'relpath': '.', 'type': 'dir', 'dev': 90, 'ino': 14303, 'uid': 0, 'gid': 0, 'mode': '0o770'}, {'relpath': 'f.txt', 'type': 'file', 'dev': 90, 'ino': 14306, 'uid': 0, 'gid': 0, 'mode': '0o660', 'size': 13, 'sha256': '71e010cab8539c75a985749fabebe43744f0c3dfb029cccb94aa493ff60ef22b'}, {'relpath': 'l
+PASS B1b 无变化目录按清单逆序逐项清理 {'service_stop': 'not-started-by-this-test', 'daemon_reload': 'skipped', 'paths': {'/tmp/fix11-guard-o6jq6ddc/unchanged': 'removed-owned-resource'}, 'details': {'/tmp/fix11-guard-o6jq6ddc/unchanged': {'deleted_entries': ['sub/deep/h.txt', 'sub/g.txt', 'sub/deep', 'sub', 'pipe', 'link', 'f.txt', '.']
+PASS B2 注册后额外无关文件拒绝且全保留 {'verdict': 'refused:tree-mismatch-not-owned-by-this-test', 'diffs': [{'relpath': 'unrelated.txt', 'change': 'added', 'actual_type': 'file'}]}
+PASS B3 新增嵌套目录文件拒绝且全保留 {'verdict': 'refused:tree-mismatch-not-owned-by-this-test', 'diffs': [{'relpath': 'sub/extra', 'change': 'added', 'actual_type': 'dir'}, {'relpath': 'sub/extra/x', 'change': 'added', 'actual_type': 'file'}]}
+PASS B4 修改原文件内容拒绝且全保留 {'verdict': 'refused:content-mismatch-not-owned-by-this-test', 'diffs': [{'relpath': 'f.txt', 'change': 'changed', 'field': 'sha256', 'expected': '71e010cab8539c75a985749fabebe43744f0c3dfb029cccb94aa493ff60ef22b', 'actual': 'ce71c3d2acf9c018d4b57337e9a6e42d0a20c2cda4119b144209374357800cdb'}]}
+PASS B5 替换文件 inode 拒绝且全保留 {'verdict': 'refused:tree-mismatch-not-owned-by-this-test', 'diffs': [{'relpath': 'f.txt', 'change': 'changed', 'field': 'ino', 'expected': 14341, 'actual': 14346}]}
+PASS B6 替换目录 inode 拒绝且全保留 {'verdict': 'refused:tree-mismatch-not-owned-by-this-test', 'diffs': [{'relpath': 'sub', 'change': 'changed', 'field': 'ino', 'expected': 14348, 'actual': 14355}, {'relpath': 'sub/deep', 'change': 'changed', 'field': 'ino', 'expected': 14349, 'actual': 14356}, {'relpath': 'sub/deep/h.txt', 'change':
+PASS B7 添加符号链接拒绝且全保留 {'verdict': 'refused:tree-mismatch-not-owned-by-this-test', 'diffs': [{'relpath': 'evil-link', 'change': 'added', 'actual_type': 'symlink'}]}
+PASS B8 文件被符号链接替换拒绝且全保留 {'verdict': 'refused:content-mismatch-not-owned-by-this-test', 'diffs': [{'relpath': 'sub/g.txt', 'change': 'changed', 'field': 'type', 'expected': 'file', 'actual': 'symlink'}, {'relpath': 'sub/g.txt', 'change': 'changed', 'field': 'ino', 'expected': 14372, 'actual': 14376}, {'relpath': 'sub/g.txt'
+PASS B9 改文件权限拒绝且全保留 {'verdict': 'refused:tree-mismatch-not-owned-by-this-test', 'diffs': [{'relpath': 'f.txt', 'change': 'changed', 'field': 'mode', 'expected': '0o660', 'actual': '0o777'}]}
+PASS B10 改目录权限拒绝且全保留 {'verdict': 'refused:tree-mismatch-not-owned-by-this-test', 'diffs': [{'relpath': 'sub', 'change': 'changed', 'field': 'mode', 'expected': '0o770', 'actual': '0o777'}]}
+PASS B11 改属主拒绝且全保留 {'verdict': 'refused:tree-mismatch-not-owned-by-this-test', 'diffs': [{'relpath': 'f.txt', 'change': 'changed', 'field': 'uid', 'expected': 0, 'actual': 65534}, {'relpath': 'f.txt', 'change': 'changed', 'field': 'gid', 'expected': 0, 'actual': 65534}]}
+PASS B12 文件缺失拒绝且余项全保留 {'verdict': 'refused:tree-mismatch-not-owned-by-this-test', 'diffs': [{'relpath': 'sub/deep/h.txt', 'change': 'missing', 'expected_type': 'file'}]}
+PASS B13 结构变化(改名)拒绝且全保留 {'verdict': 'refused:tree-mismatch-not-owned-by-this-test', 'diffs': [{'relpath': 'renamed.txt', 'change': 'added', 'actual_type': 'file'}, {'relpath': 'f.txt', 'change': 'missing', 'expected_type': 'file'}]}
+PASS B14 符号链接目标变化拒绝且全保留 {'verdict': 'refused:tree-mismatch-not-owned-by-this-test', 'diffs': [{'relpath': 'link', 'change': 'changed', 'field': 'ino', 'expected': 14423, 'actual': 14425}, {'relpath': 'link', 'change': 'changed', 'field': 'link_target', 'expected': 'f.txt', 'actual': 'sub/g.txt'}]}
+PASS B15 seal 允许集外文件封存被拒且清理拒绝全保留 {'service_stop': 'not-started-by-this-test', 'daemon_reload': 'skipped', 'paths': {'/tmp/fix11-guard-o6jq6ddc/seal-extra': 'refused:seal-refused:unexpected-entries-not-owned:unrelated.txt'}, 'details': {'/tmp/fix11-guard-o6jq6ddc/seal-extra': {'verdict': 'refused:seal-refused:unexpected-entries-not-
+PASS B16 未封存清单清理拒绝且全保留 {'service_stop': 'not-started-by-this-test', 'daemon_reload': 'skipped', 'paths': {'/tmp/fix11-guard-o6jq6ddc/unsealed': 'refused:unsealed-manifest-incomplete-ownership-not-proven'}, 'details': {'/tmp/fix11-guard-o6jq6ddc/unsealed': {'verdict': 'refused:unsealed-manifest-incomplete-ownership-not-pro
+PASS B17 seal 允许集内封存后按清单清理 {'service_stop': 'not-started-by-this-test', 'daemon_reload': 'skipped', 'paths': {'/tmp/fix11-guard-o6jq6ddc/seal-ok': 'removed-owned-resource'}, 'details': {'/tmp/fix11-guard-o6jq6ddc/seal-ok': {'deleted_entries': ['dialect.sqlite-journal', 'dialect.sqlite', '.']}}, 'refused': []}
+PASS B18 竞态放入文件时停删并报告 refused 且外部文件保留 {'service_stop': 'not-started-by-this-test', 'daemon_reload': 'skipped', 'paths': {'/tmp/fix11-guard-o6jq6ddc/race': "refused:cleanup-failed:OSError:[Errno 39] Directory not empty: 'race'"}, 'details': {'/tmp/fix11-guard-o6jq6ddc/race': {'verdict': "refused:cleanup-failed:OSError:[Errno 39] Director
+PASS B19 异常退出不删目录且内容完好 3
+PASS B20 受影响目录整拒且其他已验证资源清理 {'/tmp/fix11-guard-o6jq6ddc/multi-ok': 'removed-owned-resource', '/tmp/fix11-guard-o6jq6ddc/multi-refused': 'refused:tree-mismatch-not-owned-by-this-test'}
+PASS B21a 文件根内容变化拒绝保留 {'service_stop': 'not-started-by-this-test', 'daemon_reload': 'skipped', 'paths': {'/tmp/fix11-guard-o6jq6ddc/root-file': 'refused:content-mismatch-not-owned-by-this-test'}, 'details': {'/tmp/fix11-guard-o6jq6ddc/root-file': {'verdict': 'refused:content-mismatch-not-owned-by-this-test', 'diffs': [{'
+PASS B21b 符号链接根目标变化拒绝保留 {'service_stop': 'not-started-by-this-test', 'daemon_reload': 'skipped', 'paths': {'/tmp/fix11-guard-o6jq6ddc/root-link': 'refused:inode-mismatch-not-owned-by-this-test'}, 'details': {'/tmp/fix11-guard-o6jq6ddc/root-link': {'verdict': 'refused:inode-mismatch-not-owned-by-this-test', 'diffs': [{'relp
+PASS C1 混合库分类计数合成/真实/未知各1且可追溯 {'real': 1, 'synthetic': 1, 'unknown': 1}
+PASS C2 混合库真实统计不被合成清零 {'candidate': {'records': 0, 'points': 0}, 'archived': {'records': 1, 'points': 1}, 'real_AB': {'records': 1, 'points': 1}, 'verified_A': {'records': 1, 'points': 1}, 'audio': {'records': 1, 'points': 1}, 'commercial': {'records': 1, 'points': 1}, 'training': {'records': 1, 'points': 1}, 'export': {
+PASS C3 合成只计合成不混入真实/核验/录音/训练/导出 {'R-SYNTHETIC': {'class': 'synthetic', 'reasons': ['synthetic_marker:admin_division.data_version', 'synthetic_marker:source_authorization.license_name', 'synthetic_marker:source_authorization.proof_ref', 'synthetic_marker:consent_record.document_ref', 'synthetic_marker:dialect_point.point_name', 'sy
+PASS C4 未知不误计真实也不冒充合成 {'unknown_candidate': {'records': 1, 'points': 1}, 'unknown_archived': {'records': 1, 'points': 1}, 'unknown_grade_AB': {'records': 0, 'points': 0}, 'unknown_verified_A': {'records': 0, 'points': 0}, 'unknown_audio': {'records': 0, 'points': 0}, 'unknown_commercial': {'records': 0, 'points': 0}, 'un
+PASS C5 混合库未声明时真实仍计真实 
+PASS C6 纯合成真实为0合成计1 
+PASS C7 纯真实口径计1且非合成夹具 
+PASS C8 --synthetic-fixture 声明不能掩盖真实口径数据 
+PASS C9 纯未知真实/合成均为0未知计1 
+PASS C10 CLI 混合库 --synthetic-fixture 真实不被清零 0
+PASS D1 JSON 混合逐条隔离真实不被清零未知不误计 {'real': 1, 'synthetic': 1, 'unknown': 1}
+PASS D2 JSON 纯合成声明计合成真实0 
+PASS D3 JSON 纯真实口径计真实 
+PASS D4 JSON 纯未知不计真实 
+
+40/40 PASS failed=0 blocked=0 json=/home/hatch/workspace/s04-fix14/dialect-stage2/evidence/stage2_fix14_fix11_results.json

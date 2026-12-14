@@ -1,0 +1,122 @@
+{
+  "suite": "s05a1_remediation",
+  "run_id": "run-7b3e023c755941fa8de9c5cf5df1a12f",
+  "commit_sha": "3a0f14152e53f5a9978236ca7619041f59f4ebd3",
+  "total": 22,
+  "passed": 22,
+  "failed": 0,
+  "blocked": 0,
+  "results": [
+    {
+      "name": "01_evidence_nonexistent_or_missing_rejected",
+      "result": "PASS",
+      "detail": "nonexistent/missing evidence rejected"
+    },
+    {
+      "name": "02_evidence_other_resource_rejected",
+      "result": "PASS",
+      "detail": "other resource's evidence rejected"
+    },
+    {
+      "name": "03_evidence_grantor_impersonation_rejected",
+      "result": "PASS",
+      "detail": "creator!=speaker, third-party!=creator impersonation rejected"
+    },
+    {
+      "name": "04_evidence_unrelated_and_repeated_binding_rejected",
+      "result": "PASS",
+      "detail": "unrelated + repeated evidence binding rejected"
+    },
+    {
+      "name": "05_evidence_scope_not_covered_rejected",
+      "result": "PASS",
+      "detail": "evidence scope coverage + label checked"
+    },
+    {
+      "name": "06_evidence_pending_or_nonindependent_rejected",
+      "result": "PASS",
+      "detail": "pending evidence + non-independent reviewer rejected"
+    },
+    {
+      "name": "07_gate_B_revalidates_binding_legacy_rows_blocked",
+      "result": "PASS",
+      "detail": "missing/bogus evidence cannot enter B"
+    },
+    {
+      "name": "08_speaker_each_missing_scope_blocks_D",
+      "result": "PASS",
+      "detail": "each speaker scope separately required for D"
+    },
+    {
+      "name": "09_personal_info_not_voice_training_consent",
+      "result": "PASS",
+      "detail": "personal-info != voice training; creator != speaker"
+    },
+    {
+      "name": "10_voice_purposes_separate_speaker_only",
+      "result": "PASS",
+      "detail": "voice cloning/synthetic timbre/external generation separate"
+    },
+    {
+      "name": "11_unknown_identity_not_independent_source",
+      "result": "PASS",
+      "detail": "unknown identity not a confirmed independent source"
+    },
+    {
+      "name": "12_same_name_creator_not_two_sources",
+      "result": "PASS",
+      "detail": "same-name claimed creator = 1 claimed group, 0 confirmed"
+    },
+    {
+      "name": "13_same_speaker_not_two_sources",
+      "result": "PASS",
+      "detail": "same speaker claimed = 1 group, 0 confirmed"
+    },
+    {
+      "name": "14_repost_one_original_and_confirmed_distinct",
+      "result": "PASS",
+      "detail": "repost claimed=0 confirmed; claimed distinct!=confirmed"
+    },
+    {
+      "name": "15_metadata_only_cannot_speech_verify",
+      "result": "PASS",
+      "detail": "no speech evidence -> metadata_consistent only"
+    },
+    {
+      "name": "16_synthetic_speech_fixture_not_real_evidence",
+      "result": "PASS",
+      "detail": "fixture speech comparisons labelled, not real evidence"
+    },
+    {
+      "name": "17_speech_verified_mechanism_isolated_db",
+      "result": "PASS",
+      "detail": "speech_verified mechanism with evidence+confidence+review"
+    },
+    {
+      "name": "18_weak_speech_evidence_blocked",
+      "result": "PASS",
+      "detail": "weak/unbound speech evidence cannot verify dialect"
+    },
+    {
+      "name": "19_license_per_use_matrix",
+      "result": "PASS",
+      "detail": "per-use license matrix ND/NC/SA/custom/third-party"
+    },
+    {
+      "name": "20_nd_license_per_use_enforced",
+      "result": "PASS",
+      "detail": "ND download != transcription/annotation/training"
+    },
+    {
+      "name": "21_third_party_voice_license_not_speaker_authority",
+      "result": "PASS",
+      "detail": "license never substitutes speaker voice authorization"
+    },
+    {
+      "name": "22_production_stats_zero",
+      "result": "PASS",
+      "detail": "production real data still 0, fixtures excluded"
+    }
+  ],
+  "note": "fixtures synthetic/labelled; production real data = 0"
+}

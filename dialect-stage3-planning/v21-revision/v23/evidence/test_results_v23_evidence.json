@@ -1,0 +1,98 @@
+{
+  "suite": "v23_evidence",
+  "total": 10,
+  "passed": 10,
+  "failed": 0,
+  "blocked": 0,
+  "results": [
+    {
+      "name": "01_authorization_evidence_file_mandatory",
+      "result": "PASS",
+      "detail": "7 hash-only/no-file/forged/wrong rejected pending; bytes approve, history=8"
+    },
+    {
+      "name": "02_authorization_controlled_store_read",
+      "result": "PASS",
+      "detail": "trusted store read (locator/version/read_at/reviewer/basis/ref) approves; no-store locator rejected"
+    },
+    {
+      "name": "03_controlled_store_counterexamples",
+      "result": "PASS",
+      "detail": "8 store metadata/content mismatches + missing object rejected pending"
+    },
+    {
+      "name": "04_source_evidence_file_mandatory",
+      "result": "PASS",
+      "detail": "source: no-file/wrong/reject-without-file pending+unknown; bytes approve real with verified hash"
+    },
+    {
+      "name": "05_verifier_qualification_evidence_file_mandatory",
+      "result": "PASS",
+      "detail": "verifier qualification: hash-only/no-file/wrong pending; bytes approve"
+    },
+    {
+      "name": "06_audio_qc_evidence_file_mandatory",
+      "result": "PASS",
+      "detail": "audio QC: hash-only/wrong/forged-read pending; bytes approve with verified hash"
+    },
+    {
+      "name": "07_third_party_evidence_file_mandatory",
+      "result": "PASS",
+      "detail": "third-party: no-file/wrong pending; bytes approve; tampered verified hash re-blocks gate"
+    },
+    {
+      "name": "08_reviewer_authority_independence_retained",
+      "result": "PASS",
+      "detail": "self-review / no-authority still rejected with correct bytes; pending retained"
+    },
+    {
+      "name": "09_legacy_v22_approvals_downgraded_fail_closed",
+      "result": "PASS",
+      "detail": "V2.2 approvals downgraded to pending on V2.3 open; byte re-review restores"
+    },
+    {
+      "name": "10_production_stats_zero",
+      "result": "PASS",
+      "detail": "production all zero; standalone v23-revision-1 (not schema v7)"
+    }
+  ],
+  "production_stats": {
+    "by_state": {
+      "A_discovered": 0,
+      "B_authorized": 0,
+      "C_verified": 0,
+      "D_trainable": 0
+    },
+    "by_data_class": {
+      "real": 0,
+      "synthetic": 0,
+      "unknown": 0
+    },
+    "by_claimed_data_class": {
+      "real": 0,
+      "synthetic": 0,
+      "unknown": 0
+    },
+    "discovered_A": 0,
+    "authorized_B": 0,
+    "verified_C": 0,
+    "trainable_D": 0,
+    "pending_review_third_party": 0,
+    "real_pending_review": 0,
+    "approved_real": 0,
+    "test_fixtures": 0,
+    "fixture_trainable_D": 0,
+    "real_corpus_trainable": 0,
+    "note": "claimed real != approved real; test fixtures are labelled and never counted as real corpus; discovered/public counts are NOT real dialect points or real corpus",
+    "production_discovered": 0,
+    "production_authorized": 0,
+    "production_verified": 0,
+    "production_trainable": 0,
+    "production_real_corpus": 0,
+    "production_real_dialect_points": 0,
+    "registry_schema_version": "v23-revision-1"
+  },
+  "note": "all fixtures test-constructed and labelled; real data = 0",
+  "run_id": "run-fa31012b8a2b4f7ea536c3bcd46b1dbb",
+  "commit_sha": "d1541304ed360882cf5f1c265f50fae9f7813b48"
+}

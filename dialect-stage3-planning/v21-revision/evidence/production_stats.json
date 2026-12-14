@@ -1,0 +1,27 @@
+{
+  "by_state": {
+    "A_discovered": 0,
+    "B_authorized": 0,
+    "C_verified": 0,
+    "D_trainable": 0
+  },
+  "by_data_class": {
+    "real": 0,
+    "synthetic": 0,
+    "unknown": 0
+  },
+  "discovered_A": 0,
+  "authorized_B": 0,
+  "verified_C": 0,
+  "trainable_D": 0,
+  "pending_review_third_party": 0,
+  "real_corpus_trainable": 0,
+  "note": "discovered/public counts are NOT real dialect points or real corpus; test fixtures must never be counted as real coverage",
+  "production_discovered": 0,
+  "production_authorized": 0,
+  "production_verified": 0,
+  "production_trainable": 0,
+  "production_real_corpus": 0,
+  "production_real_dialect_points": 0,
+  "registry_schema_version": "v21-revision-1"
+}

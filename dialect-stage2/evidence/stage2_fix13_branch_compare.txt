@@ -1,0 +1,48 @@
+baseline fix12: fa4943168d9d45bb3532639040c5987dc5b24248
+branch: dialect-stage2-fix13 (direct child of fix12, one commit)
+
+fa49431 dialect stage2 fix12: source-chain provenance for corpus/point/admin/class, orphan point without source is unknown not real (schema v7 unchanged, test-constructed data only)
+e82d394 dialect stage2 fix11: complete directory-tree ownership for cleanup, per-record synthetic/real/unknown stats isolation (schema v7 unchanged, test-constructed data only)
+c44ef9e dialect stage2 fix10: deployment-test preflight guard prevents deleting existing DB, synthetic quality stats isolated from real coverage (schema v7 unchanged, synthetic tests only)
+
+diff --stat vs fix12 (working tree before commit, incl. untracked listed below):
+ dialect-stage2/tests/test_stage2.py             |  28 +-
+ dialect-stage2/tests/test_stage2_fix10.py       |  28 +-
+ dialect-stage2/tests/test_stage2_fix11.py       |  35 ++-
+ dialect-stage2/tests/test_stage2_fix12.py       |  34 +-
+ dialect-stage2/tests/test_stage2_remediation.py |  28 +-
+ dialect-stage2/tools/dialect_quality_check.py   | 402 +++++++++++++++++++++---
+ 6 files changed, 512 insertions(+), 43 deletions(-)
+
+untracked new files:
+?? dialect-stage2/FIX13_REPORT.md
+?? dialect-stage2/evidence/stage2_fix13.sqlite
+?? dialect-stage2/evidence/stage2_fix13_branch_compare.txt
+?? dialect-stage2/evidence/stage2_fix13_fix10_results.json
+?? dialect-stage2/evidence/stage2_fix13_fix11_results.json
+?? dialect-stage2/evidence/stage2_fix13_fix12_results.json
+?? dialect-stage2/evidence/stage2_fix13_logic_diff.txt
+?? dialect-stage2/evidence/stage2_fix13_quality_db.json
+?? dialect-stage2/evidence/stage2_fix13_raw_log.txt
+?? dialect-stage2/evidence/stage2_fix13_regression_summary.json
+?? dialect-stage2/evidence/stage2_fix13_results.json
+?? dialect-stage2/evidence/stage2_fix13_systemd_cleanup.json
+?? dialect-stage2/evidence/stage2_fix13_systemd_results.json
+?? dialect-stage2/evidence/stage2_fix13_test_db_hard_constraints_log.txt
+?? dialect-stage2/evidence/stage2_fix13_test_stage2_fix10_log.txt
+?? dialect-stage2/evidence/stage2_fix13_test_stage2_fix11_log.txt
+?? dialect-stage2/evidence/stage2_fix13_test_stage2_fix12_log.txt
+?? dialect-stage2/evidence/stage2_fix13_test_stage2_fix2_log.txt
+?? dialect-stage2/evidence/stage2_fix13_test_stage2_fix3_log.txt
+?? dialect-stage2/evidence/stage2_fix13_test_stage2_fix4_log.txt
+?? dialect-stage2/evidence/stage2_fix13_test_stage2_fix5_log.txt
+?? dialect-stage2/evidence/stage2_fix13_test_stage2_fix6_log.txt
+?? dialect-stage2/evidence/stage2_fix13_test_stage2_fix7_log.txt
+?? dialect-stage2/evidence/stage2_fix13_test_stage2_fix8_log.txt
+?? dialect-stage2/evidence/stage2_fix13_test_stage2_fix9_log.txt
+?? dialect-stage2/evidence/stage2_fix13_test_stage2_log.txt
+?? dialect-stage2/evidence/stage2_fix13_test_stage2_remediation_log.txt
+?? dialect-stage2/tests/test_stage2_fix13.py
+
+schema.sql unchanged vs fix12:
+yes

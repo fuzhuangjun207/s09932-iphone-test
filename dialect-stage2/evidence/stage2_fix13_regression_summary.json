@@ -1,0 +1,837 @@
+{
+ "note": "test-constructed records/points/registries only; real-provenance chains verify statistics logic, not real dialect coverage; real dialect data collected = 0",
+ "real_dialect_data_collected": 0,
+ "baseline_fix12_sha": "fa4943168d9d45bb3532639040c5987dc5b24248",
+ "fix13_new_tests": {
+  "passed": 41,
+  "total": 41,
+  "failed": 0,
+  "blocked": 0
+ },
+ "regression_suites": {
+  "stage2_fix13_test_stage2_log.txt": {
+   "passed": 16,
+   "total": 16,
+   "expected": 16,
+   "blocked": 0,
+   "exit_code": 0,
+   "ok": true
+  },
+  "stage2_fix13_test_stage2_remediation_log.txt": {
+   "passed": 81,
+   "total": 81,
+   "expected": 81,
+   "blocked": 0,
+   "exit_code": 0,
+   "ok": true
+  },
+  "stage2_fix13_test_db_hard_constraints_log.txt": {
+   "passed": 21,
+   "total": 21,
+   "expected": 21,
+   "blocked": 0,
+   "exit_code": 0,
+   "ok": true
+  },
+  "stage2_fix13_test_stage2_fix2_log.txt": {
+   "passed": 39,
+   "total": 39,
+   "expected": 39,
+   "blocked": 0,
+   "exit_code": 0,
+   "ok": true
+  },
+  "stage2_fix13_test_stage2_fix3_log.txt": {
+   "passed": 16,
+   "total": 16,
+   "expected": 16,
+   "blocked": 0,
+   "exit_code": 0,
+   "ok": true
+  },
+  "stage2_fix13_test_stage2_fix4_log.txt": {
+   "passed": 32,
+   "total": 32,
+   "expected": 32,
+   "blocked": 0,
+   "exit_code": 0,
+   "ok": true
+  },
+  "stage2_fix13_test_stage2_fix5_log.txt": {
+   "passed": 114,
+   "total": 114,
+   "expected": 114,
+   "blocked": 0,
+   "exit_code": 0,
+   "ok": true
+  },
+  "stage2_fix13_test_stage2_fix6_log.txt": {
+   "passed": 40,
+   "total": 40,
+   "expected": 40,
+   "blocked": 0,
+   "exit_code": 0,
+   "ok": true
+  },
+  "stage2_fix13_test_stage2_fix7_log.txt": {
+   "passed": 44,
+   "total": 44,
+   "expected": 44,
+   "blocked": 0,
+   "exit_code": 0,
+   "ok": true
+  },
+  "stage2_fix13_test_stage2_fix8_log.txt": {
+   "passed": 24,
+   "total": 24,
+   "expected": 24,
+   "blocked": 0,
+   "exit_code": 0,
+   "ok": true
+  },
+  "stage2_fix13_test_stage2_fix9_log.txt": {
+   "passed": 24,
+   "total": 24,
+   "expected": 24,
+   "blocked": 0,
+   "exit_code": 0,
+   "ok": true
+  },
+  "stage2_fix13_test_stage2_fix10_log.txt": {
+   "passed": 22,
+   "total": 22,
+   "expected": 22,
+   "blocked": 0,
+   "exit_code": 0,
+   "ok": true
+  },
+  "stage2_fix13_test_stage2_fix11_log.txt": {
+   "passed": 40,
+   "total": 40,
+   "expected": 40,
+   "blocked": 0,
+   "exit_code": 0,
+   "ok": true
+  },
+  "stage2_fix13_test_stage2_fix12_log.txt": {
+   "passed": 19,
+   "total": 19,
+   "expected": 19,
+   "blocked": 0,
+   "exit_code": 0,
+   "ok": true
+  },
+  "stage2_fix13_raw_log.txt": {
+   "passed": 41,
+   "total": 41,
+   "expected": 41,
+   "blocked": 0,
+   "exit_code": 0,
+   "ok": true
+  }
+ },
+ "all_ok": true,
+ "failures": [],
+ "statistics": {
+  "db_pure_real_distinct_sources": {
+   "classification_counts": {
+    "real": 1,
+    "synthetic": 0,
+    "unknown": 0
+   },
+   "point_classification_counts": {
+    "real": 1,
+    "synthetic": 0,
+    "unknown": 0
+   },
+   "point_classification": {
+    "P-B1": [
+     "real"
+    ]
+   },
+   "coverage_summary_points": {
+    "total_points": 1,
+    "candidate_points": 0,
+    "archived_points": 1,
+    "real_corpus_points_AB": 1,
+    "locally_verified_points_A": 0,
+    "audio_points": 0,
+    "unverified_authorized_points_C": 0,
+    "commercial_points": 0,
+    "training_points": 0,
+    "export_points": 0
+   },
+   "real_dialect_data": 1,
+   "source_counts_by_classification": {
+    "real": {
+     "SRC-CORPUS-B1": 1
+    },
+    "synthetic": {},
+    "unknown": {}
+   },
+   "point_source_counts_by_classification": {
+    "real": {
+     "SRC-POINT-B1": 1
+    },
+    "synthetic": {},
+    "unknown": {}
+   },
+   "admin_source_counts_by_classification": {
+    "real": {
+     "SRC-ADMIN-B1": 1
+    },
+    "synthetic": {},
+    "unknown": {}
+   },
+   "class_source_counts_by_classification": {
+    "real": {
+     "SRC-CLASS-B1": 1
+    },
+    "synthetic": {},
+    "unknown": {}
+   },
+   "contains_real_data": true,
+   "contains_unknown_data": false,
+   "contains_synthetic_fixture": false,
+   "mixed_data": false
+  },
+  "db_pure_synthetic": {
+   "classification_counts": {
+    "real": 0,
+    "synthetic": 1,
+    "unknown": 0
+   },
+   "point_classification_counts": {
+    "real": 0,
+    "synthetic": 1,
+    "unknown": 0
+   },
+   "point_classification": {
+    "P-SYN13": [
+     "synthetic"
+    ]
+   },
+   "coverage_summary_points": {
+    "total_points": 0,
+    "candidate_points": 0,
+    "archived_points": 0,
+    "real_corpus_points_AB": 0,
+    "locally_verified_points_A": 0,
+    "audio_points": 0,
+    "unverified_authorized_points_C": 0,
+    "commercial_points": 0,
+    "training_points": 0,
+    "export_points": 0
+   },
+   "real_dialect_data": 0,
+   "source_counts_by_classification": {
+    "real": {},
+    "synthetic": {
+     "SRC-SYN13": 1
+    },
+    "unknown": {}
+   },
+   "point_source_counts_by_classification": {
+    "real": {},
+    "synthetic": {
+     "SRC-SYN13": 1
+    },
+    "unknown": {}
+   },
+   "admin_source_counts_by_classification": {
+    "real": {},
+    "synthetic": {
+     "SRC-SYN13": 1
+    },
+    "unknown": {}
+   },
+   "class_source_counts_by_classification": {
+    "real": {},
+    "synthetic": {
+     "SRC-SYN13": 1
+    },
+    "unknown": {}
+   },
+   "contains_real_data": false,
+   "contains_unknown_data": false,
+   "contains_synthetic_fixture": true,
+   "mixed_data": false
+  },
+  "db_pure_unknown_corpus_pending": {
+   "classification_counts": {
+    "real": 0,
+    "synthetic": 0,
+    "unknown": 1
+   },
+   "point_classification_counts": {
+    "real": 0,
+    "synthetic": 0,
+    "unknown": 1
+   },
+   "point_classification": {
+    "P-B2": [
+     "unknown"
+    ]
+   },
+   "coverage_summary_points": {
+    "total_points": 0,
+    "candidate_points": 0,
+    "archived_points": 0,
+    "real_corpus_points_AB": 0,
+    "locally_verified_points_A": 0,
+    "audio_points": 0,
+    "unverified_authorized_points_C": 0,
+    "commercial_points": 0,
+    "training_points": 0,
+    "export_points": 0
+   },
+   "real_dialect_data": 0,
+   "source_counts_by_classification": {
+    "real": {},
+    "synthetic": {},
+    "unknown": {
+     "SRC-CORPUS-B2": 1
+    }
+   },
+   "point_source_counts_by_classification": {
+    "real": {},
+    "synthetic": {},
+    "unknown": {
+     "SRC-POINT-B2": 1
+    }
+   },
+   "admin_source_counts_by_classification": {
+    "real": {},
+    "synthetic": {},
+    "unknown": {
+     "SRC-ADMIN-B2": 1
+    }
+   },
+   "class_source_counts_by_classification": {
+    "real": {},
+    "synthetic": {},
+    "unknown": {
+     "SRC-CLASS-B2": 1
+    }
+   },
+   "contains_real_data": false,
+   "contains_unknown_data": true,
+   "contains_synthetic_fixture": false,
+   "mixed_data": false
+  },
+  "db_mixed_real_unknown": {
+   "classification_counts": {
+    "real": 1,
+    "synthetic": 0,
+    "unknown": 1
+   },
+   "point_classification_counts": {
+    "real": 1,
+    "synthetic": 0,
+    "unknown": 1
+   },
+   "point_classification": {
+    "P-B17": [
+     "real"
+    ],
+    "P-B17U": [
+     "unknown"
+    ]
+   },
+   "coverage_summary_points": {
+    "total_points": 1,
+    "candidate_points": 0,
+    "archived_points": 1,
+    "real_corpus_points_AB": 1,
+    "locally_verified_points_A": 0,
+    "audio_points": 0,
+    "unverified_authorized_points_C": 0,
+    "commercial_points": 0,
+    "training_points": 0,
+    "export_points": 0
+   },
+   "real_dialect_data": 1,
+   "source_counts_by_classification": {
+    "real": {
+     "SRC-CORPUS-B17": 1
+    },
+    "synthetic": {},
+    "unknown": {
+     "SRC-CORPUS-B17U": 1
+    }
+   },
+   "point_source_counts_by_classification": {
+    "real": {
+     "SRC-POINT-B17": 1
+    },
+    "synthetic": {},
+    "unknown": {
+     "SRC-POINT-B17U": 1
+    }
+   },
+   "admin_source_counts_by_classification": {
+    "real": {
+     "SRC-ADMIN-B17": 1
+    },
+    "synthetic": {},
+    "unknown": {
+     "SRC-ADMIN-B17U": 1
+    }
+   },
+   "class_source_counts_by_classification": {
+    "real": {
+     "SRC-CLASS-B17": 1
+    },
+    "synthetic": {},
+    "unknown": {
+     "SRC-CLASS-B17U": 1
+    }
+   },
+   "contains_real_data": true,
+   "contains_unknown_data": true,
+   "contains_synthetic_fixture": false,
+   "mixed_data": true
+  },
+  "json_registry_verified_real": {
+   "classification_counts": {
+    "real": 1,
+    "synthetic": 0,
+    "unknown": 0
+   },
+   "point_classification_counts": {
+    "real": 1,
+    "synthetic": 0,
+    "unknown": 0
+   },
+   "point_classification": {
+    "JP-J13": [
+     "real"
+    ]
+   },
+   "coverage_summary_points": {
+    "total_points": 1,
+    "real_corpus_points_AB": 1,
+    "locally_verified_points_A": 0,
+    "archived_points_ABC": 1
+   },
+   "real_dialect_data": 1,
+   "source_counts_by_classification": {
+    "real": {
+     "SRC-CORPUS-J13": 1
+    },
+    "synthetic": {},
+    "unknown": {}
+   },
+   "point_source_counts_by_classification": {
+    "real": {
+     "SRC-POINT-J13": 1
+    },
+    "synthetic": {},
+    "unknown": {}
+   },
+   "admin_source_counts_by_classification": {
+    "real": {
+     "SRC-ADMIN-J13": 1
+    },
+    "synthetic": {},
+    "unknown": {}
+   },
+   "class_source_counts_by_classification": {
+    "real": {
+     "SRC-CLASS-J13": 1
+    },
+    "synthetic": {},
+    "unknown": {}
+   },
+   "contains_real_data": true,
+   "contains_unknown_data": false,
+   "contains_synthetic_fixture": false,
+   "mixed_data": false
+  },
+  "json_self_filled_no_registry_unknown": {
+   "classification_counts": {
+    "real": 0,
+    "synthetic": 0,
+    "unknown": 1
+   },
+   "point_classification_counts": {
+    "real": 0,
+    "synthetic": 0,
+    "unknown": 1
+   },
+   "point_classification": {
+    "JP-J13": [
+     "unknown"
+    ]
+   },
+   "coverage_summary_points": {
+    "total_points": 0,
+    "real_corpus_points_AB": 0,
+    "locally_verified_points_A": 0,
+    "archived_points_ABC": 0
+   },
+   "real_dialect_data": 0,
+   "source_counts_by_classification": {
+    "real": {},
+    "synthetic": {},
+    "unknown": {
+     "SRC-CORPUS-J13": 1
+    }
+   },
+   "point_source_counts_by_classification": {
+    "real": {},
+    "synthetic": {},
+    "unknown": {
+     "SRC-POINT-J13": 1
+    }
+   },
+   "admin_source_counts_by_classification": {
+    "real": {},
+    "synthetic": {},
+    "unknown": {
+     "SRC-ADMIN-J13": 1
+    }
+   },
+   "class_source_counts_by_classification": {
+    "real": {},
+    "synthetic": {},
+    "unknown": {
+     "SRC-CLASS-J13": 1
+    }
+   },
+   "contains_real_data": false,
+   "contains_unknown_data": true,
+   "contains_synthetic_fixture": false,
+   "mixed_data": false
+  },
+  "json_mixed_real_unknown_synthetic": {
+   "classification_counts": {
+    "real": 1,
+    "synthetic": 1,
+    "unknown": 1
+   },
+   "point_classification_counts": {
+    "real": 1,
+    "synthetic": 1,
+    "unknown": 1
+   },
+   "point_classification": {
+    "JP-JMIX": [
+     "real"
+    ],
+    "JP-JMIXU": [
+     "unknown"
+    ],
+    "JP-JMIXS": [
+     "synthetic"
+    ]
+   },
+   "coverage_summary_points": {
+    "total_points": 1,
+    "real_corpus_points_AB": 1,
+    "locally_verified_points_A": 0,
+    "archived_points_ABC": 1
+   },
+   "real_dialect_data": 1,
+   "source_counts_by_classification": {
+    "real": {
+     "SRC-CORPUS-JMIX": 1
+    },
+    "synthetic": {
+     "SRC-CORPUS-JMIXS": 1
+    },
+    "unknown": {
+     "SRC-CORPUS-JMIXU": 1
+    }
+   },
+   "point_source_counts_by_classification": {
+    "real": {
+     "SRC-POINT-JMIX": 1
+    },
+    "synthetic": {
+     "SRC-POINT-JMIXS": 1
+    },
+    "unknown": {
+     "SRC-POINT-JMIXU": 1
+    }
+   },
+   "admin_source_counts_by_classification": {
+    "real": {
+     "SRC-ADMIN-JMIX": 1
+    },
+    "synthetic": {
+     "SRC-ADMIN-JMIXS": 1
+    },
+    "unknown": {
+     "SRC-GHOST-JMIXU": 1
+    }
+   },
+   "class_source_counts_by_classification": {
+    "real": {
+     "SRC-CLASS-JMIX": 1
+    },
+    "synthetic": {
+     "SRC-CLASS-JMIXS": 1
+    },
+    "unknown": {
+     "SRC-CLASS-JMIXU": 1
+    }
+   },
+   "contains_real_data": true,
+   "contains_unknown_data": true,
+   "contains_synthetic_fixture": true,
+   "mixed_data": true
+  }
+ },
+ "db_four_chain_review_evidence": {
+  "corpus": {
+   "pending_review_reasons": [
+    "corpus_source_review_status_text_not_approved:pending_review"
+   ],
+   "pending_chain": {
+    "source_id": "SRC-CORPUS-B2",
+    "name": "测试构造来源SRC-CORPUS-B2",
+    "source_type": "public_dataset",
+    "license": "Test-Constructed-License-1.0",
+    "proof": "test-constructed-proof-SRC-CORPUS-B2",
+    "rights_status": "confirmed",
+    "revoked_at": null,
+    "expires_at": null,
+    "pending_text": 0,
+    "review_status_text": "pending_review",
+    "valid_auth_id": "AUTH-SRC-CORPUS-B2",
+    "problems": [
+     "corpus_source_review_status_text_not_approved:pending_review"
+    ]
+   },
+   "rejected_reasons": [
+    "corpus_source_review_status_text_not_approved:rejected"
+   ]
+  },
+  "point": {
+   "pending_review_reasons": [
+    "point_source_review_status_text_not_approved:pending_review"
+   ],
+   "pending_chain": {
+    "source_id": "SRC-POINT-B3",
+    "name": "测试构造来源SRC-POINT-B3",
+    "source_type": "public_dataset",
+    "license": "Test-Constructed-License-1.0",
+    "proof": "test-constructed-proof-SRC-POINT-B3",
+    "rights_status": "confirmed",
+    "revoked_at": null,
+    "expires_at": null,
+    "pending_text": 0,
+    "review_status_text": "pending_review",
+    "valid_auth_id": "AUTH-SRC-POINT-B3",
+    "problems": [
+     "point_source_review_status_text_not_approved:pending_review"
+    ]
+   },
+   "rejected_reasons": [
+    "point_source_review_status_text_not_approved:rejected"
+   ]
+  },
+  "admin": {
+   "pending_review_reasons": [
+    "admin_source_review_status_text_not_approved:pending_review"
+   ],
+   "pending_chain": {
+    "source_id": "SRC-ADMIN-B4",
+    "name": "测试构造来源SRC-ADMIN-B4",
+    "source_type": "public_dataset",
+    "license": "Test-Constructed-License-1.0",
+    "proof": "test-constructed-proof-SRC-ADMIN-B4",
+    "rights_status": "confirmed",
+    "revoked_at": null,
+    "expires_at": null,
+    "pending_text": 0,
+    "review_status_text": "pending_review",
+    "valid_auth_id": "AUTH-SRC-ADMIN-B4",
+    "problems": [
+     "admin_source_review_status_text_not_approved:pending_review"
+    ]
+   },
+   "rejected_reasons": [
+    "admin_source_review_status_text_not_approved:rejected"
+   ]
+  },
+  "class": {
+   "pending_review_reasons": [
+    "class_source_review_status_text_not_approved:pending_review"
+   ],
+   "pending_chain": {
+    "source_id": "SRC-CLASS-B5",
+    "name": "测试构造来源SRC-CLASS-B5",
+    "source_type": "public_dataset",
+    "license": "Test-Constructed-License-1.0",
+    "proof": "test-constructed-proof-SRC-CLASS-B5",
+    "rights_status": "confirmed",
+    "revoked_at": null,
+    "expires_at": null,
+    "pending_text": 0,
+    "review_status_text": "pending_review",
+    "valid_auth_id": "AUTH-SRC-CLASS-B5",
+    "problems": [
+     "class_source_review_status_text_not_approved:pending_review"
+    ]
+   },
+   "rejected_reasons": [
+    "class_source_review_status_text_not_approved:rejected"
+   ]
+  }
+ },
+ "json_registry_binding_evidence": {
+  "verified_source_chain": {
+   "corpus": {
+    "source_id": "SRC-CORPUS-J13",
+    "authorization_id": "AUTH-CORPUS-J13",
+    "self_license": "Test-Constructed-License-1.0",
+    "self_proof": null,
+    "self_rights_status": "confirmed",
+    "self_review_status_text": null,
+    "self_authorization_status": "granted",
+    "self_scope_text": "allowed",
+    "source": {
+     "source_id": "SRC-CORPUS-J13",
+     "name": "测试构造corpus来源",
+     "source_type": "public_dataset",
+     "license": "Test-Constructed-License-1.0",
+     "proof": "test-constructed-corpus-proof",
+     "rights_status": "confirmed",
+     "revoked_at": null,
+     "expires_at": null,
+     "review_status_text": "approved",
+     "pending_text": 0
+    },
+    "authorization": {
+     "authorization_id": "AUTH-CORPUS-J13",
+     "source_id": "SRC-CORPUS-J13",
+     "status": "granted",
+     "review_status_text": "approved",
+     "scope_text": "allowed",
+     "valid_from": "2025-12-13",
+     "valid_to": "2027-12-13",
+     "revoked_at": null,
+     "pending_text": 0
+    },
+    "problems": []
+   },
+   "point": {
+    "source_id": "SRC-POINT-J13",
+    "authorization_id": "AUTH-POINT-J13",
+    "self_license": "Test-Constructed-License-1.0",
+    "self_proof": "test-constructed-point-proof",
+    "self_rights_status": "confirmed",
+    "self_review_status_text": null,
+    "self_authorization_status": "granted",
+    "self_scope_text": "allowed",
+    "source": {
+     "source_id": "SRC-POINT-J13",
+     "name": "测试构造point来源",
+     "source_type": "public_dataset",
+     "license": "Test-Constructed-License-1.0",
+     "proof": "test-constructed-point-proof",
+     "rights_status": "confirmed",
+     "revoked_at": null,
+     "expires_at": null,
+     "review_status_text": "approved",
+     "pending_text": 0
+    },
+    "authorization": {
+     "authorization_id": "AUTH-POINT-J13",
+     "source_id": "SRC-POINT-J13",
+     "status": "granted",
+     "review_status_text": "approved",
+     "scope_text": "allowed",
+     "valid_from": "2025-12-13",
+     "valid_to": "2027-12-13",
+     "revoked_at": null,
+     "pending_text": 0
+    },
+    "problems": []
+   },
+   "admin": {
+    "source_id": "SRC-ADMIN-J13",
+    "authorization_id": "AUTH-ADMIN-J13",
+    "self_license": "Test-Constructed-License-1.0",
+    "self_proof": "test-constructed-admin-proof",
+    "self_rights_status": "confirmed",
+    "self_review_status_text": null,
+    "self_authorization_status": "granted",
+    "self_scope_text": "allowed",
+    "source": {
+     "source_id": "SRC-ADMIN-J13",
+     "name": "测试构造admin来源",
+     "source_type": "public_dataset",
+     "license": "Test-Constructed-License-1.0",
+     "proof": "test-constructed-admin-proof",
+     "rights_status": "confirmed",
+     "revoked_at": null,
+     "expires_at": null,
+     "review_status_text": "approved",
+     "pending_text": 0
+    },
+    "authorization": {
+     "authorization_id": "AUTH-ADMIN-J13",
+     "source_id": "SRC-ADMIN-J13",
+     "status": "granted",
+     "review_status_text": "approved",
+     "scope_text": "allowed",
+     "valid_from": "2025-12-13",
+     "valid_to": "2027-12-13",
+     "revoked_at": null,
+     "pending_text": 0
+    },
+    "problems": []
+   },
+   "class": {
+    "source_id": "SRC-CLASS-J13",
+    "authorization_id": "AUTH-CLASS-J13",
+    "self_license": "Test-Constructed-License-1.0",
+    "self_proof": "test-constructed-class-proof",
+    "self_rights_status": "confirmed",
+    "self_review_status_text": null,
+    "self_authorization_status": "granted",
+    "self_scope_text": "allowed",
+    "source": {
+     "source_id": "SRC-CLASS-J13",
+     "name": "测试构造class来源",
+     "source_type": "public_dataset",
+     "license": "Test-Constructed-License-1.0",
+     "proof": "test-constructed-class-proof",
+     "rights_status": "confirmed",
+     "revoked_at": null,
+     "expires_at": null,
+     "review_status_text": "approved",
+     "pending_text": 0
+    },
+    "authorization": {
+     "authorization_id": "AUTH-CLASS-J13",
+     "source_id": "SRC-CLASS-J13",
+     "status": "granted",
+     "review_status_text": "approved",
+     "scope_text": "allowed",
+     "valid_from": "2025-12-13",
+     "valid_to": "2027-12-13",
+     "revoked_at": null,
+     "pending_text": 0
+    },
+    "problems": []
+   }
+  },
+  "no_registry_reasons": [
+   "json_source_registry_unverifiable",
+   "corpus_source_registry_unverifiable",
+   "point_source_registry_unverifiable",
+   "admin_source_registry_unverifiable",
+   "class_source_registry_unverifiable"
+  ],
+  "wrong_source_reasons": [
+   "point_authorization_source_mismatch:SRC-ADMIN-J13!=SRC-POINT-J13"
+  ],
+  "corpus_binding_mismatch_reasons": [
+   "corpus_authorization_source_mismatch:SRC-POINT-J13!=SRC-CORPUS-J13"
+  ]
+ }
+}

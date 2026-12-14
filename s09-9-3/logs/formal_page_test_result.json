@@ -1,0 +1,380 @@
+{
+  "total_records": 25150,
+  "lexical": {
+    "passed": 50,
+    "total": 50,
+    "accuracy_after": 1,
+    "accuracy_before": 0,
+    "note": "接入前正式方言页无词级检索（0命中）；词级准确率仅指本测试集检索/筛选/读音/无匹配/错误选择"
+  },
+  "sentence_channel": {
+    "passed": 10,
+    "total": 10,
+    "note": "整句仍走 dialect.js convert/translateAPI 原通道；本项只验辅助概念命中+原通道未破坏，不代表方言整句翻译准确率（无金标，未评估）"
+  },
+  "preferred_region_ok": true,
+  "mapping_honesty_ok": true,
+  "cases": [
+    {
+      "dialect": "官话",
+      "type": "vocab",
+      "ok": true,
+      "detail": "太阳 total=20 top=北京/tʰai⁵¹iaŋ⁰"
+    },
+    {
+      "dialect": "官话",
+      "type": "region",
+      "ok": true,
+      "detail": "北京 total=2"
+    },
+    {
+      "dialect": "官话",
+      "type": "pronunciation",
+      "ok": true,
+      "detail": "月亮 北京 IPA=ye⁵¹liaŋ⁰ src=beidasinitic"
+    },
+    {
+      "dialect": "官话",
+      "type": "sentence",
+      "ok": true,
+      "detail": "aux=月亮,太阳 convert(谢谢)=谢谢 hit=0"
+    },
+    {
+      "dialect": "官话",
+      "type": "no_match",
+      "ok": true,
+      "detail": "total=0"
+    },
+    {
+      "dialect": "官话",
+      "type": "wrong_selection",
+      "ok": true,
+      "detail": "官话+广州 total=0"
+    },
+    {
+      "dialect": "吴语",
+      "type": "vocab",
+      "ok": true,
+      "detail": "太阳 total=5 top=苏州/tʰɒ⁵¹³₄₄iaŋ²⁴₂₁"
+    },
+    {
+      "dialect": "吴语",
+      "type": "region",
+      "ok": true,
+      "detail": "苏州 total=3"
+    },
+    {
+      "dialect": "吴语",
+      "type": "pronunciation",
+      "ok": true,
+      "detail": "月亮 苏州 IPA=ŋɣʔ²³liaŋ³¹₂₁ src=beidasinitic"
+    },
+    {
+      "dialect": "吴语",
+      "type": "sentence",
+      "ok": true,
+      "detail": "aux=月亮,太阳 convert(谢谢)=谢谢侬 hit=1"
+    },
+    {
+      "dialect": "吴语",
+      "type": "no_match",
+      "ok": true,
+      "detail": "total=0"
+    },
+    {
+      "dialect": "吴语",
+      "type": "wrong_selection",
+      "ok": true,
+      "detail": "吴语+广州 total=0"
+    },
+    {
+      "dialect": "闽语",
+      "type": "vocab",
+      "ok": true,
+      "detail": "太阳 total=7 top=厦门/lit³²"
+    },
+    {
+      "dialect": "闽语",
+      "type": "region",
+      "ok": true,
+      "detail": "厦门 total=3"
+    },
+    {
+      "dialect": "闽语",
+      "type": "pronunciation",
+      "ok": true,
+      "detail": "月亮 厦门 IPA=geʔ⁵ src=beidasinitic"
+    },
+    {
+      "dialect": "闽语",
+      "type": "sentence",
+      "ok": true,
+      "detail": "aux=月亮,太阳 convert(谢谢)=多谢 hit=1"
+    },
+    {
+      "dialect": "闽语",
+      "type": "no_match",
+      "ok": true,
+      "detail": "total=0"
+    },
+    {
+      "dialect": "闽语",
+      "type": "wrong_selection",
+      "ok": true,
+      "detail": "闽语+广州 total=0"
+    },
+    {
+      "dialect": "粤语",
+      "type": "vocab",
+      "ok": true,
+      "detail": "太阳 total=3 top=广州/jit²²tʰɐu²¹₃₅"
+    },
+    {
+      "dialect": "粤语",
+      "type": "region",
+      "ok": true,
+      "detail": "广州 total=2"
+    },
+    {
+      "dialect": "粤语",
+      "type": "pronunciation",
+      "ok": true,
+      "detail": "月亮 广州 IPA=jyt²²kwɔŋ⁵⁵ src=beidasinitic"
+    },
+    {
+      "dialect": "粤语",
+      "type": "sentence",
+      "ok": true,
+      "detail": "aux=月亮,太阳 convert(谢谢)=唔该 hit=1"
+    },
+    {
+      "dialect": "粤语",
+      "type": "no_match",
+      "ok": true,
+      "detail": "total=0"
+    },
+    {
+      "dialect": "粤语",
+      "type": "wrong_selection",
+      "ok": true,
+      "detail": "晋语+广州 total=0"
+    },
+    {
+      "dialect": "客家话",
+      "type": "vocab",
+      "ok": true,
+      "detail": "太阳 total=2 top=梅县/ȵiat⁴tʰɛu¹²"
+    },
+    {
+      "dialect": "客家话",
+      "type": "region",
+      "ok": true,
+      "detail": "梅县 total=2"
+    },
+    {
+      "dialect": "客家话",
+      "type": "pronunciation",
+      "ok": true,
+      "detail": "月亮 梅县 IPA=ȵiat⁴kuɔŋ⁴⁴ src=beidasinitic"
+    },
+    {
+      "dialect": "客家话",
+      "type": "sentence",
+      "ok": true,
+      "detail": "aux=月亮,太阳 convert(谢谢)=多谢 hit=1"
+    },
+    {
+      "dialect": "客家话",
+      "type": "no_match",
+      "ok": true,
+      "detail": "total=0"
+    },
+    {
+      "dialect": "客家话",
+      "type": "wrong_selection",
+      "ok": true,
+      "detail": "客家话+广州 total=0"
+    },
+    {
+      "dialect": "赣语",
+      "type": "vocab",
+      "ok": true,
+      "detail": "太阳 total=2 top=南昌/ȵit⁵tʰɛu²⁴"
+    },
+    {
+      "dialect": "赣语",
+      "type": "region",
+      "ok": true,
+      "detail": "南昌 total=2"
+    },
+    {
+      "dialect": "赣语",
+      "type": "pronunciation",
+      "ok": true,
+      "detail": "月亮 南昌 IPA=ȵiɔt⁵kuɔŋ⁴² src=beidasinitic"
+    },
+    {
+      "dialect": "赣语",
+      "type": "sentence",
+      "ok": true,
+      "detail": "aux=月亮,太阳 convert(谢谢)=谢谢 hit=0"
+    },
+    {
+      "dialect": "赣语",
+      "type": "no_match",
+      "ok": true,
+      "detail": "total=0"
+    },
+    {
+      "dialect": "赣语",
+      "type": "wrong_selection",
+      "ok": true,
+      "detail": "赣语+广州 total=0"
+    },
+    {
+      "dialect": "湘语",
+      "type": "vocab",
+      "ok": true,
+      "detail": "太阳 total=5 top=长沙/tʰai⁵⁵ian¹³"
+    },
+    {
+      "dialect": "湘语",
+      "type": "region",
+      "ok": true,
+      "detail": "长沙 total=3"
+    },
+    {
+      "dialect": "湘语",
+      "type": "pronunciation",
+      "ok": true,
+      "detail": "月亮 长沙 IPA=ye²⁴lian²¹ src=beidasinitic"
+    },
+    {
+      "dialect": "湘语",
+      "type": "sentence",
+      "ok": true,
+      "detail": "aux=月亮,太阳 convert(谢谢)=谢谢 hit=0"
+    },
+    {
+      "dialect": "湘语",
+      "type": "no_match",
+      "ok": true,
+      "detail": "total=0"
+    },
+    {
+      "dialect": "湘语",
+      "type": "wrong_selection",
+      "ok": true,
+      "detail": "湘语+广州 total=0"
+    },
+    {
+      "dialect": "晋语",
+      "type": "vocab",
+      "ok": true,
+      "detail": "太阳 total=1 top=太原/tʰai⁴⁵ ɪɒ̃⁰"
+    },
+    {
+      "dialect": "晋语",
+      "type": "region",
+      "ok": true,
+      "detail": "太原 total=1"
+    },
+    {
+      "dialect": "晋语",
+      "type": "pronunciation",
+      "ok": true,
+      "detail": "月亮 太原 IPA=yəʔ² lɪɒ̃⁴⁵ src=liusinitic"
+    },
+    {
+      "dialect": "晋语",
+      "type": "sentence",
+      "ok": true,
+      "detail": "aux=月亮,太阳 convert(谢谢)=谢谢 hit=0"
+    },
+    {
+      "dialect": "晋语",
+      "type": "no_match",
+      "ok": true,
+      "detail": "total=0"
+    },
+    {
+      "dialect": "晋语",
+      "type": "wrong_selection",
+      "ok": true,
+      "detail": "晋语+广州 total=0"
+    },
+    {
+      "dialect": "徽语",
+      "type": "vocab",
+      "ok": true,
+      "detail": "太阳 total=1 top=绩溪/tʰɔ³⁵⁻⁵³ iɔ⁴⁴"
+    },
+    {
+      "dialect": "徽语",
+      "type": "region",
+      "ok": true,
+      "detail": "绩溪 total=1"
+    },
+    {
+      "dialect": "徽语",
+      "type": "pronunciation",
+      "ok": true,
+      "detail": "月亮 绩溪 IPA=yaʔ³²*⁻²³ ȵiɑ̃³¹ src=liusinitic"
+    },
+    {
+      "dialect": "徽语",
+      "type": "sentence",
+      "ok": true,
+      "detail": "aux=月亮,太阳 无正式页方言键：仅词级辅助，整句走原普通话/英文通道，不冒充方言整句翻译"
+    },
+    {
+      "dialect": "徽语",
+      "type": "no_match",
+      "ok": true,
+      "detail": "total=0"
+    },
+    {
+      "dialect": "徽语",
+      "type": "wrong_selection",
+      "ok": true,
+      "detail": "徽语+广州 total=0"
+    },
+    {
+      "dialect": "平话",
+      "type": "vocab",
+      "ok": true,
+      "detail": "太阳 total=1 top=桂林/lie⁵⁵ tai²²"
+    },
+    {
+      "dialect": "平话",
+      "type": "region",
+      "ok": true,
+      "detail": "桂林 total=1"
+    },
+    {
+      "dialect": "平话",
+      "type": "pronunciation",
+      "ok": true,
+      "detail": "月亮 桂林 IPA=lye⁵⁵ liɑŋ²¹ src=liusinitic"
+    },
+    {
+      "dialect": "平话",
+      "type": "sentence",
+      "ok": true,
+      "detail": "aux=月亮,太阳 无正式页方言键：仅词级辅助，整句走原普通话/英文通道，不冒充方言整句翻译"
+    },
+    {
+      "dialect": "平话",
+      "type": "no_match",
+      "ok": true,
+      "detail": "total=0"
+    },
+    {
+      "dialect": "平话",
+      "type": "wrong_selection",
+      "ok": true,
+      "detail": "平话+南宁 total=0（桂南南宁无数据，未以桂林冒充）"
+    }
+  ],
+  "failures": []
+}

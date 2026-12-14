@@ -1,0 +1,342 @@
+{
+  "total_records": 25150,
+  "dialects": {
+    "官话": 10673,
+    "吴语": 2845,
+    "湘语": 1650,
+    "赣语": 1413,
+    "客家话": 1319,
+    "粤语": 2356,
+    "闽语": 3841,
+    "晋语": 435,
+    "徽语": 415,
+    "平话": 203
+  },
+  "sources": {
+    "beidasinitic": 18059,
+    "liusinitic": 4302,
+    "houchinese": 2789
+  },
+  "cases": [
+    {
+      "query": "太阳",
+      "filters": {},
+      "expect": "hit",
+      "total": 47,
+      "status": "matched",
+      "ok": true,
+      "top": {
+        "score": 100,
+        "concept_zh": "太阳",
+        "concept_en": "sun",
+        "form_ipa": "tʰai⁵¹iaŋ⁰",
+        "segments": "tʰ ai ⁵¹ + i/j a ŋ ⁰",
+        "region_zh": "北京",
+        "dialect_zh": "官话",
+        "source": "beidasinitic",
+        "repo": "lexibank/beidasinitic",
+        "license": "CC-BY-4.0",
+        "original_id": "Beijing-1_sun-1"
+      }
+    },
+    {
+      "query": "太陽",
+      "filters": {},
+      "expect": "hit",
+      "total": 47,
+      "status": "matched",
+      "ok": true,
+      "top": {
+        "score": 100,
+        "concept_zh": "太阳",
+        "concept_en": "sun",
+        "form_ipa": "tʰai⁵¹iaŋ⁰",
+        "segments": "tʰ ai ⁵¹ + i/j a ŋ ⁰",
+        "region_zh": "北京",
+        "dialect_zh": "官话",
+        "source": "beidasinitic",
+        "repo": "lexibank/beidasinitic",
+        "license": "CC-BY-4.0",
+        "original_id": "Beijing-1_sun-1"
+      }
+    },
+    {
+      "query": "除夕",
+      "filters": {},
+      "expect": "hit",
+      "total": 22,
+      "status": "matched",
+      "ok": true,
+      "top": {
+        "score": 100,
+        "concept_zh": "除夕",
+        "concept_en": "Chinese New Year's Eve",
+        "form_ipa": "ta⁵¹nian³⁵san⁵⁵ʂʅr³⁵",
+        "segments": "t a ⁵¹ + n i/j a n ³⁵ + s a n ⁵⁵ + ʂ */ʅ ³⁵",
+        "region_zh": "北京",
+        "dialect_zh": "官话",
+        "source": "beidasinitic",
+        "repo": "lexibank/beidasinitic",
+        "license": "CC-BY-4.0",
+        "original_id": "Beijing-48_chinesenewyearseve-1"
+      }
+    },
+    {
+      "query": "月亮",
+      "filters": {},
+      "expect": "hit",
+      "total": 42,
+      "status": "matched",
+      "ok": true,
+      "top": {
+        "score": 100,
+        "concept_zh": "月亮",
+        "concept_en": "moon",
+        "form_ipa": "ye⁵¹liaŋ⁰",
+        "segments": "y/ɥ e ⁵¹ + l i/j a ŋ ⁰",
+        "region_zh": "北京",
+        "dialect_zh": "官话",
+        "source": "beidasinitic",
+        "repo": "lexibank/beidasinitic",
+        "license": "CC-BY-4.0",
+        "original_id": "Beijing-2_moon-1"
+      }
+    },
+    {
+      "query": "风",
+      "filters": {},
+      "expect": "hit",
+      "total": 101,
+      "status": "matched",
+      "ok": true,
+      "top": {
+        "score": 100,
+        "concept_zh": "风",
+        "concept_en": "wind",
+        "form_ipa": "fəŋ⁵⁵",
+        "segments": "f ə ŋ ⁵⁵",
+        "region_zh": "北京",
+        "dialect_zh": "官话",
+        "source": "beidasinitic",
+        "repo": "lexibank/beidasinitic",
+        "license": "CC-BY-4.0",
+        "original_id": "Beijing-4_wind-1"
+      }
+    },
+    {
+      "query": "鼻子",
+      "filters": {},
+      "expect": "hit",
+      "total": 41,
+      "status": "matched",
+      "ok": true,
+      "top": {
+        "score": 100,
+        "concept_zh": "鼻子",
+        "concept_en": "nose",
+        "form_ipa": "pi³⁵tsɿ⁰",
+        "segments": "p i ³⁵ + ts ɿ ⁰",
+        "region_zh": "北京",
+        "dialect_zh": "官话",
+        "source": "beidasinitic",
+        "repo": "lexibank/beidasinitic",
+        "license": "CC-BY-4.0",
+        "original_id": "Beijing-385_nose-1"
+      }
+    },
+    {
+      "query": "sun",
+      "filters": {},
+      "expect": "hit",
+      "total": 193,
+      "status": "matched",
+      "ok": true,
+      "top": {
+        "score": 100,
+        "concept_zh": "太阳",
+        "concept_en": "sun",
+        "form_ipa": "tʰai⁵¹iaŋ⁰",
+        "segments": "tʰ ai ⁵¹ + i/j a ŋ ⁰",
+        "region_zh": "北京",
+        "dialect_zh": "官话",
+        "source": "beidasinitic",
+        "repo": "lexibank/beidasinitic",
+        "license": "CC-BY-4.0",
+        "original_id": "Beijing-1_sun-1"
+      }
+    },
+    {
+      "query": "太阳",
+      "filters": {
+        "region": "广州"
+      },
+      "expect": "hit",
+      "total": 2,
+      "status": "matched",
+      "ok": true,
+      "top": {
+        "score": 100,
+        "concept_zh": "太阳",
+        "concept_en": "sun",
+        "form_ipa": "jit²²tʰɐu²¹₃₅",
+        "segments": "i/j i t ²² + tʰ ɐu ³⁵/²¹",
+        "region_zh": "广州",
+        "dialect_zh": "粤语",
+        "source": "beidasinitic",
+        "repo": "lexibank/beidasinitic",
+        "license": "CC-BY-4.0",
+        "original_id": "Guangzhou-1_sun-1"
+      }
+    },
+    {
+      "query": "太阳",
+      "filters": {
+        "dialect": "晋语"
+      },
+      "expect": "hit",
+      "total": 1,
+      "status": "matched",
+      "ok": true,
+      "top": {
+        "score": 100,
+        "concept_zh": "太阳",
+        "concept_en": "sun",
+        "form_ipa": "tʰai⁴⁵ ɪɒ̃⁰",
+        "segments": "tʰ ai ⁴⁵ + j ɒ̃ ⁰",
+        "region_zh": "太原",
+        "dialect_zh": "晋语",
+        "source": "liusinitic",
+        "repo": "lexibank/liusinitic",
+        "license": "CC-BY-4.0",
+        "original_id": "Taiyuan-133_sun-1"
+      }
+    },
+    {
+      "query": "太阳",
+      "filters": {
+        "dialect": "徽语"
+      },
+      "expect": "hit",
+      "total": 1,
+      "status": "matched",
+      "ok": true,
+      "top": {
+        "score": 100,
+        "concept_zh": "太阳",
+        "concept_en": "sun",
+        "form_ipa": "tʰɔ³⁵⁻⁵³ iɔ⁴⁴",
+        "segments": "tʰ ɔ ³⁵ + j ɔ ⁴⁴",
+        "region_zh": "绩溪",
+        "dialect_zh": "徽语",
+        "source": "liusinitic",
+        "repo": "lexibank/liusinitic",
+        "license": "CC-BY-4.0",
+        "original_id": "Jixi-133_sun-1"
+      }
+    },
+    {
+      "query": "太阳",
+      "filters": {
+        "dialect": "平话"
+      },
+      "expect": "hit",
+      "total": 1,
+      "status": "matched",
+      "ok": true,
+      "top": {
+        "score": 100,
+        "concept_zh": "太阳",
+        "concept_en": "sun",
+        "form_ipa": "lie⁵⁵ tai²²",
+        "segments": "l j e ⁵⁵ + t ai ²²",
+        "region_zh": "桂林",
+        "dialect_zh": "平话",
+        "source": "liusinitic",
+        "repo": "lexibank/liusinitic",
+        "license": "CC-BY-4.0",
+        "original_id": "Guilin-133_sun-1"
+      }
+    },
+    {
+      "query": "sun",
+      "filters": {
+        "source": "houchinese"
+      },
+      "expect": "hit",
+      "total": 52,
+      "status": "matched",
+      "ok": true,
+      "top": {
+        "score": 100,
+        "concept_zh": "",
+        "concept_en": "sun",
+        "form_ipa": "ŋit¹tʰew¹¹",
+        "segments": "ŋ i t ¹ + tʰ e w ¹¹",
+        "region_zh": "梅县",
+        "dialect_zh": "客家话",
+        "source": "houchinese",
+        "repo": "SequenceComparison/houchinese",
+        "license": "CC-BY-4.0",
+        "original_id": "Meixian-1_sun-1"
+      }
+    },
+    {
+      "query": "太阳",
+      "filters": {
+        "source": "houchinese"
+      },
+      "expect": "miss",
+      "total": 0,
+      "status": "no_match",
+      "ok": true,
+      "top": null
+    },
+    {
+      "query": "太阳",
+      "filters": {
+        "region": "南宁"
+      },
+      "expect": "miss",
+      "total": 0,
+      "status": "no_match",
+      "ok": true,
+      "top": null
+    },
+    {
+      "query": "量子计算机",
+      "filters": {},
+      "expect": "miss",
+      "total": 0,
+      "status": "no_match",
+      "ok": true,
+      "top": null
+    },
+    {
+      "query": "hello world this is a sentence",
+      "filters": {},
+      "expect": "miss",
+      "total": 0,
+      "status": "no_match",
+      "ok": true,
+      "top": null
+    }
+  ],
+  "passed": 16,
+  "case_count": 16,
+  "accuracy_after": 1,
+  "accuracy_before": 0,
+  "baseline_note": "接入前无词级检索模块，全部查询无词级候选解释（0/16）",
+  "sentence_hook": {
+    "input": "我想看太阳和月亮",
+    "matched_concepts": [
+      "月亮",
+      "太阳"
+    ],
+    "ok": true
+  },
+  "known_limits": [
+    "概念中文释义来自 parameters.csv Chinese_Gloss（繁体经 OpenCC 转简体）；houchinese 无 Chinese_Gloss，其记录只能按英文概念/IPA/地区检索",
+    "桂南平话（南宁等）无数据，region=南宁 查询如实 no_match",
+    "词级匹配不是句子翻译：整句输入无概念命中时 no_match"
+  ]
+}

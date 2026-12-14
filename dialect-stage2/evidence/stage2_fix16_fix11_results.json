@@ -1,0 +1,3060 @@
+{
+ "total": 40,
+ "passed": 40,
+ "failed": 0,
+ "blocked": 0,
+ "blocked_items": [],
+ "note": "test-constructed records only; real-provenance records verify statistics logic and are not real dialect coverage; real dialect data collected = 0",
+ "real_dialect_data_collected": 0,
+ "evidence": {
+  "B2 注册后额外无关文件拒绝且全保留": {
+   "refused": [
+    "/tmp/fix11-guard-myv0aykq/B2-注册后额外无关文件拒绝且全保留"
+   ],
+   "diffs": [
+    {
+     "relpath": "unrelated.txt",
+     "change": "added",
+     "actual_type": "file"
+    }
+   ]
+  },
+  "B3 新增嵌套目录文件拒绝且全保留": {
+   "refused": [
+    "/tmp/fix11-guard-myv0aykq/B3-新增嵌套目录文件拒绝且全保留"
+   ],
+   "diffs": [
+    {
+     "relpath": "sub/extra",
+     "change": "added",
+     "actual_type": "dir"
+    },
+    {
+     "relpath": "sub/extra/x",
+     "change": "added",
+     "actual_type": "file"
+    }
+   ]
+  },
+  "B4 修改原文件内容拒绝且全保留": {
+   "refused": [
+    "/tmp/fix11-guard-myv0aykq/B4-修改原文件内容拒绝且全保留"
+   ],
+   "diffs": [
+    {
+     "relpath": "f.txt",
+     "change": "changed",
+     "field": "sha256",
+     "expected": "71e010cab8539c75a985749fabebe43744f0c3dfb029cccb94aa493ff60ef22b",
+     "actual": "ce71c3d2acf9c018d4b57337e9a6e42d0a20c2cda4119b144209374357800cdb"
+    }
+   ]
+  },
+  "B5 替换文件 inode 拒绝且全保留": {
+   "refused": [
+    "/tmp/fix11-guard-myv0aykq/B5-替换文件-inode-拒绝且全保留"
+   ],
+   "diffs": [
+    {
+     "relpath": "f.txt",
+     "change": "changed",
+     "field": "ino",
+     "expected": 7732,
+     "actual": 7737
+    }
+   ]
+  },
+  "B6 替换目录 inode 拒绝且全保留": {
+   "refused": [
+    "/tmp/fix11-guard-myv0aykq/B6-替换目录-inode-拒绝且全保留"
+   ],
+   "diffs": [
+    {
+     "relpath": "sub",
+     "change": "changed",
+     "field": "ino",
+     "expected": 7739,
+     "actual": 7746
+    },
+    {
+     "relpath": "sub/deep",
+     "change": "changed",
+     "field": "ino",
+     "expected": 7740,
+     "actual": 7747
+    },
+    {
+     "relpath": "sub/deep/h.txt",
+     "change": "changed",
+     "field": "ino",
+     "expected": 7743,
+     "actual": 7749
+    },
+    {
+     "relpath": "sub/g.txt",
+     "change": "changed",
+     "field": "ino",
+     "expected": 7742,
+     "actual": 7748
+    }
+   ]
+  },
+  "B7 添加符号链接拒绝且全保留": {
+   "refused": [
+    "/tmp/fix11-guard-myv0aykq/B7-添加符号链接拒绝且全保留"
+   ],
+   "diffs": [
+    {
+     "relpath": "evil-link",
+     "change": "added",
+     "actual_type": "symlink"
+    }
+   ]
+  },
+  "B8 文件被符号链接替换拒绝且全保留": {
+   "refused": [
+    "/tmp/fix11-guard-myv0aykq/B8-文件被符号链接替换拒绝且全保留"
+   ],
+   "diffs": [
+    {
+     "relpath": "sub/g.txt",
+     "change": "changed",
+     "field": "type",
+     "expected": "file",
+     "actual": "symlink"
+    },
+    {
+     "relpath": "sub/g.txt",
+     "change": "changed",
+     "field": "ino",
+     "expected": 7763,
+     "actual": 7767
+    },
+    {
+     "relpath": "sub/g.txt",
+     "change": "changed",
+     "field": "mode",
+     "expected": "0o660",
+     "actual": "0o777"
+    },
+    {
+     "relpath": "sub/g.txt",
+     "change": "changed",
+     "field": "size",
+     "expected": 14,
+     "actual": null
+    },
+    {
+     "relpath": "sub/g.txt",
+     "change": "changed",
+     "field": "sha256",
+     "expected": "3ff9f68b49a77775423fa12db98f8e72d4d975a288c796c2b37be38083e071ba",
+     "actual": null
+    },
+    {
+     "relpath": "sub/g.txt",
+     "change": "changed",
+     "field": "link_target",
+     "expected": null,
+     "actual": "../f.txt"
+    }
+   ]
+  },
+  "B9 改文件权限拒绝且全保留": {
+   "refused": [
+    "/tmp/fix11-guard-myv0aykq/B9-改文件权限拒绝且全保留"
+   ],
+   "diffs": [
+    {
+     "relpath": "f.txt",
+     "change": "changed",
+     "field": "mode",
+     "expected": "0o660",
+     "actual": "0o777"
+    }
+   ]
+  },
+  "B10 改目录权限拒绝且全保留": {
+   "refused": [
+    "/tmp/fix11-guard-myv0aykq/B10-改目录权限拒绝且全保留"
+   ],
+   "diffs": [
+    {
+     "relpath": "sub",
+     "change": "changed",
+     "field": "mode",
+     "expected": "0o770",
+     "actual": "0o777"
+    }
+   ]
+  },
+  "B11 改属主拒绝且全保留": {
+   "refused": [
+    "/tmp/fix11-guard-myv0aykq/B11-改属主拒绝且全保留"
+   ],
+   "diffs": [
+    {
+     "relpath": "f.txt",
+     "change": "changed",
+     "field": "uid",
+     "expected": 0,
+     "actual": 65534
+    },
+    {
+     "relpath": "f.txt",
+     "change": "changed",
+     "field": "gid",
+     "expected": 0,
+     "actual": 65534
+    }
+   ]
+  },
+  "B12 文件缺失拒绝且余项全保留": {
+   "refused": [
+    "/tmp/fix11-guard-myv0aykq/B12-文件缺失拒绝且余项全保留"
+   ],
+   "diffs": [
+    {
+     "relpath": "sub/deep/h.txt",
+     "change": "missing",
+     "expected_type": "file"
+    }
+   ]
+  },
+  "B13 结构变化(改名)拒绝且全保留": {
+   "refused": [
+    "/tmp/fix11-guard-myv0aykq/B13-结构变化(改名)拒绝且全保留"
+   ],
+   "diffs": [
+    {
+     "relpath": "renamed.txt",
+     "change": "added",
+     "actual_type": "file"
+    },
+    {
+     "relpath": "f.txt",
+     "change": "missing",
+     "expected_type": "file"
+    }
+   ]
+  },
+  "B14 符号链接目标变化拒绝且全保留": {
+   "refused": [
+    "/tmp/fix11-guard-myv0aykq/B14-符号链接目标变化拒绝且全保留"
+   ],
+   "diffs": [
+    {
+     "relpath": "link",
+     "change": "changed",
+     "field": "ino",
+     "expected": 7814,
+     "actual": 7816
+    },
+    {
+     "relpath": "link",
+     "change": "changed",
+     "field": "link_target",
+     "expected": "f.txt",
+     "actual": "sub/g.txt"
+    }
+   ]
+  },
+  "mixed_db_declared": {
+   "mode": "db",
+   "as_of_date": "2026-12-13",
+   "date_basis": "UTC",
+   "synthetic_fixture": true,
+   "synthetic_fixture_declared": true,
+   "contains_synthetic_fixture": true,
+   "contains_real_data": true,
+   "contains_unknown_data": true,
+   "mixed_data": true,
+   "synthetic_markers_detected": {
+    "admin_division_data_version_synthetic": 1,
+    "data_source_license_synthetic": 1,
+    "consent_document_ref_synthetic": 1
+   },
+   "real_dialect_data": 1,
+   "real_dialect_data_records": 1,
+   "real_dialect_data_points": 1,
+   "synthetic_fixture_records": 1,
+   "unknown_records": 1,
+   "classification_counts": {
+    "real": 1,
+    "synthetic": 1,
+    "unknown": 1
+   },
+   "classification": {
+    "R-SYNTHETIC": {
+     "class": "synthetic",
+     "reasons": [
+      "synthetic_marker:admin_division.data_version",
+      "synthetic_marker:source_authorization.license_name",
+      "synthetic_marker:source_authorization.proof_ref",
+      "synthetic_marker:consent_record.document_ref",
+      "synthetic_marker:dialect_point.point_name",
+      "synthetic_marker:dialect_classification.name",
+      "synthetic_marker:corpus_source.license",
+      "synthetic_marker:corpus_source.proof",
+      "synthetic_marker:corpus_source.name",
+      "synthetic_marker:point_source.license",
+      "synthetic_marker:point_source.proof",
+      "synthetic_marker:point_source.name",
+      "synthetic_marker:admin_source.license",
+      "synthetic_marker:admin_source.proof",
+      "synthetic_marker:admin_source.name",
+      "synthetic_marker:class_source.license",
+      "synthetic_marker:class_source.proof",
+      "synthetic_marker:class_source.name"
+     ],
+     "withdrawn": 0,
+     "source_id": "SRC-SYN",
+     "point_source_id": "SRC-SYN",
+     "admin_source_id": "SRC-SYN",
+     "class_source_id": "SRC-SYN",
+     "source_chain": {
+      "corpus": {
+       "source_id": "SRC-SYN",
+       "name": "合成测试点甲来源",
+       "source_type": "field_collection",
+       "license": "Synthetic-License",
+       "proof": "synthetic-proof",
+       "rights_status": "confirmed",
+       "revoked_at": null,
+       "expires_at": null,
+       "pending_text": 0,
+       "review_status_text": "pending_review",
+       "valid_auth_id": "AUTH-SYN",
+       "bound_auth_id": "AUTH-SYN",
+       "bound_valid_from": "2025-12-13",
+       "bound_valid_to": "2027-12-13",
+       "problems": [
+        "corpus_source_review_status_text_not_approved:pending_review"
+       ]
+      },
+      "point": {
+       "source_id": "SRC-SYN",
+       "name": "合成测试点甲来源",
+       "source_type": "field_collection",
+       "license": "Synthetic-License",
+       "proof": "synthetic-proof",
+       "rights_status": "confirmed",
+       "revoked_at": null,
+       "expires_at": null,
+       "pending_text": 0,
+       "review_status_text": "pending_review",
+       "valid_auth_id": "AUTH-SYN",
+       "problems": [
+        "point_source_review_status_text_not_approved:pending_review"
+       ]
+      },
+      "admin": {
+       "source_id": "SRC-SYN",
+       "name": "合成测试点甲来源",
+       "source_type": "field_collection",
+       "license": "Synthetic-License",
+       "proof": "synthetic-proof",
+       "rights_status": "confirmed",
+       "revoked_at": null,
+       "expires_at": null,
+       "pending_text": 0,
+       "review_status_text": "pending_review",
+       "valid_auth_id": "AUTH-SYN",
+       "problems": [
+        "admin_source_review_status_text_not_approved:pending_review"
+       ]
+      },
+      "class": {
+       "source_id": "SRC-SYN",
+       "name": "合成测试点甲来源",
+       "source_type": "field_collection",
+       "license": "Synthetic-License",
+       "proof": "synthetic-proof",
+       "rights_status": "confirmed",
+       "revoked_at": null,
+       "expires_at": null,
+       "pending_text": 0,
+       "review_status_text": "pending_review",
+       "valid_auth_id": "AUTH-SYN",
+       "problems": [
+        "class_source_review_status_text_not_approved:pending_review"
+       ]
+      }
+     },
+     "point_id": "P-SYN",
+     "admin_code": "SYN-ADM",
+     "class_id": "CLS-SYN",
+     "speaker_id": "SP-SYN",
+     "consent_id": "K-SYN",
+     "source_authorization_id": "AUTH-SYN",
+     "authenticity_grade": "B"
+    },
+    "R-REAL": {
+     "class": "real",
+     "reasons": [
+      "complete_provenance_chain"
+     ],
+     "withdrawn": 0,
+     "source_id": "SRC-REAL",
+     "point_source_id": "SRC-REAL",
+     "admin_source_id": "SRC-REAL",
+     "class_source_id": "SRC-REAL",
+     "source_chain": {
+      "corpus": {
+       "source_id": "SRC-REAL",
+       "name": "混合测试点乙来源",
+       "source_type": "field_collection",
+       "license": "Test-Constructed-License-1.0",
+       "proof": "test-constructed-proof-ref",
+       "rights_status": "confirmed",
+       "revoked_at": null,
+       "expires_at": null,
+       "pending_text": 0,
+       "review_status_text": "approved",
+       "valid_auth_id": "AUTH-REAL",
+       "bound_auth_id": "AUTH-REAL",
+       "bound_valid_from": "2025-12-13",
+       "bound_valid_to": "2027-12-13",
+       "problems": []
+      },
+      "point": {
+       "source_id": "SRC-REAL",
+       "name": "混合测试点乙来源",
+       "source_type": "field_collection",
+       "license": "Test-Constructed-License-1.0",
+       "proof": "test-constructed-proof-ref",
+       "rights_status": "confirmed",
+       "revoked_at": null,
+       "expires_at": null,
+       "pending_text": 0,
+       "review_status_text": "approved",
+       "valid_auth_id": "AUTH-REAL",
+       "problems": []
+      },
+      "admin": {
+       "source_id": "SRC-REAL",
+       "name": "混合测试点乙来源",
+       "source_type": "field_collection",
+       "license": "Test-Constructed-License-1.0",
+       "proof": "test-constructed-proof-ref",
+       "rights_status": "confirmed",
+       "revoked_at": null,
+       "expires_at": null,
+       "pending_text": 0,
+       "review_status_text": "approved",
+       "valid_auth_id": "AUTH-REAL",
+       "problems": []
+      },
+      "class": {
+       "source_id": "SRC-REAL",
+       "name": "混合测试点乙来源",
+       "source_type": "field_collection",
+       "license": "Test-Constructed-License-1.0",
+       "proof": "test-constructed-proof-ref",
+       "rights_status": "confirmed",
+       "revoked_at": null,
+       "expires_at": null,
+       "pending_text": 0,
+       "review_status_text": "approved",
+       "valid_auth_id": "AUTH-REAL",
+       "problems": []
+      }
+     },
+     "point_id": "P-REAL",
+     "admin_code": "361123",
+     "class_id": "CLS-REAL",
+     "speaker_id": "SP-REAL",
+     "consent_id": "K-REAL",
+     "source_authorization_id": "AUTH-REAL",
+     "authenticity_grade": "A"
+    },
+    "R-UNKNOWN": {
+     "class": "unknown",
+     "reasons": [
+      "classification_not_approved_or_unsourced",
+      "corpus_source_license_missing",
+      "corpus_source_authorization_proof_missing",
+      "corpus_source_rights_not_confirmed",
+      "corpus_source_review_status_text_not_approved:pending_review",
+      "point_source_license_missing",
+      "point_source_authorization_proof_missing",
+      "point_source_rights_not_confirmed",
+      "point_source_review_status_text_not_approved:pending_review",
+      "point_source_authorization_missing_or_invalid",
+      "admin_source_license_missing",
+      "admin_source_authorization_proof_missing",
+      "admin_source_rights_not_confirmed",
+      "admin_source_review_status_text_not_approved:pending_review",
+      "admin_source_authorization_missing_or_invalid",
+      "class_source_license_missing",
+      "class_source_authorization_proof_missing",
+      "class_source_rights_not_confirmed",
+      "class_source_review_status_text_not_approved:pending_review",
+      "class_source_authorization_missing_or_invalid",
+      "auth_text_not_granted_approved_allowed",
+      "authorization_not_granted"
+     ],
+     "withdrawn": 0,
+     "source_id": "SRC-UNK",
+     "point_source_id": "SRC-UNK",
+     "admin_source_id": "SRC-UNK",
+     "class_source_id": "SRC-UNK",
+     "source_chain": {
+      "corpus": {
+       "source_id": "SRC-UNK",
+       "name": "混合测试点丙来源",
+       "source_type": "public_dataset",
+       "license": null,
+       "proof": null,
+       "rights_status": "unknown",
+       "revoked_at": null,
+       "expires_at": null,
+       "pending_text": 0,
+       "review_status_text": "pending_review",
+       "valid_auth_id": null,
+       "bound_auth_id": "AUTH-UNK",
+       "bound_valid_from": "2025-12-13",
+       "bound_valid_to": "2027-12-13",
+       "problems": [
+        "corpus_source_license_missing",
+        "corpus_source_authorization_proof_missing",
+        "corpus_source_rights_not_confirmed",
+        "corpus_source_review_status_text_not_approved:pending_review",
+        "corpus_source_authorization_missing_or_invalid"
+       ]
+      },
+      "point": {
+       "source_id": "SRC-UNK",
+       "name": "混合测试点丙来源",
+       "source_type": "public_dataset",
+       "license": null,
+       "proof": null,
+       "rights_status": "unknown",
+       "revoked_at": null,
+       "expires_at": null,
+       "pending_text": 0,
+       "review_status_text": "pending_review",
+       "valid_auth_id": null,
+       "problems": [
+        "point_source_license_missing",
+        "point_source_authorization_proof_missing",
+        "point_source_rights_not_confirmed",
+        "point_source_review_status_text_not_approved:pending_review",
+        "point_source_authorization_missing_or_invalid"
+       ]
+      },
+      "admin": {
+       "source_id": "SRC-UNK",
+       "name": "混合测试点丙来源",
+       "source_type": "public_dataset",
+       "license": null,
+       "proof": null,
+       "rights_status": "unknown",
+       "revoked_at": null,
+       "expires_at": null,
+       "pending_text": 0,
+       "review_status_text": "pending_review",
+       "valid_auth_id": null,
+       "problems": [
+        "admin_source_license_missing",
+        "admin_source_authorization_proof_missing",
+        "admin_source_rights_not_confirmed",
+        "admin_source_review_status_text_not_approved:pending_review",
+        "admin_source_authorization_missing_or_invalid"
+       ]
+      },
+      "class": {
+       "source_id": "SRC-UNK",
+       "name": "混合测试点丙来源",
+       "source_type": "public_dataset",
+       "license": null,
+       "proof": null,
+       "rights_status": "unknown",
+       "revoked_at": null,
+       "expires_at": null,
+       "pending_text": 0,
+       "review_status_text": "pending_review",
+       "valid_auth_id": null,
+       "problems": [
+        "class_source_license_missing",
+        "class_source_authorization_proof_missing",
+        "class_source_rights_not_confirmed",
+        "class_source_review_status_text_not_approved:pending_review",
+        "class_source_authorization_missing_or_invalid"
+       ]
+      }
+     },
+     "point_id": "P-UNK",
+     "admin_code": "UNK-ADM",
+     "class_id": "CLS-UNK",
+     "speaker_id": null,
+     "consent_id": null,
+     "source_authorization_id": "AUTH-UNK",
+     "authenticity_grade": "C"
+    }
+   },
+   "source_counts_by_classification": {
+    "real": {
+     "SRC-REAL": 1
+    },
+    "synthetic": {
+     "SRC-SYN": 1
+    },
+    "unknown": {
+     "SRC-UNK": 1
+    }
+   },
+   "point_source_counts_by_classification": {
+    "real": {
+     "SRC-REAL": 1
+    },
+    "synthetic": {
+     "SRC-SYN": 1
+    },
+    "unknown": {
+     "SRC-UNK": 1
+    }
+   },
+   "admin_source_counts_by_classification": {
+    "real": {
+     "SRC-REAL": 1
+    },
+    "synthetic": {
+     "SRC-SYN": 1
+    },
+    "unknown": {
+     "SRC-UNK": 1
+    }
+   },
+   "class_source_counts_by_classification": {
+    "real": {
+     "SRC-REAL": 1
+    },
+    "synthetic": {
+     "SRC-SYN": 1
+    },
+    "unknown": {
+     "SRC-UNK": 1
+    }
+   },
+   "point_source_counts_by_point_classification": {
+    "real": {
+     "SRC-REAL": 1
+    },
+    "synthetic": {
+     "SRC-SYN": 1
+    },
+    "unknown": {
+     "SRC-UNK": 1
+    }
+   },
+   "admin_source_counts_by_point_classification": {
+    "real": {
+     "SRC-REAL": 1
+    },
+    "synthetic": {
+     "SRC-SYN": 1
+    },
+    "unknown": {
+     "SRC-UNK": 1
+    }
+   },
+   "point_classification": {
+    "P-SYN": [
+     "synthetic"
+    ],
+    "P-REAL": [
+     "real"
+    ],
+    "P-UNK": [
+     "unknown"
+    ]
+   },
+   "point_classification_counts": {
+    "real": 1,
+    "synthetic": 1,
+    "unknown": 1
+   },
+   "point_classification_detail": {
+    "P-SYN": {
+     "classes": [
+      "synthetic"
+     ],
+     "orphan": false,
+     "reasons": [
+      "synthetic_marker:admin_division.data_version",
+      "synthetic_marker:admin_source.license",
+      "synthetic_marker:admin_source.name",
+      "synthetic_marker:admin_source.proof",
+      "synthetic_marker:class_source.license",
+      "synthetic_marker:class_source.name",
+      "synthetic_marker:class_source.proof",
+      "synthetic_marker:consent_record.document_ref",
+      "synthetic_marker:corpus_source.license",
+      "synthetic_marker:corpus_source.name",
+      "synthetic_marker:corpus_source.proof",
+      "synthetic_marker:dialect_classification.name",
+      "synthetic_marker:dialect_point.point_name",
+      "synthetic_marker:point_source.license",
+      "synthetic_marker:point_source.name",
+      "synthetic_marker:point_source.proof",
+      "synthetic_marker:source_authorization.license_name",
+      "synthetic_marker:source_authorization.proof_ref"
+     ],
+     "record_ids": [
+      "R-SYNTHETIC"
+     ],
+     "admin_code": "SYN-ADM",
+     "admin_data_version": "synthetic",
+     "point_source_id": "SRC-SYN",
+     "admin_source_id": "SRC-SYN",
+     "class_source_id": "SRC-SYN",
+     "source_chain": {
+      "point": {
+       "source_id": "SRC-SYN",
+       "name": "合成测试点甲来源",
+       "source_type": "field_collection",
+       "license": "Synthetic-License",
+       "proof": "synthetic-proof",
+       "rights_status": "confirmed",
+       "revoked_at": null,
+       "expires_at": null,
+       "pending_text": 0,
+       "review_status_text": "pending_review",
+       "valid_auth_id": "AUTH-SYN",
+       "problems": [
+        "point_source_review_status_text_not_approved:pending_review"
+       ]
+      },
+      "admin": {
+       "source_id": "SRC-SYN",
+       "name": "合成测试点甲来源",
+       "source_type": "field_collection",
+       "license": "Synthetic-License",
+       "proof": "synthetic-proof",
+       "rights_status": "confirmed",
+       "revoked_at": null,
+       "expires_at": null,
+       "pending_text": 0,
+       "review_status_text": "pending_review",
+       "valid_auth_id": "AUTH-SYN",
+       "problems": [
+        "admin_source_review_status_text_not_approved:pending_review"
+       ]
+      },
+      "class": {
+       "source_id": "SRC-SYN",
+       "name": "合成测试点甲来源",
+       "source_type": "field_collection",
+       "license": "Synthetic-License",
+       "proof": "synthetic-proof",
+       "rights_status": "confirmed",
+       "revoked_at": null,
+       "expires_at": null,
+       "pending_text": 0,
+       "review_status_text": "pending_review",
+       "valid_auth_id": "AUTH-SYN",
+       "problems": [
+        "class_source_review_status_text_not_approved:pending_review"
+       ]
+      }
+     }
+    },
+    "P-REAL": {
+     "classes": [
+      "real"
+     ],
+     "orphan": false,
+     "reasons": [
+      "complete_provenance_chain"
+     ],
+     "record_ids": [
+      "R-REAL"
+     ],
+     "admin_code": "361123",
+     "admin_data_version": "test-constructed-provenance-v1",
+     "point_source_id": "SRC-REAL",
+     "admin_source_id": "SRC-REAL",
+     "class_source_id": "SRC-REAL",
+     "source_chain": {
+      "point": {
+       "source_id": "SRC-REAL",
+       "name": "混合测试点乙来源",
+       "source_type": "field_collection",
+       "license": "Test-Constructed-License-1.0",
+       "proof": "test-constructed-proof-ref",
+       "rights_status": "confirmed",
+       "revoked_at": null,
+       "expires_at": null,
+       "pending_text": 0,
+       "review_status_text": "approved",
+       "valid_auth_id": "AUTH-REAL",
+       "problems": []
+      },
+      "admin": {
+       "source_id": "SRC-REAL",
+       "name": "混合测试点乙来源",
+       "source_type": "field_collection",
+       "license": "Test-Constructed-License-1.0",
+       "proof": "test-constructed-proof-ref",
+       "rights_status": "confirmed",
+       "revoked_at": null,
+       "expires_at": null,
+       "pending_text": 0,
+       "review_status_text": "approved",
+       "valid_auth_id": "AUTH-REAL",
+       "problems": []
+      },
+      "class": {
+       "source_id": "SRC-REAL",
+       "name": "混合测试点乙来源",
+       "source_type": "field_collection",
+       "license": "Test-Constructed-License-1.0",
+       "proof": "test-constructed-proof-ref",
+       "rights_status": "confirmed",
+       "revoked_at": null,
+       "expires_at": null,
+       "pending_text": 0,
+       "review_status_text": "approved",
+       "valid_auth_id": "AUTH-REAL",
+       "problems": []
+      }
+     }
+    },
+    "P-UNK": {
+     "classes": [
+      "unknown"
+     ],
+     "orphan": false,
+     "reasons": [
+      "admin_source_authorization_missing_or_invalid",
+      "admin_source_authorization_proof_missing",
+      "admin_source_license_missing",
+      "admin_source_review_status_text_not_approved:pending_review",
+      "admin_source_rights_not_confirmed",
+      "auth_text_not_granted_approved_allowed",
+      "authorization_not_granted",
+      "class_source_authorization_missing_or_invalid",
+      "class_source_authorization_proof_missing",
+      "class_source_license_missing",
+      "class_source_review_status_text_not_approved:pending_review",
+      "class_source_rights_not_confirmed",
+      "classification_not_approved_or_unsourced",
+      "corpus_source_authorization_proof_missing",
+      "corpus_source_license_missing",
+      "corpus_source_review_status_text_not_approved:pending_review",
+      "corpus_source_rights_not_confirmed",
+      "point_source_authorization_missing_or_invalid",
+      "point_source_authorization_proof_missing",
+      "point_source_license_missing",
+      "point_source_review_status_text_not_approved:pending_review",
+      "point_source_rights_not_confirmed"
+     ],
+     "record_ids": [
+      "R-UNKNOWN"
+     ],
+     "admin_code": "UNK-ADM",
+     "admin_data_version": "unknown-test-version",
+     "point_source_id": "SRC-UNK",
+     "admin_source_id": "SRC-UNK",
+     "class_source_id": "SRC-UNK",
+     "source_chain": {
+      "point": {
+       "source_id": "SRC-UNK",
+       "name": "混合测试点丙来源",
+       "source_type": "public_dataset",
+       "license": null,
+       "proof": null,
+       "rights_status": "unknown",
+       "revoked_at": null,
+       "expires_at": null,
+       "pending_text": 0,
+       "review_status_text": "pending_review",
+       "valid_auth_id": null,
+       "problems": [
+        "point_source_license_missing",
+        "point_source_authorization_proof_missing",
+        "point_source_rights_not_confirmed",
+        "point_source_review_status_text_not_approved:pending_review",
+        "point_source_authorization_missing_or_invalid"
+       ]
+      },
+      "admin": {
+       "source_id": "SRC-UNK",
+       "name": "混合测试点丙来源",
+       "source_type": "public_dataset",
+       "license": null,
+       "proof": null,
+       "rights_status": "unknown",
+       "revoked_at": null,
+       "expires_at": null,
+       "pending_text": 0,
+       "review_status_text": "pending_review",
+       "valid_auth_id": null,
+       "problems": [
+        "admin_source_license_missing",
+        "admin_source_authorization_proof_missing",
+        "admin_source_rights_not_confirmed",
+        "admin_source_review_status_text_not_approved:pending_review",
+        "admin_source_authorization_missing_or_invalid"
+       ]
+      },
+      "class": {
+       "source_id": "SRC-UNK",
+       "name": "混合测试点丙来源",
+       "source_type": "public_dataset",
+       "license": null,
+       "proof": null,
+       "rights_status": "unknown",
+       "revoked_at": null,
+       "expires_at": null,
+       "pending_text": 0,
+       "review_status_text": "pending_review",
+       "valid_auth_id": null,
+       "problems": [
+        "class_source_license_missing",
+        "class_source_authorization_proof_missing",
+        "class_source_rights_not_confirmed",
+        "class_source_review_status_text_not_approved:pending_review",
+        "class_source_authorization_missing_or_invalid"
+       ]
+      }
+     }
+    }
+   },
+   "pending_authorization_reviews": 0,
+   "pending_rights_entities": {
+    "data_source": 0,
+    "source_authorization": 0
+   },
+   "issues": {
+    "unknown_provenance": [
+     "R-UNKNOWN"
+    ],
+    "unknown_point_provenance": [
+     "P-UNK"
+    ]
+   },
+   "issue_counts": {
+    "unknown_provenance": 1,
+    "unknown_point_provenance": 1
+   },
+   "coverage_summary_points": {
+    "total_points": 1,
+    "candidate_points": 0,
+    "archived_points": 1,
+    "real_corpus_points_AB": 1,
+    "locally_verified_points_A": 1,
+    "audio_points": 1,
+    "unverified_authorized_points_C": 0,
+    "commercial_points": 1,
+    "training_points": 1,
+    "export_points": 1
+   },
+   "counts_records_vs_points": {
+    "candidate": {
+     "records": 0,
+     "points": 0
+    },
+    "archived": {
+     "records": 1,
+     "points": 1
+    },
+    "real_AB": {
+     "records": 1,
+     "points": 1
+    },
+    "verified_A": {
+     "records": 1,
+     "points": 1
+    },
+    "audio": {
+     "records": 1,
+     "points": 1
+    },
+    "commercial": {
+     "records": 1,
+     "points": 1
+    },
+    "training": {
+     "records": 1,
+     "points": 1
+    },
+    "export": {
+     "records": 1,
+     "points": 1
+    }
+   },
+   "synthetic_fixture_coverage_summary_points": {
+    "synthetic_total_points": 1,
+    "synthetic_candidate_points": 0,
+    "synthetic_archived_points": 1,
+    "synthetic_real_corpus_points_AB": 1,
+    "synthetic_locally_verified_points_A": 0,
+    "synthetic_audio_points": 1,
+    "synthetic_unverified_authorized_points_C": 0,
+    "synthetic_commercial_points": 1,
+    "synthetic_training_points": 1,
+    "synthetic_export_points": 1
+   },
+   "synthetic_fixture_counts_records_vs_points": {
+    "synthetic_candidate": {
+     "records": 0,
+     "points": 0
+    },
+    "synthetic_archived": {
+     "records": 1,
+     "points": 1
+    },
+    "synthetic_grade_AB": {
+     "records": 1,
+     "points": 1
+    },
+    "synthetic_verified_A": {
+     "records": 0,
+     "points": 0
+    },
+    "synthetic_audio": {
+     "records": 1,
+     "points": 1
+    },
+    "synthetic_commercial": {
+     "records": 1,
+     "points": 1
+    },
+    "synthetic_training": {
+     "records": 1,
+     "points": 1
+    },
+    "synthetic_export": {
+     "records": 1,
+     "points": 1
+    }
+   },
+   "unknown_coverage_summary_points": {
+    "unknown_total_points": 1,
+    "unknown_candidate_points": 1,
+    "unknown_archived_points": 1,
+    "unknown_real_corpus_points_AB": 0,
+    "unknown_locally_verified_points_A": 0,
+    "unknown_audio_points": 0,
+    "unknown_unverified_authorized_points_C": 0,
+    "unknown_commercial_points": 0,
+    "unknown_training_points": 0,
+    "unknown_export_points": 0
+   },
+   "unknown_counts_records_vs_points": {
+    "unknown_candidate": {
+     "records": 1,
+     "points": 1
+    },
+    "unknown_archived": {
+     "records": 1,
+     "points": 1
+    },
+    "unknown_grade_AB": {
+     "records": 0,
+     "points": 0
+    },
+    "unknown_verified_A": {
+     "records": 0,
+     "points": 0
+    },
+    "unknown_audio": {
+     "records": 0,
+     "points": 0
+    },
+    "unknown_commercial": {
+     "records": 0,
+     "points": 0
+    },
+    "unknown_training": {
+     "records": 0,
+     "points": 0
+    },
+    "unknown_export": {
+     "records": 0,
+     "points": 0
+    }
+   }
+  },
+  "pure_synthetic": {
+   "mode": "db",
+   "as_of_date": "2026-12-13",
+   "date_basis": "UTC",
+   "synthetic_fixture": true,
+   "synthetic_fixture_declared": true,
+   "contains_synthetic_fixture": true,
+   "contains_real_data": false,
+   "contains_unknown_data": false,
+   "mixed_data": false,
+   "synthetic_markers_detected": {
+    "admin_division_data_version_synthetic": 1,
+    "data_source_license_synthetic": 1,
+    "consent_document_ref_synthetic": 1
+   },
+   "real_dialect_data": 0,
+   "real_dialect_data_records": 0,
+   "real_dialect_data_points": 0,
+   "synthetic_fixture_records": 1,
+   "unknown_records": 0,
+   "classification_counts": {
+    "real": 0,
+    "synthetic": 1,
+    "unknown": 0
+   },
+   "classification": {
+    "R-SYNTHETIC": {
+     "class": "synthetic",
+     "reasons": [
+      "synthetic_marker:admin_division.data_version",
+      "synthetic_marker:source_authorization.license_name",
+      "synthetic_marker:source_authorization.proof_ref",
+      "synthetic_marker:consent_record.document_ref",
+      "synthetic_marker:dialect_point.point_name",
+      "synthetic_marker:dialect_classification.name",
+      "synthetic_marker:corpus_source.license",
+      "synthetic_marker:corpus_source.proof",
+      "synthetic_marker:corpus_source.name",
+      "synthetic_marker:point_source.license",
+      "synthetic_marker:point_source.proof",
+      "synthetic_marker:point_source.name",
+      "synthetic_marker:admin_source.license",
+      "synthetic_marker:admin_source.proof",
+      "synthetic_marker:admin_source.name",
+      "synthetic_marker:class_source.license",
+      "synthetic_marker:class_source.proof",
+      "synthetic_marker:class_source.name"
+     ],
+     "withdrawn": 0,
+     "source_id": "SRC-SYN",
+     "point_source_id": "SRC-SYN",
+     "admin_source_id": "SRC-SYN",
+     "class_source_id": "SRC-SYN",
+     "source_chain": {
+      "corpus": {
+       "source_id": "SRC-SYN",
+       "name": "合成测试点甲来源",
+       "source_type": "field_collection",
+       "license": "Synthetic-License",
+       "proof": "synthetic-proof",
+       "rights_status": "confirmed",
+       "revoked_at": null,
+       "expires_at": null,
+       "pending_text": 0,
+       "review_status_text": "pending_review",
+       "valid_auth_id": "AUTH-SYN",
+       "bound_auth_id": "AUTH-SYN",
+       "bound_valid_from": "2025-12-13",
+       "bound_valid_to": "2027-12-13",
+       "problems": [
+        "corpus_source_review_status_text_not_approved:pending_review"
+       ]
+      },
+      "point": {
+       "source_id": "SRC-SYN",
+       "name": "合成测试点甲来源",
+       "source_type": "field_collection",
+       "license": "Synthetic-License",
+       "proof": "synthetic-proof",
+       "rights_status": "confirmed",
+       "revoked_at": null,
+       "expires_at": null,
+       "pending_text": 0,
+       "review_status_text": "pending_review",
+       "valid_auth_id": "AUTH-SYN",
+       "problems": [
+        "point_source_review_status_text_not_approved:pending_review"
+       ]
+      },
+      "admin": {
+       "source_id": "SRC-SYN",
+       "name": "合成测试点甲来源",
+       "source_type": "field_collection",
+       "license": "Synthetic-License",
+       "proof": "synthetic-proof",
+       "rights_status": "confirmed",
+       "revoked_at": null,
+       "expires_at": null,
+       "pending_text": 0,
+       "review_status_text": "pending_review",
+       "valid_auth_id": "AUTH-SYN",
+       "problems": [
+        "admin_source_review_status_text_not_approved:pending_review"
+       ]
+      },
+      "class": {
+       "source_id": "SRC-SYN",
+       "name": "合成测试点甲来源",
+       "source_type": "field_collection",
+       "license": "Synthetic-License",
+       "proof": "synthetic-proof",
+       "rights_status": "confirmed",
+       "revoked_at": null,
+       "expires_at": null,
+       "pending_text": 0,
+       "review_status_text": "pending_review",
+       "valid_auth_id": "AUTH-SYN",
+       "problems": [
+        "class_source_review_status_text_not_approved:pending_review"
+       ]
+      }
+     },
+     "point_id": "P-SYN",
+     "admin_code": "SYN-ADM",
+     "class_id": "CLS-SYN",
+     "speaker_id": "SP-SYN",
+     "consent_id": "K-SYN",
+     "source_authorization_id": "AUTH-SYN",
+     "authenticity_grade": "B"
+    }
+   },
+   "source_counts_by_classification": {
+    "real": {},
+    "synthetic": {
+     "SRC-SYN": 1
+    },
+    "unknown": {}
+   },
+   "point_source_counts_by_classification": {
+    "real": {},
+    "synthetic": {
+     "SRC-SYN": 1
+    },
+    "unknown": {}
+   },
+   "admin_source_counts_by_classification": {
+    "real": {},
+    "synthetic": {
+     "SRC-SYN": 1
+    },
+    "unknown": {}
+   },
+   "class_source_counts_by_classification": {
+    "real": {},
+    "synthetic": {
+     "SRC-SYN": 1
+    },
+    "unknown": {}
+   },
+   "point_source_counts_by_point_classification": {
+    "real": {},
+    "synthetic": {
+     "SRC-SYN": 1
+    },
+    "unknown": {}
+   },
+   "admin_source_counts_by_point_classification": {
+    "real": {},
+    "synthetic": {
+     "SRC-SYN": 1
+    },
+    "unknown": {}
+   },
+   "point_classification": {
+    "P-SYN": [
+     "synthetic"
+    ]
+   },
+   "point_classification_counts": {
+    "real": 0,
+    "synthetic": 1,
+    "unknown": 0
+   },
+   "point_classification_detail": {
+    "P-SYN": {
+     "classes": [
+      "synthetic"
+     ],
+     "orphan": false,
+     "reasons": [
+      "synthetic_marker:admin_division.data_version",
+      "synthetic_marker:admin_source.license",
+      "synthetic_marker:admin_source.name",
+      "synthetic_marker:admin_source.proof",
+      "synthetic_marker:class_source.license",
+      "synthetic_marker:class_source.name",
+      "synthetic_marker:class_source.proof",
+      "synthetic_marker:consent_record.document_ref",
+      "synthetic_marker:corpus_source.license",
+      "synthetic_marker:corpus_source.name",
+      "synthetic_marker:corpus_source.proof",
+      "synthetic_marker:dialect_classification.name",
+      "synthetic_marker:dialect_point.point_name",
+      "synthetic_marker:point_source.license",
+      "synthetic_marker:point_source.name",
+      "synthetic_marker:point_source.proof",
+      "synthetic_marker:source_authorization.license_name",
+      "synthetic_marker:source_authorization.proof_ref"
+     ],
+     "record_ids": [
+      "R-SYNTHETIC"
+     ],
+     "admin_code": "SYN-ADM",
+     "admin_data_version": "synthetic",
+     "point_source_id": "SRC-SYN",
+     "admin_source_id": "SRC-SYN",
+     "class_source_id": "SRC-SYN",
+     "source_chain": {
+      "point": {
+       "source_id": "SRC-SYN",
+       "name": "合成测试点甲来源",
+       "source_type": "field_collection",
+       "license": "Synthetic-License",
+       "proof": "synthetic-proof",
+       "rights_status": "confirmed",
+       "revoked_at": null,
+       "expires_at": null,
+       "pending_text": 0,
+       "review_status_text": "pending_review",
+       "valid_auth_id": "AUTH-SYN",
+       "problems": [
+        "point_source_review_status_text_not_approved:pending_review"
+       ]
+      },
+      "admin": {
+       "source_id": "SRC-SYN",
+       "name": "合成测试点甲来源",
+       "source_type": "field_collection",
+       "license": "Synthetic-License",
+       "proof": "synthetic-proof",
+       "rights_status": "confirmed",
+       "revoked_at": null,
+       "expires_at": null,
+       "pending_text": 0,
+       "review_status_text": "pending_review",
+       "valid_auth_id": "AUTH-SYN",
+       "problems": [
+        "admin_source_review_status_text_not_approved:pending_review"
+       ]
+      },
+      "class": {
+       "source_id": "SRC-SYN",
+       "name": "合成测试点甲来源",
+       "source_type": "field_collection",
+       "license": "Synthetic-License",
+       "proof": "synthetic-proof",
+       "rights_status": "confirmed",
+       "revoked_at": null,
+       "expires_at": null,
+       "pending_text": 0,
+       "review_status_text": "pending_review",
+       "valid_auth_id": "AUTH-SYN",
+       "problems": [
+        "class_source_review_status_text_not_approved:pending_review"
+       ]
+      }
+     }
+    }
+   },
+   "pending_authorization_reviews": 0,
+   "pending_rights_entities": {
+    "data_source": 0,
+    "source_authorization": 0
+   },
+   "issues": {},
+   "issue_counts": {},
+   "coverage_summary_points": {
+    "total_points": 0,
+    "candidate_points": 0,
+    "archived_points": 0,
+    "real_corpus_points_AB": 0,
+    "locally_verified_points_A": 0,
+    "audio_points": 0,
+    "unverified_authorized_points_C": 0,
+    "commercial_points": 0,
+    "training_points": 0,
+    "export_points": 0
+   },
+   "counts_records_vs_points": {
+    "candidate": {
+     "records": 0,
+     "points": 0
+    },
+    "archived": {
+     "records": 0,
+     "points": 0
+    },
+    "real_AB": {
+     "records": 0,
+     "points": 0
+    },
+    "verified_A": {
+     "records": 0,
+     "points": 0
+    },
+    "audio": {
+     "records": 0,
+     "points": 0
+    },
+    "commercial": {
+     "records": 0,
+     "points": 0
+    },
+    "training": {
+     "records": 0,
+     "points": 0
+    },
+    "export": {
+     "records": 0,
+     "points": 0
+    }
+   },
+   "synthetic_fixture_coverage_summary_points": {
+    "synthetic_total_points": 1,
+    "synthetic_candidate_points": 0,
+    "synthetic_archived_points": 1,
+    "synthetic_real_corpus_points_AB": 1,
+    "synthetic_locally_verified_points_A": 0,
+    "synthetic_audio_points": 1,
+    "synthetic_unverified_authorized_points_C": 0,
+    "synthetic_commercial_points": 1,
+    "synthetic_training_points": 1,
+    "synthetic_export_points": 1
+   },
+   "synthetic_fixture_counts_records_vs_points": {
+    "synthetic_candidate": {
+     "records": 0,
+     "points": 0
+    },
+    "synthetic_archived": {
+     "records": 1,
+     "points": 1
+    },
+    "synthetic_grade_AB": {
+     "records": 1,
+     "points": 1
+    },
+    "synthetic_verified_A": {
+     "records": 0,
+     "points": 0
+    },
+    "synthetic_audio": {
+     "records": 1,
+     "points": 1
+    },
+    "synthetic_commercial": {
+     "records": 1,
+     "points": 1
+    },
+    "synthetic_training": {
+     "records": 1,
+     "points": 1
+    },
+    "synthetic_export": {
+     "records": 1,
+     "points": 1
+    }
+   },
+   "unknown_coverage_summary_points": {
+    "unknown_total_points": 0,
+    "unknown_candidate_points": 0,
+    "unknown_archived_points": 0,
+    "unknown_real_corpus_points_AB": 0,
+    "unknown_locally_verified_points_A": 0,
+    "unknown_audio_points": 0,
+    "unknown_unverified_authorized_points_C": 0,
+    "unknown_commercial_points": 0,
+    "unknown_training_points": 0,
+    "unknown_export_points": 0
+   },
+   "unknown_counts_records_vs_points": {
+    "unknown_candidate": {
+     "records": 0,
+     "points": 0
+    },
+    "unknown_archived": {
+     "records": 0,
+     "points": 0
+    },
+    "unknown_grade_AB": {
+     "records": 0,
+     "points": 0
+    },
+    "unknown_verified_A": {
+     "records": 0,
+     "points": 0
+    },
+    "unknown_audio": {
+     "records": 0,
+     "points": 0
+    },
+    "unknown_commercial": {
+     "records": 0,
+     "points": 0
+    },
+    "unknown_training": {
+     "records": 0,
+     "points": 0
+    },
+    "unknown_export": {
+     "records": 0,
+     "points": 0
+    }
+   }
+  },
+  "pure_real": {
+   "mode": "db",
+   "as_of_date": "2026-12-13",
+   "date_basis": "UTC",
+   "synthetic_fixture": false,
+   "synthetic_fixture_declared": false,
+   "contains_synthetic_fixture": false,
+   "contains_real_data": true,
+   "contains_unknown_data": false,
+   "mixed_data": false,
+   "synthetic_markers_detected": {
+    "admin_division_data_version_synthetic": 0,
+    "data_source_license_synthetic": 0,
+    "consent_document_ref_synthetic": 0
+   },
+   "real_dialect_data": 1,
+   "real_dialect_data_records": 1,
+   "real_dialect_data_points": 1,
+   "synthetic_fixture_records": 0,
+   "unknown_records": 0,
+   "classification_counts": {
+    "real": 1,
+    "synthetic": 0,
+    "unknown": 0
+   },
+   "classification": {
+    "R-REAL": {
+     "class": "real",
+     "reasons": [
+      "complete_provenance_chain"
+     ],
+     "withdrawn": 0,
+     "source_id": "SRC-REAL",
+     "point_source_id": "SRC-REAL",
+     "admin_source_id": "SRC-REAL",
+     "class_source_id": "SRC-REAL",
+     "source_chain": {
+      "corpus": {
+       "source_id": "SRC-REAL",
+       "name": "混合测试点乙来源",
+       "source_type": "field_collection",
+       "license": "Test-Constructed-License-1.0",
+       "proof": "test-constructed-proof-ref",
+       "rights_status": "confirmed",
+       "revoked_at": null,
+       "expires_at": null,
+       "pending_text": 0,
+       "review_status_text": "approved",
+       "valid_auth_id": "AUTH-REAL",
+       "bound_auth_id": "AUTH-REAL",
+       "bound_valid_from": "2025-12-13",
+       "bound_valid_to": "2027-12-13",
+       "problems": []
+      },
+      "point": {
+       "source_id": "SRC-REAL",
+       "name": "混合测试点乙来源",
+       "source_type": "field_collection",
+       "license": "Test-Constructed-License-1.0",
+       "proof": "test-constructed-proof-ref",
+       "rights_status": "confirmed",
+       "revoked_at": null,
+       "expires_at": null,
+       "pending_text": 0,
+       "review_status_text": "approved",
+       "valid_auth_id": "AUTH-REAL",
+       "problems": []
+      },
+      "admin": {
+       "source_id": "SRC-REAL",
+       "name": "混合测试点乙来源",
+       "source_type": "field_collection",
+       "license": "Test-Constructed-License-1.0",
+       "proof": "test-constructed-proof-ref",
+       "rights_status": "confirmed",
+       "revoked_at": null,
+       "expires_at": null,
+       "pending_text": 0,
+       "review_status_text": "approved",
+       "valid_auth_id": "AUTH-REAL",
+       "problems": []
+      },
+      "class": {
+       "source_id": "SRC-REAL",
+       "name": "混合测试点乙来源",
+       "source_type": "field_collection",
+       "license": "Test-Constructed-License-1.0",
+       "proof": "test-constructed-proof-ref",
+       "rights_status": "confirmed",
+       "revoked_at": null,
+       "expires_at": null,
+       "pending_text": 0,
+       "review_status_text": "approved",
+       "valid_auth_id": "AUTH-REAL",
+       "problems": []
+      }
+     },
+     "point_id": "P-REAL",
+     "admin_code": "361123",
+     "class_id": "CLS-REAL",
+     "speaker_id": "SP-REAL",
+     "consent_id": "K-REAL",
+     "source_authorization_id": "AUTH-REAL",
+     "authenticity_grade": "A"
+    }
+   },
+   "source_counts_by_classification": {
+    "real": {
+     "SRC-REAL": 1
+    },
+    "synthetic": {},
+    "unknown": {}
+   },
+   "point_source_counts_by_classification": {
+    "real": {
+     "SRC-REAL": 1
+    },
+    "synthetic": {},
+    "unknown": {}
+   },
+   "admin_source_counts_by_classification": {
+    "real": {
+     "SRC-REAL": 1
+    },
+    "synthetic": {},
+    "unknown": {}
+   },
+   "class_source_counts_by_classification": {
+    "real": {
+     "SRC-REAL": 1
+    },
+    "synthetic": {},
+    "unknown": {}
+   },
+   "point_source_counts_by_point_classification": {
+    "real": {
+     "SRC-REAL": 1
+    },
+    "synthetic": {},
+    "unknown": {}
+   },
+   "admin_source_counts_by_point_classification": {
+    "real": {
+     "SRC-REAL": 1
+    },
+    "synthetic": {},
+    "unknown": {}
+   },
+   "point_classification": {
+    "P-REAL": [
+     "real"
+    ]
+   },
+   "point_classification_counts": {
+    "real": 1,
+    "synthetic": 0,
+    "unknown": 0
+   },
+   "point_classification_detail": {
+    "P-REAL": {
+     "classes": [
+      "real"
+     ],
+     "orphan": false,
+     "reasons": [
+      "complete_provenance_chain"
+     ],
+     "record_ids": [
+      "R-REAL"
+     ],
+     "admin_code": "361123",
+     "admin_data_version": "test-constructed-provenance-v1",
+     "point_source_id": "SRC-REAL",
+     "admin_source_id": "SRC-REAL",
+     "class_source_id": "SRC-REAL",
+     "source_chain": {
+      "point": {
+       "source_id": "SRC-REAL",
+       "name": "混合测试点乙来源",
+       "source_type": "field_collection",
+       "license": "Test-Constructed-License-1.0",
+       "proof": "test-constructed-proof-ref",
+       "rights_status": "confirmed",
+       "revoked_at": null,
+       "expires_at": null,
+       "pending_text": 0,
+       "review_status_text": "approved",
+       "valid_auth_id": "AUTH-REAL",
+       "problems": []
+      },
+      "admin": {
+       "source_id": "SRC-REAL",
+       "name": "混合测试点乙来源",
+       "source_type": "field_collection",
+       "license": "Test-Constructed-License-1.0",
+       "proof": "test-constructed-proof-ref",
+       "rights_status": "confirmed",
+       "revoked_at": null,
+       "expires_at": null,
+       "pending_text": 0,
+       "review_status_text": "approved",
+       "valid_auth_id": "AUTH-REAL",
+       "problems": []
+      },
+      "class": {
+       "source_id": "SRC-REAL",
+       "name": "混合测试点乙来源",
+       "source_type": "field_collection",
+       "license": "Test-Constructed-License-1.0",
+       "proof": "test-constructed-proof-ref",
+       "rights_status": "confirmed",
+       "revoked_at": null,
+       "expires_at": null,
+       "pending_text": 0,
+       "review_status_text": "approved",
+       "valid_auth_id": "AUTH-REAL",
+       "problems": []
+      }
+     }
+    }
+   },
+   "pending_authorization_reviews": 0,
+   "pending_rights_entities": {
+    "data_source": 0,
+    "source_authorization": 0
+   },
+   "issues": {},
+   "issue_counts": {},
+   "coverage_summary_points": {
+    "total_points": 1,
+    "candidate_points": 0,
+    "archived_points": 1,
+    "real_corpus_points_AB": 1,
+    "locally_verified_points_A": 1,
+    "audio_points": 1,
+    "unverified_authorized_points_C": 0,
+    "commercial_points": 1,
+    "training_points": 1,
+    "export_points": 1
+   },
+   "counts_records_vs_points": {
+    "candidate": {
+     "records": 0,
+     "points": 0
+    },
+    "archived": {
+     "records": 1,
+     "points": 1
+    },
+    "real_AB": {
+     "records": 1,
+     "points": 1
+    },
+    "verified_A": {
+     "records": 1,
+     "points": 1
+    },
+    "audio": {
+     "records": 1,
+     "points": 1
+    },
+    "commercial": {
+     "records": 1,
+     "points": 1
+    },
+    "training": {
+     "records": 1,
+     "points": 1
+    },
+    "export": {
+     "records": 1,
+     "points": 1
+    }
+   },
+   "synthetic_fixture_coverage_summary_points": {
+    "synthetic_total_points": 0,
+    "synthetic_candidate_points": 0,
+    "synthetic_archived_points": 0,
+    "synthetic_real_corpus_points_AB": 0,
+    "synthetic_locally_verified_points_A": 0,
+    "synthetic_audio_points": 0,
+    "synthetic_unverified_authorized_points_C": 0,
+    "synthetic_commercial_points": 0,
+    "synthetic_training_points": 0,
+    "synthetic_export_points": 0
+   },
+   "synthetic_fixture_counts_records_vs_points": {
+    "synthetic_candidate": {
+     "records": 0,
+     "points": 0
+    },
+    "synthetic_archived": {
+     "records": 0,
+     "points": 0
+    },
+    "synthetic_grade_AB": {
+     "records": 0,
+     "points": 0
+    },
+    "synthetic_verified_A": {
+     "records": 0,
+     "points": 0
+    },
+    "synthetic_audio": {
+     "records": 0,
+     "points": 0
+    },
+    "synthetic_commercial": {
+     "records": 0,
+     "points": 0
+    },
+    "synthetic_training": {
+     "records": 0,
+     "points": 0
+    },
+    "synthetic_export": {
+     "records": 0,
+     "points": 0
+    }
+   },
+   "unknown_coverage_summary_points": {
+    "unknown_total_points": 0,
+    "unknown_candidate_points": 0,
+    "unknown_archived_points": 0,
+    "unknown_real_corpus_points_AB": 0,
+    "unknown_locally_verified_points_A": 0,
+    "unknown_audio_points": 0,
+    "unknown_unverified_authorized_points_C": 0,
+    "unknown_commercial_points": 0,
+    "unknown_training_points": 0,
+    "unknown_export_points": 0
+   },
+   "unknown_counts_records_vs_points": {
+    "unknown_candidate": {
+     "records": 0,
+     "points": 0
+    },
+    "unknown_archived": {
+     "records": 0,
+     "points": 0
+    },
+    "unknown_grade_AB": {
+     "records": 0,
+     "points": 0
+    },
+    "unknown_verified_A": {
+     "records": 0,
+     "points": 0
+    },
+    "unknown_audio": {
+     "records": 0,
+     "points": 0
+    },
+    "unknown_commercial": {
+     "records": 0,
+     "points": 0
+    },
+    "unknown_training": {
+     "records": 0,
+     "points": 0
+    },
+    "unknown_export": {
+     "records": 0,
+     "points": 0
+    }
+   }
+  },
+  "pure_unknown": {
+   "mode": "db",
+   "as_of_date": "2026-12-13",
+   "date_basis": "UTC",
+   "synthetic_fixture": false,
+   "synthetic_fixture_declared": false,
+   "contains_synthetic_fixture": false,
+   "contains_real_data": false,
+   "contains_unknown_data": true,
+   "mixed_data": false,
+   "synthetic_markers_detected": {
+    "admin_division_data_version_synthetic": 0,
+    "data_source_license_synthetic": 0,
+    "consent_document_ref_synthetic": 0
+   },
+   "real_dialect_data": 0,
+   "real_dialect_data_records": 0,
+   "real_dialect_data_points": 0,
+   "synthetic_fixture_records": 0,
+   "unknown_records": 1,
+   "classification_counts": {
+    "real": 0,
+    "synthetic": 0,
+    "unknown": 1
+   },
+   "classification": {
+    "R-UNKNOWN": {
+     "class": "unknown",
+     "reasons": [
+      "classification_not_approved_or_unsourced",
+      "corpus_source_license_missing",
+      "corpus_source_authorization_proof_missing",
+      "corpus_source_rights_not_confirmed",
+      "corpus_source_review_status_text_not_approved:pending_review",
+      "point_source_license_missing",
+      "point_source_authorization_proof_missing",
+      "point_source_rights_not_confirmed",
+      "point_source_review_status_text_not_approved:pending_review",
+      "point_source_authorization_missing_or_invalid",
+      "admin_source_license_missing",
+      "admin_source_authorization_proof_missing",
+      "admin_source_rights_not_confirmed",
+      "admin_source_review_status_text_not_approved:pending_review",
+      "admin_source_authorization_missing_or_invalid",
+      "class_source_license_missing",
+      "class_source_authorization_proof_missing",
+      "class_source_rights_not_confirmed",
+      "class_source_review_status_text_not_approved:pending_review",
+      "class_source_authorization_missing_or_invalid",
+      "auth_text_not_granted_approved_allowed",
+      "authorization_not_granted"
+     ],
+     "withdrawn": 0,
+     "source_id": "SRC-UNK",
+     "point_source_id": "SRC-UNK",
+     "admin_source_id": "SRC-UNK",
+     "class_source_id": "SRC-UNK",
+     "source_chain": {
+      "corpus": {
+       "source_id": "SRC-UNK",
+       "name": "混合测试点丙来源",
+       "source_type": "public_dataset",
+       "license": null,
+       "proof": null,
+       "rights_status": "unknown",
+       "revoked_at": null,
+       "expires_at": null,
+       "pending_text": 0,
+       "review_status_text": "pending_review",
+       "valid_auth_id": null,
+       "bound_auth_id": "AUTH-UNK",
+       "bound_valid_from": "2025-12-13",
+       "bound_valid_to": "2027-12-13",
+       "problems": [
+        "corpus_source_license_missing",
+        "corpus_source_authorization_proof_missing",
+        "corpus_source_rights_not_confirmed",
+        "corpus_source_review_status_text_not_approved:pending_review",
+        "corpus_source_authorization_missing_or_invalid"
+       ]
+      },
+      "point": {
+       "source_id": "SRC-UNK",
+       "name": "混合测试点丙来源",
+       "source_type": "public_dataset",
+       "license": null,
+       "proof": null,
+       "rights_status": "unknown",
+       "revoked_at": null,
+       "expires_at": null,
+       "pending_text": 0,
+       "review_status_text": "pending_review",
+       "valid_auth_id": null,
+       "problems": [
+        "point_source_license_missing",
+        "point_source_authorization_proof_missing",
+        "point_source_rights_not_confirmed",
+        "point_source_review_status_text_not_approved:pending_review",
+        "point_source_authorization_missing_or_invalid"
+       ]
+      },
+      "admin": {
+       "source_id": "SRC-UNK",
+       "name": "混合测试点丙来源",
+       "source_type": "public_dataset",
+       "license": null,
+       "proof": null,
+       "rights_status": "unknown",
+       "revoked_at": null,
+       "expires_at": null,
+       "pending_text": 0,
+       "review_status_text": "pending_review",
+       "valid_auth_id": null,
+       "problems": [
+        "admin_source_license_missing",
+        "admin_source_authorization_proof_missing",
+        "admin_source_rights_not_confirmed",
+        "admin_source_review_status_text_not_approved:pending_review",
+        "admin_source_authorization_missing_or_invalid"
+       ]
+      },
+      "class": {
+       "source_id": "SRC-UNK",
+       "name": "混合测试点丙来源",
+       "source_type": "public_dataset",
+       "license": null,
+       "proof": null,
+       "rights_status": "unknown",
+       "revoked_at": null,
+       "expires_at": null,
+       "pending_text": 0,
+       "review_status_text": "pending_review",
+       "valid_auth_id": null,
+       "problems": [
+        "class_source_license_missing",
+        "class_source_authorization_proof_missing",
+        "class_source_rights_not_confirmed",
+        "class_source_review_status_text_not_approved:pending_review",
+        "class_source_authorization_missing_or_invalid"
+       ]
+      }
+     },
+     "point_id": "P-UNK",
+     "admin_code": "UNK-ADM",
+     "class_id": "CLS-UNK",
+     "speaker_id": null,
+     "consent_id": null,
+     "source_authorization_id": "AUTH-UNK",
+     "authenticity_grade": "C"
+    }
+   },
+   "source_counts_by_classification": {
+    "real": {},
+    "synthetic": {},
+    "unknown": {
+     "SRC-UNK": 1
+    }
+   },
+   "point_source_counts_by_classification": {
+    "real": {},
+    "synthetic": {},
+    "unknown": {
+     "SRC-UNK": 1
+    }
+   },
+   "admin_source_counts_by_classification": {
+    "real": {},
+    "synthetic": {},
+    "unknown": {
+     "SRC-UNK": 1
+    }
+   },
+   "class_source_counts_by_classification": {
+    "real": {},
+    "synthetic": {},
+    "unknown": {
+     "SRC-UNK": 1
+    }
+   },
+   "point_source_counts_by_point_classification": {
+    "real": {},
+    "synthetic": {},
+    "unknown": {
+     "SRC-UNK": 1
+    }
+   },
+   "admin_source_counts_by_point_classification": {
+    "real": {},
+    "synthetic": {},
+    "unknown": {
+     "SRC-UNK": 1
+    }
+   },
+   "point_classification": {
+    "P-UNK": [
+     "unknown"
+    ]
+   },
+   "point_classification_counts": {
+    "real": 0,
+    "synthetic": 0,
+    "unknown": 1
+   },
+   "point_classification_detail": {
+    "P-UNK": {
+     "classes": [
+      "unknown"
+     ],
+     "orphan": false,
+     "reasons": [
+      "admin_source_authorization_missing_or_invalid",
+      "admin_source_authorization_proof_missing",
+      "admin_source_license_missing",
+      "admin_source_review_status_text_not_approved:pending_review",
+      "admin_source_rights_not_confirmed",
+      "auth_text_not_granted_approved_allowed",
+      "authorization_not_granted",
+      "class_source_authorization_missing_or_invalid",
+      "class_source_authorization_proof_missing",
+      "class_source_license_missing",
+      "class_source_review_status_text_not_approved:pending_review",
+      "class_source_rights_not_confirmed",
+      "classification_not_approved_or_unsourced",
+      "corpus_source_authorization_proof_missing",
+      "corpus_source_license_missing",
+      "corpus_source_review_status_text_not_approved:pending_review",
+      "corpus_source_rights_not_confirmed",
+      "point_source_authorization_missing_or_invalid",
+      "point_source_authorization_proof_missing",
+      "point_source_license_missing",
+      "point_source_review_status_text_not_approved:pending_review",
+      "point_source_rights_not_confirmed"
+     ],
+     "record_ids": [
+      "R-UNKNOWN"
+     ],
+     "admin_code": "UNK-ADM",
+     "admin_data_version": "unknown-test-version",
+     "point_source_id": "SRC-UNK",
+     "admin_source_id": "SRC-UNK",
+     "class_source_id": "SRC-UNK",
+     "source_chain": {
+      "point": {
+       "source_id": "SRC-UNK",
+       "name": "混合测试点丙来源",
+       "source_type": "public_dataset",
+       "license": null,
+       "proof": null,
+       "rights_status": "unknown",
+       "revoked_at": null,
+       "expires_at": null,
+       "pending_text": 0,
+       "review_status_text": "pending_review",
+       "valid_auth_id": null,
+       "problems": [
+        "point_source_license_missing",
+        "point_source_authorization_proof_missing",
+        "point_source_rights_not_confirmed",
+        "point_source_review_status_text_not_approved:pending_review",
+        "point_source_authorization_missing_or_invalid"
+       ]
+      },
+      "admin": {
+       "source_id": "SRC-UNK",
+       "name": "混合测试点丙来源",
+       "source_type": "public_dataset",
+       "license": null,
+       "proof": null,
+       "rights_status": "unknown",
+       "revoked_at": null,
+       "expires_at": null,
+       "pending_text": 0,
+       "review_status_text": "pending_review",
+       "valid_auth_id": null,
+       "problems": [
+        "admin_source_license_missing",
+        "admin_source_authorization_proof_missing",
+        "admin_source_rights_not_confirmed",
+        "admin_source_review_status_text_not_approved:pending_review",
+        "admin_source_authorization_missing_or_invalid"
+       ]
+      },
+      "class": {
+       "source_id": "SRC-UNK",
+       "name": "混合测试点丙来源",
+       "source_type": "public_dataset",
+       "license": null,
+       "proof": null,
+       "rights_status": "unknown",
+       "revoked_at": null,
+       "expires_at": null,
+       "pending_text": 0,
+       "review_status_text": "pending_review",
+       "valid_auth_id": null,
+       "problems": [
+        "class_source_license_missing",
+        "class_source_authorization_proof_missing",
+        "class_source_rights_not_confirmed",
+        "class_source_review_status_text_not_approved:pending_review",
+        "class_source_authorization_missing_or_invalid"
+       ]
+      }
+     }
+    }
+   },
+   "pending_authorization_reviews": 0,
+   "pending_rights_entities": {
+    "data_source": 0,
+    "source_authorization": 0
+   },
+   "issues": {
+    "unknown_provenance": [
+     "R-UNKNOWN"
+    ],
+    "unknown_point_provenance": [
+     "P-UNK"
+    ]
+   },
+   "issue_counts": {
+    "unknown_provenance": 1,
+    "unknown_point_provenance": 1
+   },
+   "coverage_summary_points": {
+    "total_points": 0,
+    "candidate_points": 0,
+    "archived_points": 0,
+    "real_corpus_points_AB": 0,
+    "locally_verified_points_A": 0,
+    "audio_points": 0,
+    "unverified_authorized_points_C": 0,
+    "commercial_points": 0,
+    "training_points": 0,
+    "export_points": 0
+   },
+   "counts_records_vs_points": {
+    "candidate": {
+     "records": 0,
+     "points": 0
+    },
+    "archived": {
+     "records": 0,
+     "points": 0
+    },
+    "real_AB": {
+     "records": 0,
+     "points": 0
+    },
+    "verified_A": {
+     "records": 0,
+     "points": 0
+    },
+    "audio": {
+     "records": 0,
+     "points": 0
+    },
+    "commercial": {
+     "records": 0,
+     "points": 0
+    },
+    "training": {
+     "records": 0,
+     "points": 0
+    },
+    "export": {
+     "records": 0,
+     "points": 0
+    }
+   },
+   "synthetic_fixture_coverage_summary_points": {
+    "synthetic_total_points": 0,
+    "synthetic_candidate_points": 0,
+    "synthetic_archived_points": 0,
+    "synthetic_real_corpus_points_AB": 0,
+    "synthetic_locally_verified_points_A": 0,
+    "synthetic_audio_points": 0,
+    "synthetic_unverified_authorized_points_C": 0,
+    "synthetic_commercial_points": 0,
+    "synthetic_training_points": 0,
+    "synthetic_export_points": 0
+   },
+   "synthetic_fixture_counts_records_vs_points": {
+    "synthetic_candidate": {
+     "records": 0,
+     "points": 0
+    },
+    "synthetic_archived": {
+     "records": 0,
+     "points": 0
+    },
+    "synthetic_grade_AB": {
+     "records": 0,
+     "points": 0
+    },
+    "synthetic_verified_A": {
+     "records": 0,
+     "points": 0
+    },
+    "synthetic_audio": {
+     "records": 0,
+     "points": 0
+    },
+    "synthetic_commercial": {
+     "records": 0,
+     "points": 0
+    },
+    "synthetic_training": {
+     "records": 0,
+     "points": 0
+    },
+    "synthetic_export": {
+     "records": 0,
+     "points": 0
+    }
+   },
+   "unknown_coverage_summary_points": {
+    "unknown_total_points": 1,
+    "unknown_candidate_points": 1,
+    "unknown_archived_points": 1,
+    "unknown_real_corpus_points_AB": 0,
+    "unknown_locally_verified_points_A": 0,
+    "unknown_audio_points": 0,
+    "unknown_unverified_authorized_points_C": 0,
+    "unknown_commercial_points": 0,
+    "unknown_training_points": 0,
+    "unknown_export_points": 0
+   },
+   "unknown_counts_records_vs_points": {
+    "unknown_candidate": {
+     "records": 1,
+     "points": 1
+    },
+    "unknown_archived": {
+     "records": 1,
+     "points": 1
+    },
+    "unknown_grade_AB": {
+     "records": 0,
+     "points": 0
+    },
+    "unknown_verified_A": {
+     "records": 0,
+     "points": 0
+    },
+    "unknown_audio": {
+     "records": 0,
+     "points": 0
+    },
+    "unknown_commercial": {
+     "records": 0,
+     "points": 0
+    },
+    "unknown_training": {
+     "records": 0,
+     "points": 0
+    },
+    "unknown_export": {
+     "records": 0,
+     "points": 0
+    }
+   }
+  },
+  "mixed_json": {
+   "as_of_date": "2026-12-13",
+   "date_basis": "UTC",
+   "synthetic_fixture": true,
+   "synthetic_fixture_declared": true,
+   "contains_synthetic_fixture": true,
+   "contains_real_data": true,
+   "contains_unknown_data": true,
+   "mixed_data": true,
+   "real_dialect_data": 1,
+   "real_dialect_data_records": 1,
+   "real_dialect_data_points": 1,
+   "synthetic_fixture_records": 1,
+   "unknown_records": 1,
+   "classification_counts": {
+    "real": 1,
+    "synthetic": 1,
+    "unknown": 1
+   },
+   "json_source_registry_verifiable": true,
+   "json_source_registry_counts": {
+    "sources": 4,
+    "authorizations": 4
+   },
+   "classification": {
+    "j-synth": {
+     "class": "synthetic",
+     "reasons": [
+      "synthetic_marker:source_license"
+     ],
+     "source_id": "SRC-JS",
+     "point_source_id": "SRC-POINT-JR",
+     "admin_source_id": "SRC-ADMIN-JR",
+     "class_source_id": "SRC-CLASS-JR",
+     "point_id": "JP-S",
+     "admin_code": "361123",
+     "class_id": "CLS-JR",
+     "speaker_id": null,
+     "consent_id": null,
+     "source_chain": {
+      "corpus": {
+       "source_id": "SRC-JS",
+       "authorization_id": "AUTH-JS",
+       "self_license": "Synthetic-License",
+       "self_proof": null,
+       "self_rights_status": "confirmed",
+       "self_review_status_text": null,
+       "self_authorization_status": "granted",
+       "self_scope_text": "allowed",
+       "source": null,
+       "authorization": null,
+       "problems": [
+        "corpus_source_not_found:SRC-JS",
+        "corpus_authorization_not_found:AUTH-JS"
+       ]
+      },
+      "point": {
+       "source_id": "SRC-POINT-JR",
+       "authorization_id": "AUTH-POINT-JR",
+       "self_license": "Test-Constructed-License-1.0",
+       "self_proof": "test-constructed-point-proof",
+       "self_rights_status": "confirmed",
+       "self_review_status_text": null,
+       "self_authorization_status": "granted",
+       "self_scope_text": "allowed",
+       "source": {
+        "source_id": "SRC-POINT-JR",
+        "name": "测试构造来源SRC-POINT-JR",
+        "source_type": "public_dataset",
+        "license": "Test-Constructed-License-1.0",
+        "proof": "test-constructed-point-proof",
+        "rights_status": "confirmed",
+        "revoked_at": null,
+        "expires_at": null,
+        "review_status_text": "approved",
+        "pending_text": 0
+       },
+       "authorization": {
+        "authorization_id": "AUTH-POINT-JR",
+        "source_id": "SRC-POINT-JR",
+        "status": "granted",
+        "review_status_text": "approved",
+        "scope_text": "allowed",
+        "valid_from": "2020-01-01",
+        "valid_to": "2099-12-31",
+        "revoked_at": null,
+        "pending_text": 0
+       },
+       "problems": []
+      },
+      "admin": {
+       "source_id": "SRC-ADMIN-JR",
+       "authorization_id": "AUTH-ADMIN-JR",
+       "self_license": "Test-Constructed-License-1.0",
+       "self_proof": "test-constructed-admin-proof",
+       "self_rights_status": "confirmed",
+       "self_review_status_text": null,
+       "self_authorization_status": "granted",
+       "self_scope_text": "allowed",
+       "source": {
+        "source_id": "SRC-ADMIN-JR",
+        "name": "测试构造来源SRC-ADMIN-JR",
+        "source_type": "public_dataset",
+        "license": "Test-Constructed-License-1.0",
+        "proof": "test-constructed-admin-proof",
+        "rights_status": "confirmed",
+        "revoked_at": null,
+        "expires_at": null,
+        "review_status_text": "approved",
+        "pending_text": 0
+       },
+       "authorization": {
+        "authorization_id": "AUTH-ADMIN-JR",
+        "source_id": "SRC-ADMIN-JR",
+        "status": "granted",
+        "review_status_text": "approved",
+        "scope_text": "allowed",
+        "valid_from": "2020-01-01",
+        "valid_to": "2099-12-31",
+        "revoked_at": null,
+        "pending_text": 0
+       },
+       "problems": []
+      },
+      "class": {
+       "source_id": "SRC-CLASS-JR",
+       "authorization_id": "AUTH-CLASS-JR",
+       "self_license": "Test-Constructed-License-1.0",
+       "self_proof": "test-constructed-class-proof",
+       "self_rights_status": "confirmed",
+       "self_review_status_text": null,
+       "self_authorization_status": "granted",
+       "self_scope_text": "allowed",
+       "source": {
+        "source_id": "SRC-CLASS-JR",
+        "name": "测试构造来源SRC-CLASS-JR",
+        "source_type": "public_dataset",
+        "license": "Test-Constructed-License-1.0",
+        "proof": "test-constructed-class-proof",
+        "rights_status": "confirmed",
+        "revoked_at": null,
+        "expires_at": null,
+        "review_status_text": "approved",
+        "pending_text": 0
+       },
+       "authorization": {
+        "authorization_id": "AUTH-CLASS-JR",
+        "source_id": "SRC-CLASS-JR",
+        "status": "granted",
+        "review_status_text": "approved",
+        "scope_text": "allowed",
+        "valid_from": "2020-01-01",
+        "valid_to": "2099-12-31",
+        "revoked_at": null,
+        "pending_text": 0
+       },
+       "problems": []
+      }
+     }
+    },
+    "j-real": {
+     "class": "real",
+     "reasons": [
+      "complete_provenance_chain",
+      "json_registry_verified_source_chains"
+     ],
+     "source_id": "SRC-JR",
+     "point_source_id": "SRC-POINT-JR",
+     "admin_source_id": "SRC-ADMIN-JR",
+     "class_source_id": "SRC-CLASS-JR",
+     "point_id": "JP-R",
+     "admin_code": "361123",
+     "class_id": "CLS-JR",
+     "speaker_id": null,
+     "consent_id": null,
+     "source_chain": {
+      "corpus": {
+       "source_id": "SRC-JR",
+       "authorization_id": "AUTH-JR",
+       "self_license": "Test-Constructed-License-1.0",
+       "self_proof": null,
+       "self_rights_status": "confirmed",
+       "self_review_status_text": null,
+       "self_authorization_status": "granted",
+       "self_scope_text": "allowed",
+       "source": {
+        "source_id": "SRC-JR",
+        "name": "测试构造来源SRC-JR",
+        "source_type": "public_dataset",
+        "license": "Test-Constructed-License-1.0",
+        "proof": "test-constructed-corpus-proof",
+        "rights_status": "confirmed",
+        "revoked_at": null,
+        "expires_at": null,
+        "review_status_text": "approved",
+        "pending_text": 0
+       },
+       "authorization": {
+        "authorization_id": "AUTH-JR",
+        "source_id": "SRC-JR",
+        "status": "granted",
+        "review_status_text": "approved",
+        "scope_text": "allowed",
+        "valid_from": "2020-01-01",
+        "valid_to": "2099-12-31",
+        "revoked_at": null,
+        "pending_text": 0
+       },
+       "problems": []
+      },
+      "point": {
+       "source_id": "SRC-POINT-JR",
+       "authorization_id": "AUTH-POINT-JR",
+       "self_license": "Test-Constructed-License-1.0",
+       "self_proof": "test-constructed-point-proof",
+       "self_rights_status": "confirmed",
+       "self_review_status_text": null,
+       "self_authorization_status": "granted",
+       "self_scope_text": "allowed",
+       "source": {
+        "source_id": "SRC-POINT-JR",
+        "name": "测试构造来源SRC-POINT-JR",
+        "source_type": "public_dataset",
+        "license": "Test-Constructed-License-1.0",
+        "proof": "test-constructed-point-proof",
+        "rights_status": "confirmed",
+        "revoked_at": null,
+        "expires_at": null,
+        "review_status_text": "approved",
+        "pending_text": 0
+       },
+       "authorization": {
+        "authorization_id": "AUTH-POINT-JR",
+        "source_id": "SRC-POINT-JR",
+        "status": "granted",
+        "review_status_text": "approved",
+        "scope_text": "allowed",
+        "valid_from": "2020-01-01",
+        "valid_to": "2099-12-31",
+        "revoked_at": null,
+        "pending_text": 0
+       },
+       "problems": []
+      },
+      "admin": {
+       "source_id": "SRC-ADMIN-JR",
+       "authorization_id": "AUTH-ADMIN-JR",
+       "self_license": "Test-Constructed-License-1.0",
+       "self_proof": "test-constructed-admin-proof",
+       "self_rights_status": "confirmed",
+       "self_review_status_text": null,
+       "self_authorization_status": "granted",
+       "self_scope_text": "allowed",
+       "source": {
+        "source_id": "SRC-ADMIN-JR",
+        "name": "测试构造来源SRC-ADMIN-JR",
+        "source_type": "public_dataset",
+        "license": "Test-Constructed-License-1.0",
+        "proof": "test-constructed-admin-proof",
+        "rights_status": "confirmed",
+        "revoked_at": null,
+        "expires_at": null,
+        "review_status_text": "approved",
+        "pending_text": 0
+       },
+       "authorization": {
+        "authorization_id": "AUTH-ADMIN-JR",
+        "source_id": "SRC-ADMIN-JR",
+        "status": "granted",
+        "review_status_text": "approved",
+        "scope_text": "allowed",
+        "valid_from": "2020-01-01",
+        "valid_to": "2099-12-31",
+        "revoked_at": null,
+        "pending_text": 0
+       },
+       "problems": []
+      },
+      "class": {
+       "source_id": "SRC-CLASS-JR",
+       "authorization_id": "AUTH-CLASS-JR",
+       "self_license": "Test-Constructed-License-1.0",
+       "self_proof": "test-constructed-class-proof",
+       "self_rights_status": "confirmed",
+       "self_review_status_text": null,
+       "self_authorization_status": "granted",
+       "self_scope_text": "allowed",
+       "source": {
+        "source_id": "SRC-CLASS-JR",
+        "name": "测试构造来源SRC-CLASS-JR",
+        "source_type": "public_dataset",
+        "license": "Test-Constructed-License-1.0",
+        "proof": "test-constructed-class-proof",
+        "rights_status": "confirmed",
+        "revoked_at": null,
+        "expires_at": null,
+        "review_status_text": "approved",
+        "pending_text": 0
+       },
+       "authorization": {
+        "authorization_id": "AUTH-CLASS-JR",
+        "source_id": "SRC-CLASS-JR",
+        "status": "granted",
+        "review_status_text": "approved",
+        "scope_text": "allowed",
+        "valid_from": "2020-01-01",
+        "valid_to": "2099-12-31",
+        "revoked_at": null,
+        "pending_text": 0
+       },
+       "problems": []
+      }
+     }
+    },
+    "j-unk": {
+     "class": "unknown",
+     "reasons": [
+      "missing:admin_code",
+      "missing:class_id",
+      "missing:source_authorization_id",
+      "missing:source_license",
+      "missing:source_rights_status",
+      "auth_scope_text_not_allowed",
+      "corpus_source_not_found:SRC-JU",
+      "corpus_source_authorization_missing",
+      "point_source_missing",
+      "admin_source_missing",
+      "class_source_missing"
+     ],
+     "source_id": "SRC-JU",
+     "point_source_id": null,
+     "admin_source_id": null,
+     "class_source_id": null,
+     "point_id": "JP-U",
+     "admin_code": null,
+     "class_id": null,
+     "speaker_id": null,
+     "consent_id": null,
+     "source_chain": {
+      "corpus": {
+       "source_id": "SRC-JU",
+       "authorization_id": null,
+       "self_license": null,
+       "self_proof": null,
+       "self_rights_status": null,
+       "self_review_status_text": null,
+       "self_authorization_status": "granted",
+       "self_scope_text": null,
+       "source": null,
+       "authorization": null,
+       "problems": [
+        "corpus_source_not_found:SRC-JU",
+        "corpus_source_authorization_missing"
+       ]
+      },
+      "point": {
+       "source_id": null,
+       "authorization_id": null,
+       "self_license": null,
+       "self_proof": null,
+       "self_rights_status": null,
+       "self_review_status_text": null,
+       "self_authorization_status": null,
+       "self_scope_text": null,
+       "source": null,
+       "authorization": null,
+       "problems": [
+        "point_source_missing"
+       ]
+      },
+      "admin": {
+       "source_id": null,
+       "authorization_id": null,
+       "self_license": null,
+       "self_proof": null,
+       "self_rights_status": null,
+       "self_review_status_text": null,
+       "self_authorization_status": null,
+       "self_scope_text": null,
+       "source": null,
+       "authorization": null,
+       "problems": [
+        "admin_source_missing"
+       ]
+      },
+      "class": {
+       "source_id": null,
+       "authorization_id": null,
+       "self_license": null,
+       "self_proof": null,
+       "self_rights_status": null,
+       "self_review_status_text": null,
+       "self_authorization_status": null,
+       "self_scope_text": null,
+       "source": null,
+       "authorization": null,
+       "problems": [
+        "class_source_missing"
+       ]
+      }
+     }
+    }
+   },
+   "point_classification": {
+    "JP-S": [
+     "synthetic"
+    ],
+    "JP-R": [
+     "real"
+    ],
+    "JP-U": [
+     "unknown"
+    ]
+   },
+   "point_classification_counts": {
+    "real": 1,
+    "synthetic": 1,
+    "unknown": 1
+   },
+   "coverage_summary_points": {
+    "total_points": 1,
+    "real_corpus_points_AB": 1,
+    "locally_verified_points_A": 0,
+    "archived_points_ABC": 1
+   },
+   "source_counts_by_classification": {
+    "real": {
+     "SRC-JR": 1
+    },
+    "synthetic": {
+     "SRC-JS": 1
+    },
+    "unknown": {
+     "SRC-JU": 1
+    }
+   },
+   "point_source_counts_by_classification": {
+    "real": {
+     "SRC-POINT-JR": 1
+    },
+    "synthetic": {
+     "SRC-POINT-JR": 1
+    },
+    "unknown": {
+     "None": 1
+    }
+   },
+   "admin_source_counts_by_classification": {
+    "real": {
+     "SRC-ADMIN-JR": 1
+    },
+    "synthetic": {
+     "SRC-ADMIN-JR": 1
+    },
+    "unknown": {
+     "None": 1
+    }
+   },
+   "class_source_counts_by_classification": {
+    "real": {
+     "SRC-CLASS-JR": 1
+    },
+    "synthetic": {
+     "SRC-CLASS-JR": 1
+    },
+    "unknown": {
+     "None": 1
+    }
+   },
+   "total_active": 3,
+   "grade_counts": {
+    "B": 3
+   },
+   "grade_points": {
+    "B": 3
+   },
+   "grade_counts_by_classification": {
+    "real": {
+     "B": 1
+    },
+    "synthetic": {
+     "B": 1
+    },
+    "unknown": {
+     "B": 1
+    }
+   },
+   "real_coverage_records_AB_only": 1,
+   "real_coverage_points_AB_only": 1,
+   "verified_records_A_only": 0,
+   "verified_points_A_only": 0,
+   "archived_records_ABC": 1,
+   "archived_points_ABC": 1,
+   "synthetic_fixture_coverage": {
+    "synthetic_real_coverage_records_AB_only": 1,
+    "synthetic_real_coverage_points_AB_only": 1,
+    "synthetic_verified_records_A_only": 0,
+    "synthetic_verified_points_A_only": 0,
+    "synthetic_archived_records_ABC": 1,
+    "synthetic_archived_points_ABC": 1
+   },
+   "unknown_coverage": {
+    "unknown_real_coverage_records_AB_only": 1,
+    "unknown_real_coverage_points_AB_only": 1,
+    "unknown_verified_records_A_only": 0,
+    "unknown_verified_points_A_only": 0,
+    "unknown_archived_records_ABC": 1,
+    "unknown_archived_points_ABC": 1
+   },
+   "draft_or_legacy_DE_excluded": 0,
+   "draft_or_legacy_DE_points_excluded": 0,
+   "shared_lexicon_groups": [],
+   "issues": {
+    "audio_missing": [
+     "j-synth",
+     "j-real",
+     "j-unk"
+    ],
+    "unverified": [
+     "j-synth",
+     "j-real",
+     "j-unk"
+    ],
+    "unknown_provenance": [
+     "j-unk"
+    ]
+   },
+   "issue_counts": {
+    "audio_missing": 3,
+    "unverified": 3,
+    "unknown_provenance": 1
+   }
+  }
+ },
+ "results": [
+  {
+   "name": "A1 守卫无递归删除且含完整清单/fd/O_NOFOLLOW/seal",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "A2 fix9/fix10 harness 无无条件递归删除且用完整所有权",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "A3 质量检查无整库合成清零逻辑且逐条分类",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "B1a 清单记录每层条目完整字段",
+   "pass": true,
+   "detail": "[{'relpath': '.', 'type': 'dir', 'dev': 90, 'ino': 7694, 'uid': 0, 'gid': 0, 'mode': '0o770'}, {'relpath': 'f.txt', 'type': 'file', 'dev': 90, 'ino': 7697, 'uid': 0, 'gid': 0, 'mode': '0o660', 'size': 13, 'sha256': '71e010cab8539c75a985749fabebe43744f0c3dfb029cccb94aa493ff60ef22b'}, {'relpath': 'link', 'type': 'symlink', 'dev': 90, 'ino': 7700, 'uid': 0, 'gid': 0, 'mode': '0o777', 'link_target': 'f.txt'}, {'relpath': 'pipe', 'type': 'other:fifo', 'dev': 90, 'ino': 7701, 'uid': 0, 'gid': 0, 'mode': '0o660', 'rdev': 0}, {'relpath': 'sub', 'type': 'dir', 'dev': 90, 'ino': 7695, 'uid': 0, 'gid': 0, 'mode': '0o770'}, {'relpath': 'sub/deep', 'type': 'dir', 'dev': 90, 'ino': 7696, 'uid': 0, 'gid': 0, 'mode': '0o770'}, {'relpath': 'sub/deep/h.txt', 'type': 'file', 'dev': 90, 'ino': 7699, 'uid': 0,"
+  },
+  {
+   "name": "B1b 无变化目录按清单逆序逐项清理",
+   "pass": true,
+   "detail": "{'service_stop': 'not-started-by-this-test', 'daemon_reload': 'skipped', 'paths': {'/tmp/fix11-guard-myv0aykq/unchanged': 'removed-owned-resource'}, 'details': {'/tmp/fix11-guard-myv0aykq/unchanged': {'deleted_entries': ['sub/deep/h.txt', 'sub/g.txt', 'sub/deep', 'sub', 'pipe', 'link', 'f.txt', '.']}}, 'refused': []}"
+  },
+  {
+   "name": "B2 注册后额外无关文件拒绝且全保留",
+   "pass": true,
+   "detail": "{'verdict': 'refused:tree-mismatch-not-owned-by-this-test', 'diffs': [{'relpath': 'unrelated.txt', 'change': 'added', 'actual_type': 'file'}]}"
+  },
+  {
+   "name": "B3 新增嵌套目录文件拒绝且全保留",
+   "pass": true,
+   "detail": "{'verdict': 'refused:tree-mismatch-not-owned-by-this-test', 'diffs': [{'relpath': 'sub/extra', 'change': 'added', 'actual_type': 'dir'}, {'relpath': 'sub/extra/x', 'change': 'added', 'actual_type': 'file'}]}"
+  },
+  {
+   "name": "B4 修改原文件内容拒绝且全保留",
+   "pass": true,
+   "detail": "{'verdict': 'refused:content-mismatch-not-owned-by-this-test', 'diffs': [{'relpath': 'f.txt', 'change': 'changed', 'field': 'sha256', 'expected': '71e010cab8539c75a985749fabebe43744f0c3dfb029cccb94aa493ff60ef22b', 'actual': 'ce71c3d2acf9c018d4b57337e9a6e42d0a20c2cda4119b144209374357800cdb'}]}"
+  },
+  {
+   "name": "B5 替换文件 inode 拒绝且全保留",
+   "pass": true,
+   "detail": "{'verdict': 'refused:tree-mismatch-not-owned-by-this-test', 'diffs': [{'relpath': 'f.txt', 'change': 'changed', 'field': 'ino', 'expected': 7732, 'actual': 7737}]}"
+  },
+  {
+   "name": "B6 替换目录 inode 拒绝且全保留",
+   "pass": true,
+   "detail": "{'verdict': 'refused:tree-mismatch-not-owned-by-this-test', 'diffs': [{'relpath': 'sub', 'change': 'changed', 'field': 'ino', 'expected': 7739, 'actual': 7746}, {'relpath': 'sub/deep', 'change': 'changed', 'field': 'ino', 'expected': 7740, 'actual': 7747}, {'relpath': 'sub/deep/h.txt', 'change': 'changed', 'field': 'ino', 'expected': 7743, 'actual': 7749}, {'relpath': 'sub/g.txt', 'change': 'changed', 'field': 'ino', 'expected': 7742, 'actual': 7748}]}"
+  },
+  {
+   "name": "B7 添加符号链接拒绝且全保留",
+   "pass": true,
+   "detail": "{'verdict': 'refused:tree-mismatch-not-owned-by-this-test', 'diffs': [{'relpath': 'evil-link', 'change': 'added', 'actual_type': 'symlink'}]}"
+  },
+  {
+   "name": "B8 文件被符号链接替换拒绝且全保留",
+   "pass": true,
+   "detail": "{'verdict': 'refused:content-mismatch-not-owned-by-this-test', 'diffs': [{'relpath': 'sub/g.txt', 'change': 'changed', 'field': 'type', 'expected': 'file', 'actual': 'symlink'}, {'relpath': 'sub/g.txt', 'change': 'changed', 'field': 'ino', 'expected': 7763, 'actual': 7767}, {'relpath': 'sub/g.txt', 'change': 'changed', 'field': 'mode', 'expected': '0o660', 'actual': '0o777'}, {'relpath': 'sub/g.txt', 'change': 'changed', 'field': 'size', 'expected': 14, 'actual': None}, {'relpath': 'sub/g.txt', 'change': 'changed', 'field': 'sha256', 'expected': '3ff9f68b49a77775423fa12db98f8e72d4d975a288c796c2b37be38083e071ba', 'actual': None}, {'relpath': 'sub/g.txt', 'change': 'changed', 'field': 'link_target', 'expected': None, 'actual': '../f.txt'}]}"
+  },
+  {
+   "name": "B9 改文件权限拒绝且全保留",
+   "pass": true,
+   "detail": "{'verdict': 'refused:tree-mismatch-not-owned-by-this-test', 'diffs': [{'relpath': 'f.txt', 'change': 'changed', 'field': 'mode', 'expected': '0o660', 'actual': '0o777'}]}"
+  },
+  {
+   "name": "B10 改目录权限拒绝且全保留",
+   "pass": true,
+   "detail": "{'verdict': 'refused:tree-mismatch-not-owned-by-this-test', 'diffs': [{'relpath': 'sub', 'change': 'changed', 'field': 'mode', 'expected': '0o770', 'actual': '0o777'}]}"
+  },
+  {
+   "name": "B11 改属主拒绝且全保留",
+   "pass": true,
+   "detail": "{'verdict': 'refused:tree-mismatch-not-owned-by-this-test', 'diffs': [{'relpath': 'f.txt', 'change': 'changed', 'field': 'uid', 'expected': 0, 'actual': 65534}, {'relpath': 'f.txt', 'change': 'changed', 'field': 'gid', 'expected': 0, 'actual': 65534}]}"
+  },
+  {
+   "name": "B12 文件缺失拒绝且余项全保留",
+   "pass": true,
+   "detail": "{'verdict': 'refused:tree-mismatch-not-owned-by-this-test', 'diffs': [{'relpath': 'sub/deep/h.txt', 'change': 'missing', 'expected_type': 'file'}]}"
+  },
+  {
+   "name": "B13 结构变化(改名)拒绝且全保留",
+   "pass": true,
+   "detail": "{'verdict': 'refused:tree-mismatch-not-owned-by-this-test', 'diffs': [{'relpath': 'renamed.txt', 'change': 'added', 'actual_type': 'file'}, {'relpath': 'f.txt', 'change': 'missing', 'expected_type': 'file'}]}"
+  },
+  {
+   "name": "B14 符号链接目标变化拒绝且全保留",
+   "pass": true,
+   "detail": "{'verdict': 'refused:tree-mismatch-not-owned-by-this-test', 'diffs': [{'relpath': 'link', 'change': 'changed', 'field': 'ino', 'expected': 7814, 'actual': 7816}, {'relpath': 'link', 'change': 'changed', 'field': 'link_target', 'expected': 'f.txt', 'actual': 'sub/g.txt'}]}"
+  },
+  {
+   "name": "B15 seal 允许集外文件封存被拒且清理拒绝全保留",
+   "pass": true,
+   "detail": "{'service_stop': 'not-started-by-this-test', 'daemon_reload': 'skipped', 'paths': {'/tmp/fix11-guard-myv0aykq/seal-extra': 'refused:seal-refused:unexpected-entries-not-owned:unrelated.txt'}, 'details': {'/tmp/fix11-guard-myv0aykq/seal-extra': {'verdict': 'refused:seal-refused:unexpected-entries-not-owned:unrelated.txt', 'diffs': [{'relpath': '.', 'change': 'seal-refused', 'detail': 'seal-refused:unexpected-entries-not-owned:unrelated.txt'}]}}, 'refused': ['/tmp/fix11-guard-myv0aykq/seal-extra']}"
+  },
+  {
+   "name": "B16 未封存清单清理拒绝且全保留",
+   "pass": true,
+   "detail": "{'service_stop': 'not-started-by-this-test', 'daemon_reload': 'skipped', 'paths': {'/tmp/fix11-guard-myv0aykq/unsealed': 'refused:unsealed-manifest-incomplete-ownership-not-proven'}, 'details': {'/tmp/fix11-guard-myv0aykq/unsealed': {'verdict': 'refused:unsealed-manifest-incomplete-ownership-not-proven', 'diffs': [{'relpath': '.', 'change': 'unsealed'}]}}, 'refused': ['/tmp/fix11-guard-myv0aykq/unsealed']}"
+  },
+  {
+   "name": "B17 seal 允许集内封存后按清单清理",
+   "pass": true,
+   "detail": "{'service_stop': 'not-started-by-this-test', 'daemon_reload': 'skipped', 'paths': {'/tmp/fix11-guard-myv0aykq/seal-ok': 'removed-owned-resource'}, 'details': {'/tmp/fix11-guard-myv0aykq/seal-ok': {'deleted_entries': ['dialect.sqlite-journal', 'dialect.sqlite', '.']}}, 'refused': []}"
+  },
+  {
+   "name": "B18 竞态放入文件时停删并报告 refused 且外部文件保留",
+   "pass": true,
+   "detail": "{'service_stop': 'not-started-by-this-test', 'daemon_reload': 'skipped', 'paths': {'/tmp/fix11-guard-myv0aykq/race': \"refused:cleanup-failed:OSError:[Errno 39] Directory not empty: 'race'\"}, 'details': {'/tmp/fix11-guard-myv0aykq/race': {'verdict': \"refused:cleanup-failed:OSError:[Errno 39] Directory not empty: 'race'\", 'deleted_before_failure': ['sub/deep/h.txt', 'sub/g.txt', 'sub/deep', 'sub', 'pipe', 'link', 'f.txt'], 'remaining_entries': ['.']}}, 'refused': ['/tmp/fix11-guard-myv0aykq/race']}"
+  },
+  {
+   "name": "B19 异常退出不删目录且内容完好",
+   "pass": true,
+   "detail": "3"
+  },
+  {
+   "name": "B20 受影响目录整拒且其他已验证资源清理",
+   "pass": true,
+   "detail": "{'/tmp/fix11-guard-myv0aykq/multi-ok': 'removed-owned-resource', '/tmp/fix11-guard-myv0aykq/multi-refused': 'refused:tree-mismatch-not-owned-by-this-test'}"
+  },
+  {
+   "name": "B21a 文件根内容变化拒绝保留",
+   "pass": true,
+   "detail": "{'service_stop': 'not-started-by-this-test', 'daemon_reload': 'skipped', 'paths': {'/tmp/fix11-guard-myv0aykq/root-file': 'refused:content-mismatch-not-owned-by-this-test'}, 'details': {'/tmp/fix11-guard-myv0aykq/root-file': {'verdict': 'refused:content-mismatch-not-owned-by-this-test', 'diffs': [{'relpath': '.', 'change': 'changed', 'field': 'size', 'expected': 4, 'actual': 8}, {'relpath': '.', 'change': 'changed', 'field': 'sha256', 'expected': 'ae0bec9e9d33c56354bd612c8a6010840324fc5b9786ce0a18b696b304b09397', 'actual': 'd121be3103007b41edf96f8262925f8c7d61894afe9a041843b631f69445bc57'}]}}, 'refused': ['/tmp/fix11-guard-myv0aykq/root-file']}"
+  },
+  {
+   "name": "B21b 符号链接根目标变化拒绝保留",
+   "pass": true,
+   "detail": "{'service_stop': 'not-started-by-this-test', 'daemon_reload': 'skipped', 'paths': {'/tmp/fix11-guard-myv0aykq/root-link': 'refused:inode-mismatch-not-owned-by-this-test'}, 'details': {'/tmp/fix11-guard-myv0aykq/root-link': {'verdict': 'refused:inode-mismatch-not-owned-by-this-test', 'diffs': [{'relpath': '.', 'change': 'changed', 'field': 'ino', 'expected': 7866, 'actual': 7867}, {'relpath': '.', 'change': 'changed', 'field': 'link_target', 'expected': 'target-a', 'actual': 'target-b'}]}}, 'refused': ['/tmp/fix11-guard-myv0aykq/root-link']}"
+  },
+  {
+   "name": "C1 混合库分类计数合成/真实/未知各1且可追溯",
+   "pass": true,
+   "detail": "{'real': 1, 'synthetic': 1, 'unknown': 1}"
+  },
+  {
+   "name": "C2 混合库真实统计不被合成清零",
+   "pass": true,
+   "detail": "{'candidate': {'records': 0, 'points': 0}, 'archived': {'records': 1, 'points': 1}, 'real_AB': {'records': 1, 'points': 1}, 'verified_A': {'records': 1, 'points': 1}, 'audio': {'records': 1, 'points': 1}, 'commercial': {'records': 1, 'points': 1}, 'training': {'records': 1, 'points': 1}, 'export': {'records': 1, 'points': 1}}"
+  },
+  {
+   "name": "C3 合成只计合成不混入真实/核验/录音/训练/导出",
+   "pass": true,
+   "detail": "{'R-SYNTHETIC': {'class': 'synthetic', 'reasons': ['synthetic_marker:admin_division.data_version', 'synthetic_marker:source_authorization.license_name', 'synthetic_marker:source_authorization.proof_ref', 'synthetic_marker:consent_record.document_ref', 'synthetic_marker:dialect_point.point_name', 'synthetic_marker:dialect_classification.name', 'synthetic_marker:corpus_source.license', 'synthetic_marker:corpus_source.proof', 'synthetic_marker:corpus_source.name', 'synthetic_marker:point_source.license', 'synthetic_marker:point_source.proof', 'synthetic_marker:point_source.name', 'synthetic_marker:admin_source.license', 'synthetic_marker:admin_source.proof', 'synthetic_marker:admin_source.name', 'synthetic_marker:class_source.license', 'synthetic_marker:class_source.proof', 'synthetic_marker:"
+  },
+  {
+   "name": "C4 未知不误计真实也不冒充合成",
+   "pass": true,
+   "detail": "{'unknown_candidate': {'records': 1, 'points': 1}, 'unknown_archived': {'records': 1, 'points': 1}, 'unknown_grade_AB': {'records': 0, 'points': 0}, 'unknown_verified_A': {'records': 0, 'points': 0}, 'unknown_audio': {'records': 0, 'points': 0}, 'unknown_commercial': {'records': 0, 'points': 0}, 'unknown_training': {'records': 0, 'points': 0}, 'unknown_export': {'records': 0, 'points': 0}}"
+  },
+  {
+   "name": "C5 混合库未声明时真实仍计真实",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "C6 纯合成真实为0合成计1",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "C7 纯真实口径计1且非合成夹具",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "C8 --synthetic-fixture 声明不能掩盖真实口径数据",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "C9 纯未知真实/合成均为0未知计1",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "C10 CLI 混合库 --synthetic-fixture 真实不被清零",
+   "pass": true,
+   "detail": "0"
+  },
+  {
+   "name": "D1 JSON 混合逐条隔离真实不被清零未知不误计",
+   "pass": true,
+   "detail": "{'real': 1, 'synthetic': 1, 'unknown': 1}"
+  },
+  {
+   "name": "D2 JSON 纯合成声明计合成真实0",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "D3 JSON 纯真实口径计真实",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "D4 JSON 纯未知不计真实",
+   "pass": true,
+   "detail": ""
+  }
+ ]
+}

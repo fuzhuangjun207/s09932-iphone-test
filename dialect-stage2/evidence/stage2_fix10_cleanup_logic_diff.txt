@@ -1,0 +1,285 @@
+# fix10 修复前后测试清理逻辑差异 (vs fix9 3321c4181d3f76b3adb731d0b2aeab1021f6d64e)
+
+diff --git a/dialect-stage2/tests/test_stage2_fix9.py b/dialect-stage2/tests/test_stage2_fix9.py
+index 43e9442..dba3782 100644
+--- a/dialect-stage2/tests/test_stage2_fix9.py
++++ b/dialect-stage2/tests/test_stage2_fix9.py
+@@ -7,9 +7,19 @@
+ # 身份经可信连接读写但不能列/建/删/替换/读运维代码/连 socket.
+ # 须 root + systemd 为 PID 1 的部署机/VM 运行; 合成数据, 真实
+ # 方言数据仍为 0. 测试后拆除 unit 与部署目录, 保留证据 DB 副本.
+-# 用法: python3 tests/test_stage2_fix9.py [evidence_db] [json]
++#
++# fix10 防误删: 本测试只允许在明确标记的专用一次性 VM 运行
++# (显式环境授权标记 + root 所有的标记文件, 见 _deployment_guard).
++# 入口先只读 preflight: 已有 unit/数据库目录/部署文件任一存在即
++# BLOCKED 退出, 不停服、不删文件、不覆盖数据库. 禁止开始时无条件
++# teardown 删除固定路径; 清理只针对本次创建且 inode/哈希复核
++# 通过的资源, 不符者保留并报告, 不以递归删除掩盖状态.
++# 用法: DIALECT_STAGE2_DISPOSABLE_VM=I-UNDERSTAND-THIS-IS-A-DISPOSABLE-VM \
++#   python3 tests/test_stage2_fix9.py [evidence_db] [json]
+ import datetime, grp, hashlib, json, os, pwd, shutil, stat, subprocess
+ import sys, time
++sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
++from _deployment_guard import OwnedResources, preflight
+ 
+ ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
+ EVIDENCE_DB = sys.argv[1] if len(sys.argv) > 1 else os.path.join(
+@@ -40,26 +50,37 @@ def stat_info(path):
+             "group": grp.getgrgid(st.st_gid).gr_name,
+             "mode": oct(stat.S_IMODE(st.st_mode))}
+ 
+-if os.geteuid() != 0 or open("/proc/1/comm").read().strip() != "systemd":
+-    print("BLOCKED fix9 requires root with systemd as PID 1")
++def blocked_exit(reasons, snapshot):
++    """BLOCKED: 只写证据 JSON 并退出; 不停服/删文件/覆盖数据库."""
++    for reason in reasons:
++        print("BLOCKED", reason, flush=True)
+     os.makedirs(os.path.dirname(JSON_PATH), exist_ok=True)
+     with open(JSON_PATH, "w", encoding="utf-8") as f:
+-        json.dump({"total": 1, "passed": 0, "blocked": 1, "results": [
+-            {"name": "root+systemd harness", "pass": False,
+-             "detail": "BLOCKED"}]}, f, ensure_ascii=False)
++        json.dump({"total": 1, "passed": 0, "blocked": 1,
++                   "synthetic_fixture": True, "real_dialect_data": 0,
++                   "blocked_reasons": reasons,
++                   "preflight_snapshot": snapshot,
++                   "results": [{"name": "preflight guard", "pass": False,
++                                "detail": "BLOCKED: " + "; ".join(reasons)}]},
++                  f, ensure_ascii=False, indent=1)
+     sys.exit(2)
+ 
+-def teardown():
+-    run(["systemctl", "stop", "dialect-init.service"])
+-    for p in (UNIT,):
+-        if os.path.exists(p):
+-            os.remove(p)
+-    run(["systemctl", "daemon-reload"])
+-    for p in ("/opt/dialect-operator", "/opt/dialect-runtime", DB_DIR, RUN_DIR):
+-        shutil.rmtree(p, ignore_errors=True)
++# ===== fix10 前置检查 (只读, 在任何变更之前) =====
++# 1) root + systemd PID 1; 2) 专用一次性 VM 显式授权标记;
++# 3) 固定路径与 systemd unit 均不存在. 任一不满足立即 BLOCKED.
++if os.geteuid() != 0 or open("/proc/1/comm").read().strip() != "systemd":
++    blocked_exit(["fix9 requires root with systemd as PID 1"], {})
++preflight_ok, preflight_reasons, preflight_snapshot = preflight()
++evidence["preflight_snapshot"] = preflight_snapshot
++if not preflight_ok:
++    blocked_exit(preflight_reasons, preflight_snapshot)
++print("PREFLIGHT OK disposable-VM authorized, no existing deployment",
++      flush=True)
+ 
++owned = OwnedResources()   # 本次测试创建资源清单 (清理所有权证明)
++created_users = []         # 本次测试创建的系统账号 (预置账号不删)
++cleanup_report = None
+ try:
+-    teardown()
+     for user in (OP, RT):
+         try:
+             pwd.getpwnam(user)
+@@ -67,6 +88,8 @@ try:
+             r = run(["useradd", "--system", "--no-create-home",
+                      "--shell", "/usr/sbin/nologin", user])
+             assert r.returncode == 0, r.stderr
++            created_users.append(user)
++    evidence["created_users"] = created_users
+     op, rt = pwd.getpwnam(OP), pwd.getpwnam(RT)
+     evidence["users"] = {"operator_uid": op.pw_uid, "operator_gid": op.pw_gid,
+                          "runtime_uid": rt.pw_uid, "runtime_gid": rt.pw_gid}
+@@ -79,6 +102,7 @@ try:
+ 
+     # 部署运维代码 (0700/0600) 与运行时代码 (仅客户端+可信连接)
+     os.makedirs("/opt/dialect-operator/tools")
++    owned.register("/opt/dialect-operator")
+     for name in ("init_service.py", "init_database.py", "trusted_connection.py"):
+         dst = f"/opt/dialect-operator/tools/{name}"
+         shutil.copyfile(os.path.join(ROOT, "tools", name), dst)
+@@ -90,6 +114,7 @@ try:
+     for d in ("/opt/dialect-operator", "/opt/dialect-operator/tools"):
+         os.chown(d, op.pw_uid, op.pw_gid); os.chmod(d, 0o700)
+     os.makedirs("/opt/dialect-runtime/tools")
++    owned.register("/opt/dialect-runtime")
+     os.chmod("/opt/dialect-runtime", 0o755)
+     os.chmod("/opt/dialect-runtime/tools", 0o755)
+     for name in ("init_database.py", "trusted_connection.py"):
+@@ -97,14 +122,17 @@ try:
+         shutil.copyfile(os.path.join(ROOT, "tools", name), dst)
+         os.chmod(dst, 0o644)
+     # 预置 fix8 错误归属目录, 验证 systemd 启动校正
+-    os.makedirs(DB_DIR); os.chown(DB_DIR, 0, 0); os.chmod(DB_DIR, 0o755)
++    os.makedirs(DB_DIR); owned.register(DB_DIR)
++    os.chown(DB_DIR, 0, 0); os.chmod(DB_DIR, 0o755)
+     shutil.copyfile(os.path.join(ROOT, "deploy", "dialect-init.service"), UNIT)
++    owned.register(UNIT)
+     run(["systemctl", "daemon-reload"])
+     r = run(["systemd-analyze", "verify", UNIT])
+     evidence["systemd_analyze_verify"] = (r.stdout + r.stderr).strip()
+     check("A1 systemd-analyze verify 通过", r.returncode == 0,
+           evidence["systemd_analyze_verify"][-300:])
+     r = run(["systemctl", "start", "dialect-init.service"])
++    owned.service_started = (r.returncode == 0)
+     for _ in range(50):
+         if os.path.exists(SOCK):
+             break
+@@ -114,6 +142,8 @@ try:
+                    "dialect-init.service"]).stdout.strip() or 0)
+     check("A2 systemd 实际启动服务", r.returncode == 0 and active == "active"
+           and pid > 0 and os.path.exists(SOCK), f"active={active} pid={pid}")
++    if os.path.isdir(RUN_DIR):
++        owned.register(RUN_DIR)
+     status = open(f"/proc/{pid}/status").read()
+     fields = {ln.split(":")[0]: ln.split(":", 1)[1].strip()
+               for ln in status.splitlines() if ":" in ln}
+@@ -290,11 +320,23 @@ db.close(); print(json.dumps(out))
+           and stat_info(DB_DIR)["group"] == RT,
+           stat_info(DB_DIR) if os.path.isdir(DB_DIR) else "missing")
+ finally:
+-    teardown()
++    # 只清理本次创建且所有权复核通过的资源; 拒绝项保留并报告,
++    # 异常退出同样不无条件递归删除固定路径掩盖状态.
++    cleanup_report = owned.cleanup(run)
++    evidence["cleanup"] = cleanup_report
++    print("CLEANUP", json.dumps(cleanup_report, ensure_ascii=False),
++          flush=True)
++    if not cleanup_report["refused"]:
++        for user in created_users:
++            run(["userdel", user])
++    if cleanup_report["refused"]:
++        check("E1 清理拒绝项 (资源不属于本次测试, 已保留未删)",
++              False, cleanup_report["refused"])
+ 
+ passed = sum(1 for x in results if x["pass"])
+ with open(JSON_PATH, "w", encoding="utf-8") as f:
+     json.dump({"total": len(results), "passed": passed, "blocked": 0,
++               "synthetic_fixture": True, "real_dialect_data": 0,
+                "evidence": evidence, "results": results,
+                "db_sha256": hashlib.sha256(
+                    open(EVIDENCE_DB, "rb").read()).hexdigest()
+diff --git a/dialect-stage2/tools/dialect_quality_check.py b/dialect-stage2/tools/dialect_quality_check.py
+index 7c48c3f..54d5592 100644
+--- a/dialect-stage2/tools/dialect_quality_check.py
++++ b/dialect-stage2/tools/dialect_quality_check.py
+@@ -12,6 +12,14 @@
+ 
+ 核心口径: 条数(records)与点数(points, COUNT DISTINCT point_id)永远分开报告,
+ 同点多条只算 1 个点; D/E 永不计真实覆盖; 候选/建档/真实/核验/录音分开.
++
++fix10 合成数据隔离: 合成测试夹具 (--synthetic-fixture 显式声明, 或库内
++检出明确合成标记时自动判定, fail-closed) 的统计与真实方言覆盖严格隔离:
++输出 synthetic_fixture=true 与独立字段 real_dialect_data=0, 旧口径的
++真实覆盖字段 (coverage_summary_points / counts_records_vs_points /
++real_coverage_*) 一律为 0, 合成计数只出现在 synthetic_fixture_* 字段下,
++不得统计为真实采集、当地核验或真实方言覆盖. 业务流程一致性检查
++(issues/待审队列等) 照常保留, 不为消除统计数字删除安全测试.
+ """
+ import json, sys, collections, hashlib
+ 
+@@ -26,7 +34,7 @@ def _points(records):
+     return len({r.get("point_id") for r in records if r.get("point_id")})
+ 
+ 
+-def check(records):
++def check(records, synthetic_fixture=False):
+     issues = collections.defaultdict(list)
+     active = [r for r in records if not r.get("withdrawn")]
+     seen = {}
+@@ -128,7 +136,9 @@ def check(records):
+                   and r.get("verification_status") == "locally_verified"
+                   and r.get("authorization_status") == "granted"]
+     archived = [r for r in active if r.get("authenticity_grade") in ("A", "B", "C")]
+-    return {
++    report = {
++        "synthetic_fixture": bool(synthetic_fixture),
++        "real_dialect_data": 0 if synthetic_fixture else None,
+         "total_active": len(active),
+         "grade_counts": dict(sorted(grades.items())),          # 条数
+         "grade_points": grade_points,                          # 点数(DISTINCT)
+@@ -145,9 +155,21 @@ def check(records):
+         "issues": {k: v for k, v in issues.items()},
+         "issue_counts": {k: len(v) for k, v in issues.items()},
+     }
++    if synthetic_fixture:
++        # 合成计数移入 synthetic_fixture_*; 真实覆盖口径清零.
++        keys = ("real_coverage_records_AB_only",
++                "real_coverage_points_AB_only",
++                "verified_records_A_only", "verified_points_A_only",
++                "archived_records_ABC", "archived_points_ABC")
++        # 内层键名同样加 synthetic_ 前缀, 杜绝被误读为真实覆盖.
++        report["synthetic_fixture_coverage"] = {
++            "synthetic_" + k: report[k] for k in keys}
++        for k in keys:
++            report[k] = 0
++    return report
+ 
+ 
+-def check_db(path):
++def check_db(path, synthetic_fixture=False):
+     """读 schema v2 文件库: 条数/点数分开, 可用视图一致性, 审计/墓碑/复审队列."""
+     import sqlite3
+     db = sqlite3.connect(f"file:{path}?mode=ro", uri=True)
+@@ -217,17 +239,55 @@ def check_db(path):
+            OR (purpose='audio' AND audio_id NOT IN (SELECT audio_id FROM usable_audio))""")
+     if stale:
+         issues["stale_dataset_membership"] = stale
++    # 合成标记自动判定 (fail-closed): 明确合成夹具标记任一存在即按
++    # 合成隔离, 即使调用方忘记声明, 也不得污染真实覆盖统计.
++    synthetic_markers = {
++        "admin_division_data_version_synthetic": one(
++            "SELECT COUNT(*) FROM admin_division WHERE data_version='synthetic'"),
++        "data_source_license_synthetic": one(
++            "SELECT COUNT(*) FROM data_source WHERE license LIKE 'Synthetic-%'"),
++        "consent_document_ref_synthetic": one(
++            "SELECT COUNT(*) FROM consent_record WHERE document_ref='synthetic-doc'"),
++    }
+     db.close()
+-    return {"mode": "db", "coverage_summary_points": summary, "counts_records_vs_points": counts,
+-            "pending_authorization_reviews": pending_reviews, "pending_rights_entities": pending_rights,
+-            "issues": issues, "issue_counts": {k: (len(v) if isinstance(v, list) else v)
+-                                               for k, v in issues.items()}}
++    detected = any(synthetic_markers.values())
++    is_synthetic = bool(synthetic_fixture or detected)
++    report = {"mode": "db",
++              "synthetic_fixture": is_synthetic,
++              "synthetic_fixture_declared": bool(synthetic_fixture),
++              "synthetic_markers_detected": synthetic_markers,
++              "real_dialect_data": 0 if is_synthetic else None,
++              "pending_authorization_reviews": pending_reviews,
++              "pending_rights_entities": pending_rights,
++              "issues": issues,
++              "issue_counts": {k: (len(v) if isinstance(v, list) else v)
++                               for k, v in issues.items()}}
++    if is_synthetic:
++        # 真实口径清零; 合成计数只在 synthetic_fixture_* 下报告.
++        report["coverage_summary_points"] = {k: 0 for k in summary}
++        report["counts_records_vs_points"] = {
++            k: {"records": 0, "points": 0} for k in counts}
++        # 内层键名同样加 synthetic_ 前缀 (real_AB -> synthetic_grade_AB),
++        # 杜绝合成计数被任何口径误读为真实采集/核验/覆盖.
++        report["synthetic_fixture_coverage_summary_points"] = {
++            "synthetic_" + k: v for k, v in summary.items()}
++        report["synthetic_fixture_counts_records_vs_points"] = {
++            ("synthetic_grade_AB" if k == "real_AB"
++             else "synthetic_" + k): v for k, v in counts.items()}
++    else:
++        report["coverage_summary_points"] = summary
++        report["counts_records_vs_points"] = counts
++    return report
+ 
+ 
+ if __name__ == "__main__":
+-    if len(sys.argv) >= 3 and sys.argv[1] == "--db":
+-        print(json.dumps(check_db(sys.argv[2]), ensure_ascii=False, indent=2))
++    args = [a for a in sys.argv[1:] if a != "--synthetic-fixture"]
++    synthetic = "--synthetic-fixture" in sys.argv[1:]
++    if len(args) >= 2 and args[0] == "--db":
++        print(json.dumps(check_db(args[1], synthetic_fixture=synthetic),
++                         ensure_ascii=False, indent=2))
+     else:
+-        with open(sys.argv[1], encoding="utf-8") as f:
++        with open(args[0], encoding="utf-8") as f:
+             data = json.load(f)
+-        print(json.dumps(check(data), ensure_ascii=False, indent=2))
++        print(json.dumps(check(data, synthetic_fixture=synthetic),
++                         ensure_ascii=False, indent=2))
+
+# 新增文件: dialect-stage2/tests/_deployment_guard.py dialect-stage2/tests/test_stage2_fix10.py (全文见仓库)

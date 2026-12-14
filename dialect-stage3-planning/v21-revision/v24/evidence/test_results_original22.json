@@ -1,0 +1,119 @@
+{
+  "total": 22,
+  "passed": 22,
+  "failed": 0,
+  "blocked": 0,
+  "results": [
+    {
+      "name": "11 channels",
+      "result": "PASS"
+    },
+    {
+      "name": "search plan 11 lawful queries",
+      "result": "PASS"
+    },
+    {
+      "name": "discovery A only",
+      "result": "PASS"
+    },
+    {
+      "name": "unknown classification not guessed",
+      "result": "PASS"
+    },
+    {
+      "name": "duplicate url detected",
+      "result": "PASS"
+    },
+    {
+      "name": "repost suspect by title fingerprint",
+      "result": "PASS"
+    },
+    {
+      "name": "grant without evidence rejected",
+      "result": "PASS"
+    },
+    {
+      "name": "creator grant does NOT substitute speaker",
+      "result": "PASS"
+    },
+    {
+      "name": "cannot jump A->D",
+      "result": "PASS"
+    },
+    {
+      "name": "B blocked without speaker transcribe grant",
+      "result": "PASS"
+    },
+    {
+      "name": "B after creator+speaker grants",
+      "result": "PASS"
+    },
+    {
+      "name": "C blocked without native verification",
+      "result": "PASS"
+    },
+    {
+      "name": "C after native verification",
+      "result": "PASS"
+    },
+    {
+      "name": "D blocked: unknown data_class isolated",
+      "result": "PASS"
+    },
+    {
+      "name": "synthetic counted separately",
+      "result": "PASS"
+    },
+    {
+      "name": "real corpus trainable still 0",
+      "result": "PASS"
+    },
+    {
+      "name": "expired grant fails",
+      "result": "PASS"
+    },
+    {
+      "name": "third-party content blocks training",
+      "result": "PASS"
+    },
+    {
+      "name": "revoke downgrades to A",
+      "result": "PASS"
+    },
+    {
+      "name": "wav QC sha+pass",
+      "result": "PASS"
+    },
+    {
+      "name": "audit trail recorded",
+      "result": "PASS"
+    },
+    {
+      "name": "manual correction requires basis",
+      "result": "PASS"
+    }
+  ],
+  "stats": {
+    "by_state": {
+      "A_discovered": 5,
+      "B_authorized": 0,
+      "C_verified": 0,
+      "D_trainable": 0
+    },
+    "by_data_class": {
+      "real": 0,
+      "synthetic": 1,
+      "unknown": 4
+    },
+    "discovered": 5,
+    "authorized": 0,
+    "verified": 0,
+    "trainable": 0,
+    "real_corpus_trainable": 0,
+    "note": "discovered/public-video counts are NOT real dialect points or real corpus"
+  },
+  "suite": "original_v21_22_regression",
+  "note": "all fixtures synthetic/example.invalid; real discovered/authorized/corpus = 0 in production",
+  "run_id": "run-40136bcab7f34f179d4913f5b5313d3d",
+  "commit_sha": "b3c606bf1967972223078162da05e82866c8e3f6"
+}

@@ -1,0 +1,13 @@
+{
+ "marker_cleanup_refused": [],
+ "marker_absent": true,
+ "fixed_paths_absent": {
+  "/etc/systemd/system/dialect-init.service": true,
+  "/etc/systemd/system/multi-user.target.wants/dialect-init.service": true,
+  "/var/lib/dialect": true,
+  "/opt/dialect-operator": true,
+  "/opt/dialect-runtime": true,
+  "/run/dialect-operator": true
+ },
+ "unit_show": "LoadState=not-found\nActiveState=inactive"
+}

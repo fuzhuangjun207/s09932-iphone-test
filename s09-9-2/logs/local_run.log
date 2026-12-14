@@ -1,0 +1,51 @@
+$ python3 s09-9-1/scripts/validate.py
+beidasinitic PASS 18059 languages 18 variant_keys 1675 clean_sha256 cfabbf4d78ad06b18b707892818f101c3eff12758a63885f7d26ec03c98abdcf
+liusinitic PASS 4302 languages 19 variant_keys 371 clean_sha256 ed80f0096da65f3989ed7ff0ff50107cd8b1f68ced2c646dce4603bf63358d27
+houchinese PASS 2789 languages 15 variant_keys 580 clean_sha256 9319b1dc050e438b84883941375b98776c22f492d27fe5891220cbce07ffc71d
+total 25150 exact_cross_source_duplicate_keys 2
+VALIDATION PASS
+exit=0
+$ node s09-9-2/scripts/build_retrieval_index.js
+beidasinitic 18059
+liusinitic 4302
+houchinese 2789
+index /tmp/s0992/s09-9-2/data/lexical_index.json 11726586 bytes sha256 5e04c1f28d260e1ce838a0ca783b566161105c4c8133673551f6facdac5bdf1e records 25150
+exit=0
+$ node s09-9-2/tests/retrieval.test.js
+PASS 太阳 {} expect hit total 47
+PASS 太陽 {} expect hit total 47
+PASS 除夕 {} expect hit total 22
+PASS 月亮 {} expect hit total 42
+PASS 风 {} expect hit total 101
+PASS 鼻子 {} expect hit total 41
+PASS sun {} expect hit total 193
+PASS 太阳 {"region":"广州"} expect hit total 2
+PASS 太阳 {"dialect":"晋语"} expect hit total 1
+PASS 太阳 {"dialect":"徽语"} expect hit total 1
+PASS 太阳 {"dialect":"平话"} expect hit total 1
+FAIL 太阳 {"source":"houchinese"} expect hit total 0
+PASS 太阳 {"region":"南宁"} expect miss total 0
+PASS 量子计算机 {} expect miss total 0
+PASS hello world this is a sentence {} expect miss total 0
+PASS matchUserInput 我想看太阳和月亮 -> 月亮,太阳
+retrieval accuracy before 0/15 after 14/15
+exit=1
+PASS 太阳 {} expect hit total 47
+PASS 太陽 {} expect hit total 47
+PASS 除夕 {} expect hit total 22
+PASS 月亮 {} expect hit total 42
+PASS 风 {} expect hit total 101
+PASS 鼻子 {} expect hit total 41
+PASS sun {} expect hit total 193
+PASS 太阳 {"region":"广州"} expect hit total 2
+PASS 太阳 {"dialect":"晋语"} expect hit total 1
+PASS 太阳 {"dialect":"徽语"} expect hit total 1
+PASS 太阳 {"dialect":"平话"} expect hit total 1
+PASS sun {"source":"houchinese"} expect hit total 52
+PASS 太阳 {"source":"houchinese"} expect miss total 0
+PASS 太阳 {"region":"南宁"} expect miss total 0
+PASS 量子计算机 {} expect miss total 0
+PASS hello world this is a sentence {} expect miss total 0
+PASS matchUserInput 我想看太阳和月亮 -> 月亮,太阳
+retrieval accuracy before 0/16 after 16/16
+RETRIEVAL TEST PASS

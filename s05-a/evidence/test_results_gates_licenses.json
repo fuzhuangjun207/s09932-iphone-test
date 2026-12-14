@@ -1,0 +1,77 @@
+{
+  "suite": "gates_licenses",
+  "run_id": "run-7b3e023c755941fa8de9c5cf5df1a12f",
+  "commit_sha": "3a0f14152e53f5a9978236ca7619041f59f4ebd3",
+  "total": 13,
+  "passed": 13,
+  "failed": 0,
+  "blocked": 0,
+  "results": [
+    {
+      "name": "01_public_link_cannot_enter_BCD_or_training",
+      "result": "PASS",
+      "detail": "public link alone stays A, training forbidden"
+    },
+    {
+      "name": "02_creator_authorization_not_speaker_consent",
+      "result": "PASS",
+      "detail": "creator consent != speaker personal-info consent"
+    },
+    {
+      "name": "03_full_gate_progression_fixture_isolated",
+      "result": "PASS",
+      "detail": "A->B->C->D mechanism; fixture excluded from production"
+    },
+    {
+      "name": "04_withdrawal_downgrades_gate",
+      "result": "PASS",
+      "detail": "withdrawal downgrades to A"
+    },
+    {
+      "name": "05_expiry_blocks_and_downgrades",
+      "result": "PASS",
+      "detail": "expiry blocks and downgrades"
+    },
+    {
+      "name": "06_evidence_audit_hash_only_and_self_review",
+      "result": "PASS",
+      "detail": "bytes recomputed; hash-only rejected; no self-review"
+    },
+    {
+      "name": "07_license_rule_matrix",
+      "result": "PASS",
+      "detail": "license rules incl no-license default reserved"
+    },
+    {
+      "name": "08_github_permissive_license_download_sha",
+      "result": "PASS",
+      "detail": "GitHub MIT + reviewed evidence -> lawful download SHA record"
+    },
+    {
+      "name": "09_github_no_license_rejected",
+      "result": "PASS",
+      "detail": "no license: download/training rejected + audited"
+    },
+    {
+      "name": "10_nc_license_rejects_commercial",
+      "result": "PASS",
+      "detail": "NC: commercial rejected, noncommercial training record ok"
+    },
+    {
+      "name": "11_hf_gated_and_no_license_rejected",
+      "result": "PASS",
+      "detail": "HF gated/no-license rejected"
+    },
+    {
+      "name": "12_hf_explicit_license_download_sha",
+      "result": "PASS",
+      "detail": "HF explicit license + speaker commercial auth -> ok"
+    },
+    {
+      "name": "13_unauthorized_download_rejected_audited",
+      "result": "PASS",
+      "detail": "unauthorized download rejected + audit chain valid"
+    }
+  ],
+  "note": "fixtures synthetic/labelled; production real data = 0"
+}

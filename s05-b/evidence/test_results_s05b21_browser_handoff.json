@@ -1,0 +1,113 @@
+{
+  "suite": "s05b21_browser_handoff",
+  "run_id": "run-bfc5db84949c4f9cb609456fc7770e40",
+  "commit_sha": "ba81046a02468ccc18a79e1baa586f7f2a8c58f8",
+  "source_tree_hash": "bd9e0740ed70852a94ef695c701cae3a9fbc94383b456bc2cdbec333bb0fd940",
+  "total": 20,
+  "passed": 20,
+  "failed": 0,
+  "blocked": 0,
+  "real_platform_verification": "BLOCKED_AWAITING_USER_LOGIN_AND_LIVE_BROWSER",
+  "results": [
+    {
+      "name": "01_detect_logged_in_fixtures",
+      "result": "PASS",
+      "detail": "3 fixture platforms logged_in_accessible"
+    },
+    {
+      "name": "02_detect_walls_fail_closed",
+      "result": "PASS",
+      "detail": "login/captcha/rate/expired/unknown/wrong-host fail closed"
+    },
+    {
+      "name": "03_extract_dedup_region_clues",
+      "result": "PASS",
+      "detail": "extract dedup + region clues + unknown preserved"
+    },
+    {
+      "name": "04_secret_rejection_recursive",
+      "result": "PASS",
+      "detail": "nested credential fields rejected"
+    },
+    {
+      "name": "05_parent_work_orders_blocked",
+      "result": "PASS",
+      "detail": "9 parent work orders BLOCKED awaiting user login"
+    },
+    {
+      "name": "06_fixture_adapter_labelled",
+      "result": "PASS",
+      "detail": "fixture adapter labelled source=fixture"
+    },
+    {
+      "name": "07_playwright_cdp_blocked_not_fake",
+      "result": "PASS",
+      "detail": "CDP adapter unavailable honestly: playwright_not_installed:ModuleNotFoundError"
+    },
+    {
+      "name": "08_service_verify_ingest_fixture",
+      "result": "PASS",
+      "detail": "fixture verify+ingest gate A, completed not rerun"
+    },
+    {
+      "name": "09_production_rejects_fixture",
+      "result": "PASS",
+      "detail": "production callback rejects fixture + credentials"
+    },
+    {
+      "name": "10_captcha_pause_resume",
+      "result": "PASS",
+      "detail": "captcha pause -> re-verify resume -> complete"
+    },
+    {
+      "name": "11_login_expired_relogin",
+      "result": "PASS",
+      "detail": "login expiry -> new ticket same task -> re-verify"
+    },
+    {
+      "name": "12_stop_and_dedup_enqueue",
+      "result": "PASS",
+      "detail": "stop + normalized dedup + platform/mode separation"
+    },
+    {
+      "name": "13_ticket_task_persistence_restart",
+      "result": "PASS",
+      "detail": "ticket+task+verification survive restart"
+    },
+    {
+      "name": "14_atomic_multiworker_claim",
+      "result": "PASS",
+      "detail": "8 workers x 24 tasks, zero duplicate claims"
+    },
+    {
+      "name": "15_crash_recovery_backoff",
+      "result": "PASS",
+      "detail": "crash recovery backoff + exhaustion + completed safe"
+    },
+    {
+      "name": "16_fail_backoff_progression",
+      "result": "PASS",
+      "detail": "fail retry delays 60/120/240"
+    },
+    {
+      "name": "17_ingest_dedup_across_tasks",
+      "result": "PASS",
+      "detail": "same links across keywords deduped in store"
+    },
+    {
+      "name": "18_nine_handoffs_persisted",
+      "result": "PASS",
+      "detail": "9 handoffs persisted idempotently"
+    },
+    {
+      "name": "19_combined_production_stats_honest",
+      "result": "PASS",
+      "detail": "22 A-grade, authorized/verified/trainable/real=0, takeover BLOCKED"
+    },
+    {
+      "name": "20_status_file_blocked",
+      "result": "PASS",
+      "detail": "status file: 3 platforms BLOCKED, 9 work orders"
+    }
+  ]
+}

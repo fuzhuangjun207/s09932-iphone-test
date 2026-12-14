@@ -1,0 +1,457 @@
+{
+ "note": "test-constructed records/points only; real-provenance chains verify statistics logic, not real dialect coverage; real dialect data collected = 0",
+ "real_dialect_data_collected": 0,
+ "fix12_new_tests": {
+  "passed": 19,
+  "total": 19,
+  "failed": 0,
+  "blocked": 0
+ },
+ "regression_suites": {
+  "stage2_fix12_test_stage2_log.txt": {
+   "passed": 16,
+   "total": 16,
+   "expected": 16,
+   "blocked": 0,
+   "exit_code": 0,
+   "ok": true
+  },
+  "stage2_fix12_test_stage2_remediation_log.txt": {
+   "passed": 81,
+   "total": 81,
+   "expected": 81,
+   "blocked": 0,
+   "exit_code": 0,
+   "ok": true
+  },
+  "stage2_fix12_test_db_hard_constraints_log.txt": {
+   "passed": 21,
+   "total": 21,
+   "expected": 21,
+   "blocked": 0,
+   "exit_code": 0,
+   "ok": true
+  },
+  "stage2_fix12_test_stage2_fix2_log.txt": {
+   "passed": 39,
+   "total": 39,
+   "expected": 39,
+   "blocked": 0,
+   "exit_code": 0,
+   "ok": true
+  },
+  "stage2_fix12_test_stage2_fix3_log.txt": {
+   "passed": 16,
+   "total": 16,
+   "expected": 16,
+   "blocked": 0,
+   "exit_code": 0,
+   "ok": true
+  },
+  "stage2_fix12_test_stage2_fix4_log.txt": {
+   "passed": 32,
+   "total": 32,
+   "expected": 32,
+   "blocked": 0,
+   "exit_code": 0,
+   "ok": true
+  },
+  "stage2_fix12_test_stage2_fix5_log.txt": {
+   "passed": 114,
+   "total": 114,
+   "expected": 114,
+   "blocked": 0,
+   "exit_code": 0,
+   "ok": true
+  },
+  "stage2_fix12_test_stage2_fix6_log.txt": {
+   "passed": 40,
+   "total": 40,
+   "expected": 40,
+   "blocked": 0,
+   "exit_code": 0,
+   "ok": true
+  },
+  "stage2_fix12_test_stage2_fix7_log.txt": {
+   "passed": 44,
+   "total": 44,
+   "expected": 44,
+   "blocked": 0,
+   "exit_code": 0,
+   "ok": true
+  },
+  "stage2_fix12_test_stage2_fix8_log.txt": {
+   "passed": 24,
+   "total": 24,
+   "expected": 24,
+   "blocked": 0,
+   "exit_code": 0,
+   "ok": true
+  },
+  "stage2_fix12_test_stage2_fix11_log.txt": {
+   "passed": 40,
+   "total": 40,
+   "expected": 40,
+   "blocked": 0,
+   "exit_code": 0,
+   "ok": true
+  },
+  "stage2_fix12_raw_log.txt": {
+   "passed": 19,
+   "total": 19,
+   "expected": 19,
+   "blocked": 0,
+   "exit_code": 0,
+   "ok": true
+  },
+  "stage2_fix12_test_stage2_fix9_log.txt": {
+   "passed": 24,
+   "total": 24,
+   "expected": 24,
+   "blocked": 0,
+   "exit_code": 0,
+   "ok": true
+  },
+  "stage2_fix12_test_stage2_fix10_log.txt": {
+   "passed": 22,
+   "total": 22,
+   "expected": 22,
+   "blocked": 0,
+   "exit_code": 0,
+   "ok": true
+  }
+ },
+ "all_ok": true,
+ "failures": [],
+ "statistics": {
+  "pure_real": {
+   "classification_counts": {
+    "real": 1,
+    "synthetic": 0,
+    "unknown": 0
+   },
+   "point_classification_counts": {
+    "real": 1,
+    "synthetic": 0,
+    "unknown": 0
+   },
+   "point_classification": {
+    "P-D4": [
+     "real"
+    ]
+   },
+   "coverage_summary_points": {
+    "total_points": 1,
+    "candidate_points": 0,
+    "archived_points": 1,
+    "real_corpus_points_AB": 1,
+    "locally_verified_points_A": 0,
+    "audio_points": 0,
+    "unverified_authorized_points_C": 0,
+    "commercial_points": 0,
+    "training_points": 0,
+    "export_points": 0
+   },
+   "synthetic_total_points": 0,
+   "unknown_total_points": 0,
+   "real_dialect_data": 1,
+   "source_counts_by_classification": {
+    "real": {
+     "SRC-CORPUS-D4": 1
+    },
+    "synthetic": {},
+    "unknown": {}
+   }
+  },
+  "pure_synthetic": {
+   "classification_counts": {
+    "real": 0,
+    "synthetic": 1,
+    "unknown": 0
+   },
+   "point_classification_counts": {
+    "real": 0,
+    "synthetic": 2,
+    "unknown": 0
+   },
+   "point_classification": {
+    "P-SYN12": [
+     "synthetic"
+    ],
+    "P-SYN12-ORPHAN": [
+     "synthetic"
+    ]
+   },
+   "coverage_summary_points": {
+    "total_points": 0,
+    "candidate_points": 0,
+    "archived_points": 0,
+    "real_corpus_points_AB": 0,
+    "locally_verified_points_A": 0,
+    "audio_points": 0,
+    "unverified_authorized_points_C": 0,
+    "commercial_points": 0,
+    "training_points": 0,
+    "export_points": 0
+   },
+   "synthetic_total_points": 2,
+   "unknown_total_points": 0,
+   "real_dialect_data": 0,
+   "source_counts_by_classification": {
+    "real": {},
+    "synthetic": {
+     "SRC-SYN12": 1
+    },
+    "unknown": {}
+   }
+  },
+  "mixed": {
+   "classification_counts": {
+    "real": 1,
+    "synthetic": 1,
+    "unknown": 0
+   },
+   "point_classification_counts": {
+    "real": 1,
+    "synthetic": 2,
+    "unknown": 1
+   },
+   "point_classification": {
+    "P-D2": [
+     "real"
+    ],
+    "P-SYN12": [
+     "synthetic"
+    ],
+    "P-SYN12-ORPHAN": [
+     "synthetic"
+    ],
+    "P-D2-UNK": [
+     "unknown"
+    ]
+   },
+   "coverage_summary_points": {
+    "total_points": 1,
+    "candidate_points": 0,
+    "archived_points": 1,
+    "real_corpus_points_AB": 1,
+    "locally_verified_points_A": 0,
+    "audio_points": 0,
+    "unverified_authorized_points_C": 0,
+    "commercial_points": 0,
+    "training_points": 0,
+    "export_points": 0
+   },
+   "synthetic_total_points": 2,
+   "unknown_total_points": 1,
+   "real_dialect_data": 1,
+   "source_counts_by_classification": {
+    "real": {
+     "SRC-CORPUS-D2": 1
+    },
+    "synthetic": {
+     "SRC-SYN12": 1
+    },
+    "unknown": {}
+   }
+  },
+  "pure_unknown_orphan": {
+   "classification_counts": {
+    "real": 0,
+    "synthetic": 0,
+    "unknown": 0
+   },
+   "point_classification_counts": {
+    "real": 0,
+    "synthetic": 0,
+    "unknown": 1
+   },
+   "point_classification": {
+    "P-D5": [
+     "unknown"
+    ]
+   },
+   "coverage_summary_points": {
+    "total_points": 0,
+    "candidate_points": 0,
+    "archived_points": 0,
+    "real_corpus_points_AB": 0,
+    "locally_verified_points_A": 0,
+    "audio_points": 0,
+    "unverified_authorized_points_C": 0,
+    "commercial_points": 0,
+    "training_points": 0,
+    "export_points": 0
+   },
+   "synthetic_total_points": 0,
+   "unknown_total_points": 1,
+   "real_dialect_data": 0,
+   "source_counts_by_classification": {
+    "real": {},
+    "synthetic": {},
+    "unknown": {}
+   }
+  },
+  "orphan_no_source": {
+   "classification_counts": {
+    "real": 0,
+    "synthetic": 0,
+    "unknown": 0
+   },
+   "point_classification_counts": {
+    "real": 0,
+    "synthetic": 0,
+    "unknown": 1
+   },
+   "point_classification": {
+    "P-B1": [
+     "unknown"
+    ]
+   },
+   "coverage_summary_points": {
+    "total_points": 0,
+    "candidate_points": 0,
+    "archived_points": 0,
+    "real_corpus_points_AB": 0,
+    "locally_verified_points_A": 0,
+    "audio_points": 0,
+    "unverified_authorized_points_C": 0,
+    "commercial_points": 0,
+    "training_points": 0,
+    "export_points": 0
+   },
+   "synthetic_total_points": 0,
+   "unknown_total_points": 1,
+   "real_dialect_data": 0,
+   "source_counts_by_classification": {
+    "real": {},
+    "synthetic": {},
+    "unknown": {}
+   }
+  },
+  "orphan_complete_chain": {
+   "classification_counts": {
+    "real": 0,
+    "synthetic": 0,
+    "unknown": 0
+   },
+   "point_classification_counts": {
+    "real": 1,
+    "synthetic": 0,
+    "unknown": 0
+   },
+   "point_classification": {
+    "P-B4": [
+     "real"
+    ]
+   },
+   "coverage_summary_points": {
+    "total_points": 1,
+    "candidate_points": 0,
+    "archived_points": 0,
+    "real_corpus_points_AB": 0,
+    "locally_verified_points_A": 0,
+    "audio_points": 0,
+    "unverified_authorized_points_C": 0,
+    "commercial_points": 0,
+    "training_points": 0,
+    "export_points": 0
+   },
+   "synthetic_total_points": 0,
+   "unknown_total_points": 0,
+   "real_dialect_data": 0,
+   "source_counts_by_classification": {
+    "real": {},
+    "synthetic": {},
+    "unknown": {}
+   }
+  },
+  "record_all_sources_different_complete": {
+   "classification_counts": {
+    "real": 1,
+    "synthetic": 0,
+    "unknown": 0
+   },
+   "point_classification_counts": {
+    "real": 1,
+    "synthetic": 0,
+    "unknown": 0
+   },
+   "point_classification": {
+    "P-C4": [
+     "real"
+    ]
+   },
+   "coverage_summary_points": {
+    "total_points": 1,
+    "candidate_points": 0,
+    "archived_points": 1,
+    "real_corpus_points_AB": 1,
+    "locally_verified_points_A": 0,
+    "audio_points": 0,
+    "unverified_authorized_points_C": 0,
+    "commercial_points": 0,
+    "training_points": 0,
+    "export_points": 0
+   },
+   "synthetic_total_points": 0,
+   "unknown_total_points": 0,
+   "real_dialect_data": 1,
+   "source_counts_by_classification": {
+    "real": {
+     "SRC-CORPUS-C4": 1
+    },
+    "synthetic": {},
+    "unknown": {}
+   }
+  },
+  "unknown_points_do_not_pollute_real": {
+   "classification_counts": {
+    "real": 1,
+    "synthetic": 0,
+    "unknown": 0
+   },
+   "point_classification_counts": {
+    "real": 1,
+    "synthetic": 0,
+    "unknown": 3
+   },
+   "point_classification": {
+    "P-D3": [
+     "real"
+    ],
+    "P-D3-U1": [
+     "unknown"
+    ],
+    "P-D3-U2": [
+     "unknown"
+    ],
+    "P-D3-U3": [
+     "unknown"
+    ]
+   },
+   "coverage_summary_points": {
+    "total_points": 1,
+    "candidate_points": 0,
+    "archived_points": 1,
+    "real_corpus_points_AB": 1,
+    "locally_verified_points_A": 0,
+    "audio_points": 0,
+    "unverified_authorized_points_C": 0,
+    "commercial_points": 0,
+    "training_points": 0,
+    "export_points": 0
+   },
+   "synthetic_total_points": 0,
+   "unknown_total_points": 3,
+   "real_dialect_data": 1,
+   "source_counts_by_classification": {
+    "real": {
+     "SRC-CORPUS-D3": 1
+    },
+    "synthetic": {},
+    "unknown": {}
+   }
+  }
+ }
+}

@@ -1,0 +1,42 @@
+PASS 前置:五用途可用 
+PASS A1 直接置internal_audit_write=1被拒(authorizer) sqlite3.DatabaseError: not authorized
+PASS A2 直接改scratch_cycle被拒 sqlite3.DatabaseError: not authorized
+PASS A3 删除session_context行被拒 sqlite3.DatabaseError: not authorized
+PASS A4 插入伪造session行(internal=1)被拒 sqlite3.DatabaseError: not authorized
+PASS A5 攻击后internal_audit_write仍为0 
+PASS A6 直接INSERT audit_log被拒 sqlite3.DatabaseError: not authorized
+PASS A7 直接INSERT record_version_log被拒 sqlite3.DatabaseError: not authorized
+PASS A8 DROP守卫触发器被拒(DDL authorizer) sqlite3.DatabaseError: not authorized
+PASS A9 CREATE触发器被拒(DDL authorizer) sqlite3.DatabaseError: not authorized
+PASS A10 PRAGMA writable_schema被拒 sqlite3.DatabaseError: not authorized
+PASS A11 ATTACH被拒 sqlite3.DatabaseError: not authorized
+PASS A12 原始连接置internal_audit_write=1失败(宿主函数缺失) sqlite3.OperationalError: no such function: dialect_trusted_connection
+PASS A13 原始连接改scratch_cycle失败(宿主函数缺失) sqlite3.OperationalError: no such function: dialect_trusted_connection
+PASS A14 原始连接攻击后internal_audit_write仍为0 
+PASS B0 权利变更生成队列且created_by=权利变更人 ('RQ-f5b524769c520750', 'RC-cd7f0fbcc1e886e4', 'pending', 'rights-admin', 'fix6 commercial scope change synthetic')
+PASS B1 篡改队列created_by被拒 sqlite3.DatabaseError: not authorized
+PASS B2 篡改队列created_basis被拒 sqlite3.DatabaseError: not authorized
+PASS B3 篡改队列cycle_id被拒 sqlite3.DatabaseError: not authorized
+PASS B4 篡改队列affected_scopes被拒 sqlite3.DatabaseError: not authorized
+PASS B5 权利变更人自批凭证被拒 sqlite3.IntegrityError: review approval must bind current per-purpose cycle, pending purpose and open queue row
+PASS B6 先置内部标志再篡改created_by组合攻击被拒 sqlite3.DatabaseError: not authorized
+PASS B7 攻击后队列created_by未变 
+PASS C0 新权利变更生成新周期pending (1, 'RC-ece9230a9435dba1', 'pending_review')
+PASS C1 改pending_cycle_commercial回旧周期被拒 sqlite3.DatabaseError: not authorized
+PASS C2 改review_status_commercial=approved被拒 sqlite3.DatabaseError: not authorized
+PASS C3 改pending_commercial=1(伪造pending)被拒 sqlite3.IntegrityError: pending flags/per-purpose cycle/status only set by rights-change or approval-credential trigger
+PASS C4 借旧凭证直接清新周期pending被拒 sqlite3.IntegrityError: pending clear requires current-cycle per-purpose approval credential + resolved queue (commercial)
+PASS C5 改已结案旧队列身份字段被拒 sqlite3.DatabaseError: not authorized
+PASS C6 改已结案旧队列状态被拒 sqlite3.IntegrityError: review queue transition/identity invalid
+PASS D1 修改审批凭证approved_by被拒 sqlite3.DatabaseError: not authorized
+PASS D2 删除审批凭证被拒 sqlite3.DatabaseError: not authorized
+PASS D3 伪造内部权限后删凭证组合攻击被拒 sqlite3.DatabaseError: not authorized
+PASS D4 删除队列行被拒 sqlite3.DatabaseError: not authorized
+PASS D5 凭证与队列完好 
+PASS E1 独立批准+结案+独立清除后商业恢复且其他用途可用 
+PASS E2 全用途变更五pending 
+PASS E3 五用途分别批准恢复后全部可用 
+PASS E4 审计记录完整(触发器内部写入未被authorizer误伤) 11
+PASS E5 流程结束internal_audit_write复位0 
+
+40/40 PASS db=/tmp/fix9-regress/test_stage2_fix6.sqlite json=/tmp/fix9-regress/test_stage2_fix6.json

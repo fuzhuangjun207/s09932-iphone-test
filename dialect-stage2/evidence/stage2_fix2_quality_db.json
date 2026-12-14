@@ -1,0 +1,65 @@
+{
+  "mode": "db",
+  "coverage_summary_points": {
+    "total_points": 1,
+    "candidate_points": 1,
+    "archived_points": 1,
+    "real_corpus_points_AB": 1,
+    "locally_verified_points_A": 0,
+    "audio_points": 0,
+    "unverified_authorized_points_C": 0,
+    "commercial_points": 1,
+    "training_points": 1,
+    "export_points": 1
+  },
+  "counts_records_vs_points": {
+    "candidate": {
+      "records": 2,
+      "points": 1
+    },
+    "archived": {
+      "records": 6,
+      "points": 1
+    },
+    "real_AB": {
+      "records": 4,
+      "points": 1
+    },
+    "verified_A": {
+      "records": 0,
+      "points": 0
+    },
+    "audio": {
+      "records": 0,
+      "points": 0
+    },
+    "commercial": {
+      "records": 2,
+      "points": 1
+    },
+    "training": {
+      "records": 3,
+      "points": 1
+    },
+    "export": {
+      "records": 2,
+      "points": 1
+    }
+  },
+  "pending_authorization_reviews": 0,
+  "pending_rights_entities": {
+    "data_source": 0,
+    "source_authorization": 0
+  },
+  "issues": {
+    "tombstone_violations": [
+      {
+        "entity_type": "speaker",
+        "entity_id": "SP-TOMB"
+      }
+    ]
+  },
+  "issue_counts": {
+    "tombstone_violations": 1
+  }
+}

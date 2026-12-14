@@ -1,0 +1,22 @@
+PASS formal entry 更多->方言翻译 mounts lexical box dLexBox attached
+PASS lazy: index not loaded before first search 
+PASS 粤语+广州 太阳 matched with IPA/source/license 太阳 · 广州（粤语）读音 jit²²tʰɐu²¹₃₅ · 来源 beidasinitic · CC-BY-4.0太阳 · 广州（粤语）读音 tʰai³³ iœŋ²¹ · 来源 liusinitic · CC-BY-4.0词级资料匹配结果，仅作词汇/读音候选解释，不是完整句子翻译或语音识别。 lexibank/beidasinitic, lexibank/liusinitic, SequenceComparison/houchinese — CC BY 4.0
+PASS index SHA256 verified in browser 检索状态：matched · 共 2 条（显示前 2 条） · 索引 11726586 字节 SHA256校验通过 457ms
+PASS indexStats bytes/sha/load_ms recorded {"status":"verified","bytes":11726586,"sha256":"5e04c1f28d260e1ce838a0ca783b566161105c4c8133673551f6facdac5bdf1e","expected_sha256":"5e04c1f28d260e1ce838a0ca783b566161105c4c8133673551f6facdac5bdf1e","load_ms":457,"error":""}
+PASS source filter beidasinitic only 
+PASS no_match honest prompt 检索状态：no_match · 无匹配（不编造方言词汇） · 索引 11726586 字节 SHA256校验通过 457ms
+PASS sentence translation + lexical auxiliary coexist dOut=唔该你，我想睇太阳
+PASS reopen: exactly one lexical box 
+PASS Gemini/OCR/normal-translation regression globals {"proVision":"object","ocrCdn":"object","dialectConvert":"function","bodyHasTranslate":true}
+PASS after reload panel remounts; resource paths 200 {"lexical":200,"retriever":200,"swRegistered":true}
+PASS no page errors in main flow 
+PASS corrupted index SHA256: error surfaced 词级索引加载失败：index SHA256 mismatch: got e9ab06c794166fde78de512765e7aa6d9b5bb23043d05b21c49d596f36e2a4e4 expected 5e04c1f28d260e1ce838a0ca783b566161105c4c8133673551f6facdac5bdf1e (损坏索引已拒绝使用)（整句翻译不受影响）
+PASS corrupted index SHA256: sentence translation still works dOut=唔该你
+PASS index HTTP 404: error surfaced 词级索引加载失败：index HTTP 404（整句翻译不受影响）
+PASS index HTTP 404: sentence translation still works dOut=唔该你
+PASS retriever module load fail: error surfaced 词级索引加载失败：retriever load failed（整句翻译不受影响）
+PASS retriever module load fail: sentence translation still works dOut=唔该你
+PASS dialect-lexical module load fail: error surfaced (no lexical box: module itself failed to load)
+PASS dialect-lexical module load fail: sentence translation still works dOut=唔该你
+browser-e2e 20/20
+BROWSER E2E PASS

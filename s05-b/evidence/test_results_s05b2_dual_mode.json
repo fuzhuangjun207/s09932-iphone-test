@@ -1,0 +1,72 @@
+{
+  "suite": "s05b2_dual_mode",
+  "run_id": "run-bfc5db84949c4f9cb609456fc7770e40",
+  "commit_sha": "ba81046a02468ccc18a79e1baa586f7f2a8c58f8",
+  "source_tree_hash": "bd9e0740ed70852a94ef695c701cae3a9fbc94383b456bc2cdbec333bb0fd940",
+  "total": 12,
+  "passed": 12,
+  "failed": 0,
+  "blocked": 0,
+  "results": [
+    {
+      "name": "01_dual_mode_routing",
+      "result": "PASS",
+      "detail": "douyin/kuaishou/bilibili dual-mode"
+    },
+    {
+      "name": "02_login_takeover_handoff_flow",
+      "result": "PASS",
+      "detail": "takeover-c06767125a994540"
+    },
+    {
+      "name": "03_takeover_never_collects_credentials",
+      "result": "PASS",
+      "detail": "credentials rejected everywhere"
+    },
+    {
+      "name": "04_captcha_rate_limit_pause",
+      "result": "PASS",
+      "detail": "captcha/rate-limit pause, no bypass"
+    },
+    {
+      "name": "05_takeover_expiry",
+      "result": "PASS",
+      "detail": "expired ticket needs re-login"
+    },
+    {
+      "name": "06_task_enqueue_idempotent",
+      "result": "PASS",
+      "detail": "deterministic task_key dedup"
+    },
+    {
+      "name": "07_takeover_task_park_and_resume",
+      "result": "PASS",
+      "detail": "takeover task parks then resumes"
+    },
+    {
+      "name": "08_crash_recovery_persistent",
+      "result": "PASS",
+      "detail": "stale running recovered, completed untouched"
+    },
+    {
+      "name": "09_retry_backoff_and_exhaustion",
+      "result": "PASS",
+      "detail": "backoff + exhaustion"
+    },
+    {
+      "name": "10_platform_status_integrity",
+      "result": "PASS",
+      "detail": "19 platforms, 3 verified, takeover awaiting user"
+    },
+    {
+      "name": "11_verification_batch_import",
+      "result": "PASS",
+      "detail": "2 new gate-A candidates, kuaishou no-result recorded"
+    },
+    {
+      "name": "12_combined_candidate_stats",
+      "result": "PASS",
+      "detail": "22 candidates total, all gate A"
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+PASS A直接插入伪造被拒 sqlite3.IntegrityError: A grade requires prior verification_record; insert as B/C then promote
+PASS C无核验记录升级A被拒 sqlite3.IntegrityError: grade change forbidden except B/C->A with correct verification + effective authorization scope + consent
+PASS C+correct核验+授权升级A成功 
+PASS B仅证明无授权记录被拒 sqlite3.IntegrityError: granted requires effective source authorization scope_text + speaker consent scope_text
+PASS C无来源被拒 sqlite3.IntegrityError: granted requires effective source authorization scope_text + speaker consent scope_text
+PASS A升级无授权(granted)被拒 sqlite3.IntegrityError: grade change forbidden except B/C->A with correct verification + effective authorization scope + consent
+PASS D改级冒充A被拒 sqlite3.IntegrityError: grade change forbidden except B/C->A with correct verification + effective authorization scope + consent
+PASS E改级冒充B被拒 sqlite3.IntegrityError: grade change forbidden except B/C->A with correct verification + effective authorization scope + consent
+PASS 可用集=授权A/B/C,未授权C与D/E排除 ['R-A', 'R-A2', 'R-B', 'R-C-GRANTED']
+PASS 已验证集只有A 
+PASS 覆盖按DISTINCT点(同点2条只算1) (2, 2, 1, 1, 1)
+PASS 撤回退出可用集 
+PASS 撤回后恢复withdrawn=0被拒 sqlite3.IntegrityError: withdrawal is terminal
+PASS 撤回后改回granted被拒 sqlite3.IntegrityError: withdrawal is terminal
+PASS 同意有效时C在可用集 
+PASS 同意撤回后语料退出可用集(即使行内granted) 
+PASS 同意撤回不可逆 sqlite3.IntegrityError: consent identity/withdrawal is terminal
+PASS 音频撤回退出usable_audio 
+PASS 音频删除后恢复active被拒 sqlite3.IntegrityError: audio withdrawal/deletion transition invalid or terminal
+PASS 音频撤回自动墓碑可查 
+PASS 墓碑推进primary_deleted 
+grade_stats: [('A', 2), ('C', 4), ('D', 1), ('E', 1)]
+coverage_summary: (2, 2, 2, 1, 1, 1, 1, 2, 2, 2)
+usable_corpus: ['R-A', 'R-A2', 'R-C-GRANTED']
+
+21/21 PASS db=/tmp/fix12-regression/hard.sqlite json=/tmp/fix12-regression/hard.json

@@ -1,0 +1,51 @@
+PASS A1 DB来源/授权日期严格校验在生产检查器内且无字符串截取比较 
+PASS A2 SQL有效授权候选集严格日期校验且Python层给出具体原因 
+PASS A3 schema v7三日期字段可空未改且fix11/fix12/fix13机制不回退 
+PASS B1 DB来源合法未来expires_at允许继续核验real ['complete_provenance_chain']
+PASS B2 DB来源expires_at='2025-12-13' unknown具体原因不污染真实total ['point_source_expired:2025-12-13']
+PASS B3 DB来源expires_at='not-a-date' unknown具体原因不污染真实total ['point_source_expiry_invalid_date:not-a-date']
+PASS B4 DB来源expires_at='2026-13-40' unknown具体原因不污染真实total ['point_source_expiry_invalid_date:2026-13-40']
+PASS B5 DB来源expires_at='2099-02-30' unknown具体原因不污染真实total ['point_source_expiry_invalid_date:2099-02-30']
+PASS B6 DB来源expires_at='' unknown具体原因不污染真实total ['point_source_expiry_invalid_date:']
+PASS B7 DB来源expires_at='   ' unknown具体原因不污染真实total ['point_source_expiry_invalid_date:   ']
+PASS B8 DB来源expires_at='2027-12-13T00:00:00' unknown具体原因不污染真实total ['point_source_expiry_invalid_date:2027-12-13T00:00:00']
+PASS B9 DB来源expires_at=NULL按schema可空语义允许real ['complete_provenance_chain']
+PASS C1 DB授权合法有效期允许real且SQL候选选中 ['complete_provenance_chain']
+PASS C2 DB授权日期{'valid_from': '2027-12-13', 'valid_to': '2028-12-12'} unknown具体原因SQL候选为空不污染真实total ['point_source_authorization_missing_or_invalid', 'point_authorization_valid_from_not_yet_effective:2027-12-13']
+PASS C3 DB授权日期{'valid_from': None, 'valid_to': '2025-12-13'} unknown具体原因SQL候选为空不污染真实total ['point_source_authorization_missing_or_invalid', 'point_authorization_valid_to_expired:2025-12-13']
+PASS C4 DB授权日期{'valid_from': 'not-a-date', 'valid_to': None} unknown具体原因SQL候选为空不污染真实total ['point_source_authorization_missing_or_invalid', 'point_authorization_valid_from_invalid_date:not-a-date']
+PASS C5 DB授权日期{'valid_to': 'not-a-date'} unknown具体原因SQL候选为空不污染真实total ['point_source_authorization_missing_or_invalid', 'point_authorization_valid_to_invalid_date:not-a-date']
+PASS C6 DB授权日期{'valid_from': '2026-02-30'} unknown具体原因SQL候选为空不污染真实total ['point_source_authorization_missing_or_invalid', 'point_authorization_valid_from_invalid_date:2026-02-30']
+PASS C7 DB授权日期{'valid_to': '2099-02-30'} unknown具体原因SQL候选为空不污染真实total ['point_source_authorization_missing_or_invalid', 'point_authorization_valid_to_invalid_date:2099-02-30']
+PASS C8 DB授权日期{'valid_from': ''} unknown具体原因SQL候选为空不污染真实total ['point_source_authorization_missing_or_invalid', 'point_authorization_valid_from_invalid_date:']
+PASS C9 DB授权日期{'valid_from': None, 'valid_to': ''} unknown具体原因SQL候选为空不污染真实total ['point_source_authorization_missing_or_invalid', 'point_authorization_valid_to_invalid_date:']
+PASS C10 DB授权日期{'valid_from': '   ', 'valid_to': None} unknown具体原因SQL候选为空不污染真实total ['point_source_authorization_missing_or_invalid', 'point_authorization_valid_from_invalid_date:   ']
+PASS C11 DB授权日期{'valid_to': '2027-12-13T00:00:00'} unknown具体原因SQL候选为空不污染真实total ['point_source_authorization_missing_or_invalid', 'point_authorization_valid_to_invalid_date:2027-12-13T00:00:00']
+PASS C12 DB授权valid_from/valid_to=NULL按schema可空语义允许real ['complete_provenance_chain']
+PASS C13 DB非法授权被SQL候选集排除且同源合法授权可real ['complete_provenance_chain']
+PASS C14 DB corpus绑定授权非法日期unknown即使同源另有合法授权 ['corpus_authorization_valid_to_invalid_date:not-a-date', 'auth_not_currently_valid']
+PASS D1 DB corpus链来源日期异常unknown其余三链无问题 ['corpus_source_expiry_invalid_date:not-a-date']
+PASS D2 DB point链来源日期异常unknown其余三链无问题 ['point_source_expiry_invalid_date:not-a-date']
+PASS D3 DB admin链来源日期异常unknown其余三链无问题 ['admin_source_expiry_invalid_date:not-a-date']
+PASS D4 DB class链来源日期异常unknown其余三链无问题 ['class_source_expiry_invalid_date:not-a-date']
+PASS D5 DB corpus链授权日期异常unknown具体原因 ['corpus_authorization_valid_to_invalid_date:not-a-date', 'auth_not_currently_valid']
+PASS D6 DB point链授权日期异常unknown具体原因 ['point_source_authorization_missing_or_invalid', 'point_authorization_valid_from_invalid_date:not-a-date']
+PASS D7 DB admin链授权日期异常unknown具体原因 ['admin_source_authorization_missing_or_invalid', 'admin_authorization_valid_from_invalid_date:not-a-date']
+PASS D8 DB class链授权日期异常unknown具体原因 ['class_source_authorization_missing_or_invalid', 'class_authorization_valid_from_invalid_date:not-a-date']
+PASS D9 DB四链互异但来源/授权日期均合法仍real ['complete_provenance_chain']
+PASS E1 DB孤立点point链来源日期异常unknown不计真实total_points ['point_source_expiry_invalid_date:not-a-date']
+PASS E2 DB孤立点admin链来源日期异常unknown不计真实total_points ['admin_source_expiry_invalid_date:not-a-date']
+PASS E3 DB孤立点class链来源日期异常unknown不计真实total_points ['class_source_expiry_invalid_date:not-a-date']
+PASS E4 DB孤立点三链日期均合法计真实total_points ['complete_point_admin_source_chain']
+PASS F1 JSON/DB同组日期分类一致(real)同口径 (['complete_provenance_chain'], ['complete_provenance_chain', 'json_registry_verified_source_chains'])
+PASS F2 JSON/DB同组日期分类一致(unknown)同口径 (['point_source_expiry_invalid_date:not-a-date'], ['point_source_expiry_invalid_date:not-a-date'])
+PASS F3 JSON/DB同组日期分类一致(unknown)同口径 (['point_source_expired:2025-12-13'], ['point_source_expired:2025-12-13'])
+PASS F4 JSON/DB同组日期分类一致(unknown)同口径 (['point_source_authorization_missing_or_invalid', 'point_authorization_valid_from_not_yet_effective:2027-12-13'], ['point_authorization_valid_from_not_yet_effective:2027-12-13'])
+PASS F5 JSON/DB同组日期分类一致(unknown)同口径 (['point_source_authorization_missing_or_invalid', 'point_authorization_valid_to_expired:2025-12-13'], ['point_authorization_valid_to_expired:2025-12-13'])
+PASS F6 JSON/DB同组日期分类一致(unknown)同口径 (['point_source_authorization_missing_or_invalid', 'point_authorization_valid_from_invalid_date:not-a-date'], ['point_authorization_valid_from_invalid_date:not-a-date'])
+PASS F7 JSON/DB同组日期分类一致(unknown)同口径 (['point_source_expiry_invalid_date:'], ['point_source_expiry_invalid_date:'])
+PASS F8 JSON/DB同组日期分类一致(real)同口径 (['complete_provenance_chain'], ['complete_provenance_chain', 'json_registry_verified_source_chains'])
+PASS G1 DB混合真实/非法日期未知/合成隔离真实total_points不被污染 {'real': 1, 'synthetic': 1, 'unknown': 1}
+PASS G2 CLI DB非法来源日期unknown真实total=0具体原因 0
+
+49/49 PASS failed=0 blocked=0 json=/home/hatch/workspace/s04-fix15/dialect-stage2/evidence/stage2_fix15_fix14_results.json

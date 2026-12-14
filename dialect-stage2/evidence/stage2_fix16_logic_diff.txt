@@ -1,0 +1,572 @@
+diff --git a/dialect-stage2/tools/dialect_quality_check.py b/dialect-stage2/tools/dialect_quality_check.py
+index f01d594..ad11abf 100644
+--- a/dialect-stage2/tools/dialect_quality_check.py
++++ b/dialect-stage2/tools/dialect_quality_check.py
+@@ -1,5 +1,5 @@
+ #!/usr/bin/env python3
+-"""方言语料数据质量检查 (stdlib only; S04 第二阶段 fix14 版).
++"""方言语料数据质量检查 (stdlib only; S04 第二阶段 fix16 版).
+ 
+ 两种输入:
+   1) JSON 数组文件: 每条语料 dict, 字段见 schema.sql corpus_record, 可选
+@@ -99,6 +99,24 @@ fix15 P1 SQLite 旧版本日期规范化兼容: 旧版 SQLite (实测官方
+   date() 默认规范化行为; length=10、年份非 0000、NULL 可空
+   语义与有效期边界比较均保留, 与 Python _parse_strict_date
+   边界一致.
++
++fix16 P1 Python/SQLite 日期时区基准统一 UTC: 此前 Python
++  _date_problem 用本地时区日期, SQLite date('now') 为 UTC,
++  本地与 UTC 日期不一致时 (如 UTC+8 已进下一天而 UTC 未切换)
++  expires_at/valid_from/valid_to 边界判定不一致. 现统一:
++  Python 基准日只由 _utc_today() 以
++  datetime.datetime.now(datetime.timezone.utc).date() 取得,
++  SQLite date('now') 本即 UTC 并明确该语义; DB 来源
++  expires_at、DB 授权 valid_from/valid_to、JSON 来源/授权
++  注册表、SQL 有效授权候选集、Python 分类共用同一基准日,
++  任一函数不得各自读本地日期. check()/check_db() 入口只
++  解析一次 as_of_date (可注入 date/严格 YYYY-MM-DD 字符串/
++  带时区 datetime 按 UTC 换算, 供确定性测试; 缺省为当前
++  UTC 日期), 再传给全部 Python 判定与 SQL 候选集命名参数
++  :as_of_date; check_db 另以同一基准日建 TEMP 视图遮蔽
++  schema 视图中的 date('now') (schema v7 文件不改), 使
++  可用集/覆盖计数与分类同基准、同快照, 跨 UTC 午夜亦不
++  分叉. 报告标注 as_of_date 与 date_basis=UTC.
+ """
+ import datetime, json, re, sys, collections, hashlib
+ 
+@@ -142,11 +160,55 @@ def _parse_strict_date(value):
+         return None
+ 
+ 
+-def _date_problem(prefix, label, value, kind):
++def _utc_today(now=None):
++    """当前 UTC 日期 (fix16 唯一读系统时钟处).
++
++    缺省取 datetime.datetime.now(datetime.timezone.utc).date(),
++    与 SQLite date('now') 同为 UTC, 不受本地时区影响. now 可
++    注入带时区 datetime (按 UTC 换算日期) 供边界测试; 无时区
++    datetime 按 UTC 时刻解释, 不按本地时区解释.
++    """
++    if now is None:
++        return datetime.datetime.now(datetime.timezone.utc).date()
++    if isinstance(now, datetime.datetime):
++        if now.tzinfo is None:
++            return now.date()
++        return now.astimezone(datetime.timezone.utc).date()
++    raise TypeError("now must be a datetime or None")
++
++
++def _resolve_as_of_date(as_of_date=None):
++    """解析统一基准日 as_of_date -> datetime.date (UTC 基准).
++
++    None: 当前 UTC 日期 (_utc_today). date: 原样. 带时区
++    datetime: 换算 UTC 后取日期 (无时区按 UTC 时刻). str:
++    必须严格 YYYY-MM-DD 真实日历日期, 否则 ValueError.
++    check()/check_db() 入口只解析一次并向下传递, 各判定函数
++    不得各自读本地日期.
++    """
++    if as_of_date is None:
++        return _utc_today()
++    if isinstance(as_of_date, datetime.datetime):
++        return _utc_today(as_of_date)
++    if isinstance(as_of_date, datetime.date):
++        return as_of_date
++    if isinstance(as_of_date, str):
++        parsed = _parse_strict_date(as_of_date)
++        if parsed is None:
++            raise ValueError(
++                f"as_of_date must be strict YYYY-MM-DD: {as_of_date!r}")
++        return parsed
++    raise TypeError("as_of_date must be date/datetime/str/None")
++
++
++def _date_problem(prefix, label, value, kind, as_of_date=None):
+     """kind: expiry (过去=过期) / valid_from / valid_to.
+ 
+     DB 与 JSON 共用同一规则: NULL 允许 (schema v7 可空), 非 NULL
+-    必须严格合法日期; 非法/过期/未生效均给具体原因.
++    必须严格合法日期; 非法/过期/未生效均给具体原因. 边界与
++    as_of_date (UTC 基准, 缺省当前 UTC 日期) 比较: 等于基准日
++    仍有效 (expires_at/valid_to 当日未过期, valid_from 当日
++    已生效), 与 SQL 候选集 <=/>= 同口径.
+     """
+     if value is None:
+         return None
+@@ -155,7 +217,7 @@ def _date_problem(prefix, label, value, kind):
+         if kind == "expiry":
+             return f"{prefix}_source_expiry_invalid_date:{value}"
+         return f"{prefix}_{label}_invalid_date:{value}"
+-    today = datetime.date.today()
++    today = _resolve_as_of_date(as_of_date)
+     if kind in ("expiry", "valid_to") and parsed < today:
+         return f"{prefix}_{label}_expired:{value}"
+     if kind == "valid_from" and parsed > today:
+@@ -163,12 +225,13 @@ def _date_problem(prefix, label, value, kind):
+     return None
+ 
+ 
+-def _auth_date_problems(prefix, valid_from, valid_to):
++def _auth_date_problems(prefix, valid_from, valid_to, as_of_date=None):
+     problems = []
+     for label, value, kind in (
+             ("authorization_valid_from", valid_from, "valid_from"),
+             ("authorization_valid_to", valid_to, "valid_to")):
+-        problem = _date_problem(prefix, label, value, kind)
++        problem = _date_problem(prefix, label, value, kind,
++                                as_of_date=as_of_date)
+         if problem:
+             problems.append(problem)
+     return problems
+@@ -223,7 +286,7 @@ def _chain_markers(prefix, chain):
+     return markers
+ 
+ 
+-def _chain_problems(prefix, chain, require_auth=True):
++def _chain_problems(prefix, chain, require_auth=True, as_of_date=None):
+     """一条来源链为何不能证明真实; 空列表=链完整可追溯."""
+     if not chain.get("source_id"):
+         return [f"{prefix}_source_missing"]
+@@ -241,7 +304,8 @@ def _chain_problems(prefix, chain, require_auth=True):
+     # fix14: expires_at 严格日期校验 (NULL 按 schema v7 可空允许;
+     # 非法/空白/过期均具体报错, 不再字符串截取比较).
+     expiry_problem = _date_problem(
+-        prefix, "source", chain.get("expires_at"), "expiry")
++        prefix, "source", chain.get("expires_at"), "expiry",
++        as_of_date=as_of_date)
+     if expiry_problem:
+         problems.append(expiry_problem)
+     if chain.get("review_status_text") != "approved":
+@@ -261,7 +325,7 @@ def _chain_problems(prefix, chain, require_auth=True):
+         for cand in chain.get("_auth_candidates") or []:
+             for problem in _auth_date_problems(
+                     prefix, cand.get("valid_from"),
+-                    cand.get("valid_to")):
++                    cand.get("valid_to"), as_of_date=as_of_date):
+                 if problem not in problems:
+                     problems.append(problem)
+     # corpus 绑定授权日期单独严格校验: 即使同 source 另有有效
+@@ -269,17 +333,17 @@ def _chain_problems(prefix, chain, require_auth=True):
+     if chain.get("bound_auth_id"):
+         for problem in _auth_date_problems(
+                 prefix, chain.get("bound_valid_from"),
+-                chain.get("bound_valid_to")):
++                chain.get("bound_valid_to"), as_of_date=as_of_date):
+             if problem not in problems:
+                 problems.append(problem)
+     return problems
+ 
+ 
+-def _source_chain_detail(r, prefixes=CHAIN_PREFIXES):
++def _source_chain_detail(r, prefixes=CHAIN_PREFIXES, as_of_date=None):
+     detail = {}
+     for prefix in prefixes:
+         chain = _chain_of(r, prefix)
+-        problems = _chain_problems(prefix, chain)
++        problems = _chain_problems(prefix, chain, as_of_date=as_of_date)
+         public = {k: v for k, v in chain.items()
+                   if not k.startswith("_")}
+         detail[prefix] = dict(public, problems=problems)
+@@ -362,7 +426,7 @@ def _json_chain_fields(prefix, r):
+             "self_scope_text": r.get(prefix + "_auth_scope_text")}
+ 
+ 
+-def _json_chain_detail(prefix, r, registries=None):
++def _json_chain_detail(prefix, r, registries=None, as_of_date=None):
+     """JSON 一条来源链对注册表实体的核验详情.
+ 
+     自填字段只作待核验声明并与注册表比对; 来源/授权实体不存在、
+@@ -425,7 +489,7 @@ def _json_chain_detail(prefix, r, registries=None):
+         if src["revoked_at"]:
+             problems.append(f"{prefix}_source_revoked")
+         expiry = _date_problem(prefix, "source", src["expires_at"],
+-                               "expiry")
++                               "expiry", as_of_date=as_of_date)
+         if expiry:
+             problems.append(expiry)
+         # 自填声明与注册表实体不一致: 不得采信自填值.
+@@ -482,7 +546,7 @@ def _json_chain_detail(prefix, r, registries=None):
+     if a["revoked_at"] or a["status"] == "revoked":
+         problems.append(f"{prefix}_authorization_revoked")
+     problems.extend(_auth_date_problems(
+-        prefix, a["valid_from"], a["valid_to"]))
++        prefix, a["valid_from"], a["valid_to"], as_of_date=as_of_date))
+     if fields["self_authorization_status"] is not None \
+             and fields["self_authorization_status"] != a["status"]:
+         problems.append(
+@@ -494,9 +558,10 @@ def _json_chain_detail(prefix, r, registries=None):
+     return detail
+ 
+ 
+-def _json_chain_problems(prefix, r, registries=None):
++def _json_chain_problems(prefix, r, registries=None, as_of_date=None):
+     """JSON 一条来源链为何不能证明真实; 无注册表 fail-closed."""
+-    return _json_chain_detail(prefix, r, registries)["problems"]
++    return _json_chain_detail(prefix, r, registries,
++                              as_of_date=as_of_date)["problems"]
+ 
+ 
+ def _json_registry_markers(r, registries):
+@@ -520,7 +585,8 @@ def _json_registry_markers(r, registries):
+     return markers
+ 
+ 
+-def _classify_json_record(r, declared_synthetic=False, registries=None):
++def _classify_json_record(r, declared_synthetic=False, registries=None,
++                          as_of_date=None):
+     """JSON 记录逐条分类. 返回 (class, reasons).
+ 
+     fix13: 自填 ID/granted/approved/许可证/证明不构成证明; 四链
+@@ -564,7 +630,8 @@ def _classify_json_record(r, declared_synthetic=False, registries=None):
+         missing.append("authorization_not_granted")
+     # fix12 四链分别核验 + fix13 注册表实体核验 (含 corpus 链).
+     for prefix in CHAIN_PREFIXES:
+-        missing.extend(_json_chain_problems(prefix, r, registries))
++        missing.extend(_json_chain_problems(
++            prefix, r, registries, as_of_date=as_of_date))
+     if r.get("authenticity_grade") not in ("A", "B", "C"):
+         missing.append("grade_not_ABC")
+     if r.get("authenticity_grade") == "A" \
+@@ -621,7 +688,7 @@ def _coverage_counts(records):
+ 
+ 
+ def check(records, synthetic_fixture=False, source_registry=None,
+-          authorization_registry=None):
++          authorization_registry=None, as_of_date=None):
+     # 顶层 dict 形式: {"records": [...], "source_registry": [...],
+     # "authorization_registry": [...]}; 注册表与记录自填字段分离.
+     if isinstance(records, dict):
+@@ -629,7 +696,11 @@ def check(records, synthetic_fixture=False, source_registry=None,
+             source_registry = records.get("source_registry")
+         if authorization_registry is None:
+             authorization_registry = records.get("authorization_registry")
++        if as_of_date is None:
++            as_of_date = records.get("as_of_date")
+         records = records.get("records") or []
++    # fix16: 基准日只解析一次 (UTC), 全部分类/注册表判定共用.
++    as_of = _resolve_as_of_date(as_of_date)
+     registries = _normalize_registries(source_registry,
+                                        authorization_registry)
+     issues = collections.defaultdict(list)
+@@ -728,7 +799,8 @@ def check(records, synthetic_fixture=False, source_registry=None,
+     classified = {c: [] for c in CLASSES}
+     classification = {}
+     for r in active:
+-        cls, reasons = _classify_json_record(r, synthetic_fixture, registries)
++        cls, reasons = _classify_json_record(
++            r, synthetic_fixture, registries, as_of_date=as_of)
+         classified[cls].append(r)
+         classification[r["record_id"]] = {
+             "class": cls, "reasons": reasons,
+@@ -742,7 +814,8 @@ def check(records, synthetic_fixture=False, source_registry=None,
+             "speaker_id": r.get("speaker_id"),
+             "consent_id": r.get("consent_id"),
+             "source_chain": {prefix: _json_chain_detail(
+-                prefix, r, registries) for prefix in CHAIN_PREFIXES}}
++                prefix, r, registries, as_of_date=as_of)
++                for prefix in CHAIN_PREFIXES}}
+     if classified["unknown"]:
+         issues["unknown_provenance"] = [
+             r["record_id"] for r in classified["unknown"]]
+@@ -770,6 +843,8 @@ def check(records, synthetic_fixture=False, source_registry=None,
+                 counter.items(), key=lambda kv: str(kv[0]))}
+         return out
+     report = {
++        "as_of_date": as_of.isoformat(),
++        "date_basis": "UTC",
+         "synthetic_fixture": bool(synthetic_fixture
+                                   or classified["synthetic"]),
+         "synthetic_fixture_declared": bool(synthetic_fixture),
+@@ -841,7 +916,7 @@ def check(records, synthetic_fixture=False, source_registry=None,
+     return report
+ 
+ 
+-def _classify_db_record(r):
++def _classify_db_record(r, as_of_date=None):
+     """DB 记录逐条分类 (r 为多表 JOIN 行 dict). 返回 (class, reasons).
+ 
+     fix12: corpus/point/admin/class 四条来源链分别核验; 任一链
+@@ -887,7 +962,7 @@ def _classify_db_record(r):
+     for prefix in CHAIN_PREFIXES:
+         missing.extend(_chain_problems(
+             prefix, _chain_of(r, prefix),
+-            require_auth=(prefix != "corpus")))
++            require_auth=(prefix != "corpus"), as_of_date=as_of_date))
+     if not r.get("source_authorization_id") or not r.get("auth_id"):
+         missing.append("missing:source_authorization")
+     elif r.get("auth_source_id") != r.get("source_id"):
+@@ -901,7 +976,8 @@ def _classify_db_record(r):
+         # 具体原因已由 corpus 链 _chain_problems 给出; 此处保留
+         # 历史汇总原因 auth_not_currently_valid.
+         bound_date_problems = _auth_date_problems(
+-            "corpus", r.get("auth_valid_from"), r.get("auth_valid_to"))
++            "corpus", r.get("auth_valid_from"), r.get("auth_valid_to"),
++            as_of_date=as_of_date)
+         if r.get("auth_revoked_at") or r.get("auth_pending_text") \
+                 or bound_date_problems:
+             missing.append("auth_not_currently_valid")
+@@ -937,7 +1013,7 @@ def _classify_db_record(r):
+     return "real", ["complete_provenance_chain"]
+ 
+ 
+-def _classify_orphan_point(p):
++def _classify_orphan_point(p, as_of_date=None):
+     """无 (未撤回) 记录的方言点分类. 返回 (class, reasons).
+ 
+     fix12: 不得仅凭 admin_data_version 认定 real; 方言点与区划
+@@ -961,8 +1037,10 @@ def _classify_orphan_point(p):
+         problems.append("admin_division_missing")
+     if not p.get("admin_data_version"):
+         problems.append("missing:admin_division.data_version")
+-    problems.extend(_chain_problems("point", _chain_of(p, "point")))
+-    problems.extend(_chain_problems("admin", _chain_of(p, "admin")))
++    problems.extend(_chain_problems(
++        "point", _chain_of(p, "point"), as_of_date=as_of_date))
++    problems.extend(_chain_problems(
++        "admin", _chain_of(p, "admin"), as_of_date=as_of_date))
+     if p.get("class_id"):
+         if not p.get("class_name"):
+             problems.append("missing:dialect_classification")
+@@ -972,7 +1050,7 @@ def _classify_orphan_point(p):
+             problems.append(
+                 "classification_not_approved_or_unsourced")
+         problems.extend(_chain_problems(
+-            "class", _chain_of(p, "class")))
++            "class", _chain_of(p, "class"), as_of_date=as_of_date))
+     if problems:
+         if p.get("admin_data_version") and not p.get("point_source_id"):
+             problems.append(
+@@ -1001,17 +1079,25 @@ def _strict_date_sql(expr):
+             f" AND substr({expr}, 1, 4) <> '0000')")
+ 
+ 
+-def _valid_auth_sql(source_expr):
++def _valid_auth_sql(source_expr, as_of_date=None):
+     """某来源有效授权子查询: granted+文本复审 approved+scope allowed+无待复审+未撤销+严格日期在有效期内, 返回 auth_id.
+ 
+     fix14: valid_from/valid_to 非 NULL 时先严格日期校验再与
+-    date('now') 比较, 非法日期不得进入有效授权候选集合
++    基准日比较, 非法日期不得进入有效授权候选集合
+     (不得只在 Python 层检查而让 SQL 继续选中非法授权).
+     NULL 按 schema v7 可空语义允许.
+     fix15: 严格校验经 _strict_date_sql 的 '+0 days' 强制规范
+     化, 旧版 SQLite (如 3.37.2) 不规范化不存在日历日期时
+     亦不得进入候选集合.
++    fix16: 基准日为 UTC. as_of_date 缺省时用 date('now')
++    (SQLite 的 'now' 本即 UTC, 与 Python _utc_today 同基准);
++    注入 as_of_date 时改用命名参数 date(:as_of_date), 调用方
++    须以 {"as_of_date": "YYYY-MM-DD"} 绑定执行, 使 SQL 候选
++    集与 Python 分类共用同一注入基准日, 不各自读时钟.
++    边界含基准日: valid_from <= 基准日 <= valid_to.
+     """
++    basis = ("date('now')" if as_of_date is None
++             else "date(:as_of_date)")
+     return ("(SELECT va.auth_id FROM source_authorization va"
+             f" WHERE va.source_id = {source_expr}"
+             " AND va.status = 'granted'"
+@@ -1020,24 +1106,76 @@ def _valid_auth_sql(source_expr):
+             " AND va.pending_text = 0 AND va.revoked_at IS NULL"
+             " AND (va.valid_from IS NULL OR ("
+             + _strict_date_sql("va.valid_from")
+-            + " AND va.valid_from <= date('now')))"
++            + f" AND va.valid_from <= {basis}))"
+             " AND (va.valid_to IS NULL OR ("
+             + _strict_date_sql("va.valid_to")
+-            + " AND va.valid_to >= date('now')))"
++            + f" AND va.valid_to >= {basis}))"
+             " ORDER BY va.auth_id LIMIT 1)")
+ 
+ 
+-def check_db(path, synthetic_fixture=False):
+-    """读 schema 文件库: 逐条分类隔离统计 + 一致性/审计/墓碑/复审检查."""
++# fix16: check_db 以同一 as_of 基准日遮蔽 schema 视图的
++# date('now') (UTC). 按依赖序建 TEMP 视图: 后建视图引用先建
++# 的 TEMP 视图, 不回落到 main 中仍用真实 date('now') 的视图.
++_AS_OF_VIEW_ORDER = (
++    "usable_text_corpus", "usable_corpus",
++    "usable_commercial_corpus", "usable_training_corpus",
++    "usable_export_corpus", "usable_audio", "verified_corpus",
++    "archived_corpus", "candidate_corpus", "corpus_rights_state",
++    "point_coverage", "coverage_summary", "tombstone_violations")
++
++
++def _install_as_of_temp_views(db, as_of):
++    """在检查连接上以 as_of 基准日重建 schema 视图 (TEMP).
++
++    schema v7 文件与库内视图定义不改; 仅把视图 SQL 中的
++    date('now') 替换为 date('<as_of>') (as_of 为已校验的
++    date 对象 isoformat, 无注入面) 并建为 TEMP VIEW 遮蔽
++    main 视图, 使可用集/覆盖/墓碑等计数与 Python 分类、
++    SQL 有效授权候选集同一 UTC 基准日同一快照. 注入过去/
++    未来基准日测试时亦然, 不被真实系统日期污染. 库中不
++    存在的视图跳过 (后续查询按原行为报错, 不掩盖缺失).
++    返回实际遮蔽的视图名列表.
++    """
++    iso = _resolve_as_of_date(as_of).isoformat()
++    installed = []
++    for name in _AS_OF_VIEW_ORDER:
++        row = db.execute(
++            "SELECT sql FROM sqlite_master"
++            " WHERE type = 'view' AND name = ?", (name,)).fetchone()
++        if not row or not row[0]:
++            continue
++        sql = re.sub(r"^CREATE\s+VIEW\s+(?:IF\s+NOT\s+EXISTS\s+)?",
++                     "CREATE TEMP VIEW ", row[0], flags=re.I)
++        sql = re.sub(r"date\(\s*'now'\s*\)", f"date('{iso}')", sql,
++                     flags=re.I)
++        sql = re.sub(r'date\(\s*"now"\s*\)', f"date('{iso}')", sql,
++                     flags=re.I)
++        db.execute(sql)
++        installed.append(name)
++    return installed
++
++
++def check_db(path, synthetic_fixture=False, as_of_date=None):
++    """读 schema 文件库: 逐条分类隔离统计 + 一致性/审计/墓碑/复审检查.
++
++    fix16: as_of_date 为统一 UTC 基准日 (可注入 date/严格
++    字符串/带时区 datetime; 缺省当前 UTC 日期, 与 SQLite
++    date('now') 同基准). 入口只解析一次, Python 分类、SQL
++    有效授权候选集 (:as_of_date 命名参数) 与 TEMP 遮蔽的
++    schema 视图共用同一基准日.
++    """
+     import sqlite3
++    as_of = _resolve_as_of_date(as_of_date)
++    as_of_params = {"as_of_date": as_of.isoformat()}
+     db = sqlite3.connect(f"file:{path}?mode=ro", uri=True)
+     db.row_factory = sqlite3.Row
++    _install_as_of_temp_views(db, as_of)
+ 
+-    def one(sql):
+-        return db.execute(sql).fetchone()[0]
++    def one(sql, params=None):
++        return db.execute(sql, params or {}).fetchone()[0]
+ 
+-    def rows(sql):
+-        return [dict(r) for r in db.execute(sql)]
++    def rows(sql, params=None):
++        return [dict(r) for r in db.execute(sql, params or {})]
+ 
+     # ===== 逐条记录分类 (来源/区划/分类/发音人/同意/授权可追溯) =====
+     # fix12: corpus/point/admin/class 四条来源链分别 JOIN 获取各自
+@@ -1129,10 +1267,15 @@ def check_db(path, synthetic_fixture=False):
+                  ON sa.auth_id = c.source_authorization_id
+           LEFT JOIN speaker sp ON sp.speaker_id = c.speaker_id
+           LEFT JOIN consent_record k ON k.consent_id = c.consent_id"""
+-        .replace("__POINT_VALID_AUTH__", _valid_auth_sql("p.source_id"))
+-        .replace("__ADMIN_VALID_AUTH__", _valid_auth_sql("ad.source_id"))
+-        .replace("__CLASS_VALID_AUTH__", _valid_auth_sql("dc.source_id"))
+-        .replace("__CORPUS_VALID_AUTH__", _valid_auth_sql("c.source_id")))
++        .replace("__POINT_VALID_AUTH__",
++                 _valid_auth_sql("p.source_id", as_of_date=as_of))
++        .replace("__ADMIN_VALID_AUTH__",
++                 _valid_auth_sql("ad.source_id", as_of_date=as_of))
++        .replace("__CLASS_VALID_AUTH__",
++                 _valid_auth_sql("dc.source_id", as_of_date=as_of))
++        .replace("__CORPUS_VALID_AUTH__",
++                 _valid_auth_sql("c.source_id", as_of_date=as_of)),
++        as_of_params)
+     # fix14: 全部授权按 source_id 索引, 供无有效候选时逐条
+     # 核验日期并给出具体原因 (候选判定仍由严格 SQL 决定).
+     auth_by_source = collections.defaultdict(list)
+@@ -1146,7 +1289,7 @@ def check_db(path, synthetic_fixture=False):
+     classification = {}
+     class_of = {}
+     for r in records:
+-        cls, reasons = _classify_db_record(r)
++        cls, reasons = _classify_db_record(r, as_of_date=as_of)
+         class_of[r["record_id"]] = cls
+         classification[r["record_id"]] = {
+             "class": cls, "reasons": reasons, "withdrawn": r["withdrawn"],
+@@ -1154,7 +1297,7 @@ def check_db(path, synthetic_fixture=False):
+             "point_source_id": r["point_source_id"],
+             "admin_source_id": r["admin_source_id"],
+             "class_source_id": r["class_source_id"],
+-            "source_chain": _source_chain_detail(r),
++            "source_chain": _source_chain_detail(r, as_of_date=as_of),
+             "point_id": r["point_id"],
+             "admin_code": r["admin_code"], "class_id": r["class_id"],
+             "speaker_id": r["speaker_id"], "consent_id": r["consent_id"],
+@@ -1261,9 +1404,13 @@ def check_db(path, synthetic_fixture=False):
+           LEFT JOIN data_source pds ON pds.source_id = p.source_id
+           LEFT JOIN data_source ads ON ads.source_id = ad.source_id
+           LEFT JOIN data_source cds ON cds.source_id = dc.source_id"""
+-        .replace("__POINT_VALID_AUTH__", _valid_auth_sql("p.source_id"))
+-        .replace("__ADMIN_VALID_AUTH__", _valid_auth_sql("ad.source_id"))
+-        .replace("__CLASS_VALID_AUTH__", _valid_auth_sql("dc.source_id")))
++        .replace("__POINT_VALID_AUTH__",
++                 _valid_auth_sql("p.source_id", as_of_date=as_of))
++        .replace("__ADMIN_VALID_AUTH__",
++                 _valid_auth_sql("ad.source_id", as_of_date=as_of))
++        .replace("__CLASS_VALID_AUTH__",
++                 _valid_auth_sql("dc.source_id", as_of_date=as_of)),
++        as_of_params)
+     for p in points:
+         p["_auth_candidates_by_source"] = auth_by_source
+     point_classes = {}
+@@ -1274,7 +1421,7 @@ def check_db(path, synthetic_fixture=False):
+         cls_set = {class_of[i] for i in record_ids}
+         orphan = not cls_set
+         if orphan:
+-            cls, reasons = _classify_orphan_point(p)
++            cls, reasons = _classify_orphan_point(p, as_of_date=as_of)
+             cls_set = {cls}
+         else:
+             reasons = sorted({
+@@ -1290,7 +1437,7 @@ def check_db(path, synthetic_fixture=False):
+             "admin_source_id": p["admin_source_id"],
+             "class_source_id": p["class_source_id"],
+             "source_chain": _source_chain_detail(
+-                p, ("point", "admin", "class"))}
++                p, ("point", "admin", "class"), as_of_date=as_of)}
+ 
+     def summary_for(cls, counts):
+         return {
+@@ -1400,6 +1547,8 @@ def check_db(path, synthetic_fixture=False):
+                        if class_counts[c] or point_class_counts[c]}
+     report = {
+         "mode": "db",
++        "as_of_date": as_of.isoformat(),
++        "date_basis": "UTC",
+         # 声明只作标记; 合成存在性按逐条分类判定, 真实不被清零.
+         "synthetic_fixture": bool(synthetic_fixture
+                                   or "synthetic" in present_classes),
+@@ -1458,6 +1607,7 @@ if __name__ == "__main__":
+     argv = sys.argv[1:]
+     synthetic = "--synthetic-fixture" in argv
+     registries_arg = {}
++    cli_as_of = None
+     args = []
+     i = 0
+     while i < len(argv):
+@@ -1466,13 +1616,21 @@ if __name__ == "__main__":
+             with open(argv[i + 1], encoding="utf-8") as f:
+                 registries_arg[argv[i]] = json.load(f)
+             i += 2
++        elif argv[i] == "--as-of-date" and i + 1 < len(argv):
++            # fix16: 注入统一 UTC 基准日 (严格 YYYY-MM-DD).
++            cli_as_of = argv[i + 1]
++            i += 2
++        elif argv[i].startswith("--as-of-date="):
++            cli_as_of = argv[i].split("=", 1)[1]
++            i += 1
+         elif argv[i] == "--synthetic-fixture":
+             i += 1
+         else:
+             args.append(argv[i])
+             i += 1
+     if len(args) >= 2 and args[0] == "--db":
+-        print(json.dumps(check_db(args[1], synthetic_fixture=synthetic),
++        print(json.dumps(check_db(args[1], synthetic_fixture=synthetic,
++                                  as_of_date=cli_as_of),
+                          ensure_ascii=False, indent=2))
+     else:
+         with open(args[0], encoding="utf-8") as f:
+@@ -1484,7 +1642,7 @@ if __name__ == "__main__":
+                         return value[key]
+             return value
+         print(json.dumps(check(
+-            data, synthetic_fixture=synthetic,
++            data, synthetic_fixture=synthetic, as_of_date=cli_as_of,
+             source_registry=_registry_value(
+                 registries_arg.get("--source-registry"),
+                 "source_registry", "sources"),

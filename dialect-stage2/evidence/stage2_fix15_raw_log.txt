@@ -1,0 +1,84 @@
+PASS A1 SQL严格日期叠加'+0 days'强制规范化不依赖date()默认规范化 
+PASS A2 fix11/fix12/fix13/fix14机制标记不回退 
+PASS A3 schema v7三日期字段可空未改 
+PASS B SQL/Python严格日期边界一致 '2026-02-30' -> 拒绝 {'sql': 0, 'python_strict_ok': False, 'date_default': '2026-03-02', 'date_plus0': '2026-03-02'}
+PASS B SQL/Python严格日期边界一致 '2026-02-31' -> 拒绝 {'sql': 0, 'python_strict_ok': False, 'date_default': '2026-03-03', 'date_plus0': '2026-03-03'}
+PASS B SQL/Python严格日期边界一致 '2026-04-31' -> 拒绝 {'sql': 0, 'python_strict_ok': False, 'date_default': '2026-05-01', 'date_plus0': '2026-05-01'}
+PASS B SQL/Python严格日期边界一致 '2026-06-31' -> 拒绝 {'sql': 0, 'python_strict_ok': False, 'date_default': '2026-07-01', 'date_plus0': '2026-07-01'}
+PASS B SQL/Python严格日期边界一致 '2025-02-29' -> 拒绝 {'sql': 0, 'python_strict_ok': False, 'date_default': '2025-03-01', 'date_plus0': '2025-03-01'}
+PASS B SQL/Python严格日期边界一致 'not-a-date' -> 拒绝 {'sql': None, 'python_strict_ok': False, 'date_default': None, 'date_plus0': None}
+PASS B SQL/Python严格日期边界一致 '2026-13-40' -> 拒绝 {'sql': None, 'python_strict_ok': False, 'date_default': None, 'date_plus0': None}
+PASS B SQL/Python严格日期边界一致 '' -> 拒绝 {'sql': 0, 'python_strict_ok': False, 'date_default': None, 'date_plus0': None}
+PASS B SQL/Python严格日期边界一致 '   ' -> 拒绝 {'sql': 0, 'python_strict_ok': False, 'date_default': None, 'date_plus0': None}
+PASS B SQL/Python严格日期边界一致 '2026-02-28T00:00:00' -> 拒绝 {'sql': 0, 'python_strict_ok': False, 'date_default': '2026-02-28', 'date_plus0': '2026-02-28'}
+PASS B SQL/Python严格日期边界一致 '2024-02-29' -> 合法 {'sql': 1, 'python_strict_ok': True, 'date_default': '2024-02-29', 'date_plus0': '2024-02-29'}
+PASS B SQL/Python严格日期边界一致 '2026-02-28' -> 合法 {'sql': 1, 'python_strict_ok': True, 'date_default': '2026-02-28', 'date_plus0': '2026-02-28'}
+PASS B SQL/Python严格日期边界一致 '2028-02-29' -> 合法 {'sql': 1, 'python_strict_ok': True, 'date_default': '2028-02-29', 'date_plus0': '2028-02-29'}
+PASS B SQL/Python严格日期边界一致 '0000-01-01' -> 拒绝 {'sql': 0, 'python_strict_ok': False, 'date_default': '0000-01-01', 'date_plus0': '0000-01-01'}
+PASS B SQL/Python严格日期边界一致 '2026-00-10' -> 拒绝 {'sql': None, 'python_strict_ok': False, 'date_default': None, 'date_plus0': None}
+PASS B SQL/Python严格日期边界一致 '2026-01-00' -> 拒绝 {'sql': None, 'python_strict_ok': False, 'date_default': None, 'date_plus0': None}
+PASS B SQL/Python严格日期边界一致 '2099-02-30' -> 拒绝 {'sql': 0, 'python_strict_ok': False, 'date_default': '2099-03-02', 'date_plus0': '2099-03-02'}
+PASS B-NULL SQL严格表达式对NULL非真且Python按可空语义放行 None
+PASS B-OLD 旧版SQLite 3.37.2 实测严格表达式拒绝不存在日历日期且放行合法闰日 {'date_default': '2026-02-30', 'date_plus0': '2026-03-02', 'strict_expr': '0'}
+PASS C1 DB来源expires_at='2026-02-30' unknown不污染真实total/来源统计 ['point_source_expiry_invalid_date:2026-02-30']
+PASS C2 DB来源expires_at='2026-02-31' unknown不污染真实total/来源统计 ['point_source_expiry_invalid_date:2026-02-31']
+PASS C3 DB来源expires_at='2026-04-31' unknown不污染真实total/来源统计 ['point_source_expiry_invalid_date:2026-04-31']
+PASS C4 DB来源expires_at='2026-06-31' unknown不污染真实total/来源统计 ['point_source_expiry_invalid_date:2026-06-31']
+PASS C5 DB来源expires_at='2025-02-29' unknown不污染真实total/来源统计 ['point_source_expiry_invalid_date:2025-02-29']
+PASS C6 DB来源expires_at='not-a-date' unknown不污染真实total/来源统计 ['point_source_expiry_invalid_date:not-a-date']
+PASS C7 DB来源expires_at='2026-13-40' unknown不污染真实total/来源统计 ['point_source_expiry_invalid_date:2026-13-40']
+PASS C8 DB来源expires_at='' unknown不污染真实total/来源统计 ['point_source_expiry_invalid_date:']
+PASS C9 DB来源expires_at='   ' unknown不污染真实total/来源统计 ['point_source_expiry_invalid_date:   ']
+PASS C10 DB来源expires_at='2026-02-28T00:00:00' unknown不污染真实total/来源统计 ['point_source_expiry_invalid_date:2026-02-28T00:00:00']
+PASS D1 DB授权valid_from='2026-02-30' SQL候选为空unknown不污染真实total ['point_source_authorization_missing_or_invalid', 'point_authorization_valid_from_invalid_date:2026-02-30']
+PASS D2 DB授权valid_from='2026-02-31' SQL候选为空unknown不污染真实total ['point_source_authorization_missing_or_invalid', 'point_authorization_valid_from_invalid_date:2026-02-31']
+PASS D3 DB授权valid_from='2026-04-31' SQL候选为空unknown不污染真实total ['point_source_authorization_missing_or_invalid', 'point_authorization_valid_from_invalid_date:2026-04-31']
+PASS D4 DB授权valid_from='2026-06-31' SQL候选为空unknown不污染真实total ['point_source_authorization_missing_or_invalid', 'point_authorization_valid_from_invalid_date:2026-06-31']
+PASS D5 DB授权valid_from='2025-02-29' SQL候选为空unknown不污染真实total ['point_source_authorization_missing_or_invalid', 'point_authorization_valid_from_invalid_date:2025-02-29']
+PASS D6 DB授权valid_from='not-a-date' SQL候选为空unknown不污染真实total ['point_source_authorization_missing_or_invalid', 'point_authorization_valid_from_invalid_date:not-a-date']
+PASS D7 DB授权valid_from='2026-13-40' SQL候选为空unknown不污染真实total ['point_source_authorization_missing_or_invalid', 'point_authorization_valid_from_invalid_date:2026-13-40']
+PASS D8 DB授权valid_from='' SQL候选为空unknown不污染真实total ['point_source_authorization_missing_or_invalid', 'point_authorization_valid_from_invalid_date:']
+PASS D9 DB授权valid_from='   ' SQL候选为空unknown不污染真实total ['point_source_authorization_missing_or_invalid', 'point_authorization_valid_from_invalid_date:   ']
+PASS D10 DB授权valid_from='2026-02-28T00:00:00' SQL候选为空unknown不污染真实total ['point_source_authorization_missing_or_invalid', 'point_authorization_valid_from_invalid_date:2026-02-28T00:00:00']
+PASS E1 DB授权valid_to='2026-02-30' SQL候选为空unknown不污染真实total ['point_source_authorization_missing_or_invalid', 'point_authorization_valid_to_invalid_date:2026-02-30']
+PASS E2 DB授权valid_to='2026-02-31' SQL候选为空unknown不污染真实total ['point_source_authorization_missing_or_invalid', 'point_authorization_valid_to_invalid_date:2026-02-31']
+PASS E3 DB授权valid_to='2026-04-31' SQL候选为空unknown不污染真实total ['point_source_authorization_missing_or_invalid', 'point_authorization_valid_to_invalid_date:2026-04-31']
+PASS E4 DB授权valid_to='2026-06-31' SQL候选为空unknown不污染真实total ['point_source_authorization_missing_or_invalid', 'point_authorization_valid_to_invalid_date:2026-06-31']
+PASS E5 DB授权valid_to='2025-02-29' SQL候选为空unknown不污染真实total ['point_source_authorization_missing_or_invalid', 'point_authorization_valid_to_invalid_date:2025-02-29']
+PASS E6 DB授权valid_to='not-a-date' SQL候选为空unknown不污染真实total ['point_source_authorization_missing_or_invalid', 'point_authorization_valid_to_invalid_date:not-a-date']
+PASS E7 DB授权valid_to='2026-13-40' SQL候选为空unknown不污染真实total ['point_source_authorization_missing_or_invalid', 'point_authorization_valid_to_invalid_date:2026-13-40']
+PASS E8 DB授权valid_to='' SQL候选为空unknown不污染真实total ['point_source_authorization_missing_or_invalid', 'point_authorization_valid_to_invalid_date:']
+PASS E9 DB授权valid_to='   ' SQL候选为空unknown不污染真实total ['point_source_authorization_missing_or_invalid', 'point_authorization_valid_to_invalid_date:   ']
+PASS E10 DB授权valid_to='2026-02-28T00:00:00' SQL候选为空unknown不污染真实total ['point_source_authorization_missing_or_invalid', 'point_authorization_valid_to_invalid_date:2026-02-28T00:00:00']
+PASS F1 DBvalid_from合法闰日2024-02-29允许real且SQL候选选中 ['complete_provenance_chain']
+PASS F2 DBvalid_from合法月末2026-02-28允许real且SQL候选选中 ['complete_provenance_chain']
+PASS F3 DBvalid_to合法未来闰日2028-02-29允许real且SQL候选选中 ['complete_provenance_chain']
+PASS F4 DB来源expires_at合法未来闰日2028-02-29允许real且SQL候选选中 ['complete_provenance_chain']
+PASS F5 DBexpires_at/valid_from/valid_to全NULL可空语义允许real且SQL候选选中 ['complete_provenance_chain']
+PASS F6 DB valid_to=2026-02-28合法日期但已过期报expired非invalid ['point_source_authorization_missing_or_invalid', 'point_authorization_valid_to_expired:2026-02-28']
+PASS G1 DB corpus链来源expires_at=2099-02-30 unknown其余三链无问题 ['corpus_source_expiry_invalid_date:2099-02-30']
+PASS G2 DB point链来源expires_at=2026-02-30 unknown其余三链无问题 ['point_source_expiry_invalid_date:2026-02-30']
+PASS G3 DB admin链来源expires_at=2026-02-30 unknown其余三链无问题 ['admin_source_expiry_invalid_date:2026-02-30']
+PASS G4 DB class链来源expires_at=2026-02-30 unknown其余三链无问题 ['class_source_expiry_invalid_date:2026-02-30']
+PASS G5 DB corpus链授权不存在日历日期 unknown且SQL候选为空 ['corpus_authorization_valid_to_invalid_date:2099-02-30', 'auth_not_currently_valid']
+PASS G6 DB point链授权不存在日历日期 unknown且SQL候选为空 ['point_source_authorization_missing_or_invalid', 'point_authorization_valid_from_invalid_date:2026-02-30']
+PASS G7 DB admin链授权不存在日历日期 unknown且SQL候选为空 ['admin_source_authorization_missing_or_invalid', 'admin_authorization_valid_from_invalid_date:2026-02-30']
+PASS G8 DB class链授权不存在日历日期 unknown且SQL候选为空 ['class_source_authorization_missing_or_invalid', 'class_authorization_valid_from_invalid_date:2026-02-30']
+PASS H1 DB孤立点point链expires_at=2026-02-30 unknown不计真实total_points ['point_source_expiry_invalid_date:2026-02-30']
+PASS H2 DB孤立点admin链expires_at=2026-02-30 unknown不计真实total_points ['admin_source_expiry_invalid_date:2026-02-30']
+PASS H3 DB孤立点class链expires_at=2026-02-30 unknown不计真实total_points ['class_source_expiry_invalid_date:2026-02-30']
+PASS H4 DB孤立点point链授权valid_from=2026-02-30 unknown候选为空不计total ['point_source_authorization_missing_or_invalid', 'point_authorization_valid_from_invalid_date:2026-02-30']
+PASS H5 DB孤立点三链合法闰日计真实total_points ['complete_point_admin_source_chain']
+PASS I1 DB valid_from=2026-02-30授权被SQL候选集排除同源合法授权可real ['complete_provenance_chain']
+PASS I2 DB valid_to=2026-04-31授权被SQL候选集排除同源合法授权可real ['complete_provenance_chain']
+PASS I3 DB corpus绑定授权valid_to=2099-02-30 unknown即使同源另有合法授权 ['corpus_authorization_valid_to_invalid_date:2099-02-30', 'auth_not_currently_valid']
+PASS J1 JSON/DB同组日期分类一致(unknown)同口径 (['point_source_expiry_invalid_date:2026-02-30'], ['point_source_expiry_invalid_date:2026-02-30'])
+PASS J2 JSON/DB同组日期分类一致(unknown)同口径 (['point_source_authorization_missing_or_invalid', 'point_authorization_valid_from_invalid_date:2025-02-29'], ['point_authorization_valid_from_invalid_date:2025-02-29'])
+PASS J3 JSON/DB同组日期分类一致(real)同口径 (['complete_provenance_chain'], ['complete_provenance_chain', 'json_registry_verified_source_chains'])
+PASS J4 JSON/DB同组日期分类一致(real)同口径 (['complete_provenance_chain'], ['complete_provenance_chain', 'json_registry_verified_source_chains'])
+PASS J5 JSON/DB同组日期分类一致(real)同口径 (['complete_provenance_chain'], ['complete_provenance_chain', 'json_registry_verified_source_chains'])
+PASS J6 JSON/DB同组日期分类一致(unknown)同口径 (['point_source_authorization_missing_or_invalid', 'point_authorization_valid_to_invalid_date:2026-06-31'], ['point_authorization_valid_to_invalid_date:2026-06-31'])
+PASS K1 DB混合真实/2026-02-30未知/合成隔离真实total_points不被污染 {'real': 1, 'synthetic': 1, 'unknown': 1}
+PASS K2 CLI DB valid_from=2026-02-30 unknown真实total=0具体原因 0
+
+82/82 PASS failed=0 blocked=0 json=/home/hatch/workspace/s04-fix15/dialect-stage2/evidence/stage2_fix15_results.json

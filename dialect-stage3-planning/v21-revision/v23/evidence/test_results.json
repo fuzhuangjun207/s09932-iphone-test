@@ -1,0 +1,777 @@
+{
+  "run_id": "run-fa31012b8a2b4f7ea536c3bcd46b1dbb",
+  "commit_sha": "d1541304ed360882cf5f1c265f50fae9f7813b48",
+  "head_before": "d1541304ed360882cf5f1c265f50fae9f7813b48",
+  "head_after": "d1541304ed360882cf5f1c265f50fae9f7813b48",
+  "head_unchanged": true,
+  "suite_count": 6,
+  "expected_suite_count": 6,
+  "total": 106,
+  "passed": 106,
+  "failed": 0,
+  "blocked": 0,
+  "all_suites_accepted": true,
+  "run_validation_errors": [],
+  "suites": [
+    {
+      "suite": "v23_evidence",
+      "script": "/home/hatch/workspace/s04-v23/repo/dialect-stage3-planning/v21-revision/v23/tests/test_v23_evidence.py",
+      "exit_code": 0,
+      "run_id": "run-fa31012b8a2b4f7ea536c3bcd46b1dbb",
+      "commit_sha": "d1541304ed360882cf5f1c265f50fae9f7813b48",
+      "expected_run_id": "run-fa31012b8a2b4f7ea536c3bcd46b1dbb",
+      "expected_commit_sha": "d1541304ed360882cf5f1c265f50fae9f7813b48",
+      "duration_s": 0.409,
+      "accepted": true,
+      "validation_errors": [],
+      "total": 10,
+      "passed": 10,
+      "failed": 0,
+      "blocked": 0,
+      "results": [
+        {
+          "name": "01_authorization_evidence_file_mandatory",
+          "result": "PASS",
+          "detail": "7 hash-only/no-file/forged/wrong rejected pending; bytes approve, history=8"
+        },
+        {
+          "name": "02_authorization_controlled_store_read",
+          "result": "PASS",
+          "detail": "trusted store read (locator/version/read_at/reviewer/basis/ref) approves; no-store locator rejected"
+        },
+        {
+          "name": "03_controlled_store_counterexamples",
+          "result": "PASS",
+          "detail": "8 store metadata/content mismatches + missing object rejected pending"
+        },
+        {
+          "name": "04_source_evidence_file_mandatory",
+          "result": "PASS",
+          "detail": "source: no-file/wrong/reject-without-file pending+unknown; bytes approve real with verified hash"
+        },
+        {
+          "name": "05_verifier_qualification_evidence_file_mandatory",
+          "result": "PASS",
+          "detail": "verifier qualification: hash-only/no-file/wrong pending; bytes approve"
+        },
+        {
+          "name": "06_audio_qc_evidence_file_mandatory",
+          "result": "PASS",
+          "detail": "audio QC: hash-only/wrong/forged-read pending; bytes approve with verified hash"
+        },
+        {
+          "name": "07_third_party_evidence_file_mandatory",
+          "result": "PASS",
+          "detail": "third-party: no-file/wrong pending; bytes approve; tampered verified hash re-blocks gate"
+        },
+        {
+          "name": "08_reviewer_authority_independence_retained",
+          "result": "PASS",
+          "detail": "self-review / no-authority still rejected with correct bytes; pending retained"
+        },
+        {
+          "name": "09_legacy_v22_approvals_downgraded_fail_closed",
+          "result": "PASS",
+          "detail": "V2.2 approvals downgraded to pending on V2.3 open; byte re-review restores"
+        },
+        {
+          "name": "10_production_stats_zero",
+          "result": "PASS",
+          "detail": "production all zero; standalone v23-revision-1 (not schema v7)"
+        }
+      ],
+      "production_stats": {
+        "by_state": {
+          "A_discovered": 0,
+          "B_authorized": 0,
+          "C_verified": 0,
+          "D_trainable": 0
+        },
+        "by_data_class": {
+          "real": 0,
+          "synthetic": 0,
+          "unknown": 0
+        },
+        "by_claimed_data_class": {
+          "real": 0,
+          "synthetic": 0,
+          "unknown": 0
+        },
+        "discovered_A": 0,
+        "authorized_B": 0,
+        "verified_C": 0,
+        "trainable_D": 0,
+        "pending_review_third_party": 0,
+        "real_pending_review": 0,
+        "approved_real": 0,
+        "test_fixtures": 0,
+        "fixture_trainable_D": 0,
+        "real_corpus_trainable": 0,
+        "note": "claimed real != approved real; test fixtures are labelled and never counted as real corpus; discovered/public counts are NOT real dialect points or real corpus",
+        "production_discovered": 0,
+        "production_authorized": 0,
+        "production_verified": 0,
+        "production_trainable": 0,
+        "production_real_corpus": 0,
+        "production_real_dialect_points": 0,
+        "registry_schema_version": "v23-revision-1"
+      },
+      "note": "all fixtures test-constructed and labelled; real data = 0"
+    },
+    {
+      "suite": "v23_sha_binding",
+      "script": "/home/hatch/workspace/s04-v23/repo/dialect-stage3-planning/v21-revision/v23/tests/test_v23_sha_binding.py",
+      "exit_code": 0,
+      "run_id": "run-fa31012b8a2b4f7ea536c3bcd46b1dbb",
+      "commit_sha": "d1541304ed360882cf5f1c265f50fae9f7813b48",
+      "expected_run_id": "run-fa31012b8a2b4f7ea536c3bcd46b1dbb",
+      "expected_commit_sha": "d1541304ed360882cf5f1c265f50fae9f7813b48",
+      "duration_s": 0.495,
+      "accepted": true,
+      "validation_errors": [],
+      "total": 8,
+      "passed": 8,
+      "failed": 0,
+      "blocked": 0,
+      "results": [
+        {
+          "name": "01_env_commit_sha_mismatch_rejected_without_running",
+          "result": "PASS",
+          "detail": "env S04_COMMIT_SHA=bbbbbbbb.. != HEAD -> rc=2, suites not run"
+        },
+        {
+          "name": "02_env_commit_sha_consistent_allowed",
+          "result": "PASS",
+          "detail": "env consistent with HEAD allowed; report/suite SHA+run_id bound"
+        },
+        {
+          "name": "03_env_absent_commit_sha_from_head",
+          "result": "PASS",
+          "detail": "env absent -> commit_sha taken from actual HEAD"
+        },
+        {
+          "name": "04_child_suite_forged_sha_rejected",
+          "result": "PASS",
+          "detail": "child forged SHA bbbbbbbb.. rejected rc=1, visible in report"
+        },
+        {
+          "name": "05_head_changes_during_run_rejected",
+          "result": "PASS",
+          "detail": "HEAD moved during run aaaaaaaa..->bbbbbbbb.. whole run rejected rc=1"
+        },
+        {
+          "name": "06_final_report_sha_mismatch_rejected",
+          "result": "PASS",
+          "detail": "final report SHA/suite SHA/run_id/exit/count tampering all rejected"
+        },
+        {
+          "name": "07_git_head_reads_actual_checkout_head",
+          "result": "PASS",
+          "detail": "git_head() == actual git rev-parse HEAD d1541304ed360882cf5f1c265f50fae9f7813b48"
+        },
+        {
+          "name": "08_unreadable_head_fails_closed",
+          "result": "PASS",
+          "detail": "unreadable HEAD fails closed rc=2, suites not run"
+        }
+      ],
+      "note": "simulated HEAD values only in binding tests; real run binds actual git HEAD; real dialect data = 0"
+    },
+    {
+      "suite": "v22_revision_regression",
+      "script": "/home/hatch/workspace/s04-v23/repo/dialect-stage3-planning/v21-revision/v23/tests/test_v22_revision_regression.py",
+      "exit_code": 0,
+      "run_id": "run-fa31012b8a2b4f7ea536c3bcd46b1dbb",
+      "commit_sha": "d1541304ed360882cf5f1c265f50fae9f7813b48",
+      "expected_run_id": "run-fa31012b8a2b4f7ea536c3bcd46b1dbb",
+      "expected_commit_sha": "d1541304ed360882cf5f1c265f50fae9f7813b48",
+      "duration_s": 2.387,
+      "accepted": true,
+      "validation_errors": [],
+      "total": 28,
+      "passed": 28,
+      "failed": 0,
+      "blocked": 0,
+      "results": [
+        {
+          "name": "01_real_self_declaration_not_effective",
+          "result": "PASS",
+          "detail": "register data_class=real -> claimed only, effective unknown/pending_review"
+        },
+        {
+          "name": "02_real_unreviewed_source_cannot_enter_D",
+          "result": "PASS",
+          "detail": "data_class_unknown_can_never_enter_D_only_real:status=pending_review:claimed=real"
+        },
+        {
+          "name": "03_source_file_hash_mismatch_cannot_approve_or_D",
+          "result": "PASS",
+          "detail": "source_file_sha256_mismatch_current_file_version"
+        },
+        {
+          "name": "04_source_review_authority_independence_and_history",
+          "result": "PASS",
+          "detail": "reviewer_lacks_authority:source_reviewer:random-person | reviewer_must_be_independent_from_submitter | approved with history rows=2"
+        },
+        {
+          "name": "05_synthetic_and_unknown_never_enter_D",
+          "result": "PASS",
+          "detail": "data_class_synthetic_can_never_enter_D_only_real:status=synthetic_confirmed:claimed=synthetic | data_class_unknown_can_never_enter_D_only_real:status=unknown:claimed=unknown"
+        },
+        {
+          "name": "06_test_fixture_labelled_not_counted_as_real_corpus",
+          "result": "PASS",
+          "detail": "fixture D/export/model recorded; real_corpus_trainable=0 fixture_D=1"
+        },
+        {
+          "name": "07_verifier_qualification_unreviewed_cannot_enter_C",
+          "result": "PASS",
+          "detail": "verifier_qualification_not_approved:pending_review"
+        },
+        {
+          "name": "08_forged_verifier_empty_material_empty_qualification_rejected",
+          "result": "PASS",
+          "detail": "verifier_identity_not_found_forged_or_unregistered | empty material rejected | empty qualification rejected"
+        },
+        {
+          "name": "09_verification_bound_to_wrong_audio_rejected",
+          "result": "PASS",
+          "detail": "verification_audio_version_mismatch:submitted_derived=derived_wrong current_derived=derived_9e794a86c6814bdb"
+        },
+        {
+          "name": "10_verifier_qualification_scope_and_reviewer_authority",
+          "result": "PASS",
+          "detail": "verifier_qualification_scope_mismatch_dialect_point"
+        },
+        {
+          "name": "11_pure_sine_fails_qc_and_human_cannot_override",
+          "result": "PASS",
+          "detail": "dominant=0.996 ['pure_tone_or_single_frequency_signal:dominant_ratio=0.996'] | qc_automated_failed_cannot_human_approve:[\"pure_tone_or_single_frequency_signal:dominant_ratio=0.996\"]"
+        },
+        {
+          "name": "12_silence_fails_qc",
+          "result": "PASS",
+          "detail": "['silence_or_too_quiet_no_voice', 'pure_tone_or_single_frequency_signal:dominant_ratio=1.000']"
+        },
+        {
+          "name": "13_unrelated_wav_wrong_derived_wrong_sha_qc_denied",
+          "result": "PASS",
+          "detail": "unrelated WAV / wrong derived / wrong expected SHA all denied, attempts recorded"
+        },
+        {
+          "name": "14_multi_bgm_noise_voice_unknown_cannot_enter_C_or_D",
+          "result": "PASS",
+          "detail": "audio_qc_human_review_not_approved:pending_review;voice_presence_not_confirmed:unknown_requires_human_review;multi_speaker_unresolved:unknown;background_music_unresolved:unknown;noise_unresolved:unknown; unknown/multiple/BGM/noise unresolved all blocked, then approved"
+        },
+        {
+          "name": "15_qc_self_confirmation_and_unqualified_reviewer_rejected",
+          "result": "PASS",
+          "detail": "multi_speaker cannot be self-confirmed at QC submission; it starts unknown and needs human review | reviewer_lacks_authority:qc_reviewer:operator-test;reviewer_must_be_independent_from_submitter"
+        },
+        {
+          "name": "16_audio_change_invalidates_old_qc_and_stale_verification",
+          "result": "PASS",
+          "detail": "old QC invalidated (history kept rows=1), stale verification blocked C"
+        },
+        {
+          "name": "17_same_person_strict_nonempty_basis_reviewer_evidence",
+          "result": "PASS",
+          "detail": "8 invalid same-person relations rejected; strict valid accepted"
+        },
+        {
+          "name": "18_authorization_evidence_default_pending_forged_valid_rejected",
+          "result": "PASS",
+          "detail": "pending evidence gate denied ['creator_grant_evidence_pending_review_for_transcribe', 'speaker_grant_evidence_pending_review_for_transcribe'] | forged valid rejected"
+        },
+        {
+          "name": "19_authorization_review_authority_independence_history",
+          "result": "PASS",
+          "detail": "reviewer_lacks_authority:authorization_reviewer:nobody | reviewer_must_be_independent_from_submitter | approved, history rows=10"
+        },
+        {
+          "name": "20_authorization_subject_scope_hash_binding",
+          "result": "PASS",
+          "detail": "subject/scope submission mismatch + tampered hash gate + review hash mismatch denied"
+        },
+        {
+          "name": "21_third_party_none_confirmed_requires_reviewable_material",
+          "result": "PASS",
+          "detail": "bare string rejected; pending claim blocks gate; hash mismatch denied; approved clears"
+        },
+        {
+          "name": "22_evidence_replacement_invalidates_token_and_job",
+          "result": "PASS",
+          "detail": "old token denied (gate_token_invalidated_evidence_changed;authorization_changed_since_gate_token_issued); old job denied; replaced evidence pending; history kept"
+        },
+        {
+          "name": "23_source_invalidation_downgrades_real_and_blocks_export",
+          "result": "PASS",
+          "detail": "real downgraded to unknown, export blocked: data_class_unknown_can_never_enter_D_only_real:status=pending_review:claimed=real"
+        },
+        {
+          "name": "24_direct_db_real_class_update_blocked",
+          "result": "PASS",
+          "detail": "sqlite trigger blocks direct data_class=real"
+        },
+        {
+          "name": "25_reviewer_roles_cannot_be_self_granted",
+          "result": "PASS",
+          "detail": "reviewer_role_grant_requires_admin:self | reviewer_role_grant_requires_admin:operator-test"
+        },
+        {
+          "name": "26_migration_from_v21r_conservative",
+          "result": "PASS",
+          "detail": "migrated={'resource': 1, 'rights_holder': 1, 'authorization': 1} real->unknown/pending evidence pending"
+        },
+        {
+          "name": "27_revoke_cascade_still_enforced",
+          "result": "PASS",
+          "detail": "cascade derived=4 cleanup=6"
+        },
+        {
+          "name": "28_production_stats_zero",
+          "result": "PASS",
+          "detail": "production all zero, schema v23-revision-1 standalone"
+        }
+      ],
+      "production_stats": {
+        "by_state": {
+          "A_discovered": 0,
+          "B_authorized": 0,
+          "C_verified": 0,
+          "D_trainable": 0
+        },
+        "by_data_class": {
+          "real": 0,
+          "synthetic": 0,
+          "unknown": 0
+        },
+        "by_claimed_data_class": {
+          "real": 0,
+          "synthetic": 0,
+          "unknown": 0
+        },
+        "discovered_A": 0,
+        "authorized_B": 0,
+        "verified_C": 0,
+        "trainable_D": 0,
+        "pending_review_third_party": 0,
+        "real_pending_review": 0,
+        "approved_real": 0,
+        "test_fixtures": 0,
+        "fixture_trainable_D": 0,
+        "real_corpus_trainable": 0,
+        "note": "claimed real != approved real; test fixtures are labelled and never counted as real corpus; discovered/public counts are NOT real dialect points or real corpus",
+        "production_discovered": 0,
+        "production_authorized": 0,
+        "production_verified": 0,
+        "production_trainable": 0,
+        "production_real_corpus": 0,
+        "production_real_dialect_points": 0,
+        "registry_schema_version": "v23-revision-1"
+      },
+      "note": "all fixtures test-constructed and labelled; real data = 0"
+    },
+    {
+      "suite": "run_all_robustness",
+      "script": "/home/hatch/workspace/s04-v23/repo/dialect-stage3-planning/v21-revision/v23/tests/test_run_all_robustness.py",
+      "exit_code": 0,
+      "run_id": "run-fa31012b8a2b4f7ea536c3bcd46b1dbb",
+      "commit_sha": "d1541304ed360882cf5f1c265f50fae9f7813b48",
+      "expected_run_id": "run-fa31012b8a2b4f7ea536c3bcd46b1dbb",
+      "expected_commit_sha": "d1541304ed360882cf5f1c265f50fae9f7813b48",
+      "duration_s": 1.406,
+      "accepted": true,
+      "validation_errors": [],
+      "total": 9,
+      "passed": 9,
+      "failed": 0,
+      "blocked": 0,
+      "results": [
+        {
+          "name": "01_good_suite_accepted",
+          "result": "PASS",
+          "detail": "exit0 + fresh bound JSON accepted"
+        },
+        {
+          "name": "02_subprocess_failure_runner_fails_despite_pass_json",
+          "result": "PASS",
+          "detail": "JSON claims PASS but exit=3 -> runner fails, no PASS accepted"
+        },
+        {
+          "name": "03_subprocess_timeout_runner_fails",
+          "result": "PASS",
+          "detail": "timeout -> runner fails"
+        },
+        {
+          "name": "04_missing_result_json_runner_fails",
+          "result": "PASS",
+          "detail": "exit0 but JSON missing -> runner fails"
+        },
+        {
+          "name": "05_corrupt_result_json_runner_fails",
+          "result": "PASS",
+          "detail": "corrupt JSON -> runner fails"
+        },
+        {
+          "name": "06_stale_json_not_misread",
+          "result": "PASS",
+          "detail": "stale JSON in staging wiped, not misread"
+        },
+        {
+          "name": "07_run_id_and_commit_sha_mismatch_rejected",
+          "result": "PASS",
+          "detail": "run/commit mismatch rejected: ['run_id_mismatch:old-run!=run-robustness-test', 'commit_sha_mismatch:bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb!=aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa']"
+        },
+        {
+          "name": "08_count_mismatch_fail_blocked_rejected",
+          "result": "PASS",
+          "detail": "count mismatch + FAIL/BLOCKED items rejected"
+        },
+        {
+          "name": "09_spawn_failure_runner_fails",
+          "result": "PASS",
+          "detail": "missing script / spawn failure -> runner fails"
+        }
+      ],
+      "note": "simulated subprocess failures only; no real data"
+    },
+    {
+      "suite": "v21_revision_regression",
+      "script": "/home/hatch/workspace/s04-v23/repo/dialect-stage3-planning/v21-revision/v23/tests/test_v21_revision_regression.py",
+      "exit_code": 0,
+      "run_id": "run-fa31012b8a2b4f7ea536c3bcd46b1dbb",
+      "commit_sha": "d1541304ed360882cf5f1c265f50fae9f7813b48",
+      "expected_run_id": "run-fa31012b8a2b4f7ea536c3bcd46b1dbb",
+      "expected_commit_sha": "d1541304ed360882cf5f1c265f50fae9f7813b48",
+      "duration_s": 0.329,
+      "accepted": true,
+      "validation_errors": [],
+      "total": 29,
+      "passed": 29,
+      "failed": 0,
+      "blocked": 0,
+      "results": [
+        {
+          "name": "01_channels_11_and_extension",
+          "result": "PASS",
+          "detail": "channels=12 after extension"
+        },
+        {
+          "name": "02_search_plan_by_admin_levels_lawful_only",
+          "result": "PASS",
+          "detail": "plan_entries=12 fetches=False"
+        },
+        {
+          "name": "03_creator_grant_does_not_substitute_speaker",
+          "result": "PASS",
+          "detail": "speaker-missing denied for 8 voice/content ops; video_download allowed"
+        },
+        {
+          "name": "04_speaker_authorization_expired_denied",
+          "result": "PASS",
+          "detail": "speaker_grant_expired_for_transcribe"
+        },
+        {
+          "name": "05_download_grant_is_not_audio_extract_grant",
+          "result": "PASS",
+          "detail": "creator_grant_missing_for_audio_extract;speaker_grant_missing_for_audio_extract"
+        },
+        {
+          "name": "06_transcribe_grant_is_not_ai_training_grant",
+          "result": "PASS",
+          "detail": "resource_not_D_trainable:A_discovered;creator_grant_missing_for_ai_training;speaker_grant_missing_for_ai_training"
+        },
+        {
+          "name": "07_public_video_without_training_grant_denied",
+          "result": "PASS",
+          "detail": "resource_not_D_trainable:A_discovered;creator_grant_missing_for_ai_training;speaker_grant_missing_for_ai_training (public visibility is not authorization)"
+        },
+        {
+          "name": "08_third_party_unknown_enters_pending_review_not_assumed_absent",
+          "result": "PASS",
+          "detail": "third_party_status_pending_review"
+        },
+        {
+          "name": "09_third_party_bgm_rights_unclear_blocks_then_clears",
+          "result": "PASS",
+          "detail": "third_party_content[background_music]_grant_missing_for_transcribe -> allowed after BGM holder grants transcribe"
+        },
+        {
+          "name": "10_grant_requires_subject_scope_evidence_validity_revoke_condition",
+          "result": "PASS",
+          "detail": "missing scope/evidence/validity/revoke-condition/invalid-evidence all rejected"
+        },
+        {
+          "name": "11_all_nine_operation_entries_go_through_gate",
+          "result": "PASS",
+          "detail": "9/9 ops denied without grants; 8/8 non-D ops allowed with grants; audit=48"
+        },
+        {
+          "name": "12_direct_underlying_processor_call_bypassing_gate_denied",
+          "result": "PASS",
+          "detail": "gate_token_missing_or_invalid_direct_call_forbidden | gate_token_missing_or_invalid_direct_call_forbidden"
+        },
+        {
+          "name": "13_direct_db_state_field_update_bypassing_state_machine_blocked",
+          "result": "PASS",
+          "detail": "sqlite trigger aborted direct UPDATE: direct state change forbidden; use state machine transition()"
+        },
+        {
+          "name": "14_state_machine_no_auto_upgrade_no_skip",
+          "result": "PASS",
+          "detail": "A->C, A->D, B->D denied; A->B recorded with actor/time/reason"
+        },
+        {
+          "name": "15_full_training_grant_but_no_native_verification_blocks_C",
+          "result": "PASS",
+          "detail": "native_speaker_verification_incomplete:requires_local_native_verifier+confirmed_point+IPA+tone+mandarin_gloss;audio_qc_not_passed"
+        },
+        {
+          "name": "16_synthetic_and_unknown_can_never_enter_D",
+          "result": "PASS",
+          "detail": "data_class_synthetic_can_never_enter_D_only_real | data_class_unknown_can_never_enter_D_only_real"
+        },
+        {
+          "name": "17_real_class_full_chain_reaches_D_dataset_and_model_recorded",
+          "result": "PASS",
+          "detail": "D reached by test-constructed real-class fixture only; dataset=dataset_9defcf81db554cac"
+        },
+        {
+          "name": "18_creator_revoke_full_withdrawal_cascade_and_model_impact",
+          "result": "PASS",
+          "detail": "frozen_jobs=1 derived_marked=8 cleanup=10 model_handling=requires_takedown_pending_assessment"
+        },
+        {
+          "name": "19_old_job_cannot_continue_after_revocation",
+          "result": "PASS",
+          "detail": "job_not_runnable_status_frozen"
+        },
+        {
+          "name": "20_authorization_change_invalidates_pending_job",
+          "result": "PASS",
+          "detail": "authorization_changed_since_job_created_old_grant_not_reusable"
+        },
+        {
+          "name": "21_duplicate_url_duplicate_file_suspect_repost",
+          "result": "PASS",
+          "detail": "url_dup + sha256_dup + title_fingerprint_repost_suspect; links=['same_content_sha256', 'same_title_fingerprint_suspect_repost']"
+        },
+        {
+          "name": "22_manual_correction_requires_basis",
+          "result": "PASS",
+          "detail": "manual correction requires region_basis (依据)"
+        },
+        {
+          "name": "23_illegal_search_entry_and_unauthorized_download_refused",
+          "result": "PASS",
+          "detail": "illegal method/entry + unregistered download + unauthorized download all refused"
+        },
+        {
+          "name": "24_unknown_classification_never_guessed",
+          "result": "PASS",
+          "detail": "candidate point/category stay unknown; third-party pending_review"
+        },
+        {
+          "name": "25_same_name_creator_speaker_requires_same_person_verification",
+          "result": "PASS",
+          "detail": "creator and speaker with same name require identity_relation='same_person_verified:<basis>'; creator authorization never auto-represents the speaker"
+        },
+        {
+          "name": "26_four_state_and_real_synthetic_unknown_stats_separate_production_zero",
+          "result": "PASS",
+          "detail": "fixture_db_stats={'A_discovered': 21, 'B_authorized': 2, 'C_verified': 2, 'D_trainable': 1}/{'real': 3, 'synthetic': 1, 'unknown': 22}; production all zero"
+        },
+        {
+          "name": "27_audit_log_binds_resource_holder_permission_evidence_version_actor",
+          "result": "PASS",
+          "detail": "audit_rows=530 gated_rows=421 bound to resource/holder/permission/evidence_version/actor"
+        },
+        {
+          "name": "28_v21_db_migration_conservative_no_auto_upgrade",
+          "result": "PASS",
+          "detail": "migrated={'resource': 1, 'rights_holder': 1, 'authorization': 1}; restart A/pending_review; old grant pending"
+        },
+        {
+          "name": "29_registered_institution_holder_must_also_grant",
+          "result": "PASS",
+          "detail": "institution[institution]_grant_missing_for_transcribe"
+        }
+      ],
+      "production_stats": {
+        "by_state": {
+          "A_discovered": 0,
+          "B_authorized": 0,
+          "C_verified": 0,
+          "D_trainable": 0
+        },
+        "by_data_class": {
+          "real": 0,
+          "synthetic": 0,
+          "unknown": 0
+        },
+        "discovered_A": 0,
+        "authorized_B": 0,
+        "verified_C": 0,
+        "trainable_D": 0,
+        "pending_review_third_party": 0,
+        "real_corpus_trainable": 0,
+        "note": "discovered/public counts are NOT real dialect points or real corpus; test fixtures must never be counted as real coverage",
+        "production_discovered": 0,
+        "production_authorized": 0,
+        "production_verified": 0,
+        "production_trainable": 0,
+        "production_real_corpus": 0,
+        "production_real_dialect_points": 0,
+        "registry_schema_version": "v21-revision-1"
+      },
+      "note": "all fixtures test-constructed example.invalid; real discovered/authorized/verified/trainable/corpus/points = 0"
+    },
+    {
+      "suite": "original_v21_22_regression",
+      "script": "/home/hatch/workspace/s04-v23/repo/dialect-stage3-planning/v21-revision/v23/tests/test_original22_regression.py",
+      "exit_code": 0,
+      "run_id": "run-fa31012b8a2b4f7ea536c3bcd46b1dbb",
+      "commit_sha": "d1541304ed360882cf5f1c265f50fae9f7813b48",
+      "expected_run_id": "run-fa31012b8a2b4f7ea536c3bcd46b1dbb",
+      "expected_commit_sha": "d1541304ed360882cf5f1c265f50fae9f7813b48",
+      "duration_s": 0.082,
+      "accepted": true,
+      "validation_errors": [],
+      "total": 22,
+      "passed": 22,
+      "failed": 0,
+      "blocked": 0,
+      "results": [
+        {
+          "name": "11 channels",
+          "result": "PASS"
+        },
+        {
+          "name": "search plan 11 lawful queries",
+          "result": "PASS"
+        },
+        {
+          "name": "discovery A only",
+          "result": "PASS"
+        },
+        {
+          "name": "unknown classification not guessed",
+          "result": "PASS"
+        },
+        {
+          "name": "duplicate url detected",
+          "result": "PASS"
+        },
+        {
+          "name": "repost suspect by title fingerprint",
+          "result": "PASS"
+        },
+        {
+          "name": "grant without evidence rejected",
+          "result": "PASS"
+        },
+        {
+          "name": "creator grant does NOT substitute speaker",
+          "result": "PASS"
+        },
+        {
+          "name": "cannot jump A->D",
+          "result": "PASS"
+        },
+        {
+          "name": "B blocked without speaker transcribe grant",
+          "result": "PASS"
+        },
+        {
+          "name": "B after creator+speaker grants",
+          "result": "PASS"
+        },
+        {
+          "name": "C blocked without native verification",
+          "result": "PASS"
+        },
+        {
+          "name": "C after native verification",
+          "result": "PASS"
+        },
+        {
+          "name": "D blocked: unknown data_class isolated",
+          "result": "PASS"
+        },
+        {
+          "name": "synthetic counted separately",
+          "result": "PASS"
+        },
+        {
+          "name": "real corpus trainable still 0",
+          "result": "PASS"
+        },
+        {
+          "name": "expired grant fails",
+          "result": "PASS"
+        },
+        {
+          "name": "third-party content blocks training",
+          "result": "PASS"
+        },
+        {
+          "name": "revoke downgrades to A",
+          "result": "PASS"
+        },
+        {
+          "name": "wav QC sha+pass",
+          "result": "PASS"
+        },
+        {
+          "name": "audit trail recorded",
+          "result": "PASS"
+        },
+        {
+          "name": "manual correction requires basis",
+          "result": "PASS"
+        }
+      ],
+      "note": "all fixtures synthetic/example.invalid; real discovered/authorized/corpus = 0 in production"
+    }
+  ],
+  "production_stats": {
+    "by_state": {
+      "A_discovered": 0,
+      "B_authorized": 0,
+      "C_verified": 0,
+      "D_trainable": 0
+    },
+    "by_data_class": {
+      "real": 0,
+      "synthetic": 0,
+      "unknown": 0
+    },
+    "by_claimed_data_class": {
+      "real": 0,
+      "synthetic": 0,
+      "unknown": 0
+    },
+    "discovered_A": 0,
+    "authorized_B": 0,
+    "verified_C": 0,
+    "trainable_D": 0,
+    "pending_review_third_party": 0,
+    "real_pending_review": 0,
+    "approved_real": 0,
+    "test_fixtures": 0,
+    "fixture_trainable_D": 0,
+    "real_corpus_trainable": 0,
+    "note": "claimed real != approved real; test fixtures are labelled and never counted as real corpus; discovered/public counts are NOT real dialect points or real corpus",
+    "production_discovered": 0,
+    "production_authorized": 0,
+    "production_verified": 0,
+    "production_trainable": 0,
+    "production_real_corpus": 0,
+    "production_real_dialect_points": 0,
+    "registry_schema_version": "v23-revision-1"
+  },
+  "source_tree_sha256": "6e9313c55789b225a208418e676404dca5862341acf62bac1df247a2aa27e9e9",
+  "note": "all fixtures test-constructed and labelled; production real discovered/authorized/verified/trainable/corpus/dialect points = 0; commit_sha is actual git HEAD read before the run and re-read after; S04_COMMIT_SHA env, if present, must equal HEAD exactly",
+  "head_final": "d1541304ed360882cf5f1c265f50fae9f7813b48"
+}

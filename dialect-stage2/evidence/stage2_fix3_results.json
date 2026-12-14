@@ -1,0 +1,92 @@
+{
+  "synthetic_only": true,
+  "real_dialect_data_records": 0,
+  "db_path": "stage2_fix3.sqlite",
+  "db_sha256": "902bd1f4ea6c3bc3b42cf31376648f6fbf497b33e7a9dd2f1e30ade4597a8da2",
+  "schema_sha256": "bbffe2a4fe4a212aba64c75e1f32db7e0476ab00b9790dba3fd4e4e21cb85b11",
+  "total": 16,
+  "passed": 16,
+  "failed": 0,
+  "results": [
+    {
+      "name": "变更前R1进四用途集且AU1进usable_audio",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "本次变更确实由license_text_ref单独触发(其他权利字段全不变)",
+      "pass": true,
+      "detail": "(('Synthetic-1.0', 'proof-AUTH1', 'allowed', 'allowed', 'allowed', 'allowed', 'allowed', 'granted', 'approved', '2025-12-13', '2027-12-13', None, 'synthetic-grantor', None), ('Synthetic-1.0', 'proof-AUTH1', 'allowed', 'allowed', 'allowed', 'allowed', 'allowed', 'granted', 'approved', '2025-12-13', '2027-12-13', None, 'synthetic-grantor', None))"
+    },
+    {
+      "name": "修改license_text_ref后五用途pending全=1",
+      "pass": true,
+      "detail": "(1, 1, 1, 1, 1)"
+    },
+    {
+      "name": "修改license_text_ref后五种用途全部退出(含音频)",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "复审队列记录正确(affected_scopes=全部五用途,pending)",
+      "pass": true,
+      "detail": "('text,audio,commercial,ai_training,redistribution', 'pending')"
+    },
+    {
+      "name": "审计记录包含修改前后的license_text_ref",
+      "pass": true,
+      "detail": "('{\"license_name\":\"Synthetic-1.0\",\"license_text_ref\":\"license-text-v1\",\"proof_ref\":\"proof-AUTH1\",\"granted_by\":\"synthetic-grantor\",\"supersedes_auth_id\":null,\"scope_text\":\"allowed\",\"scope_audio\":\"allowed\",\"scope_commercial\":\"allowed\",\"scope_ai_training\":\"allowed\",\"scope_redistribution\":\"allowed\",\"status\":\"granted\",\"review_status\":\"approved\",\"valid_from\":\"2025-12-13\",\"valid_to\":\"2027-12-13\"}', '{\"license_name\":\"Synthetic-1.0\",\"license_text_ref\":\"license-text-v2\",\"proof_ref\":\"proof-AUTH1\",\"granted_by\":\"synthetic-grantor\",\"supersedes_auth_id\":null,\"scope_text\":\"allowed\",\"scope_audio\":\"allowed\",\"scope_commercial\":\"allowed\",\"scope_ai_training\":\"allowed\",\"scope_redistribution\":\"allowed\",\"status\":\"granted\",\"review_status\":\"approved\",\"valid_from\":\"2025-12-13\",\"valid_to\":\"2027-12-13\"}')"
+    },
+    {
+      "name": "license_text_ref变更与清除pending同批被拒(复审批准须独立操作)",
+      "pass": true,
+      "detail": "sqlite3.IntegrityError: rights change and re-review approval must be separate steps"
+    },
+    {
+      "name": "复审拒绝后五种用途仍不可用",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "复审批准后五用途恢复(真实授权范围均allowed)",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "复审批准入审计",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "变更前R2文字可用但商业因真实范围forbidden不可用",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "license_text_ref由NULL变值同样五用途pending退出",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "复审批准后仍须满足真实授权范围(文字恢复,商业仍forbidden退出)",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "granted_by变更同样五用途pending退出(同类证明字段无遗漏)",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "data_source.authorization_proof变更五用途退出且审计含前后证明引用",
+      "pass": true,
+      "detail": "('{\"license\":\"Synthetic-1.0\",\"commercial_use\":\"allowed\",\"redistribution\":\"allowed\",\"rights_status\":\"confirmed\",\"revoked_at\":null,\"expires_at\":null,\"authorization_proof\":\"proof-S1\"}', '{\"license\":\"Synthetic-1.0\",\"commercial_use\":\"allowed\",\"redistribution\":\"allowed\",\"rights_status\":\"confirmed\",\"revoked_at\":null,\"expires_at\":null,\"authorization_proof\":\"proof-S1-v2\"}')"
+    },
+    {
+      "name": "全部复审批准后恢复可用",
+      "pass": true,
+      "detail": ""
+    }
+  ]
+}

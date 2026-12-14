@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>方言词汇检索（S09.9.2 独立测试页）</title>
+<style>body{font-family:system-ui,sans-serif;margin:16px;max-width:760px}input,select,button{font-size:16px;padding:8px;margin:4px 0}
+#status{background:#eef6ff;border:1px solid #bcd;padding:10px;border-radius:8px}
+li{margin:6px 0}.src{color:#555;font-size:13px}</style></head><body>
+<h2>方言词汇检索</h2>
+<p id="status">检索状态：加载中…</p>
+<p class="src">数据来源：lexibank/beidasinitic、lexibank/liusinitic、SequenceComparison/houchinese（CC BY 4.0，保留署名）。
+词级资料匹配仅作词汇/读音候选解释，不是完整句子翻译或语音识别；整句翻译仍走原有翻译通道。</p>
+<input id="q" placeholder="输入词条/概念/读音，如：太阳、除夕、sun" size="32">
+<select id="region"><option value="">全部地区</option></select>
+<select id="dialect"><option value="">全部方言</option></select>
+<select id="source"><option value="">全部来源</option></select>
+<button id="go">检索</button>
+<ul id="out"></ul>
+<script src="lexical-retrieval.js"></script>
+<script>
+let R=null;
+fetch('data/lexical_index.json').then(r=>r.json()).then(idx=>{
+  R=LexicalRetrieval.createRetriever(idx);
+  const f=R.facets();
+  document.getElementById('status').textContent=
+    '检索状态：已加载 '+f.total+' 条词级资料（'+Object.keys(f.dialects).join('、')+'），可检索。';
+  const fill=(id,obj)=>{const el=document.getElementById(id);
+    Object.keys(obj).sort().forEach(k=>{const o=document.createElement('option');
+      o.value=k;o.textContent=k+' ('+obj[k]+')';el.appendChild(o);});};
+  fill('region',f.regions); fill('dialect',f.dialects); fill('source',f.sources);
+}).catch(e=>{document.getElementById('status').textContent='检索状态：加载失败 '+e;});
+document.getElementById('go').onclick=()=>{
+  if(!R)return;
+  const filters={limit:30};
+  const region=document.getElementById('region').value;
+  const dialect=document.getElementById('dialect').value;
+  const source=document.getElementById('source').value;
+  if(region)filters.region=region; if(dialect)filters.dialect=dialect; if(source)filters.source=source;
+  const r=R.search(document.getElementById('q').value,filters);
+  document.getElementById('status').textContent='检索状态：'+r.status+'，共 '+r.total+' 条。'+r.disclaimer;
+  document.getElementById('out').innerHTML=r.results.map(x=>
+    '<li><b>'+(x.concept_zh||x.concept_en)+'</b> '+x.form_ipa+' · '+x.region_zh+'（'+x.dialect_zh+'）'+
+    '<br><span class="src">来源 '+x.repo+' · '+x.license+' · '+x.original_id+'</span></li>').join('')
+    || '<li>无匹配（词级资料中未找到，不代表整句翻译失败）</li>';
+};
+</script></body></html>

@@ -1,0 +1,65 @@
+{
+  "kind": "chromium cache-strategy e2e (Playwright, iPhone viewport emulation; NOT iPhone Safari real device)",
+  "passed": 11,
+  "total": 11,
+  "cases": [
+    {
+      "name": "stale cache online: network-first fresh index matched+SHA verified",
+      "ok": true,
+      "detail": "检索状态：matched · 共 2 条（显示前 2 条） · 索引 11726586 字节 SHA256校验通过 570ms"
+    },
+    {
+      "name": "versioned lexical cache updated to correct index",
+      "ok": true,
+      "detail": "5e04c1f28d260e1ce838a0ca783b566161105c4c8133673551f6facdac5bdf1e/11726586"
+    },
+    {
+      "name": "offline: index served from versioned cache fallback",
+      "ok": true,
+      "detail": "{\"status\":200,\"bytes\":11726586}"
+    },
+    {
+      "name": "offline: sentence translation still works",
+      "ok": true,
+      "detail": "唔该你"
+    },
+    {
+      "name": "offline no cache: explicit 503 (no silent stale data)",
+      "ok": true,
+      "detail": "{\"status\":503,\"body\":\"{\\\"error\\\":\\\"lexical index unavailable offline and not cached\\\"}\"}"
+    },
+    {
+      "name": "network recovery: fresh index fetched again",
+      "ok": true,
+      "detail": "{\"status\":200,\"bytes\":11726586}"
+    },
+    {
+      "name": "Gemini/OCR regression globals present (real call PENDING)",
+      "ok": true,
+      "detail": "{\"proVision\":\"object\",\"ocrCdn\":\"object\",\"dialectConvert\":\"function\"}"
+    },
+    {
+      "name": "no page errors",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "bad/old published index rejected by SHA256",
+      "ok": true,
+      "detail": "词级索引加载失败：index SHA256 mismatch: got e9ab06c794166fde78de512765e7aa6d9b5bb23043d05b21c49d596f36e2a4e4 expected 5e04c1f28d260e1ce838a0ca783b566161105c4c8133673551f6facdac5bdf1e (损坏索引已拒绝使用)（整句翻译不受影响）"
+    },
+    {
+      "name": "bad index: sentence translation still works",
+      "ok": true,
+      "detail": "唔该你"
+    },
+    {
+      "name": "updated index: retry succeeds without cache clearing",
+      "ok": true,
+      "detail": "检索状态：matched · 共 2 条（显示前 2 条） · 索引 11726586 字节 SHA256校验通过 360ms"
+    }
+  ],
+  "index_expected_sha256": "5e04c1f28d260e1ce838a0ca783b566161105c4c8133673551f6facdac5bdf1e",
+  "iphone_real_device": "PENDING",
+  "gemini_ocr_real_call": "PENDING"
+}

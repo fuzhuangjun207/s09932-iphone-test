@@ -1,0 +1,21 @@
+PASS A1 无 point_source_id 不再判 real 且 data_version 不作来源证明 
+PASS A2 SQL 分别获取 corpus/point/admin/class 来源链与有效授权 
+PASS A3 fix11 目录清理完整所有权不回退 
+PASS B1 无记录无point_source_id孤立点 unknown 不计真实total_points ['point_source_missing', 'admin_source_missing', 'admin_data_version_alone_does_not_prove_real_point']
+PASS B2 无记录有point_source_id但来源不存在 unknown ['point_source_not_found:SRC-GHOST-B2']
+PASS B3 无记录有来源但权利未确认 unknown ['point_source_rights_not_confirmed']
+PASS B3b 来源权利确认但无有效授权 unknown ['point_source_authorization_missing_or_invalid']
+PASS B4 无记录完整来源链孤立点按真实方言点统计 {'classes': ['real'], 'orphan': True, 'reasons': ['complete_point_admin_source_chain'], 'record_ids': [], 'admin_code': 'ADM-B4', 'admin_data_version': 'test-constructed-admin-v1', 'point_source_id': 'SRC-POINT-B4', 'admin_source_id': 'SRC-ADMIN-B4', 'class_source_id': 'SRC-CLASS-B4', 'source_chain'
+PASS B5 区划来源缺失不得认定真实来源完整 (孤立点) ['admin_source_missing']
+PASS C1 方言点来源与语料来源不一致且点链未核验不得real ['point_source_rights_not_confirmed']
+PASS C2 记录区划来源缺失不得认定真实 ['admin_source_missing']
+PASS C3 分类来源不存在不得认定真实并给出原因 ['class_source_not_found:SRC-GHOST-CLASS-C3']
+PASS C4 区划/方言点/语料/分类来源互异但各自完整按实际核验real {'class': 'real', 'reasons': ['complete_provenance_chain'], 'withdrawn': 0, 'source_id': 'SRC-CORPUS-C4', 'point_source_id': 'SRC-POINT-C4', 'admin_source_id': 'SRC-ADMIN-C4', 'class_source_id': 'SRC-CLASS-C4', 'source_chain': {'corpus': {'source_id': 'SRC-CORPUS-C4', 'name': '测试构造来源SRC-CORPUS-C4', 
+PASS D1 合成方言点只进synthetic不进真实覆盖 {'P-SYN12': ['synthetic'], 'P-SYN12-ORPHAN': ['synthetic']}
+PASS D2 混合库真实记录正常不受合成/未知点影响 {'real': 1, 'synthetic': 2, 'unknown': 1}
+PASS D3 未知来源方言点不污染真实total_points {'P-D3': ['real'], 'P-D3-U1': ['unknown'], 'P-D3-U2': ['unknown'], 'P-D3-U3': ['unknown']}
+PASS D4 纯真实/纯未知统计关系正确 
+PASS D5 CLI 孤立无来源点 total_points=0 unknown=1 0
+PASS E1 JSON 点来源缺失/区划权利未确认 unknown, 完整链 real, 合成隔离 {'real': 1, 'synthetic': 1, 'unknown': 2}
+
+19/19 PASS failed=0 blocked=0 json=/home/hatch/workspace/s04-fix14/dialect-stage2/evidence/stage2_fix14_fix12_results.json

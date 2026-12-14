@@ -1,0 +1,115 @@
+{
+  "suite": "s05b_search",
+  "run_id": "run-bfc5db84949c4f9cb609456fc7770e40",
+  "commit_sha": "ba81046a02468ccc18a79e1baa586f7f2a8c58f8",
+  "source_tree_hash": "bd9e0740ed70852a94ef695c701cae3a9fbc94383b456bc2cdbec333bb0fd940",
+  "total": 12,
+  "passed": 12,
+  "failed": 0,
+  "blocked": 0,
+  "results": [
+    {
+      "name": "01_channel_access_assessment",
+      "result": "PASS",
+      "detail": "19 channels assessed"
+    },
+    {
+      "name": "02_github_official_api_connector_mock",
+      "result": "PASS",
+      "detail": "https://github.com/example/gan-fixture"
+    },
+    {
+      "name": "03_hf_zenodo_official_api_connectors_mock",
+      "result": "PASS",
+      "detail": "hf+zenodo parsed"
+    },
+    {
+      "name": "04_no_lawful_api_channels_refuse_automation",
+      "result": "PASS",
+      "detail": "manual-only channels refuse automation"
+    },
+    {
+      "name": "05_rate_limit_recorded_as_failure",
+      "result": "PASS",
+      "detail": "github:rate_limited_http_429"
+    },
+    {
+      "name": "06_real_batch_import_gate_a_only",
+      "result": "PASS",
+      "detail": "runs=15 candidates=20 gateA only"
+    },
+    {
+      "name": "07_repeat_search_no_pollution",
+      "result": "PASS",
+      "detail": "re-import creates no duplicates"
+    },
+    {
+      "name": "08_unknown_region_preserved",
+      "result": "PASS",
+      "detail": "unknown stays unknown"
+    },
+    {
+      "name": "09_unauthorized_cannot_enter_download_or_training",
+      "result": "PASS",
+      "detail": "no B/training without authorization"
+    },
+    {
+      "name": "10_search_records_traceable_and_separate",
+      "result": "PASS",
+      "detail": "runs traceable, failures recorded, counts separate"
+    },
+    {
+      "name": "11_same_creator_not_independent_source",
+      "result": "PASS",
+      "detail": "claimed same creator never confirmed independent"
+    },
+    {
+      "name": "12_production_candidate_stats",
+      "result": "PASS",
+      "detail": "{\"search_runs_executed\": 15, \"candidate_resource_links\": 20, \"authorized_resources\": 0, \"trainable_data\": 0}"
+    }
+  ],
+  "production_stats": {
+    "search_runs_executed": 15,
+    "search_runs_by_status": {
+      "access_limited_manual_only": 3,
+      "searched_found_candidate": 8,
+      "searched_inconclusive": 1,
+      "searched_no_result": 3
+    },
+    "search_result_links_recorded": 20,
+    "candidate_resource_links": 20,
+    "candidate_links_by_channel": {
+      "douyin": 2,
+      "kuaishou": 0,
+      "bilibili": 5,
+      "wechat_channels": 0,
+      "xiaohongshu": 0,
+      "local_forums_sites": 3,
+      "podcast_platforms": 0,
+      "local_broadcast_tv": 0,
+      "universities_research": 3,
+      "government_culture": 0,
+      "authorized_personal": 0,
+      "github": 2,
+      "x_twitter": 0,
+      "reddit": 0,
+      "baidu_tieba": 0,
+      "search_engines": 4,
+      "huggingface_datasets": 1,
+      "kaggle_datasets": 0,
+      "zenodo": 0,
+      "openslr": 0
+    },
+    "deduped_resource_count": 20,
+    "authorized_resources": 0,
+    "verified_real_dialect_resources": 0,
+    "trainable_data": 0,
+    "real_dialect_points": 0,
+    "confirmed_independent_source_count": 0,
+    "note": "search runs and candidate links are NOT real dialect data; all candidates gate A, unauthorized for download/extract/transcribe/train",
+    "batch_candidates": 20,
+    "batch_search_runs": 15
+  },
+  "note": "real batch = gate-A candidate links only; authorized/verified/trainable/real points = 0"
+}

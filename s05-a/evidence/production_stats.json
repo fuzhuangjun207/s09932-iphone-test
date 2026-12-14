@@ -1,0 +1,91 @@
+{
+  "search_tasks_generated": 0,
+  "candidate_resource_links": 0,
+  "candidate_links_by_channel": {
+    "douyin": 0,
+    "kuaishou": 0,
+    "bilibili": 0,
+    "wechat_channels": 0,
+    "xiaohongshu": 0,
+    "local_forums_sites": 0,
+    "podcast_platforms": 0,
+    "local_broadcast_tv": 0,
+    "universities_research": 0,
+    "government_culture": 0,
+    "authorized_personal": 0,
+    "github": 0,
+    "x_twitter": 0,
+    "reddit": 0,
+    "baidu_tieba": 0,
+    "search_engines": 0,
+    "huggingface_datasets": 0,
+    "kaggle_datasets": 0,
+    "zenodo": 0,
+    "openslr": 0
+  },
+  "discovered": 0,
+  "authorized_resources": 0,
+  "verified_real_dialect_resources": 0,
+  "trainable_data": 0,
+  "real_dialect_points": 0,
+  "deduped_resource_count": 0,
+  "independent_source_count": 0,
+  "independent_source_analysis": {
+    "confirmed_independent_source_count": 0,
+    "claimed_identity_group_count": 0,
+    "unknown_identity_group_count": 0,
+    "pending_identity_verification_group_count": 0,
+    "pair_relationship_counts": {
+      "confirmed_distinct": 0,
+      "confirmed_same": 0,
+      "unknown_identity": 0,
+      "possible_repost": 0,
+      "same_creator": 0,
+      "same_speaker": 0
+    },
+    "group_count": 0,
+    "resource_count": 0
+  },
+  "reviewer_identity_limitation": {
+    "scope": "isolated_test_only",
+    "production_grade_trusted_identity": false,
+    "limitation": "reviewer/submitted_by are plain strings; string equality self-review checks are spoofable and are NOT real identity authentication; must not be presented as production-grade trusted identity",
+    "production_requirements": [
+      "authenticated accounts (OIDC/SSO, MFA, verified identity proofing)",
+      "role-based permissions with least privilege per review type",
+      "independent review enforced by authenticated account id and separation of duties, not display-name strings",
+      "immutable operation logs binding account, action, evidence and time",
+      "account revocation and session/token revocation taking effect immediately on pending and past approvals (re-review)",
+      "periodic permission audit and reviewer-authority re-certification"
+    ]
+  },
+  "dialect_point_stats": {
+    "by_candidate_dialect_point": {},
+    "unknown_region_count": 0,
+    "jiangxi_gan_sample": {
+      "candidate_links": 0,
+      "independent_sources": 0,
+      "source_analysis": {
+        "confirmed_independent_source_count": 0,
+        "claimed_identity_group_count": 0,
+        "unknown_identity_group_count": 0,
+        "pending_identity_verification_group_count": 0,
+        "pair_relationship_counts": {
+          "confirmed_distinct": 0,
+          "confirmed_same": 0,
+          "unknown_identity": 0,
+          "possible_repost": 0,
+          "same_creator": 0,
+          "same_speaker": 0
+        },
+        "group_count": 0
+      },
+      "authorized": 0,
+      "verified": 0,
+      "trainable": 0
+    },
+    "note": "unverified candidate points never count as real dialect points; unknown identity never counts as a confirmed independent source"
+  },
+  "synthetic_fixture_resources_excluded": 0,
+  "note": "production: candidate/authorized/verified/trainable/real dialect points = 0; generated search-plan task count reported separately, never as data"
+}

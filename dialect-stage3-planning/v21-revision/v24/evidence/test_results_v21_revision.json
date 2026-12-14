@@ -1,0 +1,185 @@
+{
+  "suite": "v21_revision",
+  "database": "real SQLite file (temp)",
+  "total": 29,
+  "passed": 29,
+  "failed": 0,
+  "blocked": 0,
+  "results": [
+    {
+      "name": "01_channels_11_and_extension",
+      "result": "PASS",
+      "detail": "channels=12 after extension"
+    },
+    {
+      "name": "02_search_plan_by_admin_levels_lawful_only",
+      "result": "PASS",
+      "detail": "plan_entries=12 fetches=False"
+    },
+    {
+      "name": "03_creator_grant_does_not_substitute_speaker",
+      "result": "PASS",
+      "detail": "speaker-missing denied for 8 voice/content ops; video_download allowed"
+    },
+    {
+      "name": "04_speaker_authorization_expired_denied",
+      "result": "PASS",
+      "detail": "speaker_grant_expired_for_transcribe"
+    },
+    {
+      "name": "05_download_grant_is_not_audio_extract_grant",
+      "result": "PASS",
+      "detail": "creator_grant_missing_for_audio_extract;speaker_grant_missing_for_audio_extract"
+    },
+    {
+      "name": "06_transcribe_grant_is_not_ai_training_grant",
+      "result": "PASS",
+      "detail": "resource_not_D_trainable:A_discovered;creator_grant_missing_for_ai_training;speaker_grant_missing_for_ai_training"
+    },
+    {
+      "name": "07_public_video_without_training_grant_denied",
+      "result": "PASS",
+      "detail": "resource_not_D_trainable:A_discovered;creator_grant_missing_for_ai_training;speaker_grant_missing_for_ai_training (public visibility is not authorization)"
+    },
+    {
+      "name": "08_third_party_unknown_enters_pending_review_not_assumed_absent",
+      "result": "PASS",
+      "detail": "third_party_status_pending_review"
+    },
+    {
+      "name": "09_third_party_bgm_rights_unclear_blocks_then_clears",
+      "result": "PASS",
+      "detail": "third_party_content[background_music]_grant_missing_for_transcribe -> allowed after BGM holder grants transcribe"
+    },
+    {
+      "name": "10_grant_requires_subject_scope_evidence_validity_revoke_condition",
+      "result": "PASS",
+      "detail": "missing scope/evidence/validity/revoke-condition/invalid-evidence all rejected"
+    },
+    {
+      "name": "11_all_nine_operation_entries_go_through_gate",
+      "result": "PASS",
+      "detail": "9/9 ops denied without grants; 8/8 non-D ops allowed with grants; audit=48"
+    },
+    {
+      "name": "12_direct_underlying_processor_call_bypassing_gate_denied",
+      "result": "PASS",
+      "detail": "gate_token_missing_or_invalid_direct_call_forbidden | gate_token_missing_or_invalid_direct_call_forbidden"
+    },
+    {
+      "name": "13_direct_db_state_field_update_bypassing_state_machine_blocked",
+      "result": "PASS",
+      "detail": "sqlite trigger aborted direct UPDATE: direct state change forbidden; use state machine transition()"
+    },
+    {
+      "name": "14_state_machine_no_auto_upgrade_no_skip",
+      "result": "PASS",
+      "detail": "A->C, A->D, B->D denied; A->B recorded with actor/time/reason"
+    },
+    {
+      "name": "15_full_training_grant_but_no_native_verification_blocks_C",
+      "result": "PASS",
+      "detail": "native_speaker_verification_incomplete:requires_local_native_verifier+confirmed_point+IPA+tone+mandarin_gloss;audio_qc_not_passed"
+    },
+    {
+      "name": "16_synthetic_and_unknown_can_never_enter_D",
+      "result": "PASS",
+      "detail": "data_class_synthetic_can_never_enter_D_only_real | data_class_unknown_can_never_enter_D_only_real"
+    },
+    {
+      "name": "17_real_class_full_chain_reaches_D_dataset_and_model_recorded",
+      "result": "PASS",
+      "detail": "D reached by test-constructed real-class fixture only; dataset=dataset_2d4b5bc2e38d48e7"
+    },
+    {
+      "name": "18_creator_revoke_full_withdrawal_cascade_and_model_impact",
+      "result": "PASS",
+      "detail": "frozen_jobs=1 derived_marked=8 cleanup=10 model_handling=requires_takedown_pending_assessment"
+    },
+    {
+      "name": "19_old_job_cannot_continue_after_revocation",
+      "result": "PASS",
+      "detail": "job_not_runnable_status_frozen"
+    },
+    {
+      "name": "20_authorization_change_invalidates_pending_job",
+      "result": "PASS",
+      "detail": "authorization_changed_since_job_created_old_grant_not_reusable"
+    },
+    {
+      "name": "21_duplicate_url_duplicate_file_suspect_repost",
+      "result": "PASS",
+      "detail": "url_dup + sha256_dup + title_fingerprint_repost_suspect; links=['same_content_sha256', 'same_title_fingerprint_suspect_repost']"
+    },
+    {
+      "name": "22_manual_correction_requires_basis",
+      "result": "PASS",
+      "detail": "manual correction requires region_basis (依据)"
+    },
+    {
+      "name": "23_illegal_search_entry_and_unauthorized_download_refused",
+      "result": "PASS",
+      "detail": "illegal method/entry + unregistered download + unauthorized download all refused"
+    },
+    {
+      "name": "24_unknown_classification_never_guessed",
+      "result": "PASS",
+      "detail": "candidate point/category stay unknown; third-party pending_review"
+    },
+    {
+      "name": "25_same_name_creator_speaker_requires_same_person_verification",
+      "result": "PASS",
+      "detail": "creator and speaker with same name require identity_relation='same_person_verified:<basis>'; creator authorization never auto-represents the speaker"
+    },
+    {
+      "name": "26_four_state_and_real_synthetic_unknown_stats_separate_production_zero",
+      "result": "PASS",
+      "detail": "fixture_db_stats={'A_discovered': 21, 'B_authorized': 2, 'C_verified': 2, 'D_trainable': 1}/{'real': 3, 'synthetic': 1, 'unknown': 22}; production all zero"
+    },
+    {
+      "name": "27_audit_log_binds_resource_holder_permission_evidence_version_actor",
+      "result": "PASS",
+      "detail": "audit_rows=530 gated_rows=421 bound to resource/holder/permission/evidence_version/actor"
+    },
+    {
+      "name": "28_v21_db_migration_conservative_no_auto_upgrade",
+      "result": "PASS",
+      "detail": "migrated={'resource': 1, 'rights_holder': 1, 'authorization': 1}; restart A/pending_review; old grant pending"
+    },
+    {
+      "name": "29_registered_institution_holder_must_also_grant",
+      "result": "PASS",
+      "detail": "institution[institution]_grant_missing_for_transcribe"
+    }
+  ],
+  "production_stats": {
+    "by_state": {
+      "A_discovered": 0,
+      "B_authorized": 0,
+      "C_verified": 0,
+      "D_trainable": 0
+    },
+    "by_data_class": {
+      "real": 0,
+      "synthetic": 0,
+      "unknown": 0
+    },
+    "discovered_A": 0,
+    "authorized_B": 0,
+    "verified_C": 0,
+    "trainable_D": 0,
+    "pending_review_third_party": 0,
+    "real_corpus_trainable": 0,
+    "note": "discovered/public counts are NOT real dialect points or real corpus; test fixtures must never be counted as real coverage",
+    "production_discovered": 0,
+    "production_authorized": 0,
+    "production_verified": 0,
+    "production_trainable": 0,
+    "production_real_corpus": 0,
+    "production_real_dialect_points": 0,
+    "registry_schema_version": "v21-revision-1"
+  },
+  "note": "all fixtures test-constructed example.invalid; real discovered/authorized/verified/trainable/corpus/points = 0",
+  "run_id": "run-40136bcab7f34f179d4913f5b5313d3d",
+  "commit_sha": "b3c606bf1967972223078162da05e82866c8e3f6"
+}

@@ -1,0 +1,172 @@
+{
+  "synthetic_only": true,
+  "real_dialect_data_records": 0,
+  "db_path": "stage2_fix4.sqlite",
+  "db_sha256": "8bb7b9bc64b1bc3e3863ee060e255e4012d9ca81f84a414c279368daf630a743",
+  "schema_sha256": "b0f2163b458c7d9fb66691ac1fe7f03cea88c9bfe6a178392cd676f26820e638",
+  "total": 32,
+  "passed": 32,
+  "failed": 0,
+  "results": [
+    {
+      "name": "变更前R-A四用途+音频可用",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "权利变更后五pending+review_status=pending_review+逐用途队列pending",
+      "pass": true,
+      "detail": "(1, 1, 1, 1, 1, 'pending_review')"
+    },
+    {
+      "name": "只有actor和basis直接清除pending被拒(auth层)",
+      "pass": true,
+      "detail": "sqlite3.IntegrityError: pending clear requires approved review_status (actor/basis alone insufficient)"
+    },
+    {
+      "name": "review_status=pending_review时队列resolved被拒(auth层)",
+      "pass": true,
+      "detail": "sqlite3.IntegrityError: queue resolved requires entity review_status approved first"
+    },
+    {
+      "name": "队列in_review时清除pending被拒(auth层)",
+      "pass": true,
+      "detail": "sqlite3.IntegrityError: pending clear requires approved review_status (actor/basis alone insufficient)"
+    },
+    {
+      "name": "review已approved但队列仍in_review未结案清除pending被拒(auth层)",
+      "pass": true,
+      "detail": "sqlite3.IntegrityError: pending_text clear requires latest current-cycle review queue row for text resolved/closed"
+    },
+    {
+      "name": "队列结案缺resolution_basis被拒",
+      "pass": true,
+      "detail": "sqlite3.IntegrityError: review decision requires resolver, time and resolution basis"
+    },
+    {
+      "name": "仅text获批恢复,其余四用途仍退出(auth层分用途)",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "五用途分别审批后全部恢复(auth层)",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "权利变更与复审批准同批被拒(auth层)",
+      "pass": true,
+      "detail": "sqlite3.IntegrityError: review_status change must be separate from rights change and pending clear"
+    },
+    {
+      "name": "复审批准与pending解除同批被拒(auth层)",
+      "pass": true,
+      "detail": "sqlite3.IntegrityError: review_status change must be separate from rights change and pending clear"
+    },
+    {
+      "name": "新周期队列pending时借旧周期resolved清除被拒(auth层)",
+      "pass": true,
+      "detail": "sqlite3.IntegrityError: pending_text clear requires latest current-cycle review queue row for text resolved/closed"
+    },
+    {
+      "name": "新周期逐用途批准后恢复(auth层)",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "review rejected后队列一并rejected",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "review_status=rejected时清除pending被拒(auth层)",
+      "pass": true,
+      "detail": "sqlite3.IntegrityError: pending clear requires approved review_status (actor/basis alone insufficient)"
+    },
+    {
+      "name": "队列rejected终局改resolved被拒(auth层)",
+      "pass": true,
+      "detail": "sqlite3.IntegrityError: review queue transition invalid"
+    },
+    {
+      "name": "复审批准但真实范围forbidden仍不进商业集,文字恢复(auth层)",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "手动置pending被拒(只能权利变更触发)",
+      "pass": true,
+      "detail": "sqlite3.IntegrityError: pending flags/cycle only set by rights-change invalidation trigger"
+    },
+    {
+      "name": "手动改pending_cycle被拒",
+      "pass": true,
+      "detail": "sqlite3.IntegrityError: pending flags/cycle only set by rights-change invalidation trigger"
+    },
+    {
+      "name": "队列行直接以resolved插入被拒",
+      "pass": true,
+      "detail": "sqlite3.IntegrityError: review queue must start pending, single purpose, no resolution fields"
+    },
+    {
+      "name": "ds权利变更后五pending+review_status=pending_review+逐用途队列pending",
+      "pass": true,
+      "detail": "(1, 1, 1, 1, 1, 'pending_review')"
+    },
+    {
+      "name": "只有actor和basis直接清除pending被拒(ds层)",
+      "pass": true,
+      "detail": "sqlite3.IntegrityError: pending clear requires approved review_status (actor/basis alone insufficient)"
+    },
+    {
+      "name": "ds review_status=pending_review时队列resolved被拒",
+      "pass": true,
+      "detail": "sqlite3.IntegrityError: queue resolved requires entity review_status approved first"
+    },
+    {
+      "name": "队列in_review时清除pending被拒(ds层)",
+      "pass": true,
+      "detail": "sqlite3.IntegrityError: pending clear requires approved review_status (actor/basis alone insufficient)"
+    },
+    {
+      "name": "ds权利变更与复审批准同批被拒",
+      "pass": true,
+      "detail": "sqlite3.IntegrityError: review_status change must be separate from rights change and pending clear"
+    },
+    {
+      "name": "ds复审批准与pending解除同批被拒",
+      "pass": true,
+      "detail": "sqlite3.IntegrityError: review_status change must be separate from rights change and pending clear"
+    },
+    {
+      "name": "ds review已approved但队列in_review未结案清除被拒",
+      "pass": true,
+      "detail": "sqlite3.IntegrityError: pending_text clear requires latest current-cycle review queue row for text resolved/closed"
+    },
+    {
+      "name": "ds仅text获批恢复,其余仍退出(分用途)",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "ds五用途分别审批后全部恢复",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "ds review_status=rejected时清除pending被拒",
+      "pass": true,
+      "detail": "sqlite3.IntegrityError: pending clear requires approved review_status (actor/basis alone insufficient)"
+    },
+    {
+      "name": "ds rejected后用途仍退出且pending保留",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "队列批准/拒绝入审计",
+      "pass": true,
+      "detail": ""
+    }
+  ]
+}

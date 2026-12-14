@@ -1,0 +1,188 @@
+{
+  "suite": "v22_revision_regression",
+  "total": 28,
+  "passed": 28,
+  "failed": 0,
+  "blocked": 0,
+  "results": [
+    {
+      "name": "01_real_self_declaration_not_effective",
+      "result": "PASS",
+      "detail": "register data_class=real -> claimed only, effective unknown/pending_review"
+    },
+    {
+      "name": "02_real_unreviewed_source_cannot_enter_D",
+      "result": "PASS",
+      "detail": "data_class_unknown_can_never_enter_D_only_real:status=pending_review:claimed=real"
+    },
+    {
+      "name": "03_source_file_hash_mismatch_cannot_approve_or_D",
+      "result": "PASS",
+      "detail": "source_file_sha256_mismatch_current_file_version"
+    },
+    {
+      "name": "04_source_review_authority_independence_and_history",
+      "result": "PASS",
+      "detail": "reviewer_lacks_authority:source_reviewer:random-person | reviewer_must_be_independent_from_submitter | approved with history rows=2"
+    },
+    {
+      "name": "05_synthetic_and_unknown_never_enter_D",
+      "result": "PASS",
+      "detail": "data_class_synthetic_can_never_enter_D_only_real:status=synthetic_confirmed:claimed=synthetic | data_class_unknown_can_never_enter_D_only_real:status=unknown:claimed=unknown"
+    },
+    {
+      "name": "06_test_fixture_labelled_not_counted_as_real_corpus",
+      "result": "PASS",
+      "detail": "fixture D/export/model recorded; real_corpus_trainable=0 fixture_D=1"
+    },
+    {
+      "name": "07_verifier_qualification_unreviewed_cannot_enter_C",
+      "result": "PASS",
+      "detail": "verifier_qualification_not_approved:pending_review"
+    },
+    {
+      "name": "08_forged_verifier_empty_material_empty_qualification_rejected",
+      "result": "PASS",
+      "detail": "verifier_identity_not_found_forged_or_unregistered | empty material rejected | empty qualification rejected"
+    },
+    {
+      "name": "09_verification_bound_to_wrong_audio_rejected",
+      "result": "PASS",
+      "detail": "verification_audio_version_mismatch:submitted_derived=derived_wrong current_derived=derived_ddb206efb60141bc"
+    },
+    {
+      "name": "10_verifier_qualification_scope_and_reviewer_authority",
+      "result": "PASS",
+      "detail": "verifier_qualification_scope_mismatch_dialect_point"
+    },
+    {
+      "name": "11_pure_sine_fails_qc_and_human_cannot_override",
+      "result": "PASS",
+      "detail": "dominant=0.996 ['pure_tone_or_single_frequency_signal:dominant_ratio=0.996'] | qc_automated_failed_cannot_human_approve:[\"pure_tone_or_single_frequency_signal:dominant_ratio=0.996\"]"
+    },
+    {
+      "name": "12_silence_fails_qc",
+      "result": "PASS",
+      "detail": "['silence_or_too_quiet_no_voice', 'pure_tone_or_single_frequency_signal:dominant_ratio=1.000']"
+    },
+    {
+      "name": "13_unrelated_wav_wrong_derived_wrong_sha_qc_denied",
+      "result": "PASS",
+      "detail": "unrelated WAV / wrong derived / wrong expected SHA all denied, attempts recorded"
+    },
+    {
+      "name": "14_multi_bgm_noise_voice_unknown_cannot_enter_C_or_D",
+      "result": "PASS",
+      "detail": "audio_qc_human_review_not_approved:pending_review;voice_presence_not_confirmed:unknown_requires_human_review;multi_speaker_unresolved:unknown;background_music_unresolved:unknown;noise_unresolved:unknown; unknown/multiple/BGM/noise unresolved all blocked, then approved"
+    },
+    {
+      "name": "15_qc_self_confirmation_and_unqualified_reviewer_rejected",
+      "result": "PASS",
+      "detail": "multi_speaker cannot be self-confirmed at QC submission; it starts unknown and needs human review | reviewer_lacks_authority:qc_reviewer:operator-test;reviewer_must_be_independent_from_submitter"
+    },
+    {
+      "name": "16_audio_change_invalidates_old_qc_and_stale_verification",
+      "result": "PASS",
+      "detail": "old QC invalidated (history kept rows=1), stale verification blocked C"
+    },
+    {
+      "name": "17_same_person_strict_nonempty_basis_reviewer_evidence",
+      "result": "PASS",
+      "detail": "8 invalid same-person relations rejected; strict valid accepted"
+    },
+    {
+      "name": "18_authorization_evidence_default_pending_forged_valid_rejected",
+      "result": "PASS",
+      "detail": "pending evidence gate denied ['creator_grant_evidence_pending_review_for_transcribe', 'speaker_grant_evidence_pending_review_for_transcribe'] | forged valid rejected"
+    },
+    {
+      "name": "19_authorization_review_authority_independence_history",
+      "result": "PASS",
+      "detail": "reviewer_lacks_authority:authorization_reviewer:nobody | reviewer_must_be_independent_from_submitter | approved, history rows=10"
+    },
+    {
+      "name": "20_authorization_subject_scope_hash_binding",
+      "result": "PASS",
+      "detail": "subject/scope submission mismatch + tampered hash gate + review hash mismatch denied"
+    },
+    {
+      "name": "21_third_party_none_confirmed_requires_reviewable_material",
+      "result": "PASS",
+      "detail": "bare string rejected; pending claim blocks gate; hash mismatch denied; approved clears"
+    },
+    {
+      "name": "22_evidence_replacement_invalidates_token_and_job",
+      "result": "PASS",
+      "detail": "old token denied (gate_token_invalidated_evidence_changed;authorization_changed_since_gate_token_issued); old job denied; replaced evidence pending; history kept"
+    },
+    {
+      "name": "23_source_invalidation_downgrades_real_and_blocks_export",
+      "result": "PASS",
+      "detail": "real downgraded to unknown, export blocked: data_class_unknown_can_never_enter_D_only_real:status=pending_review:claimed=real"
+    },
+    {
+      "name": "24_direct_db_real_class_update_blocked",
+      "result": "PASS",
+      "detail": "sqlite trigger blocks direct data_class=real"
+    },
+    {
+      "name": "25_reviewer_roles_cannot_be_self_granted",
+      "result": "PASS",
+      "detail": "reviewer_role_grant_requires_admin:self | reviewer_role_grant_requires_admin:operator-test"
+    },
+    {
+      "name": "26_migration_from_v21r_conservative",
+      "result": "PASS",
+      "detail": "migrated={'resource': 1, 'rights_holder': 1, 'authorization': 1} real->unknown/pending evidence pending"
+    },
+    {
+      "name": "27_revoke_cascade_still_enforced",
+      "result": "PASS",
+      "detail": "cascade derived=4 cleanup=6"
+    },
+    {
+      "name": "28_production_stats_zero",
+      "result": "PASS",
+      "detail": "production all zero, schema v24-revision-1 standalone"
+    }
+  ],
+  "production_stats": {
+    "by_state": {
+      "A_discovered": 0,
+      "B_authorized": 0,
+      "C_verified": 0,
+      "D_trainable": 0
+    },
+    "by_data_class": {
+      "real": 0,
+      "synthetic": 0,
+      "unknown": 0
+    },
+    "by_claimed_data_class": {
+      "real": 0,
+      "synthetic": 0,
+      "unknown": 0
+    },
+    "discovered_A": 0,
+    "authorized_B": 0,
+    "verified_C": 0,
+    "trainable_D": 0,
+    "pending_review_third_party": 0,
+    "real_pending_review": 0,
+    "approved_real": 0,
+    "test_fixtures": 0,
+    "fixture_trainable_D": 0,
+    "real_corpus_trainable": 0,
+    "note": "claimed real != approved real; test fixtures are labelled and never counted as real corpus; discovered/public counts are NOT real dialect points or real corpus",
+    "production_discovered": 0,
+    "production_authorized": 0,
+    "production_verified": 0,
+    "production_trainable": 0,
+    "production_real_corpus": 0,
+    "production_real_dialect_points": 0,
+    "registry_schema_version": "v24-revision-1"
+  },
+  "note": "all fixtures test-constructed and labelled; real data = 0",
+  "run_id": "run-40136bcab7f34f179d4913f5b5313d3d",
+  "commit_sha": "b3c606bf1967972223078162da05e82866c8e3f6"
+}

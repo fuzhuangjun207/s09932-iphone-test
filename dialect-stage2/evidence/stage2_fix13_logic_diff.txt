@@ -1,0 +1,567 @@
+diff --git a/dialect-stage2/tools/dialect_quality_check.py b/dialect-stage2/tools/dialect_quality_check.py
+index 050bf87..5916070 100644
+--- a/dialect-stage2/tools/dialect_quality_check.py
++++ b/dialect-stage2/tools/dialect_quality_check.py
+@@ -1,5 +1,5 @@
+ #!/usr/bin/env python3
+-"""方言语料数据质量检查 (stdlib only; S04 第二阶段 fix12 版).
++"""方言语料数据质量检查 (stdlib only; S04 第二阶段 fix13 版).
+ 
+ 两种输入:
+   1) JSON 数组文件: 每条语料 dict, 字段见 schema.sql corpus_record, 可选
+@@ -41,6 +41,35 @@ fix12 P1 来源链整改 (无来源方言点不能认定真实):
+   来源证明: 无记录、无 point_source_id 的孤立方言点一律 unknown,
+   不得仅凭 data_version 认定 real. 合成方言点只进
+   synthetic_fixture_*; 未知只进 unknown_*.
++
++fix13 P1-1 DB 四链文本复审: corpus/point/admin/class 四条链分别
++  JOIN 各自 data_source.review_status_text 并分别提取 (不串用),
++  _chain_problems 必须同时满足 review_status_text=approved、
++  pending_text=0、rights_status=confirmed、许可证/授权证明齐全、
++  未撤销未过期, 且存在绑定该 source_id 的有效文本授权
++  (granted+授权文本复审 approved+scope_text allowed+无待复审+
++  未撤销+在有效期内; corpus 授权另与记录绑定). 非 approved/缺失
++  -> unknown 并给具体原因. 四链允许 source_id 互异, 不退回同源.
++
++fix13 P1-2 JSON 可信边界: 记录自填 source_id/authorization_id/
++  granted/approved/许可证/证明字符串只是待核验声明, 不是证明.
++  JSON 判 real 必须另有可验证来源注册表 + 授权注册表 (由可信
++  调用方以 check(..., source_registry=..., authorization_registry=...)
++  或顶层 {"records": [...], "source_registry": [...],
++  "authorization_registry": [...]} 或 CLI --source-registry/
++  --authorization-registry 独立文件提供; 注册表本身是调用方断言的
++  可信参考数据, 检查器只核验记录与注册表实体的一致性/绑定,
++  不能证明注册表外部真实性). 来源实体须含 source_id/名称/类型/
++  许可证/授权证明/权利状态/撤销/到期/review_status_text/
++  pending_text; 授权实体须含 authorization_id/source_id/授权
++  状态/review_status_text/scope_text/valid_from/valid_to/撤销/
++  pending_text. 逐链验证来源与授权实体存在、授权 source_id 与
++  该链 source_id 完全匹配、granted、文本复审 approved、
++  scope_text allowed、未撤销、无待复审、在有效期; corpus 授权
++  还须与记录 source_authorization_id 绑定且 source_id 与
++  corpus_record.source_id 一致. 无注册表/实体不存在/绑定不符
++  -> fail-closed unknown (json_source_registry_unverifiable 或
++  具体原因), 虚假 ID 不能证明存在. JSON 规则不宽于 DB.
+ """
+ import datetime, json, sys, collections, hashlib
+ 
+@@ -78,6 +107,7 @@ def _chain_of(r, prefix):
+                 "revoked_at": r.get("source_revoked_at"),
+                 "expires_at": r.get("source_expires_at"),
+                 "pending_text": r.get("source_pending_text"),
++                "review_status_text": r.get("source_review_status_text"),
+                 "valid_auth_id": r.get("corpus_source_valid_auth_id")}
+     p = prefix + "_source_"
+     return {"source_id": r.get(p + "id"), "name": r.get(p + "name"),
+@@ -88,6 +118,7 @@ def _chain_of(r, prefix):
+             "revoked_at": r.get(p + "revoked_at"),
+             "expires_at": r.get(p + "expires_at"),
+             "pending_text": r.get(p + "pending_text"),
++            "review_status_text": r.get(p + "review_status_text"),
+             "valid_auth_id": r.get(p + "valid_auth_id")}
+ 
+ 
+@@ -121,7 +152,13 @@ def _chain_problems(prefix, chain, require_auth=True):
+             chain.get("expires_at")
+             and str(chain["expires_at"])[:10] < today):
+         problems.append(f"{prefix}_source_revoked_or_expired")
+-    if chain.get("pending_text"):
++    if chain.get("review_status_text") != "approved":
++        problems.append(
++            f"{prefix}_source_review_status_text_not_approved:"
++            f"{chain.get('review_status_text')}")
++    if chain.get("pending_text") is None:
++        problems.append(f"{prefix}_source_pending_text_missing")
++    elif chain.get("pending_text"):
+         problems.append(f"{prefix}_source_pending_review_text")
+     if require_auth and not chain.get("valid_auth_id"):
+         problems.append(
+@@ -138,29 +175,268 @@ def _source_chain_detail(r, prefixes=CHAIN_PREFIXES):
+     return detail
+ 
+ 
+-def _json_chain_problems(prefix, r):
+-    """JSON 记录的 point/admin/class 来源链核验 (字段与 DB 同名)."""
++
++def _entity_field(entity, *names):
++    for name in names:
++        if isinstance(entity, dict) and entity.get(name) is not None:
++            return entity.get(name)
++    return None
++
++
++def _registry_index(registry, id_names):
++    """注册表 (list[entity] 或 {id: entity}) -> ({id: entity}, 重复 id 集).
++
++    注册表缺失/类型不对返回 (None, set()): 调用方 fail-closed,
++    不得把记录自填 ID 当作实体存在证明.
++    """
++    if registry is None:
++        return None, set()
++    entities = []
++    if isinstance(registry, dict):
++        for key, entity in registry.items():
++            if not isinstance(entity, dict):
++                return None, set()
++            entity = dict(entity)
++            entity.setdefault(id_names[0], key)
++            entities.append(entity)
++    elif isinstance(registry, list):
++        entities = registry
++    else:
++        return None, set()
++    index, duplicates = {}, set()
++    for entity in entities:
++        if not isinstance(entity, dict):
++            return None, set()
++        entity_id = _entity_field(entity, *id_names)
++        if not entity_id:
++            continue
++        if entity_id in index:
++            duplicates.add(entity_id)
++        index[entity_id] = entity
++    return index, duplicates
++
++
++def _normalize_registries(source_registry, authorization_registry):
++    sources, dup_sources = _registry_index(source_registry, ("source_id",))
++    auths, dup_auths = _registry_index(
++        authorization_registry, ("authorization_id", "auth_id"))
++    verifiable = sources is not None and auths is not None
++    return {"sources": sources or {}, "authorizations": auths or {},
++            "duplicate_source_ids": dup_sources,
++            "duplicate_authorization_ids": dup_auths,
++            "verifiable": verifiable}
++
++
++def _json_chain_fields(prefix, r):
++    if prefix == "corpus":
++        return {"source_id": r.get("source_id"),
++                "authorization_id": r.get("source_authorization_id"),
++                "self_license": r.get("source_license"),
++                "self_proof": _entity_field(
++                    r, "source_authorization_proof", "auth_proof_ref"),
++                "self_rights_status": r.get("source_rights_status"),
++                "self_review_status_text": r.get(
++                    "source_review_status_text"),
++                "self_authorization_status": r.get("authorization_status"),
++                "self_scope_text": r.get("auth_scope_text")}
+     p = prefix + "_source_"
+-    if not r.get(p + "id"):
+-        return [f"{prefix}_source_missing"]
+-    problems = []
+-    if not str(r.get(p + "license") or "").strip():
+-        problems.append(f"{prefix}_source_license_missing")
+-    if not str(r.get(p + "proof") or "").strip():
+-        problems.append(f"{prefix}_source_authorization_proof_missing")
+-    if r.get(p + "rights_status") != "confirmed":
+-        problems.append(f"{prefix}_source_rights_not_confirmed")
+-    if not r.get(p + "authorization_id"):
++    return {"source_id": r.get(p + "id"),
++            "authorization_id": r.get(p + "authorization_id"),
++            "self_license": r.get(p + "license"),
++            "self_proof": r.get(p + "proof"),
++            "self_rights_status": r.get(p + "rights_status"),
++            "self_review_status_text": r.get(p + "review_status_text"),
++            "self_authorization_status": r.get(
++                prefix + "_authorization_status"),
++            "self_scope_text": r.get(prefix + "_auth_scope_text")}
++
++
++def _date_problem(prefix, label, value, kind):
++    """kind: expiry (过去=过期) / valid_from / valid_to."""
++    if value in (None, ""):
++        return None
++    text = str(value)[:10]
++    try:
++        datetime.date.fromisoformat(text)
++    except ValueError:
++        return f"{prefix}_{label}_invalid_date:{value}"
++    today = datetime.date.today().isoformat()
++    if kind in ("expiry", "valid_to") and text < today:
++        return f"{prefix}_{label}_expired:{text}"
++    if kind == "valid_from" and text > today:
++        return f"{prefix}_{label}_not_yet_effective:{text}"
++    return None
++
++
++def _json_chain_detail(prefix, r, registries=None):
++    """JSON 一条来源链对注册表实体的核验详情.
++
++    自填字段只作待核验声明并与注册表比对; 来源/授权实体不存在、
++    绑定不符、复审未通过、范围不允许、撤销/过期/未生效/待复审
++    均给出具体问题, 任一问题即不得判 real.
++    """
++    fields = _json_chain_fields(prefix, r)
++    detail = dict(fields, source=None, authorization=None, problems=[])
++    problems = detail["problems"]
++    if not fields["source_id"]:
++        problems.append(f"{prefix}_source_missing")
++        return detail
++    if registries is None or not registries.get("verifiable"):
++        problems.append("json_source_registry_unverifiable")
++        problems.append(f"{prefix}_source_registry_unverifiable")
++        return detail
++    sid = fields["source_id"]
++    if sid in registries["duplicate_source_ids"]:
++        problems.append(f"{prefix}_source_registry_duplicate:{sid}")
++    source = registries["sources"].get(sid)
++    if source is None:
++        problems.append(f"{prefix}_source_not_found:{sid}")
++    else:
++        detail["source"] = {
++            "source_id": sid,
++            "name": _entity_field(source, "name", "source_name"),
++            "source_type": _entity_field(
++                source, "source_type", "type"),
++            "license": _entity_field(source, "license", "source_license"),
++            "proof": _entity_field(
++                source, "authorization_proof", "proof", "source_proof"),
++            "rights_status": _entity_field(
++                source, "rights_status", "source_rights_status"),
++            "revoked_at": source.get("revoked_at"),
++            "expires_at": source.get("expires_at"),
++            "review_status_text": source.get("review_status_text"),
++            "pending_text": source.get("pending_text")}
++        src = detail["source"]
++        if not str(src["name"] or "").strip():
++            problems.append(f"{prefix}_source_name_missing")
++        if not str(src["source_type"] or "").strip():
++            problems.append(f"{prefix}_source_type_missing")
++        elif src["source_type"] == "ai_generated":
++            problems.append(f"{prefix}_source_type_ai_generated")
++        if not str(src["license"] or "").strip():
++            problems.append(f"{prefix}_source_license_missing")
++        if not str(src["proof"] or "").strip():
++            problems.append(
++                f"{prefix}_source_authorization_proof_missing")
++        if src["rights_status"] != "confirmed":
++            problems.append(f"{prefix}_source_rights_not_confirmed")
++        if src["review_status_text"] != "approved":
++            problems.append(
++                f"{prefix}_source_review_status_text_not_approved:"
++                f"{src['review_status_text']}")
++        if src["pending_text"] is None:
++            problems.append(f"{prefix}_source_pending_text_missing")
++        elif src["pending_text"]:
++            problems.append(f"{prefix}_source_pending_review_text")
++        if src["revoked_at"]:
++            problems.append(f"{prefix}_source_revoked")
++        expiry = _date_problem(prefix, "source", src["expires_at"],
++                               "expiry")
++        if expiry:
++            problems.append(expiry)
++        # 自填声明与注册表实体不一致: 不得采信自填值.
++        for self_key, reg_key in (
++                ("self_license", "license"), ("self_proof", "proof"),
++                ("self_rights_status", "rights_status"),
++                ("self_review_status_text", "review_status_text")):
++            if fields[self_key] is not None \
++                    and fields[self_key] != src[reg_key]:
++                problems.append(
++                    f"{prefix}_source_registry_mismatch:{reg_key}")
++    auth_id = fields["authorization_id"]
++    if not auth_id:
+         problems.append(f"{prefix}_source_authorization_missing")
+-    if r.get(prefix + "_authorization_status") != "granted":
+-        problems.append(f"{prefix}_authorization_not_granted")
+-    if r.get(prefix + "_auth_scope_text") != "allowed":
+-        problems.append(f"{prefix}_auth_scope_text_not_allowed")
+-    return problems
++        return detail
++    if auth_id in registries["duplicate_authorization_ids"]:
++        problems.append(
++            f"{prefix}_authorization_registry_duplicate:{auth_id}")
++    auth = registries["authorizations"].get(auth_id)
++    if auth is None:
++        problems.append(f"{prefix}_authorization_not_found:{auth_id}")
++        return detail
++    detail["authorization"] = {
++        "authorization_id": auth_id,
++        "source_id": auth.get("source_id"),
++        "status": _entity_field(auth, "status", "authorization_status"),
++        "review_status_text": _entity_field(
++            auth, "review_status_text", "auth_review_status_text"),
++        "scope_text": _entity_field(auth, "scope_text", "auth_scope_text"),
++        "valid_from": auth.get("valid_from"),
++        "valid_to": auth.get("valid_to"),
++        "revoked_at": auth.get("revoked_at"),
++        "pending_text": auth.get("pending_text")}
++    a = detail["authorization"]
++    if a["source_id"] != sid:
++        problems.append(
++            f"{prefix}_authorization_source_mismatch:"
++            f"{a['source_id']}!={sid}")
++    if prefix == "corpus" and auth_id != r.get("source_authorization_id"):
++        problems.append("corpus_authorization_not_bound_to_record")
++    if a["status"] != "granted":
++        problems.append(f"{prefix}_authorization_not_granted:{a['status']}")
++    if a["review_status_text"] != "approved":
++        problems.append(
++            f"{prefix}_authorization_review_status_text_not_approved:"
++            f"{a['review_status_text']}")
++    if a["scope_text"] != "allowed":
++        problems.append(
++            f"{prefix}_auth_scope_text_not_allowed:{a['scope_text']}")
++    if a["pending_text"] is None:
++        problems.append(f"{prefix}_authorization_pending_text_missing")
++    elif a["pending_text"]:
++        problems.append(f"{prefix}_authorization_pending_review_text")
++    if a["revoked_at"] or a["status"] == "revoked":
++        problems.append(f"{prefix}_authorization_revoked")
++    for label, value, kind in (
++            ("authorization_valid_from", a["valid_from"], "valid_from"),
++            ("authorization_valid_to", a["valid_to"], "valid_to")):
++        problem = _date_problem(prefix, label, value, kind)
++        if problem:
++            problems.append(problem)
++    if fields["self_authorization_status"] is not None \
++            and fields["self_authorization_status"] != a["status"]:
++        problems.append(
++            f"{prefix}_authorization_registry_mismatch:status")
++    if fields["self_scope_text"] is not None \
++            and fields["self_scope_text"] != a["scope_text"]:
++        problems.append(
++            f"{prefix}_authorization_registry_mismatch:scope_text")
++    return detail
++
+ 
++def _json_chain_problems(prefix, r, registries=None):
++    """JSON 一条来源链为何不能证明真实; 无注册表 fail-closed."""
++    return _json_chain_detail(prefix, r, registries)["problems"]
+ 
+-def _classify_json_record(r, declared_synthetic=False):
+-    """JSON 记录逐条分类. 返回 (class, reasons)."""
++
++def _json_registry_markers(r, registries):
++    markers = []
++    if not registries or not registries.get("verifiable"):
++        return markers
++    for prefix in CHAIN_PREFIXES:
++        sid = _json_chain_fields(prefix, r)["source_id"]
++        source = registries["sources"].get(sid) if sid else None
++        if not source:
++            continue
++        for field in ("license", "source_license", "authorization_proof",
++                      "proof", "name", "source_name"):
++            if _synthetic_text(source.get(field)):
++                markers.append(
++                    f"synthetic_marker:{prefix}_registry_source.{field}")
++        if _entity_field(source, "source_type", "type") == "ai_generated":
++            markers.append(
++                f"synthetic_marker:{prefix}_registry_source"
++                ".source_type=ai_generated")
++    return markers
++
++
++def _classify_json_record(r, declared_synthetic=False, registries=None):
++    """JSON 记录逐条分类. 返回 (class, reasons).
++
++    fix13: 自填 ID/granted/approved/许可证/证明不构成证明; 四链
++    必须经来源+授权注册表实体核验 (见 _json_chain_detail), 无
++    可验证注册表 fail-closed unknown.
++    """
+     markers = []
+     if r.get("synthetic_fixture") or r.get("is_synthetic") \
+             or r.get("data_origin") == "synthetic" \
+@@ -181,6 +457,7 @@ def _classify_json_record(r, declared_synthetic=False):
+         markers.append("synthetic_marker:corpus_origin=ai_draft")
+     if r.get("source_type") == "ai_generated":
+         markers.append("synthetic_marker:source_type=ai_generated")
++    markers.extend(_json_registry_markers(r, registries))
+     if markers:
+         return "synthetic", markers
+     missing = []
+@@ -195,9 +472,9 @@ def _classify_json_record(r, declared_synthetic=False):
+         missing.append("auth_scope_text_not_allowed")
+     if r.get("authorization_status") != "granted":
+         missing.append("authorization_not_granted")
+-    # fix12: 方言点/区划/分类来源链分别核验, 缺失不得认定真实.
+-    for prefix in ("point", "admin", "class"):
+-        missing.extend(_json_chain_problems(prefix, r))
++    # fix12 四链分别核验 + fix13 注册表实体核验 (含 corpus 链).
++    for prefix in CHAIN_PREFIXES:
++        missing.extend(_json_chain_problems(prefix, r, registries))
+     if r.get("authenticity_grade") not in ("A", "B", "C"):
+         missing.append("grade_not_ABC")
+     if r.get("authenticity_grade") == "A" \
+@@ -221,8 +498,10 @@ def _classify_json_record(r, declared_synthetic=False):
+             missing.append("missing:collected_at")
+     elif origin not in (None, "public_dataset"):
+         missing.append("origin_without_speaker_not_public_dataset")
++    missing = list(dict.fromkeys(missing))
+     if not missing:
+-        return "real", ["complete_provenance_chain"]
++        return "real", ["complete_provenance_chain",
++                        "json_registry_verified_source_chains"]
+     provenance_fields = ("source_id", "admin_code", "class_id",
+                          "source_license", "consent_id",
+                          "source_authorization_id", "point_source_id",
+@@ -251,7 +530,18 @@ def _coverage_counts(records):
+     }
+ 
+ 
+-def check(records, synthetic_fixture=False):
++def check(records, synthetic_fixture=False, source_registry=None,
++          authorization_registry=None):
++    # 顶层 dict 形式: {"records": [...], "source_registry": [...],
++    # "authorization_registry": [...]}; 注册表与记录自填字段分离.
++    if isinstance(records, dict):
++        if source_registry is None:
++            source_registry = records.get("source_registry")
++        if authorization_registry is None:
++            authorization_registry = records.get("authorization_registry")
++        records = records.get("records") or []
++    registries = _normalize_registries(source_registry,
++                                       authorization_registry)
+     issues = collections.defaultdict(list)
+     active = [r for r in records if not r.get("withdrawn")]
+     seen = {}
+@@ -348,7 +638,7 @@ def check(records, synthetic_fixture=False):
+     classified = {c: [] for c in CLASSES}
+     classification = {}
+     for r in active:
+-        cls, reasons = _classify_json_record(r, synthetic_fixture)
++        cls, reasons = _classify_json_record(r, synthetic_fixture, registries)
+         classified[cls].append(r)
+         classification[r["record_id"]] = {
+             "class": cls, "reasons": reasons,
+@@ -360,7 +650,9 @@ def check(records, synthetic_fixture=False):
+             "admin_code": r.get("admin_code"),
+             "class_id": r.get("class_id"),
+             "speaker_id": r.get("speaker_id"),
+-            "consent_id": r.get("consent_id")}
++            "consent_id": r.get("consent_id"),
++            "source_chain": {prefix: _json_chain_detail(
++                prefix, r, registries) for prefix in CHAIN_PREFIXES}}
+     if classified["unknown"]:
+         issues["unknown_provenance"] = [
+             r["record_id"] for r in classified["unknown"]]
+@@ -403,6 +695,10 @@ def check(records, synthetic_fixture=False):
+         "synthetic_fixture_records": len(classified["synthetic"]),
+         "unknown_records": len(classified["unknown"]),
+         "classification_counts": {c: len(classified[c]) for c in CLASSES},
++        "json_source_registry_verifiable": registries["verifiable"],
++        "json_source_registry_counts": {
++            "sources": len(registries["sources"]),
++            "authorizations": len(registries["authorizations"])},
+         "classification": classification,
+         "point_classification": point_classes,
+         "point_classification_counts": {
+@@ -506,11 +802,11 @@ def _classify_db_record(r):
+         missing.append("missing:source_authorization")
+     elif r.get("auth_source_id") != r.get("source_id"):
+         missing.append("auth_source_mismatch")
+-    elif r.get("auth_status") != "granted" \
+-            or r.get("auth_review_text") != "approved" \
+-            or r.get("auth_scope_text") != "allowed":
+-        missing.append("auth_text_not_granted_approved_allowed")
+     else:
++        if r.get("auth_status") != "granted" \
++                or r.get("auth_review_text") != "approved" \
++                or r.get("auth_scope_text") != "allowed":
++            missing.append("auth_text_not_granted_approved_allowed")
+         today = datetime.date.today().isoformat()
+         if r.get("auth_revoked_at") or r.get("auth_pending_text") \
+                 or (r.get("auth_valid_from")
+@@ -642,6 +938,7 @@ def check_db(path, synthetic_fixture=False):
+                pds.revoked_at AS point_source_revoked_at,
+                pds.expires_at AS point_source_expires_at,
+                pds.pending_text AS point_source_pending_text,
++               pds.review_status_text AS point_source_review_status_text,
+                __POINT_VALID_AUTH__ AS point_source_valid_auth_id,
+                ad.code AS admin_division_code,
+                ad.data_version AS admin_data_version,
+@@ -654,6 +951,7 @@ def check_db(path, synthetic_fixture=False):
+                ads.revoked_at AS admin_source_revoked_at,
+                ads.expires_at AS admin_source_expires_at,
+                ads.pending_text AS admin_source_pending_text,
++               ads.review_status_text AS admin_source_review_status_text,
+                __ADMIN_VALID_AUTH__ AS admin_source_valid_auth_id,
+                dc.name AS class_name, dc.source_id AS class_source_id,
+                dc.credibility AS class_credibility,
+@@ -666,6 +964,7 @@ def check_db(path, synthetic_fixture=False):
+                cds.revoked_at AS class_source_revoked_at,
+                cds.expires_at AS class_source_expires_at,
+                cds.pending_text AS class_source_pending_text,
++               cds.review_status_text AS class_source_review_status_text,
+                __CLASS_VALID_AUTH__ AS class_source_valid_auth_id,
+                ds.name AS source_name, ds.source_type,
+                ds.license AS source_license,
+@@ -674,6 +973,7 @@ def check_db(path, synthetic_fixture=False):
+                ds.revoked_at AS source_revoked_at,
+                ds.expires_at AS source_expires_at,
+                ds.pending_text AS source_pending_text,
++               ds.review_status_text AS source_review_status_text,
+                __CORPUS_VALID_AUTH__ AS corpus_source_valid_auth_id,
+                sa.auth_id, sa.source_id AS auth_source_id,
+                sa.license_name AS auth_license,
+@@ -795,6 +1095,7 @@ def check_db(path, synthetic_fixture=False):
+                pds.revoked_at AS point_source_revoked_at,
+                pds.expires_at AS point_source_expires_at,
+                pds.pending_text AS point_source_pending_text,
++               pds.review_status_text AS point_source_review_status_text,
+                __POINT_VALID_AUTH__ AS point_source_valid_auth_id,
+                ad.code AS admin_division_code,
+                ad.data_version AS admin_data_version,
+@@ -807,6 +1108,7 @@ def check_db(path, synthetic_fixture=False):
+                ads.revoked_at AS admin_source_revoked_at,
+                ads.expires_at AS admin_source_expires_at,
+                ads.pending_text AS admin_source_pending_text,
++               ads.review_status_text AS admin_source_review_status_text,
+                __ADMIN_VALID_AUTH__ AS admin_source_valid_auth_id,
+                dc.name AS class_name, dc.source_id AS class_source_id,
+                dc.credibility AS class_credibility,
+@@ -819,6 +1121,7 @@ def check_db(path, synthetic_fixture=False):
+                cds.revoked_at AS class_source_revoked_at,
+                cds.expires_at AS class_source_expires_at,
+                cds.pending_text AS class_source_pending_text,
++               cds.review_status_text AS class_source_review_status_text,
+                __CLASS_VALID_AUTH__ AS class_source_valid_auth_id
+           FROM dialect_point p
+           LEFT JOIN admin_division ad ON ad.code = p.admin_code
+@@ -1018,13 +1321,40 @@ def check_db(path, synthetic_fixture=False):
+ 
+ 
+ if __name__ == "__main__":
+-    args = [a for a in sys.argv[1:] if a != "--synthetic-fixture"]
+-    synthetic = "--synthetic-fixture" in sys.argv[1:]
++    argv = sys.argv[1:]
++    synthetic = "--synthetic-fixture" in argv
++    registries_arg = {}
++    args = []
++    i = 0
++    while i < len(argv):
++        if argv[i] in ("--source-registry", "--authorization-registry") \
++                and i + 1 < len(argv):
++            with open(argv[i + 1], encoding="utf-8") as f:
++                registries_arg[argv[i]] = json.load(f)
++            i += 2
++        elif argv[i] == "--synthetic-fixture":
++            i += 1
++        else:
++            args.append(argv[i])
++            i += 1
+     if len(args) >= 2 and args[0] == "--db":
+         print(json.dumps(check_db(args[1], synthetic_fixture=synthetic),
+                          ensure_ascii=False, indent=2))
+     else:
+         with open(args[0], encoding="utf-8") as f:
+             data = json.load(f)
+-        print(json.dumps(check(data, synthetic_fixture=synthetic),
+-                         ensure_ascii=False, indent=2))
++        def _registry_value(value, *keys):
++            if isinstance(value, dict):
++                for key in keys:
++                    if key in value:
++                        return value[key]
++            return value
++        print(json.dumps(check(
++            data, synthetic_fixture=synthetic,
++            source_registry=_registry_value(
++                registries_arg.get("--source-registry"),
++                "source_registry", "sources"),
++            authorization_registry=_registry_value(
++                registries_arg.get("--authorization-registry"),
++                "authorization_registry", "authorizations")),
++            ensure_ascii=False, indent=2))

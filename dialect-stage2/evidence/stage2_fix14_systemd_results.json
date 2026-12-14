@@ -1,0 +1,301 @@
+{
+ "total": 24,
+ "passed": 24,
+ "blocked": 0,
+ "synthetic_fixture": true,
+ "real_dialect_data": 0,
+ "evidence": {
+  "preflight_snapshot": {
+   "/etc/systemd/system/dialect-init.service": {
+    "path": "/etc/systemd/system/dialect-init.service",
+    "exists": false
+   },
+   "/etc/systemd/system/multi-user.target.wants/dialect-init.service": {
+    "path": "/etc/systemd/system/multi-user.target.wants/dialect-init.service",
+    "exists": false
+   },
+   "/var/lib/dialect": {
+    "path": "/var/lib/dialect",
+    "exists": false
+   },
+   "/opt/dialect-operator": {
+    "path": "/opt/dialect-operator",
+    "exists": false
+   },
+   "/opt/dialect-runtime": {
+    "path": "/opt/dialect-runtime",
+    "exists": false
+   },
+   "/run/dialect-operator": {
+    "path": "/run/dialect-operator",
+    "exists": false
+   },
+   "_unit_load_state": {
+    "returncode": 0,
+    "fields": {
+     "LoadState": "not-found",
+     "ActiveState": "inactive",
+     "UnitFileState": ""
+    },
+    "stderr": ""
+   }
+  },
+  "created_users": [
+   "dialect-operator",
+   "dialect-runtime"
+  ],
+  "users": {
+   "operator_uid": 999,
+   "operator_gid": 993,
+   "runtime_uid": 997,
+   "runtime_gid": 992
+  },
+  "systemd_analyze_verify": "motd-news.timer: Timer unit lacks value setting. Refusing.\napt-daily.timer: Timer unit lacks value setting. Refusing.\napt-daily-upgrade.timer: Timer unit lacks value setting. Refusing.",
+  "process_status": {
+   "Uid": "999\t999\t999\t999",
+   "Gid": "992\t992\t992\t992",
+   "Groups": "992 993"
+  },
+  "state_directory": {
+   "path": "/var/lib/dialect",
+   "uid": 999,
+   "gid": 992,
+   "owner": "dialect-operator",
+   "group": "dialect-runtime",
+   "mode": "0o710"
+  },
+  "runtime_directory": {
+   "path": "/run/dialect-operator",
+   "uid": 999,
+   "gid": 992,
+   "owner": "dialect-operator",
+   "group": "dialect-runtime",
+   "mode": "0o700"
+  },
+  "socket": {
+   "path": "/run/dialect-operator/init.sock",
+   "uid": 999,
+   "gid": 992,
+   "owner": "dialect-operator",
+   "group": "dialect-runtime",
+   "mode": "0o600"
+  },
+  "db": {
+   "path": "/var/lib/dialect/dialect.sqlite",
+   "uid": 999,
+   "gid": 992,
+   "owner": "dialect-operator",
+   "group": "dialect-runtime",
+   "mode": "0o660"
+  },
+  "journal": {
+   "path": "/var/lib/dialect/dialect.sqlite-journal",
+   "uid": 999,
+   "gid": 992,
+   "owner": "dialect-operator",
+   "group": "dialect-runtime",
+   "mode": "0o660"
+  },
+  "runtime_flow": {
+   "ddl_rejected": true,
+   "internal_rejected": true,
+   "audit_rejected": true,
+   "queue_identity_rejected": true,
+   "before": {
+    "text": true,
+    "commercial": true,
+    "ai_training": true,
+    "redistribution": true
+   },
+   "commercial_out_only": true,
+   "pending_cleared": true,
+   "old_credential_rejected": true,
+   "audit_rows": 8
+  },
+  "db_after": {
+   "path": "/var/lib/dialect/dialect.sqlite",
+   "uid": 999,
+   "gid": 992,
+   "owner": "dialect-operator",
+   "group": "dialect-runtime",
+   "mode": "0o660"
+  },
+  "journal_after": {
+   "path": "/var/lib/dialect/dialect.sqlite-journal",
+   "uid": 999,
+   "gid": 992,
+   "owner": "dialect-operator",
+   "group": "dialect-runtime",
+   "mode": "0o660"
+  },
+  "cleanup": {
+   "service_stop": "stopped rc=0",
+   "daemon_reload": "done rc=0",
+   "paths": {
+    "/run/dialect-operator": "already-absent",
+    "/etc/systemd/system/dialect-init.service": "removed-owned-resource",
+    "/var/lib/dialect": "removed-owned-resource",
+    "/opt/dialect-runtime": "removed-owned-resource",
+    "/opt/dialect-operator": "removed-owned-resource"
+   },
+   "details": {
+    "/etc/systemd/system/dialect-init.service": {
+     "deleted_entries": [
+      "."
+     ]
+    },
+    "/var/lib/dialect": {
+     "deleted_entries": [
+      "dialect.sqlite-journal",
+      "dialect.sqlite",
+      "."
+     ]
+    },
+    "/opt/dialect-runtime": {
+     "deleted_entries": [
+      "tools/trusted_connection.py",
+      "tools/init_database.py",
+      "tools",
+      "flow.py",
+      "."
+     ]
+    },
+    "/opt/dialect-operator": {
+     "deleted_entries": [
+      "tools/trusted_connection.py",
+      "tools/init_service.py",
+      "tools/init_database.py",
+      "tools",
+      "schema.sql",
+      "."
+     ]
+    }
+   },
+   "refused": []
+  }
+ },
+ "results": [
+  {
+   "name": "A0 运维/运行时为独立系统账号且运行时不在运维组",
+   "pass": true,
+   "detail": "uid=997(dialect-runtime) gid=992(dialect-runtime) groups=992(dialect-runtime)"
+  },
+  {
+   "name": "A1 systemd-analyze verify 通过",
+   "pass": true,
+   "detail": "motd-news.timer: Timer unit lacks value setting. Refusing.\napt-daily.timer: Timer unit lacks value setting. Refusing.\napt-daily-upgrade.timer: Timer unit lacks value setting. Refusing."
+  },
+  {
+   "name": "A2 systemd 实际启动服务",
+   "pass": true,
+   "detail": "active=active pid=5132"
+  },
+  {
+   "name": "A3 服务进程 UID=运维 GID=运行时组 补充组含运维组",
+   "pass": true,
+   "detail": "{'Uid': '999\\t999\\t999\\t999', 'Gid': '992\\t992\\t992\\t992', 'Groups': '992 993'}"
+  },
+  {
+   "name": "A4 StateDirectory 校正为 operator:runtime 0710",
+   "pass": true,
+   "detail": "{'path': '/var/lib/dialect', 'uid': 999, 'gid': 992, 'owner': 'dialect-operator', 'group': 'dialect-runtime', 'mode': '0o710'}"
+  },
+  {
+   "name": "A5 RuntimeDirectory operator 0700 运行时组无权限",
+   "pass": true,
+   "detail": "{'path': '/run/dialect-operator', 'uid': 999, 'gid': 992, 'owner': 'dialect-operator', 'group': 'dialect-runtime', 'mode': '0o700'}"
+  },
+  {
+   "name": "A6 socket operator 0600",
+   "pass": true,
+   "detail": "{'path': '/run/dialect-operator/init.sock', 'uid': 999, 'gid': 992, 'owner': 'dialect-operator', 'group': 'dialect-runtime', 'mode': '0o600'}"
+  },
+  {
+   "name": "B1 运维身份经 socket 初始化数据库",
+   "pass": true,
+   "detail": "{\"initialized\": \"/var/lib/dialect/dialect.sqlite\", \"schema_version\": 7, \"schema_sha256\": \"3469c6fc445d922a04987d88fece7f3c92d8132b8ff53fe1cc5fb2209122b9f4\", \"operator_uid\": 999, \"peer_uid\": 999}"
+  },
+  {
+   "name": "B2 DB 与 journal 为 operator:runtime 0660",
+   "pass": true,
+   "detail": "({'path': '/var/lib/dialect/dialect.sqlite', 'uid': 999, 'gid': 992, 'owner': 'dialect-operator', 'group': 'dialect-runtime', 'mode': '0o660'}, {'path': '/var/lib/dialect/dialect.sqlite-journal', 'uid': 999, 'gid': 992, 'owner': 'dialect-operator', 'group': 'dialect-runtime', 'mode': '0o660'})"
+  },
+  {
+   "name": "B3 运行时可信连接业务写入五用途可用",
+   "pass": true,
+   "detail": "\"ddl_rejected\": true, \"internal_rejected\": true, \"audit_rejected\": true, \"queue_identity_rejected\": true, \"before\": {\"text\": true, \"commercial\": true, \"ai_training\": true, \"redistribution\": true}, \"commercial_out_only\": true, \"pending_cleared\": true, \"old_credential_rejected\": true, \"audit_rows\": 8}"
+  },
+  {
+   "name": "B4 DDL/内部字段/审计/队列身份直写被拒",
+   "pass": true,
+   "detail": "{'ddl_rejected': True, 'internal_rejected': True, 'audit_rejected': True, 'queue_identity_rejected': True, 'before': {'text': True, 'commercial': True, 'ai_training': True, 'redistribution': True}, 'commercial_out_only': True, 'pending_cleared': True, 'old_credential_rejected': True, 'audit_rows': 8}"
+  },
+  {
+   "name": "B5 单用途退出+独立批准结案清除+旧凭证不可复用+审计完整",
+   "pass": true,
+   "detail": "{'ddl_rejected': True, 'internal_rejected': True, 'audit_rejected': True, 'queue_identity_rejected': True, 'before': {'text': True, 'commercial': True, 'ai_training': True, 'redistribution': True}, 'commercial_out_only': True, 'pending_cleared': True, 'old_credential_rejected': True, 'audit_rows': 8}"
+  },
+  {
+   "name": "B6 关闭重开可信连接仍可读写",
+   "pass": true,
+   "detail": "1"
+  },
+  {
+   "name": "B7 运行时写入后 DB/journal 仍 operator:runtime 0660",
+   "pass": true,
+   "detail": "({'path': '/var/lib/dialect/dialect.sqlite', 'uid': 999, 'gid': 992, 'owner': 'dialect-operator', 'group': 'dialect-runtime', 'mode': '0o660'}, {'path': '/var/lib/dialect/dialect.sqlite-journal', 'uid': 999, 'gid': 992, 'owner': 'dialect-operator', 'group': 'dialect-runtime', 'mode': '0o660'})"
+  },
+  {
+   "name": "C1 运行时不能列出 DB 目录",
+   "pass": true,
+   "detail": "Traceback (most recent call last):\n  File \"<string>\", line 1, in <module>\nPermissionError: [Errno 13] Permission denied: '/var/lib/dialect'"
+  },
+  {
+   "name": "C2 运行时不能在 DB 目录创建文件",
+   "pass": true,
+   "detail": "Traceback (most recent call last):\n  File \"<string>\", line 1, in <module>\nPermissionError: [Errno 13] Permission denied: '/var/lib/dialect/evil.sqlite'"
+  },
+  {
+   "name": "C3 运行时不能删除 DB 文件",
+   "pass": true,
+   "detail": "Traceback (most recent call last):\n  File \"<string>\", line 1, in <module>\nPermissionError: [Errno 13] Permission denied: '/var/lib/dialect/dialect.sqlite'"
+  },
+  {
+   "name": "C4 运行时不能替换 DB 文件",
+   "pass": true,
+   "detail": "ast):\n  File \"<string>\", line 1, in <module>\nPermissionError: [Errno 13] Permission denied: '/var/lib/dialect/dialect.sqlite' -> '/var/lib/dialect/moved.sqlite'"
+  },
+  {
+   "name": "C5 运行时不能读运维初始化代码",
+   "pass": true,
+   "detail": "ack (most recent call last):\n  File \"<string>\", line 1, in <module>\nPermissionError: [Errno 13] Permission denied: '/opt/dialect-operator/tools/init_service.py'"
+  },
+  {
+   "name": "C6 运行时不能读运维 schema",
+   "pass": true,
+   "detail": "Traceback (most recent call last):\n  File \"<string>\", line 1, in <module>\nPermissionError: [Errno 13] Permission denied: '/opt/dialect-operator/schema.sql'"
+  },
+  {
+   "name": "C7 运行时不能连接运维 socket 初始化",
+   "pass": true,
+   "detail": "ime/tools/init_database.py\", line 29, in _send\n    s.connect(sock_path)  # 运行时账号在此被文件权限拒绝\n    ^^^^^^^^^^^^^^^^^^^^\nPermissionError: [Errno 13] Permission denied"
+  },
+  {
+   "name": "C8 运行时不能获得运维组/setuid",
+   "pass": true,
+   "detail": "Traceback (most recent call last):\n  File \"<string>\", line 1, in <module>\nPermissionError: [Errno 1] Operation not permitted"
+  },
+  {
+   "name": "C9 攻击后生产 DB 完好且无第二库/evil 文件",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "D1 停止服务后 RuntimeDirectory 清理 StateDirectory 保留",
+   "pass": true,
+   "detail": "{'path': '/var/lib/dialect', 'uid': 999, 'gid': 992, 'owner': 'dialect-operator', 'group': 'dialect-runtime', 'mode': '0o710'}"
+  }
+ ],
+ "db_sha256": "5d16ffea5a982bad2db17d387aa59878d62410bf505e88fb9209e2def95e004d",
+ "note": "synthetic data only; real dialect data = 0"
+}

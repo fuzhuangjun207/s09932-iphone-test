@@ -1,0 +1,17 @@
+PASS 同县多方言点并存
+PASS 可用集只含授权A/B/C
+PASS 已验证集只有A
+PASS A级无当地核验被约束拒绝
+PASS D级标已核验被约束拒绝
+PASS 撤回后退出可用集
+PASS 覆盖分子只认A/B授权且撤回不计
+PASS 覆盖汇总按DISTINCT方言点
+PASS 检出重复
+PASS 检出同形
+PASS 检出共用词库组
+PASS 检出A级无核验/授权缺失/音频缺失
+PASS 检出D级误标核验
+PASS 检出撤回仍可用
+PASS 真实覆盖只计A/B
+
+15/15 PASS

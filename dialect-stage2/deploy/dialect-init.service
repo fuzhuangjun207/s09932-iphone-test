@@ -1,0 +1,28 @@
+[Unit]
+Description=Dialect database operator initialization service
+After=local-fs.target
+
+[Service]
+Type=simple
+User=dialect-operator
+# 主组必须是 dialect-runtime: StateDirectory 由 systemd 按 User:Group
+# 创建, 这样 /var/lib/dialect 最终为 dialect-operator:dialect-runtime
+# 0710 (运行时仅穿越). SupplementaryGroups 不决定目录所属组.
+# 运维组仅作服务进程补充组, 运行时用户不得加入运维组.
+Group=dialect-runtime
+SupplementaryGroups=dialect-operator
+Environment=PYTHONDONTWRITEBYTECODE=1
+ExecStart=/usr/bin/python3 /opt/dialect-operator/tools/init_service.py serve --socket /run/dialect-operator/init.sock --db-dir /var/lib/dialect --runtime-group dialect-runtime
+RuntimeDirectory=dialect-operator
+RuntimeDirectoryMode=0700
+StateDirectory=dialect
+StateDirectoryMode=0710
+UMask=0077
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ReadWritePaths=/var/lib/dialect /run/dialect-operator
+ProtectHome=true
+
+[Install]
+WantedBy=multi-user.target

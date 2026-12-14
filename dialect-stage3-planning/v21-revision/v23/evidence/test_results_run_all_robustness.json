@@ -1,0 +1,57 @@
+{
+  "suite": "run_all_robustness",
+  "total": 9,
+  "passed": 9,
+  "failed": 0,
+  "blocked": 0,
+  "results": [
+    {
+      "name": "01_good_suite_accepted",
+      "result": "PASS",
+      "detail": "exit0 + fresh bound JSON accepted"
+    },
+    {
+      "name": "02_subprocess_failure_runner_fails_despite_pass_json",
+      "result": "PASS",
+      "detail": "JSON claims PASS but exit=3 -> runner fails, no PASS accepted"
+    },
+    {
+      "name": "03_subprocess_timeout_runner_fails",
+      "result": "PASS",
+      "detail": "timeout -> runner fails"
+    },
+    {
+      "name": "04_missing_result_json_runner_fails",
+      "result": "PASS",
+      "detail": "exit0 but JSON missing -> runner fails"
+    },
+    {
+      "name": "05_corrupt_result_json_runner_fails",
+      "result": "PASS",
+      "detail": "corrupt JSON -> runner fails"
+    },
+    {
+      "name": "06_stale_json_not_misread",
+      "result": "PASS",
+      "detail": "stale JSON in staging wiped, not misread"
+    },
+    {
+      "name": "07_run_id_and_commit_sha_mismatch_rejected",
+      "result": "PASS",
+      "detail": "run/commit mismatch rejected: ['run_id_mismatch:old-run!=run-robustness-test', 'commit_sha_mismatch:bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb!=aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa']"
+    },
+    {
+      "name": "08_count_mismatch_fail_blocked_rejected",
+      "result": "PASS",
+      "detail": "count mismatch + FAIL/BLOCKED items rejected"
+    },
+    {
+      "name": "09_spawn_failure_runner_fails",
+      "result": "PASS",
+      "detail": "missing script / spawn failure -> runner fails"
+    }
+  ],
+  "note": "simulated subprocess failures only; no real data",
+  "run_id": "run-fa31012b8a2b4f7ea536c3bcd46b1dbb",
+  "commit_sha": "d1541304ed360882cf5f1c265f50fae9f7813b48"
+}

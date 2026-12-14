@@ -1,0 +1,32 @@
+fix16 UTC date-basis boundary evidence (test-constructed only; real dialect data collected = 0)
+sqlite_version_python: 3.45.1
+default_utc_today: {"python_utc": "2026-12-13", "sqlite_date_now_before": "2026-12-13", "sqlite_date_now_after": "2026-12-13"}
+
+instant -> resolved as_of (UTC) vs UTC+8 local date:
+- B1 UTC 23:59:59未切换基准日为当日: utc=2027-01-14T23:59:59+00:00 plus8=2027-01-15T07:59:59+08:00 resolved_as_of=2027-01-14 plus8_local_date=2027-01-15
+- B2 UTC 00:00:00已切换基准日进下一天: utc=2027-01-15T00:00:00+00:00 plus8=2027-01-15T08:00:00+08:00 resolved_as_of=2027-01-15 plus8_local_date=2027-01-15
+- B3 UTC15:59:59时UTC+8 23:59:59同日未切换: utc=2027-01-14T15:59:59+00:00 plus8=2027-01-14T23:59:59+08:00 resolved_as_of=2027-01-14 plus8_local_date=2027-01-14
+- B4 UTC未切换但UTC+8已进下一天(UTC16:00=+8次日00:00)基准仍UTC日: utc=2027-01-14T16:00:00+00:00 plus8=2027-01-15T00:00:00+08:00 resolved_as_of=2027-01-14 plus8_local_date=2027-01-15
+- B5 UTC20:00时UTC+8次日04:00基准仍UTC日不随本地进位: utc=2027-01-14T20:00:00+00:00 plus8=2027-01-15T04:00:00+08:00 resolved_as_of=2027-01-14 plus8_local_date=2027-01-15
+- B6 UTC刚切换00:00时UTC+8已08:00日期未再变且与UTC一致: utc=2027-01-15T00:00:00+00:00 plus8=2027-01-15T08:00:00+08:00 resolved_as_of=2027-01-15 plus8_local_date=2027-01-15
+- B7 UTC+8 07:59:59(UTC前日23:59:59)基准为UTC前日: utc=2027-01-14T23:59:59+00:00 plus8=2027-01-15T07:59:59+08:00 resolved_as_of=2027-01-14 plus8_local_date=2027-01-15
+- B8 UTC+8 08:00:00(UTC 00:00:00)基准进UTC当日: utc=2027-01-15T00:00:00+00:00 plus8=2027-01-15T08:00:00+08:00 resolved_as_of=2027-01-15 plus8_local_date=2027-01-15
+- B9 UTC+8本地午夜00:00不触发基准切换(UTC仍前日16:00): utc=2027-01-14T16:00:00+00:00 plus8=2027-01-15T00:00:00+08:00 resolved_as_of=2027-01-14 plus8_local_date=2027-01-15
+
+SQL valid-auth candidate matrix at as_of=2027-01-15:
+- AUTH-FROM-EQ: valid_from=2027-01-15 valid_to=None candidate=AUTH-FROM-EQ
+- AUTH-FROM-LATE: valid_from=2027-01-16 valid_to=None candidate=None
+- AUTH-TO-EQ: valid_from=None valid_to=2027-01-15 candidate=AUTH-TO-EQ
+- AUTH-TO-EARLY: valid_from=None valid_to=2027-01-14 candidate=None
+- AUTH-NULL: valid_from=None valid_to=None candidate=AUTH-NULL
+- AUTH-INVALID: valid_from=2027-02-30 valid_to=None candidate=None
+sql_candidate_flip valid_from=2027-01-15: {"2027-01-14": null, "2027-01-15": "AUTH-FROM-EQ", "2027-01-16": "AUTH-FROM-EQ"}
+
+valid_auth_sql default (SQLite date('now') = UTC):
+(SELECT va.auth_id FROM source_authorization va WHERE va.source_id = 'SRC-X' AND va.status = 'granted' AND va.review_status_text = 'approved' AND va.scope_text = 'allowed' AND va.pending_text = 0 AND va.revoked_at IS NULL AND (va.valid_from IS NULL OR ((length(va.valid_from) = 10 AND date(va.valid_from) = va.valid_from AND date(va.valid_from, '+0 days') = va.valid_from AND substr(va.valid_from, 1, 4) <> '0000') AND va.valid_from <= date('now'))) AND (va.valid_to IS NULL OR ((length(va.valid_to) = 10 AND date(va.valid_to) = va.valid_to AND date(va.valid_to, '+0 days') = va.valid_to AND substr(va.valid_to, 1, 4) <> '0000') AND va.valid_to >= date('now'))) ORDER BY va.auth_id LIMIT 1)
+
+valid_auth_sql injected (:as_of_date named parameter):
+(SELECT va.auth_id FROM source_authorization va WHERE va.source_id = 'SRC-X' AND va.status = 'granted' AND va.review_status_text = 'approved' AND va.scope_text = 'allowed' AND va.pending_text = 0 AND va.revoked_at IS NULL AND (va.valid_from IS NULL OR ((length(va.valid_from) = 10 AND date(va.valid_from) = va.valid_from AND date(va.valid_from, '+0 days') = va.valid_from AND substr(va.valid_from, 1, 4) <> '0000') AND va.valid_from <= date(:as_of_date))) AND (va.valid_to IS NULL OR ((length(va.valid_to) = 10 AND date(va.valid_to) = va.valid_to AND date(va.valid_to, '+0 days') = va.valid_to AND substr(va.valid_to, 1, 4) <> '0000') AND va.valid_to >= date(:as_of_date))) ORDER BY va.auth_id LIMIT 1)
+
+strict_date_sql (fix15 '+0 days' retained):
+(length(x) = 10 AND date(x) = x AND date(x, '+0 days') = x AND substr(x, 1, 4) <> '0000')

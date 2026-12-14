@@ -1,0 +1,67 @@
+{
+  "synthetic_only": true,
+  "total": 15,
+  "passed": 15,
+  "results": [
+    {
+      "name": "同县多方言点并存",
+      "pass": true
+    },
+    {
+      "name": "可用集只含授权A/B/C",
+      "pass": true
+    },
+    {
+      "name": "已验证集只有A",
+      "pass": true
+    },
+    {
+      "name": "A级无当地核验被约束拒绝",
+      "pass": true
+    },
+    {
+      "name": "D级标已核验被约束拒绝",
+      "pass": true
+    },
+    {
+      "name": "撤回后退出可用集",
+      "pass": true
+    },
+    {
+      "name": "覆盖分子只认A/B授权且撤回不计",
+      "pass": true
+    },
+    {
+      "name": "覆盖汇总按DISTINCT方言点",
+      "pass": true
+    },
+    {
+      "name": "检出重复",
+      "pass": true
+    },
+    {
+      "name": "检出同形",
+      "pass": true
+    },
+    {
+      "name": "检出共用词库组",
+      "pass": true
+    },
+    {
+      "name": "检出A级无核验/授权缺失/音频缺失",
+      "pass": true
+    },
+    {
+      "name": "检出D级误标核验",
+      "pass": true
+    },
+    {
+      "name": "检出撤回仍可用",
+      "pass": true
+    },
+    {
+      "name": "真实覆盖只计A/B",
+      "pass": true
+    }
+  ]
+}

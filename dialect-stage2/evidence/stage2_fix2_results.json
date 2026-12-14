@@ -1,0 +1,207 @@
+{
+  "synthetic_only": true,
+  "real_dialect_data_records": 0,
+  "db_path": "stage2_fix2.sqlite",
+  "db_sha256": "67a217bf981466d09f3004f3cb1869713dcc8925caf9b1da76a57fde6a181795",
+  "schema_sha256": "85ad6bb463a294ea61f57ece6999b135465a14e58e72377b6cd265ad06a59ef9",
+  "total": 39,
+  "passed": 39,
+  "failed": 0,
+  "results": [
+    {
+      "name": "精确绑定B进全部用途集",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "consent_id为空的发音人语料入库被拒(不借用同发音人其他同意)",
+      "pass": true,
+      "detail": "sqlite3.IntegrityError: granted requires effective source authorization scope_text + speaker consent scope_text"
+    },
+    {
+      "name": "source_authorization_id为空的受授权来源B入库被拒(不借用同来源其他授权)",
+      "pass": true,
+      "detail": "sqlite3.IntegrityError: granted requires effective source authorization scope_text + speaker consent scope_text"
+    },
+    {
+      "name": "错误发音人同意记录绑定被拒",
+      "pass": true,
+      "detail": "sqlite3.IntegrityError: granted requires effective source authorization scope_text + speaker consent scope_text"
+    },
+    {
+      "name": "错误来源授权记录绑定被拒",
+      "pass": true,
+      "detail": "sqlite3.IntegrityError: granted requires effective source authorization scope_text + speaker consent scope_text"
+    },
+    {
+      "name": "同发音人多份同意不互相借用(绑text-only不进商业集)",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "绑text-only同意登记音频被拒(不借用all同意的录音范围)",
+      "pass": true,
+      "detail": "sqlite3.IntegrityError: audio requires consent scope_audio=1 (active) + source authorization scope_audio=allowed"
+    },
+    {
+      "name": "同来源多份授权不互相借用(绑forbidden授权不进商业/导出集)",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "UPDATE consent_id为空被拒",
+      "pass": true,
+      "detail": "sqlite3.IntegrityError: exact binding required: speaker corpus needs its own consent_id, granted/B corpus needs its own source_authorization_id, mismatched/tombstoned linkage forbidden (no borrowing other records)"
+    },
+    {
+      "name": "UPDATE speaker_id与consent不匹配被拒",
+      "pass": true,
+      "detail": "sqlite3.IntegrityError: exact binding required: speaker corpus needs its own consent_id, granted/B corpus needs its own source_authorization_id, mismatched/tombstoned linkage forbidden (no borrowing other records)"
+    },
+    {
+      "name": "UPDATE source_authorization_id为空(granted)被拒",
+      "pass": true,
+      "detail": "sqlite3.IntegrityError: exact binding required: speaker corpus needs its own consent_id, granted/B corpus needs its own source_authorization_id, mismatched/tombstoned linkage forbidden (no borrowing other records)"
+    },
+    {
+      "name": "UPDATE source_id与授权不匹配被拒",
+      "pass": true,
+      "detail": "sqlite3.IntegrityError: exact binding required: speaker corpus needs its own consent_id, granted/B corpus needs its own source_authorization_id, mismatched/tombstoned linkage forbidden (no borrowing other records)"
+    },
+    {
+      "name": "UPDATE改绑同发音人另一同意后按新同意范围(退出商业集)",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "无发音人伪装speaker_field被拒",
+      "pass": true,
+      "detail": "sqlite3.IntegrityError: CHECK constraint failed: speaker_id IS NOT NULL OR corpus_origin IN ('public_dataset','legacy','ai_draft')"
+    },
+    {
+      "name": "公开数据显式public_dataset+精确授权绑定可用",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "来源许可变更后复审前全部用途立即退出(不沿用旧confirmed)",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "权利变更入复审队列且标注受影响范围",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "权利变更与复审批准同批清除pending被拒",
+      "pass": true,
+      "detail": "sqlite3.IntegrityError: rights change and re-review approval must be separate steps"
+    },
+    {
+      "name": "复审拒绝后不恢复",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "复审批准只恢复获批范围(文字恢复,商业仍退出)",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "其余范围批准后全部恢复",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "复审批准入审计(操作者/依据)",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "授权商业范围变更只退出商业集,文字/训练/导出不受影响",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "商业复审批准后仍因scope=unknown不进商业集(批准不等于授权)",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "商业范围再次变更复审前仍退出",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "商业复审批准后恢复",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "墓碑前语料/音频可用",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "speaker墓碑后关联语料/音频立即退出全部用途集(视图层)",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "tombstone_violations检出发音人墓碑仍有未传播关联数据",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "已墓碑发音人重新插入复活被拒",
+      "pass": true,
+      "detail": "sqlite3.IntegrityError: speaker_id tombstoned; resurrection forbidden"
+    },
+    {
+      "name": "已墓碑发音人新同意复活被拒",
+      "pass": true,
+      "detail": "sqlite3.IntegrityError: consent/speaker tombstoned; resurrection forbidden"
+    },
+    {
+      "name": "已墓碑发音人新语料复活被拒",
+      "pass": true,
+      "detail": "sqlite3.IntegrityError: exact binding required: speaker corpus needs its own consent_id, granted/B corpus needs its own source_authorization_id, mismatched/tombstoned linkage forbidden (no borrowing other records)"
+    },
+    {
+      "name": "换绑到已墓碑发音人复活被拒",
+      "pass": true,
+      "detail": "sqlite3.IntegrityError: exact binding required: speaker corpus needs its own consent_id, granted/B corpus needs its own source_authorization_id, mismatched/tombstoned linkage forbidden (no borrowing other records)"
+    },
+    {
+      "name": "备份时2语料+1音频可用",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "墓碑导出含speaker实体",
+      "pass": true,
+      "detail": "[{'entity_type': 'speaker', 'entity_id': 'SP1', 'reason': 'legal_request', 'requested_at': '2026-12-13'}]"
+    },
+    {
+      "name": "speaker墓碑重放后文字/商业/训练/导出/音频全部退出",
+      "pass": true,
+      "detail": "{'usable_text_corpus': 0, 'usable_commercial_corpus': 0, 'usable_training_corpus': 0, 'usable_export_corpus': 0, 'usable_audio': 0, 'verified_corpus': 0}"
+    },
+    {
+      "name": "重放后tombstone_violations为0且关联实体墓碑齐全",
+      "pass": true,
+      "detail": "{'tombstones': 1, 'applied_updates': 4, 'violations_after_replay': 0, 'usable_tombstoned_left': 0}"
+    },
+    {
+      "name": "重放后同意撤回/语料撤回/音频待删状态落库",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "质量检查器重放后0复活数据",
+      "pass": true,
+      "detail": "{}"
+    }
+  ]
+}

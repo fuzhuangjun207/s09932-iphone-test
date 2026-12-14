@@ -1,0 +1,3 @@
+# 数据库设计（独立规划库，不改 schema v7、无生产迁移）
+channel(id,name,kind,access_rule)；resource(id,url,normalized_url唯一,platform,title,creator_name,published_at,content_type,province,city,county,township,candidate_point,dialect_category,region_basis,classification_status,content_sha256,title_fingerprint,state A-D,data_class real/synthetic/unknown,时间戳)；rights_holder(id,resource_id,role,display_name,identity_relation)；authorization(id,resource_id,holder_id,permission,status,evidence_ref,valid_from,valid_to,revoke_condition,revoked)；verification(母语核验/IPA/声调/释义)；qc_result(SHA256/时长/削波/RMS/多人/BGM/噪声/通过)；duplicate_link；audit_log（全动作审计）。
+真实/合成/未知隔离：data_class 逐条；D 仅 real；统计分开，沿用 fix16 来源链/UTC/严格日期原则。

@@ -1,0 +1,6485 @@
+{
+ "total": 19,
+ "passed": 19,
+ "failed": 0,
+ "blocked": 0,
+ "blocked_items": [],
+ "note": "test-constructed records/points only; real-provenance chains verify statistics logic and are not real dialect coverage; real dialect data collected = 0",
+ "real_dialect_data_collected": 0,
+ "evidence": {
+  "orphan_no_source": {
+   "mode": "db",
+   "synthetic_fixture": false,
+   "synthetic_fixture_declared": false,
+   "contains_synthetic_fixture": false,
+   "contains_real_data": false,
+   "contains_unknown_data": true,
+   "mixed_data": false,
+   "synthetic_markers_detected": {
+    "admin_division_data_version_synthetic": 0,
+    "data_source_license_synthetic": 0,
+    "consent_document_ref_synthetic": 0
+   },
+   "real_dialect_data": 0,
+   "real_dialect_data_records": 0,
+   "real_dialect_data_points": 0,
+   "synthetic_fixture_records": 0,
+   "unknown_records": 0,
+   "classification_counts": {
+    "real": 0,
+    "synthetic": 0,
+    "unknown": 0
+   },
+   "classification": {},
+   "source_counts_by_classification": {
+    "real": {},
+    "synthetic": {},
+    "unknown": {}
+   },
+   "point_source_counts_by_classification": {
+    "real": {},
+    "synthetic": {},
+    "unknown": {}
+   },
+   "admin_source_counts_by_classification": {
+    "real": {},
+    "synthetic": {},
+    "unknown": {}
+   },
+   "class_source_counts_by_classification": {
+    "real": {},
+    "synthetic": {},
+    "unknown": {}
+   },
+   "point_source_counts_by_point_classification": {
+    "real": {},
+    "synthetic": {},
+    "unknown": {
+     "None": 1
+    }
+   },
+   "admin_source_counts_by_point_classification": {
+    "real": {},
+    "synthetic": {},
+    "unknown": {
+     "None": 1
+    }
+   },
+   "point_classification": {
+    "P-B1": [
+     "unknown"
+    ]
+   },
+   "point_classification_counts": {
+    "real": 0,
+    "synthetic": 0,
+    "unknown": 1
+   },
+   "point_classification_detail": {
+    "P-B1": {
+     "classes": [
+      "unknown"
+     ],
+     "orphan": true,
+     "reasons": [
+      "point_source_missing",
+      "admin_source_missing",
+      "admin_data_version_alone_does_not_prove_real_point"
+     ],
+     "record_ids": [],
+     "admin_code": "ADM-B1",
+     "admin_data_version": "test-constructed-admin-v1",
+     "point_source_id": null,
+     "admin_source_id": null,
+     "class_source_id": null,
+     "source_chain": {
+      "point": {
+       "source_id": null,
+       "name": null,
+       "source_type": null,
+       "license": null,
+       "proof": null,
+       "rights_status": null,
+       "revoked_at": null,
+       "expires_at": null,
+       "pending_text": null,
+       "review_status_text": null,
+       "valid_auth_id": null,
+       "problems": [
+        "point_source_missing"
+       ]
+      },
+      "admin": {
+       "source_id": null,
+       "name": null,
+       "source_type": null,
+       "license": null,
+       "proof": null,
+       "rights_status": null,
+       "revoked_at": null,
+       "expires_at": null,
+       "pending_text": null,
+       "review_status_text": null,
+       "valid_auth_id": null,
+       "problems": [
+        "admin_source_missing"
+       ]
+      },
+      "class": {
+       "source_id": null,
+       "name": null,
+       "source_type": null,
+       "license": null,
+       "proof": null,
+       "rights_status": null,
+       "revoked_at": null,
+       "expires_at": null,
+       "pending_text": null,
+       "review_status_text": null,
+       "valid_auth_id": null,
+       "problems": [
+        "class_source_missing"
+       ]
+      }
+     }
+    }
+   },
+   "pending_authorization_reviews": 0,
+   "pending_rights_entities": {
+    "data_source": 0,
+    "source_authorization": 0
+   },
+   "issues": {
+    "unknown_point_provenance": [
+     "P-B1"
+    ]
+   },
+   "issue_counts": {
+    "unknown_point_provenance": 1
+   },
+   "coverage_summary_points": {
+    "total_points": 0,
+    "candidate_points": 0,
+    "archived_points": 0,
+    "real_corpus_points_AB": 0,
+    "locally_verified_points_A": 0,
+    "audio_points": 0,
+    "unverified_authorized_points_C": 0,
+    "commercial_points": 0,
+    "training_points": 0,
+    "export_points": 0
+   },
+   "counts_records_vs_points": {
+    "candidate": {
+     "records": 0,
+     "points": 0
+    },
+    "archived": {
+     "records": 0,
+     "points": 0
+    },
+    "real_AB": {
+     "records": 0,
+     "points": 0
+    },
+    "verified_A": {
+     "records": 0,
+     "points": 0
+    },
+    "audio": {
+     "records": 0,
+     "points": 0
+    },
+    "commercial": {
+     "records": 0,
+     "points": 0
+    },
+    "training": {
+     "records": 0,
+     "points": 0
+    },
+    "export": {
+     "records": 0,
+     "points": 0
+    }
+   },
+   "synthetic_fixture_coverage_summary_points": {
+    "synthetic_total_points": 0,
+    "synthetic_candidate_points": 0,
+    "synthetic_archived_points": 0,
+    "synthetic_real_corpus_points_AB": 0,
+    "synthetic_locally_verified_points_A": 0,
+    "synthetic_audio_points": 0,
+    "synthetic_unverified_authorized_points_C": 0,
+    "synthetic_commercial_points": 0,
+    "synthetic_training_points": 0,
+    "synthetic_export_points": 0
+   },
+   "synthetic_fixture_counts_records_vs_points": {
+    "synthetic_candidate": {
+     "records": 0,
+     "points": 0
+    },
+    "synthetic_archived": {
+     "records": 0,
+     "points": 0
+    },
+    "synthetic_grade_AB": {
+     "records": 0,
+     "points": 0
+    },
+    "synthetic_verified_A": {
+     "records": 0,
+     "points": 0
+    },
+    "synthetic_audio": {
+     "records": 0,
+     "points": 0
+    },
+    "synthetic_commercial": {
+     "records": 0,
+     "points": 0
+    },
+    "synthetic_training": {
+     "records": 0,
+     "points": 0
+    },
+    "synthetic_export": {
+     "records": 0,
+     "points": 0
+    }
+   },
+   "unknown_coverage_summary_points": {
+    "unknown_total_points": 1,
+    "unknown_candidate_points": 0,
+    "unknown_archived_points": 0,
+    "unknown_real_corpus_points_AB": 0,
+    "unknown_locally_verified_points_A": 0,
+    "unknown_audio_points": 0,
+    "unknown_unverified_authorized_points_C": 0,
+    "unknown_commercial_points": 0,
+    "unknown_training_points": 0,
+    "unknown_export_points": 0
+   },
+   "unknown_counts_records_vs_points": {
+    "unknown_candidate": {
+     "records": 0,
+     "points": 0
+    },
+    "unknown_archived": {
+     "records": 0,
+     "points": 0
+    },
+    "unknown_grade_AB": {
+     "records": 0,
+     "points": 0
+    },
+    "unknown_verified_A": {
+     "records": 0,
+     "points": 0
+    },
+    "unknown_audio": {
+     "records": 0,
+     "points": 0
+    },
+    "unknown_commercial": {
+     "records": 0,
+     "points": 0
+    },
+    "unknown_training": {
+     "records": 0,
+     "points": 0
+    },
+    "unknown_export": {
+     "records": 0,
+     "points": 0
+    }
+   }
+  },
+  "orphan_source_not_found": {
+   "mode": "db",
+   "synthetic_fixture": false,
+   "synthetic_fixture_declared": false,
+   "contains_synthetic_fixture": false,
+   "contains_real_data": false,
+   "contains_unknown_data": true,
+   "mixed_data": false,
+   "synthetic_markers_detected": {
+    "admin_division_data_version_synthetic": 0,
+    "data_source_license_synthetic": 0,
+    "consent_document_ref_synthetic": 0
+   },
+   "real_dialect_data": 0,
+   "real_dialect_data_records": 0,
+   "real_dialect_data_points": 0,
+   "synthetic_fixture_records": 0,
+   "unknown_records": 0,
+   "classification_counts": {
+    "real": 0,
+    "synthetic": 0,
+    "unknown": 0
+   },
+   "classification": {},
+   "source_counts_by_classification": {
+    "real": {},
+    "synthetic": {},
+    "unknown": {}
+   },
+   "point_source_counts_by_classification": {
+    "real": {},
+    "synthetic": {},
+    "unknown": {}
+   },
+   "admin_source_counts_by_classification": {
+    "real": {},
+    "synthetic": {},
+    "unknown": {}
+   },
+   "class_source_counts_by_classification": {
+    "real": {},
+    "synthetic": {},
+    "unknown": {}
+   },
+   "point_source_counts_by_point_classification": {
+    "real": {},
+    "synthetic": {},
+    "unknown": {
+     "SRC-GHOST-B2": 1
+    }
+   },
+   "admin_source_counts_by_point_classification": {
+    "real": {},
+    "synthetic": {},
+    "unknown": {
+     "SRC-ADMIN-B2": 1
+    }
+   },
+   "point_classification": {
+    "P-B2": [
+     "unknown"
+    ]
+   },
+   "point_classification_counts": {
+    "real": 0,
+    "synthetic": 0,
+    "unknown": 1
+   },
+   "point_classification_detail": {
+    "P-B2": {
+     "classes": [
+      "unknown"
+     ],
+     "orphan": true,
+     "reasons": [
+      "point_source_not_found:SRC-GHOST-B2"
+     ],
+     "record_ids": [],
+     "admin_code": "ADM-B2",
+     "admin_data_version": "test-constructed-admin-v1",
+     "point_source_id": "SRC-GHOST-B2",
+     "admin_source_id": "SRC-ADMIN-B2",
+     "class_source_id": null,
+     "source_chain": {
+      "point": {
+       "source_id": "SRC-GHOST-B2",
+       "name": null,
+       "source_type": null,
+       "license": null,
+       "proof": null,
+       "rights_status": null,
+       "revoked_at": null,
+       "expires_at": null,
+       "pending_text": null,
+       "review_status_text": null,
+       "valid_auth_id": null,
+       "problems": [
+        "point_source_not_found:SRC-GHOST-B2"
+       ]
+      },
+      "admin": {
+       "source_id": "SRC-ADMIN-B2",
+       "name": "测试构造来源SRC-ADMIN-B2",
+       "source_type": "public_dataset",
+       "license": "Test-Constructed-License-1.0",
+       "proof": "test-constructed-proof-SRC-ADMIN-B2",
+       "rights_status": "confirmed",
+       "revoked_at": null,
+       "expires_at": null,
+       "pending_text": 0,
+       "review_status_text": "approved",
+       "valid_auth_id": "AUTH-SRC-ADMIN-B2",
+       "problems": []
+      },
+      "class": {
+       "source_id": null,
+       "name": null,
+       "source_type": null,
+       "license": null,
+       "proof": null,
+       "rights_status": null,
+       "revoked_at": null,
+       "expires_at": null,
+       "pending_text": null,
+       "review_status_text": null,
+       "valid_auth_id": null,
+       "problems": [
+        "class_source_missing"
+       ]
+      }
+     }
+    }
+   },
+   "pending_authorization_reviews": 0,
+   "pending_rights_entities": {
+    "data_source": 0,
+    "source_authorization": 0
+   },
+   "issues": {
+    "unknown_point_provenance": [
+     "P-B2"
+    ]
+   },
+   "issue_counts": {
+    "unknown_point_provenance": 1
+   },
+   "coverage_summary_points": {
+    "total_points": 0,
+    "candidate_points": 0,
+    "archived_points": 0,
+    "real_corpus_points_AB": 0,
+    "locally_verified_points_A": 0,
+    "audio_points": 0,
+    "unverified_authorized_points_C": 0,
+    "commercial_points": 0,
+    "training_points": 0,
+    "export_points": 0
+   },
+   "counts_records_vs_points": {
+    "candidate": {
+     "records": 0,
+     "points": 0
+    },
+    "archived": {
+     "records": 0,
+     "points": 0
+    },
+    "real_AB": {
+     "records": 0,
+     "points": 0
+    },
+    "verified_A": {
+     "records": 0,
+     "points": 0
+    },
+    "audio": {
+     "records": 0,
+     "points": 0
+    },
+    "commercial": {
+     "records": 0,
+     "points": 0
+    },
+    "training": {
+     "records": 0,
+     "points": 0
+    },
+    "export": {
+     "records": 0,
+     "points": 0
+    }
+   },
+   "synthetic_fixture_coverage_summary_points": {
+    "synthetic_total_points": 0,
+    "synthetic_candidate_points": 0,
+    "synthetic_archived_points": 0,
+    "synthetic_real_corpus_points_AB": 0,
+    "synthetic_locally_verified_points_A": 0,
+    "synthetic_audio_points": 0,
+    "synthetic_unverified_authorized_points_C": 0,
+    "synthetic_commercial_points": 0,
+    "synthetic_training_points": 0,
+    "synthetic_export_points": 0
+   },
+   "synthetic_fixture_counts_records_vs_points": {
+    "synthetic_candidate": {
+     "records": 0,
+     "points": 0
+    },
+    "synthetic_archived": {
+     "records": 0,
+     "points": 0
+    },
+    "synthetic_grade_AB": {
+     "records": 0,
+     "points": 0
+    },
+    "synthetic_verified_A": {
+     "records": 0,
+     "points": 0
+    },
+    "synthetic_audio": {
+     "records": 0,
+     "points": 0
+    },
+    "synthetic_commercial": {
+     "records": 0,
+     "points": 0
+    },
+    "synthetic_training": {
+     "records": 0,
+     "points": 0
+    },
+    "synthetic_export": {
+     "records": 0,
+     "points": 0
+    }
+   },
+   "unknown_coverage_summary_points": {
+    "unknown_total_points": 1,
+    "unknown_candidate_points": 0,
+    "unknown_archived_points": 0,
+    "unknown_real_corpus_points_AB": 0,
+    "unknown_locally_verified_points_A": 0,
+    "unknown_audio_points": 0,
+    "unknown_unverified_authorized_points_C": 0,
+    "unknown_commercial_points": 0,
+    "unknown_training_points": 0,
+    "unknown_export_points": 0
+   },
+   "unknown_counts_records_vs_points": {
+    "unknown_candidate": {
+     "records": 0,
+     "points": 0
+    },
+    "unknown_archived": {
+     "records": 0,
+     "points": 0
+    },
+    "unknown_grade_AB": {
+     "records": 0,
+     "points": 0
+    },
+    "unknown_verified_A": {
+     "records": 0,
+     "points": 0
+    },
+    "unknown_audio": {
+     "records": 0,
+     "points": 0
+    },
+    "unknown_commercial": {
+     "records": 0,
+     "points": 0
+    },
+    "unknown_training": {
+     "records": 0,
+     "points": 0
+    },
+    "unknown_export": {
+     "records": 0,
+     "points": 0
+    }
+   }
+  },
+  "orphan_rights_unconfirmed": {
+   "mode": "db",
+   "synthetic_fixture": false,
+   "synthetic_fixture_declared": false,
+   "contains_synthetic_fixture": false,
+   "contains_real_data": false,
+   "contains_unknown_data": true,
+   "mixed_data": false,
+   "synthetic_markers_detected": {
+    "admin_division_data_version_synthetic": 0,
+    "data_source_license_synthetic": 0,
+    "consent_document_ref_synthetic": 0
+   },
+   "real_dialect_data": 0,
+   "real_dialect_data_records": 0,
+   "real_dialect_data_points": 0,
+   "synthetic_fixture_records": 0,
+   "unknown_records": 0,
+   "classification_counts": {
+    "real": 0,
+    "synthetic": 0,
+    "unknown": 0
+   },
+   "classification": {},
+   "source_counts_by_classification": {
+    "real": {},
+    "synthetic": {},
+    "unknown": {}
+   },
+   "point_source_counts_by_classification": {
+    "real": {},
+    "synthetic": {},
+    "unknown": {}
+   },
+   "admin_source_counts_by_classification": {
+    "real": {},
+    "synthetic": {},
+    "unknown": {}
+   },
+   "class_source_counts_by_classification": {
+    "real": {},
+    "synthetic": {},
+    "unknown": {}
+   },
+   "point_source_counts_by_point_classification": {
+    "real": {},
+    "synthetic": {},
+    "unknown": {
+     "SRC-POINT-B3": 1
+    }
+   },
+   "admin_source_counts_by_point_classification": {
+    "real": {},
+    "synthetic": {},
+    "unknown": {
+     "SRC-ADMIN-B3": 1
+    }
+   },
+   "point_classification": {
+    "P-B3": [
+     "unknown"
+    ]
+   },
+   "point_classification_counts": {
+    "real": 0,
+    "synthetic": 0,
+    "unknown": 1
+   },
+   "point_classification_detail": {
+    "P-B3": {
+     "classes": [
+      "unknown"
+     ],
+     "orphan": true,
+     "reasons": [
+      "point_source_rights_not_confirmed"
+     ],
+     "record_ids": [],
+     "admin_code": "ADM-B3",
+     "admin_data_version": "test-constructed-admin-v1",
+     "point_source_id": "SRC-POINT-B3",
+     "admin_source_id": "SRC-ADMIN-B3",
+     "class_source_id": null,
+     "source_chain": {
+      "point": {
+       "source_id": "SRC-POINT-B3",
+       "name": "测试构造来源SRC-POINT-B3",
+       "source_type": "public_dataset",
+       "license": "Test-Constructed-License-1.0",
+       "proof": "test-constructed-proof-SRC-POINT-B3",
+       "rights_status": "unknown",
+       "revoked_at": null,
+       "expires_at": null,
+       "pending_text": 0,
+       "review_status_text": "approved",
+       "valid_auth_id": "AUTH-SRC-POINT-B3",
+       "problems": [
+        "point_source_rights_not_confirmed"
+       ]
+      },
+      "admin": {
+       "source_id": "SRC-ADMIN-B3",
+       "name": "测试构造来源SRC-ADMIN-B3",
+       "source_type": "public_dataset",
+       "license": "Test-Constructed-License-1.0",
+       "proof": "test-constructed-proof-SRC-ADMIN-B3",
+       "rights_status": "confirmed",
+       "revoked_at": null,
+       "expires_at": null,
+       "pending_text": 0,
+       "review_status_text": "approved",
+       "valid_auth_id": "AUTH-SRC-ADMIN-B3",
+       "problems": []
+      },
+      "class": {
+       "source_id": null,
+       "name": null,
+       "source_type": null,
+       "license": null,
+       "proof": null,
+       "rights_status": null,
+       "revoked_at": null,
+       "expires_at": null,
+       "pending_text": null,
+       "review_status_text": null,
+       "valid_auth_id": null,
+       "problems": [
+        "class_source_missing"
+       ]
+      }
+     }
+    }
+   },
+   "pending_authorization_reviews": 0,
+   "pending_rights_entities": {
+    "data_source": 0,
+    "source_authorization": 0
+   },
+   "issues": {
+    "unknown_point_provenance": [
+     "P-B3"
+    ]
+   },
+   "issue_counts": {
+    "unknown_point_provenance": 1
+   },
+   "coverage_summary_points": {
+    "total_points": 0,
+    "candidate_points": 0,
+    "archived_points": 0,
+    "real_corpus_points_AB": 0,
+    "locally_verified_points_A": 0,
+    "audio_points": 0,
+    "unverified_authorized_points_C": 0,
+    "commercial_points": 0,
+    "training_points": 0,
+    "export_points": 0
+   },
+   "counts_records_vs_points": {
+    "candidate": {
+     "records": 0,
+     "points": 0
+    },
+    "archived": {
+     "records": 0,
+     "points": 0
+    },
+    "real_AB": {
+     "records": 0,
+     "points": 0
+    },
+    "verified_A": {
+     "records": 0,
+     "points": 0
+    },
+    "audio": {
+     "records": 0,
+     "points": 0
+    },
+    "commercial": {
+     "records": 0,
+     "points": 0
+    },
+    "training": {
+     "records": 0,
+     "points": 0
+    },
+    "export": {
+     "records": 0,
+     "points": 0
+    }
+   },
+   "synthetic_fixture_coverage_summary_points": {
+    "synthetic_total_points": 0,
+    "synthetic_candidate_points": 0,
+    "synthetic_archived_points": 0,
+    "synthetic_real_corpus_points_AB": 0,
+    "synthetic_locally_verified_points_A": 0,
+    "synthetic_audio_points": 0,
+    "synthetic_unverified_authorized_points_C": 0,
+    "synthetic_commercial_points": 0,
+    "synthetic_training_points": 0,
+    "synthetic_export_points": 0
+   },
+   "synthetic_fixture_counts_records_vs_points": {
+    "synthetic_candidate": {
+     "records": 0,
+     "points": 0
+    },
+    "synthetic_archived": {
+     "records": 0,
+     "points": 0
+    },
+    "synthetic_grade_AB": {
+     "records": 0,
+     "points": 0
+    },
+    "synthetic_verified_A": {
+     "records": 0,
+     "points": 0
+    },
+    "synthetic_audio": {
+     "records": 0,
+     "points": 0
+    },
+    "synthetic_commercial": {
+     "records": 0,
+     "points": 0
+    },
+    "synthetic_training": {
+     "records": 0,
+     "points": 0
+    },
+    "synthetic_export": {
+     "records": 0,
+     "points": 0
+    }
+   },
+   "unknown_coverage_summary_points": {
+    "unknown_total_points": 1,
+    "unknown_candidate_points": 0,
+    "unknown_archived_points": 0,
+    "unknown_real_corpus_points_AB": 0,
+    "unknown_locally_verified_points_A": 0,
+    "unknown_audio_points": 0,
+    "unknown_unverified_authorized_points_C": 0,
+    "unknown_commercial_points": 0,
+    "unknown_training_points": 0,
+    "unknown_export_points": 0
+   },
+   "unknown_counts_records_vs_points": {
+    "unknown_candidate": {
+     "records": 0,
+     "points": 0
+    },
+    "unknown_archived": {
+     "records": 0,
+     "points": 0
+    },
+    "unknown_grade_AB": {
+     "records": 0,
+     "points": 0
+    },
+    "unknown_verified_A": {
+     "records": 0,
+     "points": 0
+    },
+    "unknown_audio": {
+     "records": 0,
+     "points": 0
+    },
+    "unknown_commercial": {
+     "records": 0,
+     "points": 0
+    },
+    "unknown_training": {
+     "records": 0,
+     "points": 0
+    },
+    "unknown_export": {
+     "records": 0,
+     "points": 0
+    }
+   }
+  },
+  "orphan_authorization_missing": {
+   "mode": "db",
+   "synthetic_fixture": false,
+   "synthetic_fixture_declared": false,
+   "contains_synthetic_fixture": false,
+   "contains_real_data": false,
+   "contains_unknown_data": true,
+   "mixed_data": false,
+   "synthetic_markers_detected": {
+    "admin_division_data_version_synthetic": 0,
+    "data_source_license_synthetic": 0,
+    "consent_document_ref_synthetic": 0
+   },
+   "real_dialect_data": 0,
+   "real_dialect_data_records": 0,
+   "real_dialect_data_points": 0,
+   "synthetic_fixture_records": 0,
+   "unknown_records": 0,
+   "classification_counts": {
+    "real": 0,
+    "synthetic": 0,
+    "unknown": 0
+   },
+   "classification": {},
+   "source_counts_by_classification": {
+    "real": {},
+    "synthetic": {},
+    "unknown": {}
+   },
+   "point_source_counts_by_classification": {
+    "real": {},
+    "synthetic": {},
+    "unknown": {}
+   },
+   "admin_source_counts_by_classification": {
+    "real": {},
+    "synthetic": {},
+    "unknown": {}
+   },
+   "class_source_counts_by_classification": {
+    "real": {},
+    "synthetic": {},
+    "unknown": {}
+   },
+   "point_source_counts_by_point_classification": {
+    "real": {},
+    "synthetic": {},
+    "unknown": {
+     "SRC-POINT-B3B": 1
+    }
+   },
+   "admin_source_counts_by_point_classification": {
+    "real": {},
+    "synthetic": {},
+    "unknown": {
+     "SRC-ADMIN-B3B": 1
+    }
+   },
+   "point_classification": {
+    "P-B3B": [
+     "unknown"
+    ]
+   },
+   "point_classification_counts": {
+    "real": 0,
+    "synthetic": 0,
+    "unknown": 1
+   },
+   "point_classification_detail": {
+    "P-B3B": {
+     "classes": [
+      "unknown"
+     ],
+     "orphan": true,
+     "reasons": [
+      "point_source_authorization_missing_or_invalid"
+     ],
+     "record_ids": [],
+     "admin_code": "ADM-B3B",
+     "admin_data_version": "test-constructed-admin-v1",
+     "point_source_id": "SRC-POINT-B3B",
+     "admin_source_id": "SRC-ADMIN-B3B",
+     "class_source_id": null,
+     "source_chain": {
+      "point": {
+       "source_id": "SRC-POINT-B3B",
+       "name": "测试构造来源SRC-POINT-B3B",
+       "source_type": "public_dataset",
+       "license": "Test-Constructed-License-1.0",
+       "proof": "test-constructed-proof-SRC-POINT-B3B",
+       "rights_status": "confirmed",
+       "revoked_at": null,
+       "expires_at": null,
+       "pending_text": 0,
+       "review_status_text": "approved",
+       "valid_auth_id": null,
+       "problems": [
+        "point_source_authorization_missing_or_invalid"
+       ]
+      },
+      "admin": {
+       "source_id": "SRC-ADMIN-B3B",
+       "name": "测试构造来源SRC-ADMIN-B3B",
+       "source_type": "public_dataset",
+       "license": "Test-Constructed-License-1.0",
+       "proof": "test-constructed-proof-SRC-ADMIN-B3B",
+       "rights_status": "confirmed",
+       "revoked_at": null,
+       "expires_at": null,
+       "pending_text": 0,
+       "review_status_text": "approved",
+       "valid_auth_id": "AUTH-SRC-ADMIN-B3B",
+       "problems": []
+      },
+      "class": {
+       "source_id": null,
+       "name": null,
+       "source_type": null,
+       "license": null,
+       "proof": null,
+       "rights_status": null,
+       "revoked_at": null,
+       "expires_at": null,
+       "pending_text": null,
+       "review_status_text": null,
+       "valid_auth_id": null,
+       "problems": [
+        "class_source_missing"
+       ]
+      }
+     }
+    }
+   },
+   "pending_authorization_reviews": 0,
+   "pending_rights_entities": {
+    "data_source": 0,
+    "source_authorization": 0
+   },
+   "issues": {
+    "unknown_point_provenance": [
+     "P-B3B"
+    ]
+   },
+   "issue_counts": {
+    "unknown_point_provenance": 1
+   },
+   "coverage_summary_points": {
+    "total_points": 0,
+    "candidate_points": 0,
+    "archived_points": 0,
+    "real_corpus_points_AB": 0,
+    "locally_verified_points_A": 0,
+    "audio_points": 0,
+    "unverified_authorized_points_C": 0,
+    "commercial_points": 0,
+    "training_points": 0,
+    "export_points": 0
+   },
+   "counts_records_vs_points": {
+    "candidate": {
+     "records": 0,
+     "points": 0
+    },
+    "archived": {
+     "records": 0,
+     "points": 0
+    },
+    "real_AB": {
+     "records": 0,
+     "points": 0
+    },
+    "verified_A": {
+     "records": 0,
+     "points": 0
+    },
+    "audio": {
+     "records": 0,
+     "points": 0
+    },
+    "commercial": {
+     "records": 0,
+     "points": 0
+    },
+    "training": {
+     "records": 0,
+     "points": 0
+    },
+    "export": {
+     "records": 0,
+     "points": 0
+    }
+   },
+   "synthetic_fixture_coverage_summary_points": {
+    "synthetic_total_points": 0,
+    "synthetic_candidate_points": 0,
+    "synthetic_archived_points": 0,
+    "synthetic_real_corpus_points_AB": 0,
+    "synthetic_locally_verified_points_A": 0,
+    "synthetic_audio_points": 0,
+    "synthetic_unverified_authorized_points_C": 0,
+    "synthetic_commercial_points": 0,
+    "synthetic_training_points": 0,
+    "synthetic_export_points": 0
+   },
+   "synthetic_fixture_counts_records_vs_points": {
+    "synthetic_candidate": {
+     "records": 0,
+     "points": 0
+    },
+    "synthetic_archived": {
+     "records": 0,
+     "points": 0
+    },
+    "synthetic_grade_AB": {
+     "records": 0,
+     "points": 0
+    },
+    "synthetic_verified_A": {
+     "records": 0,
+     "points": 0
+    },
+    "synthetic_audio": {
+     "records": 0,
+     "points": 0
+    },
+    "synthetic_commercial": {
+     "records": 0,
+     "points": 0
+    },
+    "synthetic_training": {
+     "records": 0,
+     "points": 0
+    },
+    "synthetic_export": {
+     "records": 0,
+     "points": 0
+    }
+   },
+   "unknown_coverage_summary_points": {
+    "unknown_total_points": 1,
+    "unknown_candidate_points": 0,
+    "unknown_archived_points": 0,
+    "unknown_real_corpus_points_AB": 0,
+    "unknown_locally_verified_points_A": 0,
+    "unknown_audio_points": 0,
+    "unknown_unverified_authorized_points_C": 0,
+    "unknown_commercial_points": 0,
+    "unknown_training_points": 0,
+    "unknown_export_points": 0
+   },
+   "unknown_counts_records_vs_points": {
+    "unknown_candidate": {
+     "records": 0,
+     "points": 0
+    },
+    "unknown_archived": {
+     "records": 0,
+     "points": 0
+    },
+    "unknown_grade_AB": {
+     "records": 0,
+     "points": 0
+    },
+    "unknown_verified_A": {
+     "records": 0,
+     "points": 0
+    },
+    "unknown_audio": {
+     "records": 0,
+     "points": 0
+    },
+    "unknown_commercial": {
+     "records": 0,
+     "points": 0
+    },
+    "unknown_training": {
+     "records": 0,
+     "points": 0
+    },
+    "unknown_export": {
+     "records": 0,
+     "points": 0
+    }
+   }
+  },
+  "orphan_complete_chain": {
+   "mode": "db",
+   "synthetic_fixture": false,
+   "synthetic_fixture_declared": false,
+   "contains_synthetic_fixture": false,
+   "contains_real_data": true,
+   "contains_unknown_data": false,
+   "mixed_data": false,
+   "synthetic_markers_detected": {
+    "admin_division_data_version_synthetic": 0,
+    "data_source_license_synthetic": 0,
+    "consent_document_ref_synthetic": 0
+   },
+   "real_dialect_data": 0,
+   "real_dialect_data_records": 0,
+   "real_dialect_data_points": 0,
+   "synthetic_fixture_records": 0,
+   "unknown_records": 0,
+   "classification_counts": {
+    "real": 0,
+    "synthetic": 0,
+    "unknown": 0
+   },
+   "classification": {},
+   "source_counts_by_classification": {
+    "real": {},
+    "synthetic": {},
+    "unknown": {}
+   },
+   "point_source_counts_by_classification": {
+    "real": {},
+    "synthetic": {},
+    "unknown": {}
+   },
+   "admin_source_counts_by_classification": {
+    "real": {},
+    "synthetic": {},
+    "unknown": {}
+   },
+   "class_source_counts_by_classification": {
+    "real": {},
+    "synthetic": {},
+    "unknown": {}
+   },
+   "point_source_counts_by_point_classification": {
+    "real": {
+     "SRC-POINT-B4": 1
+    },
+    "synthetic": {},
+    "unknown": {}
+   },
+   "admin_source_counts_by_point_classification": {
+    "real": {
+     "SRC-ADMIN-B4": 1
+    },
+    "synthetic": {},
+    "unknown": {}
+   },
+   "point_classification": {
+    "P-B4": [
+     "real"
+    ]
+   },
+   "point_classification_counts": {
+    "real": 1,
+    "synthetic": 0,
+    "unknown": 0
+   },
+   "point_classification_detail": {
+    "P-B4": {
+     "classes": [
+      "real"
+     ],
+     "orphan": true,
+     "reasons": [
+      "complete_point_admin_source_chain"
+     ],
+     "record_ids": [],
+     "admin_code": "ADM-B4",
+     "admin_data_version": "test-constructed-admin-v1",
+     "point_source_id": "SRC-POINT-B4",
+     "admin_source_id": "SRC-ADMIN-B4",
+     "class_source_id": "SRC-CLASS-B4",
+     "source_chain": {
+      "point": {
+       "source_id": "SRC-POINT-B4",
+       "name": "测试构造来源SRC-POINT-B4",
+       "source_type": "public_dataset",
+       "license": "Test-Constructed-License-1.0",
+       "proof": "test-constructed-proof-SRC-POINT-B4",
+       "rights_status": "confirmed",
+       "revoked_at": null,
+       "expires_at": null,
+       "pending_text": 0,
+       "review_status_text": "approved",
+       "valid_auth_id": "AUTH-SRC-POINT-B4",
+       "problems": []
+      },
+      "admin": {
+       "source_id": "SRC-ADMIN-B4",
+       "name": "测试构造来源SRC-ADMIN-B4",
+       "source_type": "public_dataset",
+       "license": "Test-Constructed-License-1.0",
+       "proof": "test-constructed-proof-SRC-ADMIN-B4",
+       "rights_status": "confirmed",
+       "revoked_at": null,
+       "expires_at": null,
+       "pending_text": 0,
+       "review_status_text": "approved",
+       "valid_auth_id": "AUTH-SRC-ADMIN-B4",
+       "problems": []
+      },
+      "class": {
+       "source_id": "SRC-CLASS-B4",
+       "name": "测试构造来源SRC-CLASS-B4",
+       "source_type": "public_dataset",
+       "license": "Test-Constructed-License-1.0",
+       "proof": "test-constructed-proof-SRC-CLASS-B4",
+       "rights_status": "confirmed",
+       "revoked_at": null,
+       "expires_at": null,
+       "pending_text": 0,
+       "review_status_text": "approved",
+       "valid_auth_id": "AUTH-SRC-CLASS-B4",
+       "problems": []
+      }
+     }
+    }
+   },
+   "pending_authorization_reviews": 0,
+   "pending_rights_entities": {
+    "data_source": 0,
+    "source_authorization": 0
+   },
+   "issues": {},
+   "issue_counts": {},
+   "coverage_summary_points": {
+    "total_points": 1,
+    "candidate_points": 0,
+    "archived_points": 0,
+    "real_corpus_points_AB": 0,
+    "locally_verified_points_A": 0,
+    "audio_points": 0,
+    "unverified_authorized_points_C": 0,
+    "commercial_points": 0,
+    "training_points": 0,
+    "export_points": 0
+   },
+   "counts_records_vs_points": {
+    "candidate": {
+     "records": 0,
+     "points": 0
+    },
+    "archived": {
+     "records": 0,
+     "points": 0
+    },
+    "real_AB": {
+     "records": 0,
+     "points": 0
+    },
+    "verified_A": {
+     "records": 0,
+     "points": 0
+    },
+    "audio": {
+     "records": 0,
+     "points": 0
+    },
+    "commercial": {
+     "records": 0,
+     "points": 0
+    },
+    "training": {
+     "records": 0,
+     "points": 0
+    },
+    "export": {
+     "records": 0,
+     "points": 0
+    }
+   },
+   "synthetic_fixture_coverage_summary_points": {
+    "synthetic_total_points": 0,
+    "synthetic_candidate_points": 0,
+    "synthetic_archived_points": 0,
+    "synthetic_real_corpus_points_AB": 0,
+    "synthetic_locally_verified_points_A": 0,
+    "synthetic_audio_points": 0,
+    "synthetic_unverified_authorized_points_C": 0,
+    "synthetic_commercial_points": 0,
+    "synthetic_training_points": 0,
+    "synthetic_export_points": 0
+   },
+   "synthetic_fixture_counts_records_vs_points": {
+    "synthetic_candidate": {
+     "records": 0,
+     "points": 0
+    },
+    "synthetic_archived": {
+     "records": 0,
+     "points": 0
+    },
+    "synthetic_grade_AB": {
+     "records": 0,
+     "points": 0
+    },
+    "synthetic_verified_A": {
+     "records": 0,
+     "points": 0
+    },
+    "synthetic_audio": {
+     "records": 0,
+     "points": 0
+    },
+    "synthetic_commercial": {
+     "records": 0,
+     "points": 0
+    },
+    "synthetic_training": {
+     "records": 0,
+     "points": 0
+    },
+    "synthetic_export": {
+     "records": 0,
+     "points": 0
+    }
+   },
+   "unknown_coverage_summary_points": {
+    "unknown_total_points": 0,
+    "unknown_candidate_points": 0,
+    "unknown_archived_points": 0,
+    "unknown_real_corpus_points_AB": 0,
+    "unknown_locally_verified_points_A": 0,
+    "unknown_audio_points": 0,
+    "unknown_unverified_authorized_points_C": 0,
+    "unknown_commercial_points": 0,
+    "unknown_training_points": 0,
+    "unknown_export_points": 0
+   },
+   "unknown_counts_records_vs_points": {
+    "unknown_candidate": {
+     "records": 0,
+     "points": 0
+    },
+    "unknown_archived": {
+     "records": 0,
+     "points": 0
+    },
+    "unknown_grade_AB": {
+     "records": 0,
+     "points": 0
+    },
+    "unknown_verified_A": {
+     "records": 0,
+     "points": 0
+    },
+    "unknown_audio": {
+     "records": 0,
+     "points": 0
+    },
+    "unknown_commercial": {
+     "records": 0,
+     "points": 0
+    },
+    "unknown_training": {
+     "records": 0,
+     "points": 0
+    },
+    "unknown_export": {
+     "records": 0,
+     "points": 0
+    }
+   }
+  },
+  "orphan_admin_source_missing": {
+   "mode": "db",
+   "synthetic_fixture": false,
+   "synthetic_fixture_declared": false,
+   "contains_synthetic_fixture": false,
+   "contains_real_data": false,
+   "contains_unknown_data": true,
+   "mixed_data": false,
+   "synthetic_markers_detected": {
+    "admin_division_data_version_synthetic": 0,
+    "data_source_license_synthetic": 0,
+    "consent_document_ref_synthetic": 0
+   },
+   "real_dialect_data": 0,
+   "real_dialect_data_records": 0,
+   "real_dialect_data_points": 0,
+   "synthetic_fixture_records": 0,
+   "unknown_records": 0,
+   "classification_counts": {
+    "real": 0,
+    "synthetic": 0,
+    "unknown": 0
+   },
+   "classification": {},
+   "source_counts_by_classification": {
+    "real": {},
+    "synthetic": {},
+    "unknown": {}
+   },
+   "point_source_counts_by_classification": {
+    "real": {},
+    "synthetic": {},
+    "unknown": {}
+   },
+   "admin_source_counts_by_classification": {
+    "real": {},
+    "synthetic": {},
+    "unknown": {}
+   },
+   "class_source_counts_by_classification": {
+    "real": {},
+    "synthetic": {},
+    "unknown": {}
+   },
+   "point_source_counts_by_point_classification": {
+    "real": {},
+    "synthetic": {},
+    "unknown": {
+     "SRC-POINT-B5": 1
+    }
+   },
+   "admin_source_counts_by_point_classification": {
+    "real": {},
+    "synthetic": {},
+    "unknown": {
+     "None": 1
+    }
+   },
+   "point_classification": {
+    "P-B5": [
+     "unknown"
+    ]
+   },
+   "point_classification_counts": {
+    "real": 0,
+    "synthetic": 0,
+    "unknown": 1
+   },
+   "point_classification_detail": {
+    "P-B5": {
+     "classes": [
+      "unknown"
+     ],
+     "orphan": true,
+     "reasons": [
+      "admin_source_missing"
+     ],
+     "record_ids": [],
+     "admin_code": "ADM-B5",
+     "admin_data_version": "test-constructed-admin-v1",
+     "point_source_id": "SRC-POINT-B5",
+     "admin_source_id": null,
+     "class_source_id": null,
+     "source_chain": {
+      "point": {
+       "source_id": "SRC-POINT-B5",
+       "name": "测试构造来源SRC-POINT-B5",
+       "source_type": "public_dataset",
+       "license": "Test-Constructed-License-1.0",
+       "proof": "test-constructed-proof-SRC-POINT-B5",
+       "rights_status": "confirmed",
+       "revoked_at": null,
+       "expires_at": null,
+       "pending_text": 0,
+       "review_status_text": "approved",
+       "valid_auth_id": "AUTH-SRC-POINT-B5",
+       "problems": []
+      },
+      "admin": {
+       "source_id": null,
+       "name": null,
+       "source_type": null,
+       "license": null,
+       "proof": null,
+       "rights_status": null,
+       "revoked_at": null,
+       "expires_at": null,
+       "pending_text": null,
+       "review_status_text": null,
+       "valid_auth_id": null,
+       "problems": [
+        "admin_source_missing"
+       ]
+      },
+      "class": {
+       "source_id": null,
+       "name": null,
+       "source_type": null,
+       "license": null,
+       "proof": null,
+       "rights_status": null,
+       "revoked_at": null,
+       "expires_at": null,
+       "pending_text": null,
+       "review_status_text": null,
+       "valid_auth_id": null,
+       "problems": [
+        "class_source_missing"
+       ]
+      }
+     }
+    }
+   },
+   "pending_authorization_reviews": 0,
+   "pending_rights_entities": {
+    "data_source": 0,
+    "source_authorization": 0
+   },
+   "issues": {
+    "unknown_point_provenance": [
+     "P-B5"
+    ]
+   },
+   "issue_counts": {
+    "unknown_point_provenance": 1
+   },
+   "coverage_summary_points": {
+    "total_points": 0,
+    "candidate_points": 0,
+    "archived_points": 0,
+    "real_corpus_points_AB": 0,
+    "locally_verified_points_A": 0,
+    "audio_points": 0,
+    "unverified_authorized_points_C": 0,
+    "commercial_points": 0,
+    "training_points": 0,
+    "export_points": 0
+   },
+   "counts_records_vs_points": {
+    "candidate": {
+     "records": 0,
+     "points": 0
+    },
+    "archived": {
+     "records": 0,
+     "points": 0
+    },
+    "real_AB": {
+     "records": 0,
+     "points": 0
+    },
+    "verified_A": {
+     "records": 0,
+     "points": 0
+    },
+    "audio": {
+     "records": 0,
+     "points": 0
+    },
+    "commercial": {
+     "records": 0,
+     "points": 0
+    },
+    "training": {
+     "records": 0,
+     "points": 0
+    },
+    "export": {
+     "records": 0,
+     "points": 0
+    }
+   },
+   "synthetic_fixture_coverage_summary_points": {
+    "synthetic_total_points": 0,
+    "synthetic_candidate_points": 0,
+    "synthetic_archived_points": 0,
+    "synthetic_real_corpus_points_AB": 0,
+    "synthetic_locally_verified_points_A": 0,
+    "synthetic_audio_points": 0,
+    "synthetic_unverified_authorized_points_C": 0,
+    "synthetic_commercial_points": 0,
+    "synthetic_training_points": 0,
+    "synthetic_export_points": 0
+   },
+   "synthetic_fixture_counts_records_vs_points": {
+    "synthetic_candidate": {
+     "records": 0,
+     "points": 0
+    },
+    "synthetic_archived": {
+     "records": 0,
+     "points": 0
+    },
+    "synthetic_grade_AB": {
+     "records": 0,
+     "points": 0
+    },
+    "synthetic_verified_A": {
+     "records": 0,
+     "points": 0
+    },
+    "synthetic_audio": {
+     "records": 0,
+     "points": 0
+    },
+    "synthetic_commercial": {
+     "records": 0,
+     "points": 0
+    },
+    "synthetic_training": {
+     "records": 0,
+     "points": 0
+    },
+    "synthetic_export": {
+     "records": 0,
+     "points": 0
+    }
+   },
+   "unknown_coverage_summary_points": {
+    "unknown_total_points": 1,
+    "unknown_candidate_points": 0,
+    "unknown_archived_points": 0,
+    "unknown_real_corpus_points_AB": 0,
+    "unknown_locally_verified_points_A": 0,
+    "unknown_audio_points": 0,
+    "unknown_unverified_authorized_points_C": 0,
+    "unknown_commercial_points": 0,
+    "unknown_training_points": 0,
+    "unknown_export_points": 0
+   },
+   "unknown_counts_records_vs_points": {
+    "unknown_candidate": {
+     "records": 0,
+     "points": 0
+    },
+    "unknown_archived": {
+     "records": 0,
+     "points": 0
+    },
+    "unknown_grade_AB": {
+     "records": 0,
+     "points": 0
+    },
+    "unknown_verified_A": {
+     "records": 0,
+     "points": 0
+    },
+    "unknown_audio": {
+     "records": 0,
+     "points": 0
+    },
+    "unknown_commercial": {
+     "records": 0,
+     "points": 0
+    },
+    "unknown_training": {
+     "records": 0,
+     "points": 0
+    },
+    "unknown_export": {
+     "records": 0,
+     "points": 0
+    }
+   }
+  },
+  "record_point_source_incomplete": {
+   "mode": "db",
+   "synthetic_fixture": false,
+   "synthetic_fixture_declared": false,
+   "contains_synthetic_fixture": false,
+   "contains_real_data": false,
+   "contains_unknown_data": true,
+   "mixed_data": false,
+   "synthetic_markers_detected": {
+    "admin_division_data_version_synthetic": 0,
+    "data_source_license_synthetic": 0,
+    "consent_document_ref_synthetic": 0
+   },
+   "real_dialect_data": 0,
+   "real_dialect_data_records": 0,
+   "real_dialect_data_points": 0,
+   "synthetic_fixture_records": 0,
+   "unknown_records": 1,
+   "classification_counts": {
+    "real": 0,
+    "synthetic": 0,
+    "unknown": 1
+   },
+   "classification": {
+    "R-C1": {
+     "class": "unknown",
+     "reasons": [
+      "point_source_rights_not_confirmed"
+     ],
+     "withdrawn": 0,
+     "source_id": "SRC-CORPUS-C1",
+     "point_source_id": "SRC-POINT-C1",
+     "admin_source_id": "SRC-ADMIN-C1",
+     "class_source_id": "SRC-CLASS-C1",
+     "source_chain": {
+      "corpus": {
+       "source_id": "SRC-CORPUS-C1",
+       "name": "测试构造来源SRC-CORPUS-C1",
+       "source_type": "public_dataset",
+       "license": "Test-Constructed-License-1.0",
+       "proof": "test-constructed-proof-SRC-CORPUS-C1",
+       "rights_status": "confirmed",
+       "revoked_at": null,
+       "expires_at": null,
+       "pending_text": 0,
+       "review_status_text": "approved",
+       "valid_auth_id": "AUTH-SRC-CORPUS-C1",
+       "bound_auth_id": "AUTH-SRC-CORPUS-C1",
+       "bound_valid_from": "2025-12-13",
+       "bound_valid_to": "2027-12-13",
+       "problems": []
+      },
+      "point": {
+       "source_id": "SRC-POINT-C1",
+       "name": "测试构造来源SRC-POINT-C1",
+       "source_type": "public_dataset",
+       "license": "Test-Constructed-License-1.0",
+       "proof": "test-constructed-proof-SRC-POINT-C1",
+       "rights_status": "unknown",
+       "revoked_at": null,
+       "expires_at": null,
+       "pending_text": 0,
+       "review_status_text": "approved",
+       "valid_auth_id": "AUTH-SRC-POINT-C1",
+       "problems": [
+        "point_source_rights_not_confirmed"
+       ]
+      },
+      "admin": {
+       "source_id": "SRC-ADMIN-C1",
+       "name": "测试构造来源SRC-ADMIN-C1",
+       "source_type": "public_dataset",
+       "license": "Test-Constructed-License-1.0",
+       "proof": "test-constructed-proof-SRC-ADMIN-C1",
+       "rights_status": "confirmed",
+       "revoked_at": null,
+       "expires_at": null,
+       "pending_text": 0,
+       "review_status_text": "approved",
+       "valid_auth_id": "AUTH-SRC-ADMIN-C1",
+       "problems": []
+      },
+      "class": {
+       "source_id": "SRC-CLASS-C1",
+       "name": "测试构造来源SRC-CLASS-C1",
+       "source_type": "public_dataset",
+       "license": "Test-Constructed-License-1.0",
+       "proof": "test-constructed-proof-SRC-CLASS-C1",
+       "rights_status": "confirmed",
+       "revoked_at": null,
+       "expires_at": null,
+       "pending_text": 0,
+       "review_status_text": "approved",
+       "valid_auth_id": "AUTH-SRC-CLASS-C1",
+       "problems": []
+      }
+     },
+     "point_id": "P-C1",
+     "admin_code": "ADM-C1",
+     "class_id": "CLS-C1",
+     "speaker_id": null,
+     "consent_id": null,
+     "source_authorization_id": "AUTH-SRC-CORPUS-C1",
+     "authenticity_grade": "B"
+    }
+   },
+   "source_counts_by_classification": {
+    "real": {},
+    "synthetic": {},
+    "unknown": {
+     "SRC-CORPUS-C1": 1
+    }
+   },
+   "point_source_counts_by_classification": {
+    "real": {},
+    "synthetic": {},
+    "unknown": {
+     "SRC-POINT-C1": 1
+    }
+   },
+   "admin_source_counts_by_classification": {
+    "real": {},
+    "synthetic": {},
+    "unknown": {
+     "SRC-ADMIN-C1": 1
+    }
+   },
+   "class_source_counts_by_classification": {
+    "real": {},
+    "synthetic": {},
+    "unknown": {
+     "SRC-CLASS-C1": 1
+    }
+   },
+   "point_source_counts_by_point_classification": {
+    "real": {},
+    "synthetic": {},
+    "unknown": {
+     "SRC-POINT-C1": 1
+    }
+   },
+   "admin_source_counts_by_point_classification": {
+    "real": {},
+    "synthetic": {},
+    "unknown": {
+     "SRC-ADMIN-C1": 1
+    }
+   },
+   "point_classification": {
+    "P-C1": [
+     "unknown"
+    ]
+   },
+   "point_classification_counts": {
+    "real": 0,
+    "synthetic": 0,
+    "unknown": 1
+   },
+   "point_classification_detail": {
+    "P-C1": {
+     "classes": [
+      "unknown"
+     ],
+     "orphan": false,
+     "reasons": [
+      "point_source_rights_not_confirmed"
+     ],
+     "record_ids": [
+      "R-C1"
+     ],
+     "admin_code": "ADM-C1",
+     "admin_data_version": "test-constructed-admin-v1",
+     "point_source_id": "SRC-POINT-C1",
+     "admin_source_id": "SRC-ADMIN-C1",
+     "class_source_id": "SRC-CLASS-C1",
+     "source_chain": {
+      "point": {
+       "source_id": "SRC-POINT-C1",
+       "name": "测试构造来源SRC-POINT-C1",
+       "source_type": "public_dataset",
+       "license": "Test-Constructed-License-1.0",
+       "proof": "test-constructed-proof-SRC-POINT-C1",
+       "rights_status": "unknown",
+       "revoked_at": null,
+       "expires_at": null,
+       "pending_text": 0,
+       "review_status_text": "approved",
+       "valid_auth_id": "AUTH-SRC-POINT-C1",
+       "problems": [
+        "point_source_rights_not_confirmed"
+       ]
+      },
+      "admin": {
+       "source_id": "SRC-ADMIN-C1",
+       "name": "测试构造来源SRC-ADMIN-C1",
+       "source_type": "public_dataset",
+       "license": "Test-Constructed-License-1.0",
+       "proof": "test-constructed-proof-SRC-ADMIN-C1",
+       "rights_status": "confirmed",
+       "revoked_at": null,
+       "expires_at": null,
+       "pending_text": 0,
+       "review_status_text": "approved",
+       "valid_auth_id": "AUTH-SRC-ADMIN-C1",
+       "problems": []
+      },
+      "class": {
+       "source_id": "SRC-CLASS-C1",
+       "name": "测试构造来源SRC-CLASS-C1",
+       "source_type": "public_dataset",
+       "license": "Test-Constructed-License-1.0",
+       "proof": "test-constructed-proof-SRC-CLASS-C1",
+       "rights_status": "confirmed",
+       "revoked_at": null,
+       "expires_at": null,
+       "pending_text": 0,
+       "review_status_text": "approved",
+       "valid_auth_id": "AUTH-SRC-CLASS-C1",
+       "problems": []
+      }
+     }
+    }
+   },
+   "pending_authorization_reviews": 0,
+   "pending_rights_entities": {
+    "data_source": 0,
+    "source_authorization": 0
+   },
+   "issues": {
+    "unknown_provenance": [
+     "R-C1"
+    ],
+    "unknown_point_provenance": [
+     "P-C1"
+    ]
+   },
+   "issue_counts": {
+    "unknown_provenance": 1,
+    "unknown_point_provenance": 1
+   },
+   "coverage_summary_points": {
+    "total_points": 0,
+    "candidate_points": 0,
+    "archived_points": 0,
+    "real_corpus_points_AB": 0,
+    "locally_verified_points_A": 0,
+    "audio_points": 0,
+    "unverified_authorized_points_C": 0,
+    "commercial_points": 0,
+    "training_points": 0,
+    "export_points": 0
+   },
+   "counts_records_vs_points": {
+    "candidate": {
+     "records": 0,
+     "points": 0
+    },
+    "archived": {
+     "records": 0,
+     "points": 0
+    },
+    "real_AB": {
+     "records": 0,
+     "points": 0
+    },
+    "verified_A": {
+     "records": 0,
+     "points": 0
+    },
+    "audio": {
+     "records": 0,
+     "points": 0
+    },
+    "commercial": {
+     "records": 0,
+     "points": 0
+    },
+    "training": {
+     "records": 0,
+     "points": 0
+    },
+    "export": {
+     "records": 0,
+     "points": 0
+    }
+   },
+   "synthetic_fixture_coverage_summary_points": {
+    "synthetic_total_points": 0,
+    "synthetic_candidate_points": 0,
+    "synthetic_archived_points": 0,
+    "synthetic_real_corpus_points_AB": 0,
+    "synthetic_locally_verified_points_A": 0,
+    "synthetic_audio_points": 0,
+    "synthetic_unverified_authorized_points_C": 0,
+    "synthetic_commercial_points": 0,
+    "synthetic_training_points": 0,
+    "synthetic_export_points": 0
+   },
+   "synthetic_fixture_counts_records_vs_points": {
+    "synthetic_candidate": {
+     "records": 0,
+     "points": 0
+    },
+    "synthetic_archived": {
+     "records": 0,
+     "points": 0
+    },
+    "synthetic_grade_AB": {
+     "records": 0,
+     "points": 0
+    },
+    "synthetic_verified_A": {
+     "records": 0,
+     "points": 0
+    },
+    "synthetic_audio": {
+     "records": 0,
+     "points": 0
+    },
+    "synthetic_commercial": {
+     "records": 0,
+     "points": 0
+    },
+    "synthetic_training": {
+     "records": 0,
+     "points": 0
+    },
+    "synthetic_export": {
+     "records": 0,
+     "points": 0
+    }
+   },
+   "unknown_coverage_summary_points": {
+    "unknown_total_points": 1,
+    "unknown_candidate_points": 0,
+    "unknown_archived_points": 1,
+    "unknown_real_corpus_points_AB": 1,
+    "unknown_locally_verified_points_A": 0,
+    "unknown_audio_points": 0,
+    "unknown_unverified_authorized_points_C": 0,
+    "unknown_commercial_points": 0,
+    "unknown_training_points": 0,
+    "unknown_export_points": 0
+   },
+   "unknown_counts_records_vs_points": {
+    "unknown_candidate": {
+     "records": 0,
+     "points": 0
+    },
+    "unknown_archived": {
+     "records": 1,
+     "points": 1
+    },
+    "unknown_grade_AB": {
+     "records": 1,
+     "points": 1
+    },
+    "unknown_verified_A": {
+     "records": 0,
+     "points": 0
+    },
+    "unknown_audio": {
+     "records": 0,
+     "points": 0
+    },
+    "unknown_commercial": {
+     "records": 0,
+     "points": 0
+    },
+    "unknown_training": {
+     "records": 0,
+     "points": 0
+    },
+    "unknown_export": {
+     "records": 0,
+     "points": 0
+    }
+   }
+  },
+  "record_admin_source_missing": {
+   "mode": "db",
+   "synthetic_fixture": false,
+   "synthetic_fixture_declared": false,
+   "contains_synthetic_fixture": false,
+   "contains_real_data": false,
+   "contains_unknown_data": true,
+   "mixed_data": false,
+   "synthetic_markers_detected": {
+    "admin_division_data_version_synthetic": 0,
+    "data_source_license_synthetic": 0,
+    "consent_document_ref_synthetic": 0
+   },
+   "real_dialect_data": 0,
+   "real_dialect_data_records": 0,
+   "real_dialect_data_points": 0,
+   "synthetic_fixture_records": 0,
+   "unknown_records": 1,
+   "classification_counts": {
+    "real": 0,
+    "synthetic": 0,
+    "unknown": 1
+   },
+   "classification": {
+    "R-C2": {
+     "class": "unknown",
+     "reasons": [
+      "admin_source_missing"
+     ],
+     "withdrawn": 0,
+     "source_id": "SRC-CORPUS-C2",
+     "point_source_id": "SRC-POINT-C2",
+     "admin_source_id": null,
+     "class_source_id": "SRC-CLASS-C2",
+     "source_chain": {
+      "corpus": {
+       "source_id": "SRC-CORPUS-C2",
+       "name": "测试构造来源SRC-CORPUS-C2",
+       "source_type": "public_dataset",
+       "license": "Test-Constructed-License-1.0",
+       "proof": "test-constructed-proof-SRC-CORPUS-C2",
+       "rights_status": "confirmed",
+       "revoked_at": null,
+       "expires_at": null,
+       "pending_text": 0,
+       "review_status_text": "approved",
+       "valid_auth_id": "AUTH-SRC-CORPUS-C2",
+       "bound_auth_id": "AUTH-SRC-CORPUS-C2",
+       "bound_valid_from": "2025-12-13",
+       "bound_valid_to": "2027-12-13",
+       "problems": []
+      },
+      "point": {
+       "source_id": "SRC-POINT-C2",
+       "name": "测试构造来源SRC-POINT-C2",
+       "source_type": "public_dataset",
+       "license": "Test-Constructed-License-1.0",
+       "proof": "test-constructed-proof-SRC-POINT-C2",
+       "rights_status": "confirmed",
+       "revoked_at": null,
+       "expires_at": null,
+       "pending_text": 0,
+       "review_status_text": "approved",
+       "valid_auth_id": "AUTH-SRC-POINT-C2",
+       "problems": []
+      },
+      "admin": {
+       "source_id": null,
+       "name": null,
+       "source_type": null,
+       "license": null,
+       "proof": null,
+       "rights_status": null,
+       "revoked_at": null,
+       "expires_at": null,
+       "pending_text": null,
+       "review_status_text": null,
+       "valid_auth_id": null,
+       "problems": [
+        "admin_source_missing"
+       ]
+      },
+      "class": {
+       "source_id": "SRC-CLASS-C2",
+       "name": "测试构造来源SRC-CLASS-C2",
+       "source_type": "public_dataset",
+       "license": "Test-Constructed-License-1.0",
+       "proof": "test-constructed-proof-SRC-CLASS-C2",
+       "rights_status": "confirmed",
+       "revoked_at": null,
+       "expires_at": null,
+       "pending_text": 0,
+       "review_status_text": "approved",
+       "valid_auth_id": "AUTH-SRC-CLASS-C2",
+       "problems": []
+      }
+     },
+     "point_id": "P-C2",
+     "admin_code": "ADM-C2",
+     "class_id": "CLS-C2",
+     "speaker_id": null,
+     "consent_id": null,
+     "source_authorization_id": "AUTH-SRC-CORPUS-C2",
+     "authenticity_grade": "B"
+    }
+   },
+   "source_counts_by_classification": {
+    "real": {},
+    "synthetic": {},
+    "unknown": {
+     "SRC-CORPUS-C2": 1
+    }
+   },
+   "point_source_counts_by_classification": {
+    "real": {},
+    "synthetic": {},
+    "unknown": {
+     "SRC-POINT-C2": 1
+    }
+   },
+   "admin_source_counts_by_classification": {
+    "real": {},
+    "synthetic": {},
+    "unknown": {
+     "None": 1
+    }
+   },
+   "class_source_counts_by_classification": {
+    "real": {},
+    "synthetic": {},
+    "unknown": {
+     "SRC-CLASS-C2": 1
+    }
+   },
+   "point_source_counts_by_point_classification": {
+    "real": {},
+    "synthetic": {},
+    "unknown": {
+     "SRC-POINT-C2": 1
+    }
+   },
+   "admin_source_counts_by_point_classification": {
+    "real": {},
+    "synthetic": {},
+    "unknown": {
+     "None": 1
+    }
+   },
+   "point_classification": {
+    "P-C2": [
+     "unknown"
+    ]
+   },
+   "point_classification_counts": {
+    "real": 0,
+    "synthetic": 0,
+    "unknown": 1
+   },
+   "point_classification_detail": {
+    "P-C2": {
+     "classes": [
+      "unknown"
+     ],
+     "orphan": false,
+     "reasons": [
+      "admin_source_missing"
+     ],
+     "record_ids": [
+      "R-C2"
+     ],
+     "admin_code": "ADM-C2",
+     "admin_data_version": "test-constructed-admin-v1",
+     "point_source_id": "SRC-POINT-C2",
+     "admin_source_id": null,
+     "class_source_id": "SRC-CLASS-C2",
+     "source_chain": {
+      "point": {
+       "source_id": "SRC-POINT-C2",
+       "name": "测试构造来源SRC-POINT-C2",
+       "source_type": "public_dataset",
+       "license": "Test-Constructed-License-1.0",
+       "proof": "test-constructed-proof-SRC-POINT-C2",
+       "rights_status": "confirmed",
+       "revoked_at": null,
+       "expires_at": null,
+       "pending_text": 0,
+       "review_status_text": "approved",
+       "valid_auth_id": "AUTH-SRC-POINT-C2",
+       "problems": []
+      },
+      "admin": {
+       "source_id": null,
+       "name": null,
+       "source_type": null,
+       "license": null,
+       "proof": null,
+       "rights_status": null,
+       "revoked_at": null,
+       "expires_at": null,
+       "pending_text": null,
+       "review_status_text": null,
+       "valid_auth_id": null,
+       "problems": [
+        "admin_source_missing"
+       ]
+      },
+      "class": {
+       "source_id": "SRC-CLASS-C2",
+       "name": "测试构造来源SRC-CLASS-C2",
+       "source_type": "public_dataset",
+       "license": "Test-Constructed-License-1.0",
+       "proof": "test-constructed-proof-SRC-CLASS-C2",
+       "rights_status": "confirmed",
+       "revoked_at": null,
+       "expires_at": null,
+       "pending_text": 0,
+       "review_status_text": "approved",
+       "valid_auth_id": "AUTH-SRC-CLASS-C2",
+       "problems": []
+      }
+     }
+    }
+   },
+   "pending_authorization_reviews": 0,
+   "pending_rights_entities": {
+    "data_source": 0,
+    "source_authorization": 0
+   },
+   "issues": {
+    "unknown_provenance": [
+     "R-C2"
+    ],
+    "unknown_point_provenance": [
+     "P-C2"
+    ]
+   },
+   "issue_counts": {
+    "unknown_provenance": 1,
+    "unknown_point_provenance": 1
+   },
+   "coverage_summary_points": {
+    "total_points": 0,
+    "candidate_points": 0,
+    "archived_points": 0,
+    "real_corpus_points_AB": 0,
+    "locally_verified_points_A": 0,
+    "audio_points": 0,
+    "unverified_authorized_points_C": 0,
+    "commercial_points": 0,
+    "training_points": 0,
+    "export_points": 0
+   },
+   "counts_records_vs_points": {
+    "candidate": {
+     "records": 0,
+     "points": 0
+    },
+    "archived": {
+     "records": 0,
+     "points": 0
+    },
+    "real_AB": {
+     "records": 0,
+     "points": 0
+    },
+    "verified_A": {
+     "records": 0,
+     "points": 0
+    },
+    "audio": {
+     "records": 0,
+     "points": 0
+    },
+    "commercial": {
+     "records": 0,
+     "points": 0
+    },
+    "training": {
+     "records": 0,
+     "points": 0
+    },
+    "export": {
+     "records": 0,
+     "points": 0
+    }
+   },
+   "synthetic_fixture_coverage_summary_points": {
+    "synthetic_total_points": 0,
+    "synthetic_candidate_points": 0,
+    "synthetic_archived_points": 0,
+    "synthetic_real_corpus_points_AB": 0,
+    "synthetic_locally_verified_points_A": 0,
+    "synthetic_audio_points": 0,
+    "synthetic_unverified_authorized_points_C": 0,
+    "synthetic_commercial_points": 0,
+    "synthetic_training_points": 0,
+    "synthetic_export_points": 0
+   },
+   "synthetic_fixture_counts_records_vs_points": {
+    "synthetic_candidate": {
+     "records": 0,
+     "points": 0
+    },
+    "synthetic_archived": {
+     "records": 0,
+     "points": 0
+    },
+    "synthetic_grade_AB": {
+     "records": 0,
+     "points": 0
+    },
+    "synthetic_verified_A": {
+     "records": 0,
+     "points": 0
+    },
+    "synthetic_audio": {
+     "records": 0,
+     "points": 0
+    },
+    "synthetic_commercial": {
+     "records": 0,
+     "points": 0
+    },
+    "synthetic_training": {
+     "records": 0,
+     "points": 0
+    },
+    "synthetic_export": {
+     "records": 0,
+     "points": 0
+    }
+   },
+   "unknown_coverage_summary_points": {
+    "unknown_total_points": 1,
+    "unknown_candidate_points": 0,
+    "unknown_archived_points": 1,
+    "unknown_real_corpus_points_AB": 1,
+    "unknown_locally_verified_points_A": 0,
+    "unknown_audio_points": 0,
+    "unknown_unverified_authorized_points_C": 0,
+    "unknown_commercial_points": 0,
+    "unknown_training_points": 0,
+    "unknown_export_points": 0
+   },
+   "unknown_counts_records_vs_points": {
+    "unknown_candidate": {
+     "records": 0,
+     "points": 0
+    },
+    "unknown_archived": {
+     "records": 1,
+     "points": 1
+    },
+    "unknown_grade_AB": {
+     "records": 1,
+     "points": 1
+    },
+    "unknown_verified_A": {
+     "records": 0,
+     "points": 0
+    },
+    "unknown_audio": {
+     "records": 0,
+     "points": 0
+    },
+    "unknown_commercial": {
+     "records": 0,
+     "points": 0
+    },
+    "unknown_training": {
+     "records": 0,
+     "points": 0
+    },
+    "unknown_export": {
+     "records": 0,
+     "points": 0
+    }
+   }
+  },
+  "record_class_source_not_found": {
+   "mode": "db",
+   "synthetic_fixture": false,
+   "synthetic_fixture_declared": false,
+   "contains_synthetic_fixture": false,
+   "contains_real_data": false,
+   "contains_unknown_data": true,
+   "mixed_data": false,
+   "synthetic_markers_detected": {
+    "admin_division_data_version_synthetic": 0,
+    "data_source_license_synthetic": 0,
+    "consent_document_ref_synthetic": 0
+   },
+   "real_dialect_data": 0,
+   "real_dialect_data_records": 0,
+   "real_dialect_data_points": 0,
+   "synthetic_fixture_records": 0,
+   "unknown_records": 1,
+   "classification_counts": {
+    "real": 0,
+    "synthetic": 0,
+    "unknown": 1
+   },
+   "classification": {
+    "R-C3": {
+     "class": "unknown",
+     "reasons": [
+      "class_source_not_found:SRC-GHOST-CLASS-C3"
+     ],
+     "withdrawn": 0,
+     "source_id": "SRC-CORPUS-C3",
+     "point_source_id": "SRC-POINT-C3",
+     "admin_source_id": "SRC-ADMIN-C3",
+     "class_source_id": "SRC-GHOST-CLASS-C3",
+     "source_chain": {
+      "corpus": {
+       "source_id": "SRC-CORPUS-C3",
+       "name": "测试构造来源SRC-CORPUS-C3",
+       "source_type": "public_dataset",
+       "license": "Test-Constructed-License-1.0",
+       "proof": "test-constructed-proof-SRC-CORPUS-C3",
+       "rights_status": "confirmed",
+       "revoked_at": null,
+       "expires_at": null,
+       "pending_text": 0,
+       "review_status_text": "approved",
+       "valid_auth_id": "AUTH-SRC-CORPUS-C3",
+       "bound_auth_id": "AUTH-SRC-CORPUS-C3",
+       "bound_valid_from": "2025-12-13",
+       "bound_valid_to": "2027-12-13",
+       "problems": []
+      },
+      "point": {
+       "source_id": "SRC-POINT-C3",
+       "name": "测试构造来源SRC-POINT-C3",
+       "source_type": "public_dataset",
+       "license": "Test-Constructed-License-1.0",
+       "proof": "test-constructed-proof-SRC-POINT-C3",
+       "rights_status": "confirmed",
+       "revoked_at": null,
+       "expires_at": null,
+       "pending_text": 0,
+       "review_status_text": "approved",
+       "valid_auth_id": "AUTH-SRC-POINT-C3",
+       "problems": []
+      },
+      "admin": {
+       "source_id": "SRC-ADMIN-C3",
+       "name": "测试构造来源SRC-ADMIN-C3",
+       "source_type": "public_dataset",
+       "license": "Test-Constructed-License-1.0",
+       "proof": "test-constructed-proof-SRC-ADMIN-C3",
+       "rights_status": "confirmed",
+       "revoked_at": null,
+       "expires_at": null,
+       "pending_text": 0,
+       "review_status_text": "approved",
+       "valid_auth_id": "AUTH-SRC-ADMIN-C3",
+       "problems": []
+      },
+      "class": {
+       "source_id": "SRC-GHOST-CLASS-C3",
+       "name": null,
+       "source_type": null,
+       "license": null,
+       "proof": null,
+       "rights_status": null,
+       "revoked_at": null,
+       "expires_at": null,
+       "pending_text": null,
+       "review_status_text": null,
+       "valid_auth_id": null,
+       "problems": [
+        "class_source_not_found:SRC-GHOST-CLASS-C3"
+       ]
+      }
+     },
+     "point_id": "P-C3",
+     "admin_code": "ADM-C3",
+     "class_id": "CLS-C3",
+     "speaker_id": null,
+     "consent_id": null,
+     "source_authorization_id": "AUTH-SRC-CORPUS-C3",
+     "authenticity_grade": "B"
+    }
+   },
+   "source_counts_by_classification": {
+    "real": {},
+    "synthetic": {},
+    "unknown": {
+     "SRC-CORPUS-C3": 1
+    }
+   },
+   "point_source_counts_by_classification": {
+    "real": {},
+    "synthetic": {},
+    "unknown": {
+     "SRC-POINT-C3": 1
+    }
+   },
+   "admin_source_counts_by_classification": {
+    "real": {},
+    "synthetic": {},
+    "unknown": {
+     "SRC-ADMIN-C3": 1
+    }
+   },
+   "class_source_counts_by_classification": {
+    "real": {},
+    "synthetic": {},
+    "unknown": {
+     "SRC-GHOST-CLASS-C3": 1
+    }
+   },
+   "point_source_counts_by_point_classification": {
+    "real": {},
+    "synthetic": {},
+    "unknown": {
+     "SRC-POINT-C3": 1
+    }
+   },
+   "admin_source_counts_by_point_classification": {
+    "real": {},
+    "synthetic": {},
+    "unknown": {
+     "SRC-ADMIN-C3": 1
+    }
+   },
+   "point_classification": {
+    "P-C3": [
+     "unknown"
+    ]
+   },
+   "point_classification_counts": {
+    "real": 0,
+    "synthetic": 0,
+    "unknown": 1
+   },
+   "point_classification_detail": {
+    "P-C3": {
+     "classes": [
+      "unknown"
+     ],
+     "orphan": false,
+     "reasons": [
+      "class_source_not_found:SRC-GHOST-CLASS-C3"
+     ],
+     "record_ids": [
+      "R-C3"
+     ],
+     "admin_code": "ADM-C3",
+     "admin_data_version": "test-constructed-admin-v1",
+     "point_source_id": "SRC-POINT-C3",
+     "admin_source_id": "SRC-ADMIN-C3",
+     "class_source_id": "SRC-GHOST-CLASS-C3",
+     "source_chain": {
+      "point": {
+       "source_id": "SRC-POINT-C3",
+       "name": "测试构造来源SRC-POINT-C3",
+       "source_type": "public_dataset",
+       "license": "Test-Constructed-License-1.0",
+       "proof": "test-constructed-proof-SRC-POINT-C3",
+       "rights_status": "confirmed",
+       "revoked_at": null,
+       "expires_at": null,
+       "pending_text": 0,
+       "review_status_text": "approved",
+       "valid_auth_id": "AUTH-SRC-POINT-C3",
+       "problems": []
+      },
+      "admin": {
+       "source_id": "SRC-ADMIN-C3",
+       "name": "测试构造来源SRC-ADMIN-C3",
+       "source_type": "public_dataset",
+       "license": "Test-Constructed-License-1.0",
+       "proof": "test-constructed-proof-SRC-ADMIN-C3",
+       "rights_status": "confirmed",
+       "revoked_at": null,
+       "expires_at": null,
+       "pending_text": 0,
+       "review_status_text": "approved",
+       "valid_auth_id": "AUTH-SRC-ADMIN-C3",
+       "problems": []
+      },
+      "class": {
+       "source_id": "SRC-GHOST-CLASS-C3",
+       "name": null,
+       "source_type": null,
+       "license": null,
+       "proof": null,
+       "rights_status": null,
+       "revoked_at": null,
+       "expires_at": null,
+       "pending_text": null,
+       "review_status_text": null,
+       "valid_auth_id": null,
+       "problems": [
+        "class_source_not_found:SRC-GHOST-CLASS-C3"
+       ]
+      }
+     }
+    }
+   },
+   "pending_authorization_reviews": 0,
+   "pending_rights_entities": {
+    "data_source": 0,
+    "source_authorization": 0
+   },
+   "issues": {
+    "unknown_provenance": [
+     "R-C3"
+    ],
+    "unknown_point_provenance": [
+     "P-C3"
+    ]
+   },
+   "issue_counts": {
+    "unknown_provenance": 1,
+    "unknown_point_provenance": 1
+   },
+   "coverage_summary_points": {
+    "total_points": 0,
+    "candidate_points": 0,
+    "archived_points": 0,
+    "real_corpus_points_AB": 0,
+    "locally_verified_points_A": 0,
+    "audio_points": 0,
+    "unverified_authorized_points_C": 0,
+    "commercial_points": 0,
+    "training_points": 0,
+    "export_points": 0
+   },
+   "counts_records_vs_points": {
+    "candidate": {
+     "records": 0,
+     "points": 0
+    },
+    "archived": {
+     "records": 0,
+     "points": 0
+    },
+    "real_AB": {
+     "records": 0,
+     "points": 0
+    },
+    "verified_A": {
+     "records": 0,
+     "points": 0
+    },
+    "audio": {
+     "records": 0,
+     "points": 0
+    },
+    "commercial": {
+     "records": 0,
+     "points": 0
+    },
+    "training": {
+     "records": 0,
+     "points": 0
+    },
+    "export": {
+     "records": 0,
+     "points": 0
+    }
+   },
+   "synthetic_fixture_coverage_summary_points": {
+    "synthetic_total_points": 0,
+    "synthetic_candidate_points": 0,
+    "synthetic_archived_points": 0,
+    "synthetic_real_corpus_points_AB": 0,
+    "synthetic_locally_verified_points_A": 0,
+    "synthetic_audio_points": 0,
+    "synthetic_unverified_authorized_points_C": 0,
+    "synthetic_commercial_points": 0,
+    "synthetic_training_points": 0,
+    "synthetic_export_points": 0
+   },
+   "synthetic_fixture_counts_records_vs_points": {
+    "synthetic_candidate": {
+     "records": 0,
+     "points": 0
+    },
+    "synthetic_archived": {
+     "records": 0,
+     "points": 0
+    },
+    "synthetic_grade_AB": {
+     "records": 0,
+     "points": 0
+    },
+    "synthetic_verified_A": {
+     "records": 0,
+     "points": 0
+    },
+    "synthetic_audio": {
+     "records": 0,
+     "points": 0
+    },
+    "synthetic_commercial": {
+     "records": 0,
+     "points": 0
+    },
+    "synthetic_training": {
+     "records": 0,
+     "points": 0
+    },
+    "synthetic_export": {
+     "records": 0,
+     "points": 0
+    }
+   },
+   "unknown_coverage_summary_points": {
+    "unknown_total_points": 1,
+    "unknown_candidate_points": 0,
+    "unknown_archived_points": 1,
+    "unknown_real_corpus_points_AB": 1,
+    "unknown_locally_verified_points_A": 0,
+    "unknown_audio_points": 0,
+    "unknown_unverified_authorized_points_C": 0,
+    "unknown_commercial_points": 0,
+    "unknown_training_points": 0,
+    "unknown_export_points": 0
+   },
+   "unknown_counts_records_vs_points": {
+    "unknown_candidate": {
+     "records": 0,
+     "points": 0
+    },
+    "unknown_archived": {
+     "records": 1,
+     "points": 1
+    },
+    "unknown_grade_AB": {
+     "records": 1,
+     "points": 1
+    },
+    "unknown_verified_A": {
+     "records": 0,
+     "points": 0
+    },
+    "unknown_audio": {
+     "records": 0,
+     "points": 0
+    },
+    "unknown_commercial": {
+     "records": 0,
+     "points": 0
+    },
+    "unknown_training": {
+     "records": 0,
+     "points": 0
+    },
+    "unknown_export": {
+     "records": 0,
+     "points": 0
+    }
+   }
+  },
+  "record_all_sources_different_complete": {
+   "mode": "db",
+   "synthetic_fixture": false,
+   "synthetic_fixture_declared": false,
+   "contains_synthetic_fixture": false,
+   "contains_real_data": true,
+   "contains_unknown_data": false,
+   "mixed_data": false,
+   "synthetic_markers_detected": {
+    "admin_division_data_version_synthetic": 0,
+    "data_source_license_synthetic": 0,
+    "consent_document_ref_synthetic": 0
+   },
+   "real_dialect_data": 1,
+   "real_dialect_data_records": 1,
+   "real_dialect_data_points": 1,
+   "synthetic_fixture_records": 0,
+   "unknown_records": 0,
+   "classification_counts": {
+    "real": 1,
+    "synthetic": 0,
+    "unknown": 0
+   },
+   "classification": {
+    "R-C4": {
+     "class": "real",
+     "reasons": [
+      "complete_provenance_chain"
+     ],
+     "withdrawn": 0,
+     "source_id": "SRC-CORPUS-C4",
+     "point_source_id": "SRC-POINT-C4",
+     "admin_source_id": "SRC-ADMIN-C4",
+     "class_source_id": "SRC-CLASS-C4",
+     "source_chain": {
+      "corpus": {
+       "source_id": "SRC-CORPUS-C4",
+       "name": "测试构造来源SRC-CORPUS-C4",
+       "source_type": "public_dataset",
+       "license": "Test-Constructed-License-1.0",
+       "proof": "test-constructed-proof-SRC-CORPUS-C4",
+       "rights_status": "confirmed",
+       "revoked_at": null,
+       "expires_at": null,
+       "pending_text": 0,
+       "review_status_text": "approved",
+       "valid_auth_id": "AUTH-SRC-CORPUS-C4",
+       "bound_auth_id": "AUTH-SRC-CORPUS-C4",
+       "bound_valid_from": "2025-12-13",
+       "bound_valid_to": "2027-12-13",
+       "problems": []
+      },
+      "point": {
+       "source_id": "SRC-POINT-C4",
+       "name": "测试构造来源SRC-POINT-C4",
+       "source_type": "public_dataset",
+       "license": "Test-Constructed-License-1.0",
+       "proof": "test-constructed-proof-SRC-POINT-C4",
+       "rights_status": "confirmed",
+       "revoked_at": null,
+       "expires_at": null,
+       "pending_text": 0,
+       "review_status_text": "approved",
+       "valid_auth_id": "AUTH-SRC-POINT-C4",
+       "problems": []
+      },
+      "admin": {
+       "source_id": "SRC-ADMIN-C4",
+       "name": "测试构造来源SRC-ADMIN-C4",
+       "source_type": "public_dataset",
+       "license": "Test-Constructed-License-1.0",
+       "proof": "test-constructed-proof-SRC-ADMIN-C4",
+       "rights_status": "confirmed",
+       "revoked_at": null,
+       "expires_at": null,
+       "pending_text": 0,
+       "review_status_text": "approved",
+       "valid_auth_id": "AUTH-SRC-ADMIN-C4",
+       "problems": []
+      },
+      "class": {
+       "source_id": "SRC-CLASS-C4",
+       "name": "测试构造来源SRC-CLASS-C4",
+       "source_type": "public_dataset",
+       "license": "Test-Constructed-License-1.0",
+       "proof": "test-constructed-proof-SRC-CLASS-C4",
+       "rights_status": "confirmed",
+       "revoked_at": null,
+       "expires_at": null,
+       "pending_text": 0,
+       "review_status_text": "approved",
+       "valid_auth_id": "AUTH-SRC-CLASS-C4",
+       "problems": []
+      }
+     },
+     "point_id": "P-C4",
+     "admin_code": "ADM-C4",
+     "class_id": "CLS-C4",
+     "speaker_id": null,
+     "consent_id": null,
+     "source_authorization_id": "AUTH-SRC-CORPUS-C4",
+     "authenticity_grade": "B"
+    }
+   },
+   "source_counts_by_classification": {
+    "real": {
+     "SRC-CORPUS-C4": 1
+    },
+    "synthetic": {},
+    "unknown": {}
+   },
+   "point_source_counts_by_classification": {
+    "real": {
+     "SRC-POINT-C4": 1
+    },
+    "synthetic": {},
+    "unknown": {}
+   },
+   "admin_source_counts_by_classification": {
+    "real": {
+     "SRC-ADMIN-C4": 1
+    },
+    "synthetic": {},
+    "unknown": {}
+   },
+   "class_source_counts_by_classification": {
+    "real": {
+     "SRC-CLASS-C4": 1
+    },
+    "synthetic": {},
+    "unknown": {}
+   },
+   "point_source_counts_by_point_classification": {
+    "real": {
+     "SRC-POINT-C4": 1
+    },
+    "synthetic": {},
+    "unknown": {}
+   },
+   "admin_source_counts_by_point_classification": {
+    "real": {
+     "SRC-ADMIN-C4": 1
+    },
+    "synthetic": {},
+    "unknown": {}
+   },
+   "point_classification": {
+    "P-C4": [
+     "real"
+    ]
+   },
+   "point_classification_counts": {
+    "real": 1,
+    "synthetic": 0,
+    "unknown": 0
+   },
+   "point_classification_detail": {
+    "P-C4": {
+     "classes": [
+      "real"
+     ],
+     "orphan": false,
+     "reasons": [
+      "complete_provenance_chain"
+     ],
+     "record_ids": [
+      "R-C4"
+     ],
+     "admin_code": "ADM-C4",
+     "admin_data_version": "test-constructed-admin-v1",
+     "point_source_id": "SRC-POINT-C4",
+     "admin_source_id": "SRC-ADMIN-C4",
+     "class_source_id": "SRC-CLASS-C4",
+     "source_chain": {
+      "point": {
+       "source_id": "SRC-POINT-C4",
+       "name": "测试构造来源SRC-POINT-C4",
+       "source_type": "public_dataset",
+       "license": "Test-Constructed-License-1.0",
+       "proof": "test-constructed-proof-SRC-POINT-C4",
+       "rights_status": "confirmed",
+       "revoked_at": null,
+       "expires_at": null,
+       "pending_text": 0,
+       "review_status_text": "approved",
+       "valid_auth_id": "AUTH-SRC-POINT-C4",
+       "problems": []
+      },
+      "admin": {
+       "source_id": "SRC-ADMIN-C4",
+       "name": "测试构造来源SRC-ADMIN-C4",
+       "source_type": "public_dataset",
+       "license": "Test-Constructed-License-1.0",
+       "proof": "test-constructed-proof-SRC-ADMIN-C4",
+       "rights_status": "confirmed",
+       "revoked_at": null,
+       "expires_at": null,
+       "pending_text": 0,
+       "review_status_text": "approved",
+       "valid_auth_id": "AUTH-SRC-ADMIN-C4",
+       "problems": []
+      },
+      "class": {
+       "source_id": "SRC-CLASS-C4",
+       "name": "测试构造来源SRC-CLASS-C4",
+       "source_type": "public_dataset",
+       "license": "Test-Constructed-License-1.0",
+       "proof": "test-constructed-proof-SRC-CLASS-C4",
+       "rights_status": "confirmed",
+       "revoked_at": null,
+       "expires_at": null,
+       "pending_text": 0,
+       "review_status_text": "approved",
+       "valid_auth_id": "AUTH-SRC-CLASS-C4",
+       "problems": []
+      }
+     }
+    }
+   },
+   "pending_authorization_reviews": 0,
+   "pending_rights_entities": {
+    "data_source": 0,
+    "source_authorization": 0
+   },
+   "issues": {},
+   "issue_counts": {},
+   "coverage_summary_points": {
+    "total_points": 1,
+    "candidate_points": 0,
+    "archived_points": 1,
+    "real_corpus_points_AB": 1,
+    "locally_verified_points_A": 0,
+    "audio_points": 0,
+    "unverified_authorized_points_C": 0,
+    "commercial_points": 0,
+    "training_points": 0,
+    "export_points": 0
+   },
+   "counts_records_vs_points": {
+    "candidate": {
+     "records": 0,
+     "points": 0
+    },
+    "archived": {
+     "records": 1,
+     "points": 1
+    },
+    "real_AB": {
+     "records": 1,
+     "points": 1
+    },
+    "verified_A": {
+     "records": 0,
+     "points": 0
+    },
+    "audio": {
+     "records": 0,
+     "points": 0
+    },
+    "commercial": {
+     "records": 0,
+     "points": 0
+    },
+    "training": {
+     "records": 0,
+     "points": 0
+    },
+    "export": {
+     "records": 0,
+     "points": 0
+    }
+   },
+   "synthetic_fixture_coverage_summary_points": {
+    "synthetic_total_points": 0,
+    "synthetic_candidate_points": 0,
+    "synthetic_archived_points": 0,
+    "synthetic_real_corpus_points_AB": 0,
+    "synthetic_locally_verified_points_A": 0,
+    "synthetic_audio_points": 0,
+    "synthetic_unverified_authorized_points_C": 0,
+    "synthetic_commercial_points": 0,
+    "synthetic_training_points": 0,
+    "synthetic_export_points": 0
+   },
+   "synthetic_fixture_counts_records_vs_points": {
+    "synthetic_candidate": {
+     "records": 0,
+     "points": 0
+    },
+    "synthetic_archived": {
+     "records": 0,
+     "points": 0
+    },
+    "synthetic_grade_AB": {
+     "records": 0,
+     "points": 0
+    },
+    "synthetic_verified_A": {
+     "records": 0,
+     "points": 0
+    },
+    "synthetic_audio": {
+     "records": 0,
+     "points": 0
+    },
+    "synthetic_commercial": {
+     "records": 0,
+     "points": 0
+    },
+    "synthetic_training": {
+     "records": 0,
+     "points": 0
+    },
+    "synthetic_export": {
+     "records": 0,
+     "points": 0
+    }
+   },
+   "unknown_coverage_summary_points": {
+    "unknown_total_points": 0,
+    "unknown_candidate_points": 0,
+    "unknown_archived_points": 0,
+    "unknown_real_corpus_points_AB": 0,
+    "unknown_locally_verified_points_A": 0,
+    "unknown_audio_points": 0,
+    "unknown_unverified_authorized_points_C": 0,
+    "unknown_commercial_points": 0,
+    "unknown_training_points": 0,
+    "unknown_export_points": 0
+   },
+   "unknown_counts_records_vs_points": {
+    "unknown_candidate": {
+     "records": 0,
+     "points": 0
+    },
+    "unknown_archived": {
+     "records": 0,
+     "points": 0
+    },
+    "unknown_grade_AB": {
+     "records": 0,
+     "points": 0
+    },
+    "unknown_verified_A": {
+     "records": 0,
+     "points": 0
+    },
+    "unknown_audio": {
+     "records": 0,
+     "points": 0
+    },
+    "unknown_commercial": {
+     "records": 0,
+     "points": 0
+    },
+    "unknown_training": {
+     "records": 0,
+     "points": 0
+    },
+    "unknown_export": {
+     "records": 0,
+     "points": 0
+    }
+   }
+  },
+  "pure_synthetic_points": {
+   "mode": "db",
+   "synthetic_fixture": true,
+   "synthetic_fixture_declared": false,
+   "contains_synthetic_fixture": true,
+   "contains_real_data": false,
+   "contains_unknown_data": false,
+   "mixed_data": false,
+   "synthetic_markers_detected": {
+    "admin_division_data_version_synthetic": 1,
+    "data_source_license_synthetic": 1,
+    "consent_document_ref_synthetic": 0
+   },
+   "real_dialect_data": 0,
+   "real_dialect_data_records": 0,
+   "real_dialect_data_points": 0,
+   "synthetic_fixture_records": 1,
+   "unknown_records": 0,
+   "classification_counts": {
+    "real": 0,
+    "synthetic": 1,
+    "unknown": 0
+   },
+   "classification": {
+    "R-SYN12": {
+     "class": "synthetic",
+     "reasons": [
+      "synthetic_marker:admin_division.data_version",
+      "synthetic_marker:source_authorization.license_name",
+      "synthetic_marker:source_authorization.proof_ref",
+      "synthetic_marker:dialect_point.point_name",
+      "synthetic_marker:dialect_classification.name",
+      "synthetic_marker:corpus_source.license",
+      "synthetic_marker:corpus_source.proof",
+      "synthetic_marker:corpus_source.name",
+      "synthetic_marker:point_source.license",
+      "synthetic_marker:point_source.proof",
+      "synthetic_marker:point_source.name",
+      "synthetic_marker:admin_source.license",
+      "synthetic_marker:admin_source.proof",
+      "synthetic_marker:admin_source.name",
+      "synthetic_marker:class_source.license",
+      "synthetic_marker:class_source.proof",
+      "synthetic_marker:class_source.name"
+     ],
+     "withdrawn": 0,
+     "source_id": "SRC-SYN12",
+     "point_source_id": "SRC-SYN12",
+     "admin_source_id": "SRC-SYN12",
+     "class_source_id": "SRC-SYN12",
+     "source_chain": {
+      "corpus": {
+       "source_id": "SRC-SYN12",
+       "name": "合成来源",
+       "source_type": "public_dataset",
+       "license": "Synthetic-License",
+       "proof": "synthetic-proof",
+       "rights_status": "confirmed",
+       "revoked_at": null,
+       "expires_at": null,
+       "pending_text": 0,
+       "review_status_text": "approved",
+       "valid_auth_id": "AUTH-SRC-SYN12",
+       "bound_auth_id": "AUTH-SRC-SYN12",
+       "bound_valid_from": "2025-12-13",
+       "bound_valid_to": "2027-12-13",
+       "problems": []
+      },
+      "point": {
+       "source_id": "SRC-SYN12",
+       "name": "合成来源",
+       "source_type": "public_dataset",
+       "license": "Synthetic-License",
+       "proof": "synthetic-proof",
+       "rights_status": "confirmed",
+       "revoked_at": null,
+       "expires_at": null,
+       "pending_text": 0,
+       "review_status_text": "approved",
+       "valid_auth_id": "AUTH-SRC-SYN12",
+       "problems": []
+      },
+      "admin": {
+       "source_id": "SRC-SYN12",
+       "name": "合成来源",
+       "source_type": "public_dataset",
+       "license": "Synthetic-License",
+       "proof": "synthetic-proof",
+       "rights_status": "confirmed",
+       "revoked_at": null,
+       "expires_at": null,
+       "pending_text": 0,
+       "review_status_text": "approved",
+       "valid_auth_id": "AUTH-SRC-SYN12",
+       "problems": []
+      },
+      "class": {
+       "source_id": "SRC-SYN12",
+       "name": "合成来源",
+       "source_type": "public_dataset",
+       "license": "Synthetic-License",
+       "proof": "synthetic-proof",
+       "rights_status": "confirmed",
+       "revoked_at": null,
+       "expires_at": null,
+       "pending_text": 0,
+       "review_status_text": "approved",
+       "valid_auth_id": "AUTH-SRC-SYN12",
+       "problems": []
+      }
+     },
+     "point_id": "P-SYN12",
+     "admin_code": "ADM-SYN12",
+     "class_id": "CLS-SYN12",
+     "speaker_id": null,
+     "consent_id": null,
+     "source_authorization_id": "AUTH-SRC-SYN12",
+     "authenticity_grade": "B"
+    }
+   },
+   "source_counts_by_classification": {
+    "real": {},
+    "synthetic": {
+     "SRC-SYN12": 1
+    },
+    "unknown": {}
+   },
+   "point_source_counts_by_classification": {
+    "real": {},
+    "synthetic": {
+     "SRC-SYN12": 1
+    },
+    "unknown": {}
+   },
+   "admin_source_counts_by_classification": {
+    "real": {},
+    "synthetic": {
+     "SRC-SYN12": 1
+    },
+    "unknown": {}
+   },
+   "class_source_counts_by_classification": {
+    "real": {},
+    "synthetic": {
+     "SRC-SYN12": 1
+    },
+    "unknown": {}
+   },
+   "point_source_counts_by_point_classification": {
+    "real": {},
+    "synthetic": {
+     "SRC-SYN12": 2
+    },
+    "unknown": {}
+   },
+   "admin_source_counts_by_point_classification": {
+    "real": {},
+    "synthetic": {
+     "SRC-SYN12": 2
+    },
+    "unknown": {}
+   },
+   "point_classification": {
+    "P-SYN12": [
+     "synthetic"
+    ],
+    "P-SYN12-ORPHAN": [
+     "synthetic"
+    ]
+   },
+   "point_classification_counts": {
+    "real": 0,
+    "synthetic": 2,
+    "unknown": 0
+   },
+   "point_classification_detail": {
+    "P-SYN12": {
+     "classes": [
+      "synthetic"
+     ],
+     "orphan": false,
+     "reasons": [
+      "synthetic_marker:admin_division.data_version",
+      "synthetic_marker:admin_source.license",
+      "synthetic_marker:admin_source.name",
+      "synthetic_marker:admin_source.proof",
+      "synthetic_marker:class_source.license",
+      "synthetic_marker:class_source.name",
+      "synthetic_marker:class_source.proof",
+      "synthetic_marker:corpus_source.license",
+      "synthetic_marker:corpus_source.name",
+      "synthetic_marker:corpus_source.proof",
+      "synthetic_marker:dialect_classification.name",
+      "synthetic_marker:dialect_point.point_name",
+      "synthetic_marker:point_source.license",
+      "synthetic_marker:point_source.name",
+      "synthetic_marker:point_source.proof",
+      "synthetic_marker:source_authorization.license_name",
+      "synthetic_marker:source_authorization.proof_ref"
+     ],
+     "record_ids": [
+      "R-SYN12"
+     ],
+     "admin_code": "ADM-SYN12",
+     "admin_data_version": "synthetic",
+     "point_source_id": "SRC-SYN12",
+     "admin_source_id": "SRC-SYN12",
+     "class_source_id": "SRC-SYN12",
+     "source_chain": {
+      "point": {
+       "source_id": "SRC-SYN12",
+       "name": "合成来源",
+       "source_type": "public_dataset",
+       "license": "Synthetic-License",
+       "proof": "synthetic-proof",
+       "rights_status": "confirmed",
+       "revoked_at": null,
+       "expires_at": null,
+       "pending_text": 0,
+       "review_status_text": "approved",
+       "valid_auth_id": "AUTH-SRC-SYN12",
+       "problems": []
+      },
+      "admin": {
+       "source_id": "SRC-SYN12",
+       "name": "合成来源",
+       "source_type": "public_dataset",
+       "license": "Synthetic-License",
+       "proof": "synthetic-proof",
+       "rights_status": "confirmed",
+       "revoked_at": null,
+       "expires_at": null,
+       "pending_text": 0,
+       "review_status_text": "approved",
+       "valid_auth_id": "AUTH-SRC-SYN12",
+       "problems": []
+      },
+      "class": {
+       "source_id": "SRC-SYN12",
+       "name": "合成来源",
+       "source_type": "public_dataset",
+       "license": "Synthetic-License",
+       "proof": "synthetic-proof",
+       "rights_status": "confirmed",
+       "revoked_at": null,
+       "expires_at": null,
+       "pending_text": 0,
+       "review_status_text": "approved",
+       "valid_auth_id": "AUTH-SRC-SYN12",
+       "problems": []
+      }
+     }
+    },
+    "P-SYN12-ORPHAN": {
+     "classes": [
+      "synthetic"
+     ],
+     "orphan": true,
+     "reasons": [
+      "synthetic_marker:admin_division.data_version",
+      "synthetic_marker:dialect_point.point_name",
+      "synthetic_marker:dialect_classification.name",
+      "synthetic_marker:point_source.license",
+      "synthetic_marker:point_source.proof",
+      "synthetic_marker:point_source.name",
+      "synthetic_marker:admin_source.license",
+      "synthetic_marker:admin_source.proof",
+      "synthetic_marker:admin_source.name",
+      "synthetic_marker:class_source.license",
+      "synthetic_marker:class_source.proof",
+      "synthetic_marker:class_source.name"
+     ],
+     "record_ids": [],
+     "admin_code": "ADM-SYN12",
+     "admin_data_version": "synthetic",
+     "point_source_id": "SRC-SYN12",
+     "admin_source_id": "SRC-SYN12",
+     "class_source_id": "SRC-SYN12",
+     "source_chain": {
+      "point": {
+       "source_id": "SRC-SYN12",
+       "name": "合成来源",
+       "source_type": "public_dataset",
+       "license": "Synthetic-License",
+       "proof": "synthetic-proof",
+       "rights_status": "confirmed",
+       "revoked_at": null,
+       "expires_at": null,
+       "pending_text": 0,
+       "review_status_text": "approved",
+       "valid_auth_id": "AUTH-SRC-SYN12",
+       "problems": []
+      },
+      "admin": {
+       "source_id": "SRC-SYN12",
+       "name": "合成来源",
+       "source_type": "public_dataset",
+       "license": "Synthetic-License",
+       "proof": "synthetic-proof",
+       "rights_status": "confirmed",
+       "revoked_at": null,
+       "expires_at": null,
+       "pending_text": 0,
+       "review_status_text": "approved",
+       "valid_auth_id": "AUTH-SRC-SYN12",
+       "problems": []
+      },
+      "class": {
+       "source_id": "SRC-SYN12",
+       "name": "合成来源",
+       "source_type": "public_dataset",
+       "license": "Synthetic-License",
+       "proof": "synthetic-proof",
+       "rights_status": "confirmed",
+       "revoked_at": null,
+       "expires_at": null,
+       "pending_text": 0,
+       "review_status_text": "approved",
+       "valid_auth_id": "AUTH-SRC-SYN12",
+       "problems": []
+      }
+     }
+    }
+   },
+   "pending_authorization_reviews": 0,
+   "pending_rights_entities": {
+    "data_source": 0,
+    "source_authorization": 0
+   },
+   "issues": {},
+   "issue_counts": {},
+   "coverage_summary_points": {
+    "total_points": 0,
+    "candidate_points": 0,
+    "archived_points": 0,
+    "real_corpus_points_AB": 0,
+    "locally_verified_points_A": 0,
+    "audio_points": 0,
+    "unverified_authorized_points_C": 0,
+    "commercial_points": 0,
+    "training_points": 0,
+    "export_points": 0
+   },
+   "counts_records_vs_points": {
+    "candidate": {
+     "records": 0,
+     "points": 0
+    },
+    "archived": {
+     "records": 0,
+     "points": 0
+    },
+    "real_AB": {
+     "records": 0,
+     "points": 0
+    },
+    "verified_A": {
+     "records": 0,
+     "points": 0
+    },
+    "audio": {
+     "records": 0,
+     "points": 0
+    },
+    "commercial": {
+     "records": 0,
+     "points": 0
+    },
+    "training": {
+     "records": 0,
+     "points": 0
+    },
+    "export": {
+     "records": 0,
+     "points": 0
+    }
+   },
+   "synthetic_fixture_coverage_summary_points": {
+    "synthetic_total_points": 2,
+    "synthetic_candidate_points": 0,
+    "synthetic_archived_points": 1,
+    "synthetic_real_corpus_points_AB": 1,
+    "synthetic_locally_verified_points_A": 0,
+    "synthetic_audio_points": 0,
+    "synthetic_unverified_authorized_points_C": 0,
+    "synthetic_commercial_points": 0,
+    "synthetic_training_points": 0,
+    "synthetic_export_points": 0
+   },
+   "synthetic_fixture_counts_records_vs_points": {
+    "synthetic_candidate": {
+     "records": 0,
+     "points": 0
+    },
+    "synthetic_archived": {
+     "records": 1,
+     "points": 1
+    },
+    "synthetic_grade_AB": {
+     "records": 1,
+     "points": 1
+    },
+    "synthetic_verified_A": {
+     "records": 0,
+     "points": 0
+    },
+    "synthetic_audio": {
+     "records": 0,
+     "points": 0
+    },
+    "synthetic_commercial": {
+     "records": 0,
+     "points": 0
+    },
+    "synthetic_training": {
+     "records": 0,
+     "points": 0
+    },
+    "synthetic_export": {
+     "records": 0,
+     "points": 0
+    }
+   },
+   "unknown_coverage_summary_points": {
+    "unknown_total_points": 0,
+    "unknown_candidate_points": 0,
+    "unknown_archived_points": 0,
+    "unknown_real_corpus_points_AB": 0,
+    "unknown_locally_verified_points_A": 0,
+    "unknown_audio_points": 0,
+    "unknown_unverified_authorized_points_C": 0,
+    "unknown_commercial_points": 0,
+    "unknown_training_points": 0,
+    "unknown_export_points": 0
+   },
+   "unknown_counts_records_vs_points": {
+    "unknown_candidate": {
+     "records": 0,
+     "points": 0
+    },
+    "unknown_archived": {
+     "records": 0,
+     "points": 0
+    },
+    "unknown_grade_AB": {
+     "records": 0,
+     "points": 0
+    },
+    "unknown_verified_A": {
+     "records": 0,
+     "points": 0
+    },
+    "unknown_audio": {
+     "records": 0,
+     "points": 0
+    },
+    "unknown_commercial": {
+     "records": 0,
+     "points": 0
+    },
+    "unknown_training": {
+     "records": 0,
+     "points": 0
+    },
+    "unknown_export": {
+     "records": 0,
+     "points": 0
+    }
+   }
+  },
+  "mixed_real_synthetic_unknown_point": {
+   "mode": "db",
+   "synthetic_fixture": true,
+   "synthetic_fixture_declared": false,
+   "contains_synthetic_fixture": true,
+   "contains_real_data": true,
+   "contains_unknown_data": true,
+   "mixed_data": true,
+   "synthetic_markers_detected": {
+    "admin_division_data_version_synthetic": 1,
+    "data_source_license_synthetic": 1,
+    "consent_document_ref_synthetic": 0
+   },
+   "real_dialect_data": 1,
+   "real_dialect_data_records": 1,
+   "real_dialect_data_points": 1,
+   "synthetic_fixture_records": 1,
+   "unknown_records": 0,
+   "classification_counts": {
+    "real": 1,
+    "synthetic": 1,
+    "unknown": 0
+   },
+   "classification": {
+    "R-D2": {
+     "class": "real",
+     "reasons": [
+      "complete_provenance_chain"
+     ],
+     "withdrawn": 0,
+     "source_id": "SRC-CORPUS-D2",
+     "point_source_id": "SRC-POINT-D2",
+     "admin_source_id": "SRC-ADMIN-D2",
+     "class_source_id": "SRC-CLASS-D2",
+     "source_chain": {
+      "corpus": {
+       "source_id": "SRC-CORPUS-D2",
+       "name": "测试构造来源SRC-CORPUS-D2",
+       "source_type": "public_dataset",
+       "license": "Test-Constructed-License-1.0",
+       "proof": "test-constructed-proof-SRC-CORPUS-D2",
+       "rights_status": "confirmed",
+       "revoked_at": null,
+       "expires_at": null,
+       "pending_text": 0,
+       "review_status_text": "approved",
+       "valid_auth_id": "AUTH-SRC-CORPUS-D2",
+       "bound_auth_id": "AUTH-SRC-CORPUS-D2",
+       "bound_valid_from": "2025-12-13",
+       "bound_valid_to": "2027-12-13",
+       "problems": []
+      },
+      "point": {
+       "source_id": "SRC-POINT-D2",
+       "name": "测试构造来源SRC-POINT-D2",
+       "source_type": "public_dataset",
+       "license": "Test-Constructed-License-1.0",
+       "proof": "test-constructed-proof-SRC-POINT-D2",
+       "rights_status": "confirmed",
+       "revoked_at": null,
+       "expires_at": null,
+       "pending_text": 0,
+       "review_status_text": "approved",
+       "valid_auth_id": "AUTH-SRC-POINT-D2",
+       "problems": []
+      },
+      "admin": {
+       "source_id": "SRC-ADMIN-D2",
+       "name": "测试构造来源SRC-ADMIN-D2",
+       "source_type": "public_dataset",
+       "license": "Test-Constructed-License-1.0",
+       "proof": "test-constructed-proof-SRC-ADMIN-D2",
+       "rights_status": "confirmed",
+       "revoked_at": null,
+       "expires_at": null,
+       "pending_text": 0,
+       "review_status_text": "approved",
+       "valid_auth_id": "AUTH-SRC-ADMIN-D2",
+       "problems": []
+      },
+      "class": {
+       "source_id": "SRC-CLASS-D2",
+       "name": "测试构造来源SRC-CLASS-D2",
+       "source_type": "public_dataset",
+       "license": "Test-Constructed-License-1.0",
+       "proof": "test-constructed-proof-SRC-CLASS-D2",
+       "rights_status": "confirmed",
+       "revoked_at": null,
+       "expires_at": null,
+       "pending_text": 0,
+       "review_status_text": "approved",
+       "valid_auth_id": "AUTH-SRC-CLASS-D2",
+       "problems": []
+      }
+     },
+     "point_id": "P-D2",
+     "admin_code": "ADM-D2",
+     "class_id": "CLS-D2",
+     "speaker_id": null,
+     "consent_id": null,
+     "source_authorization_id": "AUTH-SRC-CORPUS-D2",
+     "authenticity_grade": "B"
+    },
+    "R-SYN12": {
+     "class": "synthetic",
+     "reasons": [
+      "synthetic_marker:admin_division.data_version",
+      "synthetic_marker:source_authorization.license_name",
+      "synthetic_marker:source_authorization.proof_ref",
+      "synthetic_marker:dialect_point.point_name",
+      "synthetic_marker:dialect_classification.name",
+      "synthetic_marker:corpus_source.license",
+      "synthetic_marker:corpus_source.proof",
+      "synthetic_marker:corpus_source.name",
+      "synthetic_marker:point_source.license",
+      "synthetic_marker:point_source.proof",
+      "synthetic_marker:point_source.name",
+      "synthetic_marker:admin_source.license",
+      "synthetic_marker:admin_source.proof",
+      "synthetic_marker:admin_source.name",
+      "synthetic_marker:class_source.license",
+      "synthetic_marker:class_source.proof",
+      "synthetic_marker:class_source.name"
+     ],
+     "withdrawn": 0,
+     "source_id": "SRC-SYN12",
+     "point_source_id": "SRC-SYN12",
+     "admin_source_id": "SRC-SYN12",
+     "class_source_id": "SRC-SYN12",
+     "source_chain": {
+      "corpus": {
+       "source_id": "SRC-SYN12",
+       "name": "合成来源",
+       "source_type": "public_dataset",
+       "license": "Synthetic-License",
+       "proof": "synthetic-proof",
+       "rights_status": "confirmed",
+       "revoked_at": null,
+       "expires_at": null,
+       "pending_text": 0,
+       "review_status_text": "approved",
+       "valid_auth_id": "AUTH-SRC-SYN12",
+       "bound_auth_id": "AUTH-SRC-SYN12",
+       "bound_valid_from": "2025-12-13",
+       "bound_valid_to": "2027-12-13",
+       "problems": []
+      },
+      "point": {
+       "source_id": "SRC-SYN12",
+       "name": "合成来源",
+       "source_type": "public_dataset",
+       "license": "Synthetic-License",
+       "proof": "synthetic-proof",
+       "rights_status": "confirmed",
+       "revoked_at": null,
+       "expires_at": null,
+       "pending_text": 0,
+       "review_status_text": "approved",
+       "valid_auth_id": "AUTH-SRC-SYN12",
+       "problems": []
+      },
+      "admin": {
+       "source_id": "SRC-SYN12",
+       "name": "合成来源",
+       "source_type": "public_dataset",
+       "license": "Synthetic-License",
+       "proof": "synthetic-proof",
+       "rights_status": "confirmed",
+       "revoked_at": null,
+       "expires_at": null,
+       "pending_text": 0,
+       "review_status_text": "approved",
+       "valid_auth_id": "AUTH-SRC-SYN12",
+       "problems": []
+      },
+      "class": {
+       "source_id": "SRC-SYN12",
+       "name": "合成来源",
+       "source_type": "public_dataset",
+       "license": "Synthetic-License",
+       "proof": "synthetic-proof",
+       "rights_status": "confirmed",
+       "revoked_at": null,
+       "expires_at": null,
+       "pending_text": 0,
+       "review_status_text": "approved",
+       "valid_auth_id": "AUTH-SRC-SYN12",
+       "problems": []
+      }
+     },
+     "point_id": "P-SYN12",
+     "admin_code": "ADM-SYN12",
+     "class_id": "CLS-SYN12",
+     "speaker_id": null,
+     "consent_id": null,
+     "source_authorization_id": "AUTH-SRC-SYN12",
+     "authenticity_grade": "B"
+    }
+   },
+   "source_counts_by_classification": {
+    "real": {
+     "SRC-CORPUS-D2": 1
+    },
+    "synthetic": {
+     "SRC-SYN12": 1
+    },
+    "unknown": {}
+   },
+   "point_source_counts_by_classification": {
+    "real": {
+     "SRC-POINT-D2": 1
+    },
+    "synthetic": {
+     "SRC-SYN12": 1
+    },
+    "unknown": {}
+   },
+   "admin_source_counts_by_classification": {
+    "real": {
+     "SRC-ADMIN-D2": 1
+    },
+    "synthetic": {
+     "SRC-SYN12": 1
+    },
+    "unknown": {}
+   },
+   "class_source_counts_by_classification": {
+    "real": {
+     "SRC-CLASS-D2": 1
+    },
+    "synthetic": {
+     "SRC-SYN12": 1
+    },
+    "unknown": {}
+   },
+   "point_source_counts_by_point_classification": {
+    "real": {
+     "SRC-POINT-D2": 1
+    },
+    "synthetic": {
+     "SRC-SYN12": 2
+    },
+    "unknown": {
+     "None": 1
+    }
+   },
+   "admin_source_counts_by_point_classification": {
+    "real": {
+     "SRC-ADMIN-D2": 1
+    },
+    "synthetic": {
+     "SRC-SYN12": 2
+    },
+    "unknown": {
+     "None": 1
+    }
+   },
+   "point_classification": {
+    "P-D2": [
+     "real"
+    ],
+    "P-SYN12": [
+     "synthetic"
+    ],
+    "P-SYN12-ORPHAN": [
+     "synthetic"
+    ],
+    "P-D2-UNK": [
+     "unknown"
+    ]
+   },
+   "point_classification_counts": {
+    "real": 1,
+    "synthetic": 2,
+    "unknown": 1
+   },
+   "point_classification_detail": {
+    "P-D2": {
+     "classes": [
+      "real"
+     ],
+     "orphan": false,
+     "reasons": [
+      "complete_provenance_chain"
+     ],
+     "record_ids": [
+      "R-D2"
+     ],
+     "admin_code": "ADM-D2",
+     "admin_data_version": "test-constructed-admin-v1",
+     "point_source_id": "SRC-POINT-D2",
+     "admin_source_id": "SRC-ADMIN-D2",
+     "class_source_id": "SRC-CLASS-D2",
+     "source_chain": {
+      "point": {
+       "source_id": "SRC-POINT-D2",
+       "name": "测试构造来源SRC-POINT-D2",
+       "source_type": "public_dataset",
+       "license": "Test-Constructed-License-1.0",
+       "proof": "test-constructed-proof-SRC-POINT-D2",
+       "rights_status": "confirmed",
+       "revoked_at": null,
+       "expires_at": null,
+       "pending_text": 0,
+       "review_status_text": "approved",
+       "valid_auth_id": "AUTH-SRC-POINT-D2",
+       "problems": []
+      },
+      "admin": {
+       "source_id": "SRC-ADMIN-D2",
+       "name": "测试构造来源SRC-ADMIN-D2",
+       "source_type": "public_dataset",
+       "license": "Test-Constructed-License-1.0",
+       "proof": "test-constructed-proof-SRC-ADMIN-D2",
+       "rights_status": "confirmed",
+       "revoked_at": null,
+       "expires_at": null,
+       "pending_text": 0,
+       "review_status_text": "approved",
+       "valid_auth_id": "AUTH-SRC-ADMIN-D2",
+       "problems": []
+      },
+      "class": {
+       "source_id": "SRC-CLASS-D2",
+       "name": "测试构造来源SRC-CLASS-D2",
+       "source_type": "public_dataset",
+       "license": "Test-Constructed-License-1.0",
+       "proof": "test-constructed-proof-SRC-CLASS-D2",
+       "rights_status": "confirmed",
+       "revoked_at": null,
+       "expires_at": null,
+       "pending_text": 0,
+       "review_status_text": "approved",
+       "valid_auth_id": "AUTH-SRC-CLASS-D2",
+       "problems": []
+      }
+     }
+    },
+    "P-SYN12": {
+     "classes": [
+      "synthetic"
+     ],
+     "orphan": false,
+     "reasons": [
+      "synthetic_marker:admin_division.data_version",
+      "synthetic_marker:admin_source.license",
+      "synthetic_marker:admin_source.name",
+      "synthetic_marker:admin_source.proof",
+      "synthetic_marker:class_source.license",
+      "synthetic_marker:class_source.name",
+      "synthetic_marker:class_source.proof",
+      "synthetic_marker:corpus_source.license",
+      "synthetic_marker:corpus_source.name",
+      "synthetic_marker:corpus_source.proof",
+      "synthetic_marker:dialect_classification.name",
+      "synthetic_marker:dialect_point.point_name",
+      "synthetic_marker:point_source.license",
+      "synthetic_marker:point_source.name",
+      "synthetic_marker:point_source.proof",
+      "synthetic_marker:source_authorization.license_name",
+      "synthetic_marker:source_authorization.proof_ref"
+     ],
+     "record_ids": [
+      "R-SYN12"
+     ],
+     "admin_code": "ADM-SYN12",
+     "admin_data_version": "synthetic",
+     "point_source_id": "SRC-SYN12",
+     "admin_source_id": "SRC-SYN12",
+     "class_source_id": "SRC-SYN12",
+     "source_chain": {
+      "point": {
+       "source_id": "SRC-SYN12",
+       "name": "合成来源",
+       "source_type": "public_dataset",
+       "license": "Synthetic-License",
+       "proof": "synthetic-proof",
+       "rights_status": "confirmed",
+       "revoked_at": null,
+       "expires_at": null,
+       "pending_text": 0,
+       "review_status_text": "approved",
+       "valid_auth_id": "AUTH-SRC-SYN12",
+       "problems": []
+      },
+      "admin": {
+       "source_id": "SRC-SYN12",
+       "name": "合成来源",
+       "source_type": "public_dataset",
+       "license": "Synthetic-License",
+       "proof": "synthetic-proof",
+       "rights_status": "confirmed",
+       "revoked_at": null,
+       "expires_at": null,
+       "pending_text": 0,
+       "review_status_text": "approved",
+       "valid_auth_id": "AUTH-SRC-SYN12",
+       "problems": []
+      },
+      "class": {
+       "source_id": "SRC-SYN12",
+       "name": "合成来源",
+       "source_type": "public_dataset",
+       "license": "Synthetic-License",
+       "proof": "synthetic-proof",
+       "rights_status": "confirmed",
+       "revoked_at": null,
+       "expires_at": null,
+       "pending_text": 0,
+       "review_status_text": "approved",
+       "valid_auth_id": "AUTH-SRC-SYN12",
+       "problems": []
+      }
+     }
+    },
+    "P-SYN12-ORPHAN": {
+     "classes": [
+      "synthetic"
+     ],
+     "orphan": true,
+     "reasons": [
+      "synthetic_marker:admin_division.data_version",
+      "synthetic_marker:dialect_point.point_name",
+      "synthetic_marker:dialect_classification.name",
+      "synthetic_marker:point_source.license",
+      "synthetic_marker:point_source.proof",
+      "synthetic_marker:point_source.name",
+      "synthetic_marker:admin_source.license",
+      "synthetic_marker:admin_source.proof",
+      "synthetic_marker:admin_source.name",
+      "synthetic_marker:class_source.license",
+      "synthetic_marker:class_source.proof",
+      "synthetic_marker:class_source.name"
+     ],
+     "record_ids": [],
+     "admin_code": "ADM-SYN12",
+     "admin_data_version": "synthetic",
+     "point_source_id": "SRC-SYN12",
+     "admin_source_id": "SRC-SYN12",
+     "class_source_id": "SRC-SYN12",
+     "source_chain": {
+      "point": {
+       "source_id": "SRC-SYN12",
+       "name": "合成来源",
+       "source_type": "public_dataset",
+       "license": "Synthetic-License",
+       "proof": "synthetic-proof",
+       "rights_status": "confirmed",
+       "revoked_at": null,
+       "expires_at": null,
+       "pending_text": 0,
+       "review_status_text": "approved",
+       "valid_auth_id": "AUTH-SRC-SYN12",
+       "problems": []
+      },
+      "admin": {
+       "source_id": "SRC-SYN12",
+       "name": "合成来源",
+       "source_type": "public_dataset",
+       "license": "Synthetic-License",
+       "proof": "synthetic-proof",
+       "rights_status": "confirmed",
+       "revoked_at": null,
+       "expires_at": null,
+       "pending_text": 0,
+       "review_status_text": "approved",
+       "valid_auth_id": "AUTH-SRC-SYN12",
+       "problems": []
+      },
+      "class": {
+       "source_id": "SRC-SYN12",
+       "name": "合成来源",
+       "source_type": "public_dataset",
+       "license": "Synthetic-License",
+       "proof": "synthetic-proof",
+       "rights_status": "confirmed",
+       "revoked_at": null,
+       "expires_at": null,
+       "pending_text": 0,
+       "review_status_text": "approved",
+       "valid_auth_id": "AUTH-SRC-SYN12",
+       "problems": []
+      }
+     }
+    },
+    "P-D2-UNK": {
+     "classes": [
+      "unknown"
+     ],
+     "orphan": true,
+     "reasons": [
+      "point_source_missing",
+      "admin_source_missing",
+      "admin_data_version_alone_does_not_prove_real_point"
+     ],
+     "record_ids": [],
+     "admin_code": "ADM-D2-UNK",
+     "admin_data_version": "test-constructed-admin-v1",
+     "point_source_id": null,
+     "admin_source_id": null,
+     "class_source_id": null,
+     "source_chain": {
+      "point": {
+       "source_id": null,
+       "name": null,
+       "source_type": null,
+       "license": null,
+       "proof": null,
+       "rights_status": null,
+       "revoked_at": null,
+       "expires_at": null,
+       "pending_text": null,
+       "review_status_text": null,
+       "valid_auth_id": null,
+       "problems": [
+        "point_source_missing"
+       ]
+      },
+      "admin": {
+       "source_id": null,
+       "name": null,
+       "source_type": null,
+       "license": null,
+       "proof": null,
+       "rights_status": null,
+       "revoked_at": null,
+       "expires_at": null,
+       "pending_text": null,
+       "review_status_text": null,
+       "valid_auth_id": null,
+       "problems": [
+        "admin_source_missing"
+       ]
+      },
+      "class": {
+       "source_id": null,
+       "name": null,
+       "source_type": null,
+       "license": null,
+       "proof": null,
+       "rights_status": null,
+       "revoked_at": null,
+       "expires_at": null,
+       "pending_text": null,
+       "review_status_text": null,
+       "valid_auth_id": null,
+       "problems": [
+        "class_source_missing"
+       ]
+      }
+     }
+    }
+   },
+   "pending_authorization_reviews": 0,
+   "pending_rights_entities": {
+    "data_source": 0,
+    "source_authorization": 0
+   },
+   "issues": {
+    "unknown_point_provenance": [
+     "P-D2-UNK"
+    ]
+   },
+   "issue_counts": {
+    "unknown_point_provenance": 1
+   },
+   "coverage_summary_points": {
+    "total_points": 1,
+    "candidate_points": 0,
+    "archived_points": 1,
+    "real_corpus_points_AB": 1,
+    "locally_verified_points_A": 0,
+    "audio_points": 0,
+    "unverified_authorized_points_C": 0,
+    "commercial_points": 0,
+    "training_points": 0,
+    "export_points": 0
+   },
+   "counts_records_vs_points": {
+    "candidate": {
+     "records": 0,
+     "points": 0
+    },
+    "archived": {
+     "records": 1,
+     "points": 1
+    },
+    "real_AB": {
+     "records": 1,
+     "points": 1
+    },
+    "verified_A": {
+     "records": 0,
+     "points": 0
+    },
+    "audio": {
+     "records": 0,
+     "points": 0
+    },
+    "commercial": {
+     "records": 0,
+     "points": 0
+    },
+    "training": {
+     "records": 0,
+     "points": 0
+    },
+    "export": {
+     "records": 0,
+     "points": 0
+    }
+   },
+   "synthetic_fixture_coverage_summary_points": {
+    "synthetic_total_points": 2,
+    "synthetic_candidate_points": 0,
+    "synthetic_archived_points": 1,
+    "synthetic_real_corpus_points_AB": 1,
+    "synthetic_locally_verified_points_A": 0,
+    "synthetic_audio_points": 0,
+    "synthetic_unverified_authorized_points_C": 0,
+    "synthetic_commercial_points": 0,
+    "synthetic_training_points": 0,
+    "synthetic_export_points": 0
+   },
+   "synthetic_fixture_counts_records_vs_points": {
+    "synthetic_candidate": {
+     "records": 0,
+     "points": 0
+    },
+    "synthetic_archived": {
+     "records": 1,
+     "points": 1
+    },
+    "synthetic_grade_AB": {
+     "records": 1,
+     "points": 1
+    },
+    "synthetic_verified_A": {
+     "records": 0,
+     "points": 0
+    },
+    "synthetic_audio": {
+     "records": 0,
+     "points": 0
+    },
+    "synthetic_commercial": {
+     "records": 0,
+     "points": 0
+    },
+    "synthetic_training": {
+     "records": 0,
+     "points": 0
+    },
+    "synthetic_export": {
+     "records": 0,
+     "points": 0
+    }
+   },
+   "unknown_coverage_summary_points": {
+    "unknown_total_points": 1,
+    "unknown_candidate_points": 0,
+    "unknown_archived_points": 0,
+    "unknown_real_corpus_points_AB": 0,
+    "unknown_locally_verified_points_A": 0,
+    "unknown_audio_points": 0,
+    "unknown_unverified_authorized_points_C": 0,
+    "unknown_commercial_points": 0,
+    "unknown_training_points": 0,
+    "unknown_export_points": 0
+   },
+   "unknown_counts_records_vs_points": {
+    "unknown_candidate": {
+     "records": 0,
+     "points": 0
+    },
+    "unknown_archived": {
+     "records": 0,
+     "points": 0
+    },
+    "unknown_grade_AB": {
+     "records": 0,
+     "points": 0
+    },
+    "unknown_verified_A": {
+     "records": 0,
+     "points": 0
+    },
+    "unknown_audio": {
+     "records": 0,
+     "points": 0
+    },
+    "unknown_commercial": {
+     "records": 0,
+     "points": 0
+    },
+    "unknown_training": {
+     "records": 0,
+     "points": 0
+    },
+    "unknown_export": {
+     "records": 0,
+     "points": 0
+    }
+   }
+  },
+  "unknown_points_do_not_pollute_real": {
+   "mode": "db",
+   "synthetic_fixture": false,
+   "synthetic_fixture_declared": false,
+   "contains_synthetic_fixture": false,
+   "contains_real_data": true,
+   "contains_unknown_data": true,
+   "mixed_data": true,
+   "synthetic_markers_detected": {
+    "admin_division_data_version_synthetic": 0,
+    "data_source_license_synthetic": 0,
+    "consent_document_ref_synthetic": 0
+   },
+   "real_dialect_data": 1,
+   "real_dialect_data_records": 1,
+   "real_dialect_data_points": 1,
+   "synthetic_fixture_records": 0,
+   "unknown_records": 0,
+   "classification_counts": {
+    "real": 1,
+    "synthetic": 0,
+    "unknown": 0
+   },
+   "classification": {
+    "R-D3": {
+     "class": "real",
+     "reasons": [
+      "complete_provenance_chain"
+     ],
+     "withdrawn": 0,
+     "source_id": "SRC-CORPUS-D3",
+     "point_source_id": "SRC-POINT-D3",
+     "admin_source_id": "SRC-ADMIN-D3",
+     "class_source_id": "SRC-CLASS-D3",
+     "source_chain": {
+      "corpus": {
+       "source_id": "SRC-CORPUS-D3",
+       "name": "测试构造来源SRC-CORPUS-D3",
+       "source_type": "public_dataset",
+       "license": "Test-Constructed-License-1.0",
+       "proof": "test-constructed-proof-SRC-CORPUS-D3",
+       "rights_status": "confirmed",
+       "revoked_at": null,
+       "expires_at": null,
+       "pending_text": 0,
+       "review_status_text": "approved",
+       "valid_auth_id": "AUTH-SRC-CORPUS-D3",
+       "bound_auth_id": "AUTH-SRC-CORPUS-D3",
+       "bound_valid_from": "2025-12-13",
+       "bound_valid_to": "2027-12-13",
+       "problems": []
+      },
+      "point": {
+       "source_id": "SRC-POINT-D3",
+       "name": "测试构造来源SRC-POINT-D3",
+       "source_type": "public_dataset",
+       "license": "Test-Constructed-License-1.0",
+       "proof": "test-constructed-proof-SRC-POINT-D3",
+       "rights_status": "confirmed",
+       "revoked_at": null,
+       "expires_at": null,
+       "pending_text": 0,
+       "review_status_text": "approved",
+       "valid_auth_id": "AUTH-SRC-POINT-D3",
+       "problems": []
+      },
+      "admin": {
+       "source_id": "SRC-ADMIN-D3",
+       "name": "测试构造来源SRC-ADMIN-D3",
+       "source_type": "public_dataset",
+       "license": "Test-Constructed-License-1.0",
+       "proof": "test-constructed-proof-SRC-ADMIN-D3",
+       "rights_status": "confirmed",
+       "revoked_at": null,
+       "expires_at": null,
+       "pending_text": 0,
+       "review_status_text": "approved",
+       "valid_auth_id": "AUTH-SRC-ADMIN-D3",
+       "problems": []
+      },
+      "class": {
+       "source_id": "SRC-CLASS-D3",
+       "name": "测试构造来源SRC-CLASS-D3",
+       "source_type": "public_dataset",
+       "license": "Test-Constructed-License-1.0",
+       "proof": "test-constructed-proof-SRC-CLASS-D3",
+       "rights_status": "confirmed",
+       "revoked_at": null,
+       "expires_at": null,
+       "pending_text": 0,
+       "review_status_text": "approved",
+       "valid_auth_id": "AUTH-SRC-CLASS-D3",
+       "problems": []
+      }
+     },
+     "point_id": "P-D3",
+     "admin_code": "ADM-D3",
+     "class_id": "CLS-D3",
+     "speaker_id": null,
+     "consent_id": null,
+     "source_authorization_id": "AUTH-SRC-CORPUS-D3",
+     "authenticity_grade": "B"
+    }
+   },
+   "source_counts_by_classification": {
+    "real": {
+     "SRC-CORPUS-D3": 1
+    },
+    "synthetic": {},
+    "unknown": {}
+   },
+   "point_source_counts_by_classification": {
+    "real": {
+     "SRC-POINT-D3": 1
+    },
+    "synthetic": {},
+    "unknown": {}
+   },
+   "admin_source_counts_by_classification": {
+    "real": {
+     "SRC-ADMIN-D3": 1
+    },
+    "synthetic": {},
+    "unknown": {}
+   },
+   "class_source_counts_by_classification": {
+    "real": {
+     "SRC-CLASS-D3": 1
+    },
+    "synthetic": {},
+    "unknown": {}
+   },
+   "point_source_counts_by_point_classification": {
+    "real": {
+     "SRC-POINT-D3": 1
+    },
+    "synthetic": {},
+    "unknown": {
+     "None": 1,
+     "SRC-GHOST-D3": 1,
+     "SRC-POINT-D3U": 1
+    }
+   },
+   "admin_source_counts_by_point_classification": {
+    "real": {
+     "SRC-ADMIN-D3": 1
+    },
+    "synthetic": {},
+    "unknown": {
+     "None": 1,
+     "SRC-ADMIN-D3X": 2
+    }
+   },
+   "point_classification": {
+    "P-D3": [
+     "real"
+    ],
+    "P-D3-U1": [
+     "unknown"
+    ],
+    "P-D3-U2": [
+     "unknown"
+    ],
+    "P-D3-U3": [
+     "unknown"
+    ]
+   },
+   "point_classification_counts": {
+    "real": 1,
+    "synthetic": 0,
+    "unknown": 3
+   },
+   "point_classification_detail": {
+    "P-D3": {
+     "classes": [
+      "real"
+     ],
+     "orphan": false,
+     "reasons": [
+      "complete_provenance_chain"
+     ],
+     "record_ids": [
+      "R-D3"
+     ],
+     "admin_code": "ADM-D3",
+     "admin_data_version": "test-constructed-admin-v1",
+     "point_source_id": "SRC-POINT-D3",
+     "admin_source_id": "SRC-ADMIN-D3",
+     "class_source_id": "SRC-CLASS-D3",
+     "source_chain": {
+      "point": {
+       "source_id": "SRC-POINT-D3",
+       "name": "测试构造来源SRC-POINT-D3",
+       "source_type": "public_dataset",
+       "license": "Test-Constructed-License-1.0",
+       "proof": "test-constructed-proof-SRC-POINT-D3",
+       "rights_status": "confirmed",
+       "revoked_at": null,
+       "expires_at": null,
+       "pending_text": 0,
+       "review_status_text": "approved",
+       "valid_auth_id": "AUTH-SRC-POINT-D3",
+       "problems": []
+      },
+      "admin": {
+       "source_id": "SRC-ADMIN-D3",
+       "name": "测试构造来源SRC-ADMIN-D3",
+       "source_type": "public_dataset",
+       "license": "Test-Constructed-License-1.0",
+       "proof": "test-constructed-proof-SRC-ADMIN-D3",
+       "rights_status": "confirmed",
+       "revoked_at": null,
+       "expires_at": null,
+       "pending_text": 0,
+       "review_status_text": "approved",
+       "valid_auth_id": "AUTH-SRC-ADMIN-D3",
+       "problems": []
+      },
+      "class": {
+       "source_id": "SRC-CLASS-D3",
+       "name": "测试构造来源SRC-CLASS-D3",
+       "source_type": "public_dataset",
+       "license": "Test-Constructed-License-1.0",
+       "proof": "test-constructed-proof-SRC-CLASS-D3",
+       "rights_status": "confirmed",
+       "revoked_at": null,
+       "expires_at": null,
+       "pending_text": 0,
+       "review_status_text": "approved",
+       "valid_auth_id": "AUTH-SRC-CLASS-D3",
+       "problems": []
+      }
+     }
+    },
+    "P-D3-U1": {
+     "classes": [
+      "unknown"
+     ],
+     "orphan": true,
+     "reasons": [
+      "point_source_missing",
+      "admin_source_missing",
+      "admin_data_version_alone_does_not_prove_real_point"
+     ],
+     "record_ids": [],
+     "admin_code": "ADM-D3-U1",
+     "admin_data_version": "test-constructed-admin-v1",
+     "point_source_id": null,
+     "admin_source_id": null,
+     "class_source_id": null,
+     "source_chain": {
+      "point": {
+       "source_id": null,
+       "name": null,
+       "source_type": null,
+       "license": null,
+       "proof": null,
+       "rights_status": null,
+       "revoked_at": null,
+       "expires_at": null,
+       "pending_text": null,
+       "review_status_text": null,
+       "valid_auth_id": null,
+       "problems": [
+        "point_source_missing"
+       ]
+      },
+      "admin": {
+       "source_id": null,
+       "name": null,
+       "source_type": null,
+       "license": null,
+       "proof": null,
+       "rights_status": null,
+       "revoked_at": null,
+       "expires_at": null,
+       "pending_text": null,
+       "review_status_text": null,
+       "valid_auth_id": null,
+       "problems": [
+        "admin_source_missing"
+       ]
+      },
+      "class": {
+       "source_id": null,
+       "name": null,
+       "source_type": null,
+       "license": null,
+       "proof": null,
+       "rights_status": null,
+       "revoked_at": null,
+       "expires_at": null,
+       "pending_text": null,
+       "review_status_text": null,
+       "valid_auth_id": null,
+       "problems": [
+        "class_source_missing"
+       ]
+      }
+     }
+    },
+    "P-D3-U2": {
+     "classes": [
+      "unknown"
+     ],
+     "orphan": true,
+     "reasons": [
+      "point_source_not_found:SRC-GHOST-D3"
+     ],
+     "record_ids": [],
+     "admin_code": "ADM-D3-U2",
+     "admin_data_version": "test-constructed-admin-v1",
+     "point_source_id": "SRC-GHOST-D3",
+     "admin_source_id": "SRC-ADMIN-D3X",
+     "class_source_id": null,
+     "source_chain": {
+      "point": {
+       "source_id": "SRC-GHOST-D3",
+       "name": null,
+       "source_type": null,
+       "license": null,
+       "proof": null,
+       "rights_status": null,
+       "revoked_at": null,
+       "expires_at": null,
+       "pending_text": null,
+       "review_status_text": null,
+       "valid_auth_id": null,
+       "problems": [
+        "point_source_not_found:SRC-GHOST-D3"
+       ]
+      },
+      "admin": {
+       "source_id": "SRC-ADMIN-D3X",
+       "name": "测试构造来源SRC-ADMIN-D3X",
+       "source_type": "public_dataset",
+       "license": "Test-Constructed-License-1.0",
+       "proof": "test-constructed-proof-SRC-ADMIN-D3X",
+       "rights_status": "confirmed",
+       "revoked_at": null,
+       "expires_at": null,
+       "pending_text": 0,
+       "review_status_text": "approved",
+       "valid_auth_id": "AUTH-SRC-ADMIN-D3X",
+       "problems": []
+      },
+      "class": {
+       "source_id": null,
+       "name": null,
+       "source_type": null,
+       "license": null,
+       "proof": null,
+       "rights_status": null,
+       "revoked_at": null,
+       "expires_at": null,
+       "pending_text": null,
+       "review_status_text": null,
+       "valid_auth_id": null,
+       "problems": [
+        "class_source_missing"
+       ]
+      }
+     }
+    },
+    "P-D3-U3": {
+     "classes": [
+      "unknown"
+     ],
+     "orphan": true,
+     "reasons": [
+      "point_source_rights_not_confirmed"
+     ],
+     "record_ids": [],
+     "admin_code": "ADM-D3-U3",
+     "admin_data_version": "test-constructed-admin-v1",
+     "point_source_id": "SRC-POINT-D3U",
+     "admin_source_id": "SRC-ADMIN-D3X",
+     "class_source_id": null,
+     "source_chain": {
+      "point": {
+       "source_id": "SRC-POINT-D3U",
+       "name": "测试构造来源SRC-POINT-D3U",
+       "source_type": "public_dataset",
+       "license": "Test-Constructed-License-1.0",
+       "proof": "test-constructed-proof-SRC-POINT-D3U",
+       "rights_status": "unknown",
+       "revoked_at": null,
+       "expires_at": null,
+       "pending_text": 0,
+       "review_status_text": "approved",
+       "valid_auth_id": "AUTH-SRC-POINT-D3U",
+       "problems": [
+        "point_source_rights_not_confirmed"
+       ]
+      },
+      "admin": {
+       "source_id": "SRC-ADMIN-D3X",
+       "name": "测试构造来源SRC-ADMIN-D3X",
+       "source_type": "public_dataset",
+       "license": "Test-Constructed-License-1.0",
+       "proof": "test-constructed-proof-SRC-ADMIN-D3X",
+       "rights_status": "confirmed",
+       "revoked_at": null,
+       "expires_at": null,
+       "pending_text": 0,
+       "review_status_text": "approved",
+       "valid_auth_id": "AUTH-SRC-ADMIN-D3X",
+       "problems": []
+      },
+      "class": {
+       "source_id": null,
+       "name": null,
+       "source_type": null,
+       "license": null,
+       "proof": null,
+       "rights_status": null,
+       "revoked_at": null,
+       "expires_at": null,
+       "pending_text": null,
+       "review_status_text": null,
+       "valid_auth_id": null,
+       "problems": [
+        "class_source_missing"
+       ]
+      }
+     }
+    }
+   },
+   "pending_authorization_reviews": 0,
+   "pending_rights_entities": {
+    "data_source": 0,
+    "source_authorization": 0
+   },
+   "issues": {
+    "unknown_point_provenance": [
+     "P-D3-U1",
+     "P-D3-U2",
+     "P-D3-U3"
+    ]
+   },
+   "issue_counts": {
+    "unknown_point_provenance": 3
+   },
+   "coverage_summary_points": {
+    "total_points": 1,
+    "candidate_points": 0,
+    "archived_points": 1,
+    "real_corpus_points_AB": 1,
+    "locally_verified_points_A": 0,
+    "audio_points": 0,
+    "unverified_authorized_points_C": 0,
+    "commercial_points": 0,
+    "training_points": 0,
+    "export_points": 0
+   },
+   "counts_records_vs_points": {
+    "candidate": {
+     "records": 0,
+     "points": 0
+    },
+    "archived": {
+     "records": 1,
+     "points": 1
+    },
+    "real_AB": {
+     "records": 1,
+     "points": 1
+    },
+    "verified_A": {
+     "records": 0,
+     "points": 0
+    },
+    "audio": {
+     "records": 0,
+     "points": 0
+    },
+    "commercial": {
+     "records": 0,
+     "points": 0
+    },
+    "training": {
+     "records": 0,
+     "points": 0
+    },
+    "export": {
+     "records": 0,
+     "points": 0
+    }
+   },
+   "synthetic_fixture_coverage_summary_points": {
+    "synthetic_total_points": 0,
+    "synthetic_candidate_points": 0,
+    "synthetic_archived_points": 0,
+    "synthetic_real_corpus_points_AB": 0,
+    "synthetic_locally_verified_points_A": 0,
+    "synthetic_audio_points": 0,
+    "synthetic_unverified_authorized_points_C": 0,
+    "synthetic_commercial_points": 0,
+    "synthetic_training_points": 0,
+    "synthetic_export_points": 0
+   },
+   "synthetic_fixture_counts_records_vs_points": {
+    "synthetic_candidate": {
+     "records": 0,
+     "points": 0
+    },
+    "synthetic_archived": {
+     "records": 0,
+     "points": 0
+    },
+    "synthetic_grade_AB": {
+     "records": 0,
+     "points": 0
+    },
+    "synthetic_verified_A": {
+     "records": 0,
+     "points": 0
+    },
+    "synthetic_audio": {
+     "records": 0,
+     "points": 0
+    },
+    "synthetic_commercial": {
+     "records": 0,
+     "points": 0
+    },
+    "synthetic_training": {
+     "records": 0,
+     "points": 0
+    },
+    "synthetic_export": {
+     "records": 0,
+     "points": 0
+    }
+   },
+   "unknown_coverage_summary_points": {
+    "unknown_total_points": 3,
+    "unknown_candidate_points": 0,
+    "unknown_archived_points": 0,
+    "unknown_real_corpus_points_AB": 0,
+    "unknown_locally_verified_points_A": 0,
+    "unknown_audio_points": 0,
+    "unknown_unverified_authorized_points_C": 0,
+    "unknown_commercial_points": 0,
+    "unknown_training_points": 0,
+    "unknown_export_points": 0
+   },
+   "unknown_counts_records_vs_points": {
+    "unknown_candidate": {
+     "records": 0,
+     "points": 0
+    },
+    "unknown_archived": {
+     "records": 0,
+     "points": 0
+    },
+    "unknown_grade_AB": {
+     "records": 0,
+     "points": 0
+    },
+    "unknown_verified_A": {
+     "records": 0,
+     "points": 0
+    },
+    "unknown_audio": {
+     "records": 0,
+     "points": 0
+    },
+    "unknown_commercial": {
+     "records": 0,
+     "points": 0
+    },
+    "unknown_training": {
+     "records": 0,
+     "points": 0
+    },
+    "unknown_export": {
+     "records": 0,
+     "points": 0
+    }
+   }
+  },
+  "pure_real_record": {
+   "mode": "db",
+   "synthetic_fixture": false,
+   "synthetic_fixture_declared": false,
+   "contains_synthetic_fixture": false,
+   "contains_real_data": true,
+   "contains_unknown_data": false,
+   "mixed_data": false,
+   "synthetic_markers_detected": {
+    "admin_division_data_version_synthetic": 0,
+    "data_source_license_synthetic": 0,
+    "consent_document_ref_synthetic": 0
+   },
+   "real_dialect_data": 1,
+   "real_dialect_data_records": 1,
+   "real_dialect_data_points": 1,
+   "synthetic_fixture_records": 0,
+   "unknown_records": 0,
+   "classification_counts": {
+    "real": 1,
+    "synthetic": 0,
+    "unknown": 0
+   },
+   "classification": {
+    "R-D4": {
+     "class": "real",
+     "reasons": [
+      "complete_provenance_chain"
+     ],
+     "withdrawn": 0,
+     "source_id": "SRC-CORPUS-D4",
+     "point_source_id": "SRC-POINT-D4",
+     "admin_source_id": "SRC-ADMIN-D4",
+     "class_source_id": "SRC-CLASS-D4",
+     "source_chain": {
+      "corpus": {
+       "source_id": "SRC-CORPUS-D4",
+       "name": "测试构造来源SRC-CORPUS-D4",
+       "source_type": "public_dataset",
+       "license": "Test-Constructed-License-1.0",
+       "proof": "test-constructed-proof-SRC-CORPUS-D4",
+       "rights_status": "confirmed",
+       "revoked_at": null,
+       "expires_at": null,
+       "pending_text": 0,
+       "review_status_text": "approved",
+       "valid_auth_id": "AUTH-SRC-CORPUS-D4",
+       "bound_auth_id": "AUTH-SRC-CORPUS-D4",
+       "bound_valid_from": "2025-12-13",
+       "bound_valid_to": "2027-12-13",
+       "problems": []
+      },
+      "point": {
+       "source_id": "SRC-POINT-D4",
+       "name": "测试构造来源SRC-POINT-D4",
+       "source_type": "public_dataset",
+       "license": "Test-Constructed-License-1.0",
+       "proof": "test-constructed-proof-SRC-POINT-D4",
+       "rights_status": "confirmed",
+       "revoked_at": null,
+       "expires_at": null,
+       "pending_text": 0,
+       "review_status_text": "approved",
+       "valid_auth_id": "AUTH-SRC-POINT-D4",
+       "problems": []
+      },
+      "admin": {
+       "source_id": "SRC-ADMIN-D4",
+       "name": "测试构造来源SRC-ADMIN-D4",
+       "source_type": "public_dataset",
+       "license": "Test-Constructed-License-1.0",
+       "proof": "test-constructed-proof-SRC-ADMIN-D4",
+       "rights_status": "confirmed",
+       "revoked_at": null,
+       "expires_at": null,
+       "pending_text": 0,
+       "review_status_text": "approved",
+       "valid_auth_id": "AUTH-SRC-ADMIN-D4",
+       "problems": []
+      },
+      "class": {
+       "source_id": "SRC-CLASS-D4",
+       "name": "测试构造来源SRC-CLASS-D4",
+       "source_type": "public_dataset",
+       "license": "Test-Constructed-License-1.0",
+       "proof": "test-constructed-proof-SRC-CLASS-D4",
+       "rights_status": "confirmed",
+       "revoked_at": null,
+       "expires_at": null,
+       "pending_text": 0,
+       "review_status_text": "approved",
+       "valid_auth_id": "AUTH-SRC-CLASS-D4",
+       "problems": []
+      }
+     },
+     "point_id": "P-D4",
+     "admin_code": "ADM-D4",
+     "class_id": "CLS-D4",
+     "speaker_id": null,
+     "consent_id": null,
+     "source_authorization_id": "AUTH-SRC-CORPUS-D4",
+     "authenticity_grade": "B"
+    }
+   },
+   "source_counts_by_classification": {
+    "real": {
+     "SRC-CORPUS-D4": 1
+    },
+    "synthetic": {},
+    "unknown": {}
+   },
+   "point_source_counts_by_classification": {
+    "real": {
+     "SRC-POINT-D4": 1
+    },
+    "synthetic": {},
+    "unknown": {}
+   },
+   "admin_source_counts_by_classification": {
+    "real": {
+     "SRC-ADMIN-D4": 1
+    },
+    "synthetic": {},
+    "unknown": {}
+   },
+   "class_source_counts_by_classification": {
+    "real": {
+     "SRC-CLASS-D4": 1
+    },
+    "synthetic": {},
+    "unknown": {}
+   },
+   "point_source_counts_by_point_classification": {
+    "real": {
+     "SRC-POINT-D4": 1
+    },
+    "synthetic": {},
+    "unknown": {}
+   },
+   "admin_source_counts_by_point_classification": {
+    "real": {
+     "SRC-ADMIN-D4": 1
+    },
+    "synthetic": {},
+    "unknown": {}
+   },
+   "point_classification": {
+    "P-D4": [
+     "real"
+    ]
+   },
+   "point_classification_counts": {
+    "real": 1,
+    "synthetic": 0,
+    "unknown": 0
+   },
+   "point_classification_detail": {
+    "P-D4": {
+     "classes": [
+      "real"
+     ],
+     "orphan": false,
+     "reasons": [
+      "complete_provenance_chain"
+     ],
+     "record_ids": [
+      "R-D4"
+     ],
+     "admin_code": "ADM-D4",
+     "admin_data_version": "test-constructed-admin-v1",
+     "point_source_id": "SRC-POINT-D4",
+     "admin_source_id": "SRC-ADMIN-D4",
+     "class_source_id": "SRC-CLASS-D4",
+     "source_chain": {
+      "point": {
+       "source_id": "SRC-POINT-D4",
+       "name": "测试构造来源SRC-POINT-D4",
+       "source_type": "public_dataset",
+       "license": "Test-Constructed-License-1.0",
+       "proof": "test-constructed-proof-SRC-POINT-D4",
+       "rights_status": "confirmed",
+       "revoked_at": null,
+       "expires_at": null,
+       "pending_text": 0,
+       "review_status_text": "approved",
+       "valid_auth_id": "AUTH-SRC-POINT-D4",
+       "problems": []
+      },
+      "admin": {
+       "source_id": "SRC-ADMIN-D4",
+       "name": "测试构造来源SRC-ADMIN-D4",
+       "source_type": "public_dataset",
+       "license": "Test-Constructed-License-1.0",
+       "proof": "test-constructed-proof-SRC-ADMIN-D4",
+       "rights_status": "confirmed",
+       "revoked_at": null,
+       "expires_at": null,
+       "pending_text": 0,
+       "review_status_text": "approved",
+       "valid_auth_id": "AUTH-SRC-ADMIN-D4",
+       "problems": []
+      },
+      "class": {
+       "source_id": "SRC-CLASS-D4",
+       "name": "测试构造来源SRC-CLASS-D4",
+       "source_type": "public_dataset",
+       "license": "Test-Constructed-License-1.0",
+       "proof": "test-constructed-proof-SRC-CLASS-D4",
+       "rights_status": "confirmed",
+       "revoked_at": null,
+       "expires_at": null,
+       "pending_text": 0,
+       "review_status_text": "approved",
+       "valid_auth_id": "AUTH-SRC-CLASS-D4",
+       "problems": []
+      }
+     }
+    }
+   },
+   "pending_authorization_reviews": 0,
+   "pending_rights_entities": {
+    "data_source": 0,
+    "source_authorization": 0
+   },
+   "issues": {},
+   "issue_counts": {},
+   "coverage_summary_points": {
+    "total_points": 1,
+    "candidate_points": 0,
+    "archived_points": 1,
+    "real_corpus_points_AB": 1,
+    "locally_verified_points_A": 0,
+    "audio_points": 0,
+    "unverified_authorized_points_C": 0,
+    "commercial_points": 0,
+    "training_points": 0,
+    "export_points": 0
+   },
+   "counts_records_vs_points": {
+    "candidate": {
+     "records": 0,
+     "points": 0
+    },
+    "archived": {
+     "records": 1,
+     "points": 1
+    },
+    "real_AB": {
+     "records": 1,
+     "points": 1
+    },
+    "verified_A": {
+     "records": 0,
+     "points": 0
+    },
+    "audio": {
+     "records": 0,
+     "points": 0
+    },
+    "commercial": {
+     "records": 0,
+     "points": 0
+    },
+    "training": {
+     "records": 0,
+     "points": 0
+    },
+    "export": {
+     "records": 0,
+     "points": 0
+    }
+   },
+   "synthetic_fixture_coverage_summary_points": {
+    "synthetic_total_points": 0,
+    "synthetic_candidate_points": 0,
+    "synthetic_archived_points": 0,
+    "synthetic_real_corpus_points_AB": 0,
+    "synthetic_locally_verified_points_A": 0,
+    "synthetic_audio_points": 0,
+    "synthetic_unverified_authorized_points_C": 0,
+    "synthetic_commercial_points": 0,
+    "synthetic_training_points": 0,
+    "synthetic_export_points": 0
+   },
+   "synthetic_fixture_counts_records_vs_points": {
+    "synthetic_candidate": {
+     "records": 0,
+     "points": 0
+    },
+    "synthetic_archived": {
+     "records": 0,
+     "points": 0
+    },
+    "synthetic_grade_AB": {
+     "records": 0,
+     "points": 0
+    },
+    "synthetic_verified_A": {
+     "records": 0,
+     "points": 0
+    },
+    "synthetic_audio": {
+     "records": 0,
+     "points": 0
+    },
+    "synthetic_commercial": {
+     "records": 0,
+     "points": 0
+    },
+    "synthetic_training": {
+     "records": 0,
+     "points": 0
+    },
+    "synthetic_export": {
+     "records": 0,
+     "points": 0
+    }
+   },
+   "unknown_coverage_summary_points": {
+    "unknown_total_points": 0,
+    "unknown_candidate_points": 0,
+    "unknown_archived_points": 0,
+    "unknown_real_corpus_points_AB": 0,
+    "unknown_locally_verified_points_A": 0,
+    "unknown_audio_points": 0,
+    "unknown_unverified_authorized_points_C": 0,
+    "unknown_commercial_points": 0,
+    "unknown_training_points": 0,
+    "unknown_export_points": 0
+   },
+   "unknown_counts_records_vs_points": {
+    "unknown_candidate": {
+     "records": 0,
+     "points": 0
+    },
+    "unknown_archived": {
+     "records": 0,
+     "points": 0
+    },
+    "unknown_grade_AB": {
+     "records": 0,
+     "points": 0
+    },
+    "unknown_verified_A": {
+     "records": 0,
+     "points": 0
+    },
+    "unknown_audio": {
+     "records": 0,
+     "points": 0
+    },
+    "unknown_commercial": {
+     "records": 0,
+     "points": 0
+    },
+    "unknown_training": {
+     "records": 0,
+     "points": 0
+    },
+    "unknown_export": {
+     "records": 0,
+     "points": 0
+    }
+   }
+  },
+  "pure_unknown_orphan": {
+   "mode": "db",
+   "synthetic_fixture": false,
+   "synthetic_fixture_declared": false,
+   "contains_synthetic_fixture": false,
+   "contains_real_data": false,
+   "contains_unknown_data": true,
+   "mixed_data": false,
+   "synthetic_markers_detected": {
+    "admin_division_data_version_synthetic": 0,
+    "data_source_license_synthetic": 0,
+    "consent_document_ref_synthetic": 0
+   },
+   "real_dialect_data": 0,
+   "real_dialect_data_records": 0,
+   "real_dialect_data_points": 0,
+   "synthetic_fixture_records": 0,
+   "unknown_records": 0,
+   "classification_counts": {
+    "real": 0,
+    "synthetic": 0,
+    "unknown": 0
+   },
+   "classification": {},
+   "source_counts_by_classification": {
+    "real": {},
+    "synthetic": {},
+    "unknown": {}
+   },
+   "point_source_counts_by_classification": {
+    "real": {},
+    "synthetic": {},
+    "unknown": {}
+   },
+   "admin_source_counts_by_classification": {
+    "real": {},
+    "synthetic": {},
+    "unknown": {}
+   },
+   "class_source_counts_by_classification": {
+    "real": {},
+    "synthetic": {},
+    "unknown": {}
+   },
+   "point_source_counts_by_point_classification": {
+    "real": {},
+    "synthetic": {},
+    "unknown": {
+     "None": 1
+    }
+   },
+   "admin_source_counts_by_point_classification": {
+    "real": {},
+    "synthetic": {},
+    "unknown": {
+     "None": 1
+    }
+   },
+   "point_classification": {
+    "P-D5": [
+     "unknown"
+    ]
+   },
+   "point_classification_counts": {
+    "real": 0,
+    "synthetic": 0,
+    "unknown": 1
+   },
+   "point_classification_detail": {
+    "P-D5": {
+     "classes": [
+      "unknown"
+     ],
+     "orphan": true,
+     "reasons": [
+      "point_source_missing",
+      "admin_source_missing",
+      "admin_data_version_alone_does_not_prove_real_point"
+     ],
+     "record_ids": [],
+     "admin_code": "ADM-D5",
+     "admin_data_version": "test-constructed-admin-v1",
+     "point_source_id": null,
+     "admin_source_id": null,
+     "class_source_id": null,
+     "source_chain": {
+      "point": {
+       "source_id": null,
+       "name": null,
+       "source_type": null,
+       "license": null,
+       "proof": null,
+       "rights_status": null,
+       "revoked_at": null,
+       "expires_at": null,
+       "pending_text": null,
+       "review_status_text": null,
+       "valid_auth_id": null,
+       "problems": [
+        "point_source_missing"
+       ]
+      },
+      "admin": {
+       "source_id": null,
+       "name": null,
+       "source_type": null,
+       "license": null,
+       "proof": null,
+       "rights_status": null,
+       "revoked_at": null,
+       "expires_at": null,
+       "pending_text": null,
+       "review_status_text": null,
+       "valid_auth_id": null,
+       "problems": [
+        "admin_source_missing"
+       ]
+      },
+      "class": {
+       "source_id": null,
+       "name": null,
+       "source_type": null,
+       "license": null,
+       "proof": null,
+       "rights_status": null,
+       "revoked_at": null,
+       "expires_at": null,
+       "pending_text": null,
+       "review_status_text": null,
+       "valid_auth_id": null,
+       "problems": [
+        "class_source_missing"
+       ]
+      }
+     }
+    }
+   },
+   "pending_authorization_reviews": 0,
+   "pending_rights_entities": {
+    "data_source": 0,
+    "source_authorization": 0
+   },
+   "issues": {
+    "unknown_point_provenance": [
+     "P-D5"
+    ]
+   },
+   "issue_counts": {
+    "unknown_point_provenance": 1
+   },
+   "coverage_summary_points": {
+    "total_points": 0,
+    "candidate_points": 0,
+    "archived_points": 0,
+    "real_corpus_points_AB": 0,
+    "locally_verified_points_A": 0,
+    "audio_points": 0,
+    "unverified_authorized_points_C": 0,
+    "commercial_points": 0,
+    "training_points": 0,
+    "export_points": 0
+   },
+   "counts_records_vs_points": {
+    "candidate": {
+     "records": 0,
+     "points": 0
+    },
+    "archived": {
+     "records": 0,
+     "points": 0
+    },
+    "real_AB": {
+     "records": 0,
+     "points": 0
+    },
+    "verified_A": {
+     "records": 0,
+     "points": 0
+    },
+    "audio": {
+     "records": 0,
+     "points": 0
+    },
+    "commercial": {
+     "records": 0,
+     "points": 0
+    },
+    "training": {
+     "records": 0,
+     "points": 0
+    },
+    "export": {
+     "records": 0,
+     "points": 0
+    }
+   },
+   "synthetic_fixture_coverage_summary_points": {
+    "synthetic_total_points": 0,
+    "synthetic_candidate_points": 0,
+    "synthetic_archived_points": 0,
+    "synthetic_real_corpus_points_AB": 0,
+    "synthetic_locally_verified_points_A": 0,
+    "synthetic_audio_points": 0,
+    "synthetic_unverified_authorized_points_C": 0,
+    "synthetic_commercial_points": 0,
+    "synthetic_training_points": 0,
+    "synthetic_export_points": 0
+   },
+   "synthetic_fixture_counts_records_vs_points": {
+    "synthetic_candidate": {
+     "records": 0,
+     "points": 0
+    },
+    "synthetic_archived": {
+     "records": 0,
+     "points": 0
+    },
+    "synthetic_grade_AB": {
+     "records": 0,
+     "points": 0
+    },
+    "synthetic_verified_A": {
+     "records": 0,
+     "points": 0
+    },
+    "synthetic_audio": {
+     "records": 0,
+     "points": 0
+    },
+    "synthetic_commercial": {
+     "records": 0,
+     "points": 0
+    },
+    "synthetic_training": {
+     "records": 0,
+     "points": 0
+    },
+    "synthetic_export": {
+     "records": 0,
+     "points": 0
+    }
+   },
+   "unknown_coverage_summary_points": {
+    "unknown_total_points": 1,
+    "unknown_candidate_points": 0,
+    "unknown_archived_points": 0,
+    "unknown_real_corpus_points_AB": 0,
+    "unknown_locally_verified_points_A": 0,
+    "unknown_audio_points": 0,
+    "unknown_unverified_authorized_points_C": 0,
+    "unknown_commercial_points": 0,
+    "unknown_training_points": 0,
+    "unknown_export_points": 0
+   },
+   "unknown_counts_records_vs_points": {
+    "unknown_candidate": {
+     "records": 0,
+     "points": 0
+    },
+    "unknown_archived": {
+     "records": 0,
+     "points": 0
+    },
+    "unknown_grade_AB": {
+     "records": 0,
+     "points": 0
+    },
+    "unknown_verified_A": {
+     "records": 0,
+     "points": 0
+    },
+    "unknown_audio": {
+     "records": 0,
+     "points": 0
+    },
+    "unknown_commercial": {
+     "records": 0,
+     "points": 0
+    },
+    "unknown_training": {
+     "records": 0,
+     "points": 0
+    },
+    "unknown_export": {
+     "records": 0,
+     "points": 0
+    }
+   }
+  },
+  "mixed_json": {
+   "synthetic_fixture": true,
+   "synthetic_fixture_declared": false,
+   "contains_synthetic_fixture": true,
+   "contains_real_data": true,
+   "contains_unknown_data": true,
+   "mixed_data": true,
+   "real_dialect_data": 1,
+   "real_dialect_data_records": 1,
+   "real_dialect_data_points": 1,
+   "synthetic_fixture_records": 1,
+   "unknown_records": 2,
+   "classification_counts": {
+    "real": 1,
+    "synthetic": 1,
+    "unknown": 2
+   },
+   "json_source_registry_verifiable": true,
+   "json_source_registry_counts": {
+    "sources": 5,
+    "authorizations": 5
+   },
+   "classification": {
+    "j12-real": {
+     "class": "real",
+     "reasons": [
+      "complete_provenance_chain",
+      "json_registry_verified_source_chains"
+     ],
+     "source_id": "SRC-CORPUS-J12",
+     "point_source_id": "SRC-POINT-J12",
+     "admin_source_id": "SRC-ADMIN-J12",
+     "class_source_id": "SRC-CLASS-J12",
+     "point_id": "JP12-R",
+     "admin_code": "ADM-J12",
+     "class_id": "CLS-J12",
+     "speaker_id": null,
+     "consent_id": null,
+     "source_chain": {
+      "corpus": {
+       "source_id": "SRC-CORPUS-J12",
+       "authorization_id": "AUTH-CORPUS-J12",
+       "self_license": "Test-Constructed-License-1.0",
+       "self_proof": null,
+       "self_rights_status": "confirmed",
+       "self_review_status_text": null,
+       "self_authorization_status": "granted",
+       "self_scope_text": "allowed",
+       "source": {
+        "source_id": "SRC-CORPUS-J12",
+        "name": "测试构造来源SRC-CORPUS-J12",
+        "source_type": "public_dataset",
+        "license": "Test-Constructed-License-1.0",
+        "proof": "test-constructed-corpus-proof",
+        "rights_status": "confirmed",
+        "revoked_at": null,
+        "expires_at": null,
+        "review_status_text": "approved",
+        "pending_text": 0
+       },
+       "authorization": {
+        "authorization_id": "AUTH-CORPUS-J12",
+        "source_id": "SRC-CORPUS-J12",
+        "status": "granted",
+        "review_status_text": "approved",
+        "scope_text": "allowed",
+        "valid_from": "2020-01-01",
+        "valid_to": "2099-12-31",
+        "revoked_at": null,
+        "pending_text": 0
+       },
+       "problems": []
+      },
+      "point": {
+       "source_id": "SRC-POINT-J12",
+       "authorization_id": "AUTH-POINT-J12",
+       "self_license": "Test-Constructed-License-1.0",
+       "self_proof": "test-constructed-point-proof",
+       "self_rights_status": "confirmed",
+       "self_review_status_text": null,
+       "self_authorization_status": "granted",
+       "self_scope_text": "allowed",
+       "source": {
+        "source_id": "SRC-POINT-J12",
+        "name": "测试构造来源SRC-POINT-J12",
+        "source_type": "public_dataset",
+        "license": "Test-Constructed-License-1.0",
+        "proof": "test-constructed-point-proof",
+        "rights_status": "confirmed",
+        "revoked_at": null,
+        "expires_at": null,
+        "review_status_text": "approved",
+        "pending_text": 0
+       },
+       "authorization": {
+        "authorization_id": "AUTH-POINT-J12",
+        "source_id": "SRC-POINT-J12",
+        "status": "granted",
+        "review_status_text": "approved",
+        "scope_text": "allowed",
+        "valid_from": "2020-01-01",
+        "valid_to": "2099-12-31",
+        "revoked_at": null,
+        "pending_text": 0
+       },
+       "problems": []
+      },
+      "admin": {
+       "source_id": "SRC-ADMIN-J12",
+       "authorization_id": "AUTH-ADMIN-J12",
+       "self_license": "Test-Constructed-License-1.0",
+       "self_proof": "test-constructed-admin-proof",
+       "self_rights_status": "confirmed",
+       "self_review_status_text": null,
+       "self_authorization_status": "granted",
+       "self_scope_text": "allowed",
+       "source": {
+        "source_id": "SRC-ADMIN-J12",
+        "name": "测试构造来源SRC-ADMIN-J12",
+        "source_type": "public_dataset",
+        "license": "Test-Constructed-License-1.0",
+        "proof": "test-constructed-admin-proof",
+        "rights_status": "confirmed",
+        "revoked_at": null,
+        "expires_at": null,
+        "review_status_text": "approved",
+        "pending_text": 0
+       },
+       "authorization": {
+        "authorization_id": "AUTH-ADMIN-J12",
+        "source_id": "SRC-ADMIN-J12",
+        "status": "granted",
+        "review_status_text": "approved",
+        "scope_text": "allowed",
+        "valid_from": "2020-01-01",
+        "valid_to": "2099-12-31",
+        "revoked_at": null,
+        "pending_text": 0
+       },
+       "problems": []
+      },
+      "class": {
+       "source_id": "SRC-CLASS-J12",
+       "authorization_id": "AUTH-CLASS-J12",
+       "self_license": "Test-Constructed-License-1.0",
+       "self_proof": "test-constructed-class-proof",
+       "self_rights_status": "confirmed",
+       "self_review_status_text": null,
+       "self_authorization_status": "granted",
+       "self_scope_text": "allowed",
+       "source": {
+        "source_id": "SRC-CLASS-J12",
+        "name": "测试构造来源SRC-CLASS-J12",
+        "source_type": "public_dataset",
+        "license": "Test-Constructed-License-1.0",
+        "proof": "test-constructed-class-proof",
+        "rights_status": "confirmed",
+        "revoked_at": null,
+        "expires_at": null,
+        "review_status_text": "approved",
+        "pending_text": 0
+       },
+       "authorization": {
+        "authorization_id": "AUTH-CLASS-J12",
+        "source_id": "SRC-CLASS-J12",
+        "status": "granted",
+        "review_status_text": "approved",
+        "scope_text": "allowed",
+        "valid_from": "2020-01-01",
+        "valid_to": "2099-12-31",
+        "revoked_at": null,
+        "pending_text": 0
+       },
+       "problems": []
+      }
+     }
+    },
+    "j12-nopoint": {
+     "class": "unknown",
+     "reasons": [
+      "point_source_missing"
+     ],
+     "source_id": "SRC-CORPUS-J12",
+     "point_source_id": null,
+     "admin_source_id": "SRC-ADMIN-J12",
+     "class_source_id": "SRC-CLASS-J12",
+     "point_id": "JP12-U",
+     "admin_code": "ADM-J12",
+     "class_id": "CLS-J12",
+     "speaker_id": null,
+     "consent_id": null,
+     "source_chain": {
+      "corpus": {
+       "source_id": "SRC-CORPUS-J12",
+       "authorization_id": "AUTH-CORPUS-J12",
+       "self_license": "Test-Constructed-License-1.0",
+       "self_proof": null,
+       "self_rights_status": "confirmed",
+       "self_review_status_text": null,
+       "self_authorization_status": "granted",
+       "self_scope_text": "allowed",
+       "source": {
+        "source_id": "SRC-CORPUS-J12",
+        "name": "测试构造来源SRC-CORPUS-J12",
+        "source_type": "public_dataset",
+        "license": "Test-Constructed-License-1.0",
+        "proof": "test-constructed-corpus-proof",
+        "rights_status": "confirmed",
+        "revoked_at": null,
+        "expires_at": null,
+        "review_status_text": "approved",
+        "pending_text": 0
+       },
+       "authorization": {
+        "authorization_id": "AUTH-CORPUS-J12",
+        "source_id": "SRC-CORPUS-J12",
+        "status": "granted",
+        "review_status_text": "approved",
+        "scope_text": "allowed",
+        "valid_from": "2020-01-01",
+        "valid_to": "2099-12-31",
+        "revoked_at": null,
+        "pending_text": 0
+       },
+       "problems": []
+      },
+      "point": {
+       "source_id": null,
+       "authorization_id": "AUTH-POINT-J12",
+       "self_license": "Test-Constructed-License-1.0",
+       "self_proof": "test-constructed-point-proof",
+       "self_rights_status": "confirmed",
+       "self_review_status_text": null,
+       "self_authorization_status": "granted",
+       "self_scope_text": "allowed",
+       "source": null,
+       "authorization": null,
+       "problems": [
+        "point_source_missing"
+       ]
+      },
+      "admin": {
+       "source_id": "SRC-ADMIN-J12",
+       "authorization_id": "AUTH-ADMIN-J12",
+       "self_license": "Test-Constructed-License-1.0",
+       "self_proof": "test-constructed-admin-proof",
+       "self_rights_status": "confirmed",
+       "self_review_status_text": null,
+       "self_authorization_status": "granted",
+       "self_scope_text": "allowed",
+       "source": {
+        "source_id": "SRC-ADMIN-J12",
+        "name": "测试构造来源SRC-ADMIN-J12",
+        "source_type": "public_dataset",
+        "license": "Test-Constructed-License-1.0",
+        "proof": "test-constructed-admin-proof",
+        "rights_status": "confirmed",
+        "revoked_at": null,
+        "expires_at": null,
+        "review_status_text": "approved",
+        "pending_text": 0
+       },
+       "authorization": {
+        "authorization_id": "AUTH-ADMIN-J12",
+        "source_id": "SRC-ADMIN-J12",
+        "status": "granted",
+        "review_status_text": "approved",
+        "scope_text": "allowed",
+        "valid_from": "2020-01-01",
+        "valid_to": "2099-12-31",
+        "revoked_at": null,
+        "pending_text": 0
+       },
+       "problems": []
+      },
+      "class": {
+       "source_id": "SRC-CLASS-J12",
+       "authorization_id": "AUTH-CLASS-J12",
+       "self_license": "Test-Constructed-License-1.0",
+       "self_proof": "test-constructed-class-proof",
+       "self_rights_status": "confirmed",
+       "self_review_status_text": null,
+       "self_authorization_status": "granted",
+       "self_scope_text": "allowed",
+       "source": {
+        "source_id": "SRC-CLASS-J12",
+        "name": "测试构造来源SRC-CLASS-J12",
+        "source_type": "public_dataset",
+        "license": "Test-Constructed-License-1.0",
+        "proof": "test-constructed-class-proof",
+        "rights_status": "confirmed",
+        "revoked_at": null,
+        "expires_at": null,
+        "review_status_text": "approved",
+        "pending_text": 0
+       },
+       "authorization": {
+        "authorization_id": "AUTH-CLASS-J12",
+        "source_id": "SRC-CLASS-J12",
+        "status": "granted",
+        "review_status_text": "approved",
+        "scope_text": "allowed",
+        "valid_from": "2020-01-01",
+        "valid_to": "2099-12-31",
+        "revoked_at": null,
+        "pending_text": 0
+       },
+       "problems": []
+      }
+     }
+    },
+    "j12-adminbad": {
+     "class": "unknown",
+     "reasons": [
+      "admin_source_rights_not_confirmed"
+     ],
+     "source_id": "SRC-CORPUS-J12",
+     "point_source_id": "SRC-POINT-J12",
+     "admin_source_id": "SRC-ADMIN-BADJ12",
+     "class_source_id": "SRC-CLASS-J12",
+     "point_id": "JP12-A",
+     "admin_code": "ADM-J12",
+     "class_id": "CLS-J12",
+     "speaker_id": null,
+     "consent_id": null,
+     "source_chain": {
+      "corpus": {
+       "source_id": "SRC-CORPUS-J12",
+       "authorization_id": "AUTH-CORPUS-J12",
+       "self_license": "Test-Constructed-License-1.0",
+       "self_proof": null,
+       "self_rights_status": "confirmed",
+       "self_review_status_text": null,
+       "self_authorization_status": "granted",
+       "self_scope_text": "allowed",
+       "source": {
+        "source_id": "SRC-CORPUS-J12",
+        "name": "测试构造来源SRC-CORPUS-J12",
+        "source_type": "public_dataset",
+        "license": "Test-Constructed-License-1.0",
+        "proof": "test-constructed-corpus-proof",
+        "rights_status": "confirmed",
+        "revoked_at": null,
+        "expires_at": null,
+        "review_status_text": "approved",
+        "pending_text": 0
+       },
+       "authorization": {
+        "authorization_id": "AUTH-CORPUS-J12",
+        "source_id": "SRC-CORPUS-J12",
+        "status": "granted",
+        "review_status_text": "approved",
+        "scope_text": "allowed",
+        "valid_from": "2020-01-01",
+        "valid_to": "2099-12-31",
+        "revoked_at": null,
+        "pending_text": 0
+       },
+       "problems": []
+      },
+      "point": {
+       "source_id": "SRC-POINT-J12",
+       "authorization_id": "AUTH-POINT-J12",
+       "self_license": "Test-Constructed-License-1.0",
+       "self_proof": "test-constructed-point-proof",
+       "self_rights_status": "confirmed",
+       "self_review_status_text": null,
+       "self_authorization_status": "granted",
+       "self_scope_text": "allowed",
+       "source": {
+        "source_id": "SRC-POINT-J12",
+        "name": "测试构造来源SRC-POINT-J12",
+        "source_type": "public_dataset",
+        "license": "Test-Constructed-License-1.0",
+        "proof": "test-constructed-point-proof",
+        "rights_status": "confirmed",
+        "revoked_at": null,
+        "expires_at": null,
+        "review_status_text": "approved",
+        "pending_text": 0
+       },
+       "authorization": {
+        "authorization_id": "AUTH-POINT-J12",
+        "source_id": "SRC-POINT-J12",
+        "status": "granted",
+        "review_status_text": "approved",
+        "scope_text": "allowed",
+        "valid_from": "2020-01-01",
+        "valid_to": "2099-12-31",
+        "revoked_at": null,
+        "pending_text": 0
+       },
+       "problems": []
+      },
+      "admin": {
+       "source_id": "SRC-ADMIN-BADJ12",
+       "authorization_id": "AUTH-ADMIN-BADJ12",
+       "self_license": "Test-Constructed-License-1.0",
+       "self_proof": "test-constructed-admin-proof",
+       "self_rights_status": "unknown",
+       "self_review_status_text": null,
+       "self_authorization_status": "granted",
+       "self_scope_text": "allowed",
+       "source": {
+        "source_id": "SRC-ADMIN-BADJ12",
+        "name": "测试构造来源SRC-ADMIN-BADJ12",
+        "source_type": "public_dataset",
+        "license": "Test-Constructed-License-1.0",
+        "proof": "test-constructed-admin-proof",
+        "rights_status": "unknown",
+        "revoked_at": null,
+        "expires_at": null,
+        "review_status_text": "approved",
+        "pending_text": 0
+       },
+       "authorization": {
+        "authorization_id": "AUTH-ADMIN-BADJ12",
+        "source_id": "SRC-ADMIN-BADJ12",
+        "status": "granted",
+        "review_status_text": "approved",
+        "scope_text": "allowed",
+        "valid_from": "2020-01-01",
+        "valid_to": "2099-12-31",
+        "revoked_at": null,
+        "pending_text": 0
+       },
+       "problems": [
+        "admin_source_rights_not_confirmed"
+       ]
+      },
+      "class": {
+       "source_id": "SRC-CLASS-J12",
+       "authorization_id": "AUTH-CLASS-J12",
+       "self_license": "Test-Constructed-License-1.0",
+       "self_proof": "test-constructed-class-proof",
+       "self_rights_status": "confirmed",
+       "self_review_status_text": null,
+       "self_authorization_status": "granted",
+       "self_scope_text": "allowed",
+       "source": {
+        "source_id": "SRC-CLASS-J12",
+        "name": "测试构造来源SRC-CLASS-J12",
+        "source_type": "public_dataset",
+        "license": "Test-Constructed-License-1.0",
+        "proof": "test-constructed-class-proof",
+        "rights_status": "confirmed",
+        "revoked_at": null,
+        "expires_at": null,
+        "review_status_text": "approved",
+        "pending_text": 0
+       },
+       "authorization": {
+        "authorization_id": "AUTH-CLASS-J12",
+        "source_id": "SRC-CLASS-J12",
+        "status": "granted",
+        "review_status_text": "approved",
+        "scope_text": "allowed",
+        "valid_from": "2020-01-01",
+        "valid_to": "2099-12-31",
+        "revoked_at": null,
+        "pending_text": 0
+       },
+       "problems": []
+      }
+     }
+    },
+    "j12-synth": {
+     "class": "synthetic",
+     "reasons": [
+      "synthetic_marker:source_license"
+     ],
+     "source_id": "SRC-CORPUS-J12",
+     "point_source_id": "SRC-POINT-J12",
+     "admin_source_id": "SRC-ADMIN-J12",
+     "class_source_id": "SRC-CLASS-J12",
+     "point_id": "JP12-S",
+     "admin_code": "ADM-J12",
+     "class_id": "CLS-J12",
+     "speaker_id": null,
+     "consent_id": null,
+     "source_chain": {
+      "corpus": {
+       "source_id": "SRC-CORPUS-J12",
+       "authorization_id": "AUTH-CORPUS-J12",
+       "self_license": "Synthetic-License",
+       "self_proof": null,
+       "self_rights_status": "confirmed",
+       "self_review_status_text": null,
+       "self_authorization_status": "granted",
+       "self_scope_text": "allowed",
+       "source": {
+        "source_id": "SRC-CORPUS-J12",
+        "name": "测试构造来源SRC-CORPUS-J12",
+        "source_type": "public_dataset",
+        "license": "Test-Constructed-License-1.0",
+        "proof": "test-constructed-corpus-proof",
+        "rights_status": "confirmed",
+        "revoked_at": null,
+        "expires_at": null,
+        "review_status_text": "approved",
+        "pending_text": 0
+       },
+       "authorization": {
+        "authorization_id": "AUTH-CORPUS-J12",
+        "source_id": "SRC-CORPUS-J12",
+        "status": "granted",
+        "review_status_text": "approved",
+        "scope_text": "allowed",
+        "valid_from": "2020-01-01",
+        "valid_to": "2099-12-31",
+        "revoked_at": null,
+        "pending_text": 0
+       },
+       "problems": [
+        "corpus_source_registry_mismatch:license"
+       ]
+      },
+      "point": {
+       "source_id": "SRC-POINT-J12",
+       "authorization_id": "AUTH-POINT-J12",
+       "self_license": "Test-Constructed-License-1.0",
+       "self_proof": "test-constructed-point-proof",
+       "self_rights_status": "confirmed",
+       "self_review_status_text": null,
+       "self_authorization_status": "granted",
+       "self_scope_text": "allowed",
+       "source": {
+        "source_id": "SRC-POINT-J12",
+        "name": "测试构造来源SRC-POINT-J12",
+        "source_type": "public_dataset",
+        "license": "Test-Constructed-License-1.0",
+        "proof": "test-constructed-point-proof",
+        "rights_status": "confirmed",
+        "revoked_at": null,
+        "expires_at": null,
+        "review_status_text": "approved",
+        "pending_text": 0
+       },
+       "authorization": {
+        "authorization_id": "AUTH-POINT-J12",
+        "source_id": "SRC-POINT-J12",
+        "status": "granted",
+        "review_status_text": "approved",
+        "scope_text": "allowed",
+        "valid_from": "2020-01-01",
+        "valid_to": "2099-12-31",
+        "revoked_at": null,
+        "pending_text": 0
+       },
+       "problems": []
+      },
+      "admin": {
+       "source_id": "SRC-ADMIN-J12",
+       "authorization_id": "AUTH-ADMIN-J12",
+       "self_license": "Test-Constructed-License-1.0",
+       "self_proof": "test-constructed-admin-proof",
+       "self_rights_status": "confirmed",
+       "self_review_status_text": null,
+       "self_authorization_status": "granted",
+       "self_scope_text": "allowed",
+       "source": {
+        "source_id": "SRC-ADMIN-J12",
+        "name": "测试构造来源SRC-ADMIN-J12",
+        "source_type": "public_dataset",
+        "license": "Test-Constructed-License-1.0",
+        "proof": "test-constructed-admin-proof",
+        "rights_status": "confirmed",
+        "revoked_at": null,
+        "expires_at": null,
+        "review_status_text": "approved",
+        "pending_text": 0
+       },
+       "authorization": {
+        "authorization_id": "AUTH-ADMIN-J12",
+        "source_id": "SRC-ADMIN-J12",
+        "status": "granted",
+        "review_status_text": "approved",
+        "scope_text": "allowed",
+        "valid_from": "2020-01-01",
+        "valid_to": "2099-12-31",
+        "revoked_at": null,
+        "pending_text": 0
+       },
+       "problems": []
+      },
+      "class": {
+       "source_id": "SRC-CLASS-J12",
+       "authorization_id": "AUTH-CLASS-J12",
+       "self_license": "Test-Constructed-License-1.0",
+       "self_proof": "test-constructed-class-proof",
+       "self_rights_status": "confirmed",
+       "self_review_status_text": null,
+       "self_authorization_status": "granted",
+       "self_scope_text": "allowed",
+       "source": {
+        "source_id": "SRC-CLASS-J12",
+        "name": "测试构造来源SRC-CLASS-J12",
+        "source_type": "public_dataset",
+        "license": "Test-Constructed-License-1.0",
+        "proof": "test-constructed-class-proof",
+        "rights_status": "confirmed",
+        "revoked_at": null,
+        "expires_at": null,
+        "review_status_text": "approved",
+        "pending_text": 0
+       },
+       "authorization": {
+        "authorization_id": "AUTH-CLASS-J12",
+        "source_id": "SRC-CLASS-J12",
+        "status": "granted",
+        "review_status_text": "approved",
+        "scope_text": "allowed",
+        "valid_from": "2020-01-01",
+        "valid_to": "2099-12-31",
+        "revoked_at": null,
+        "pending_text": 0
+       },
+       "problems": []
+      }
+     }
+    }
+   },
+   "point_classification": {
+    "JP12-R": [
+     "real"
+    ],
+    "JP12-U": [
+     "unknown"
+    ],
+    "JP12-A": [
+     "unknown"
+    ],
+    "JP12-S": [
+     "synthetic"
+    ]
+   },
+   "point_classification_counts": {
+    "real": 1,
+    "synthetic": 1,
+    "unknown": 2
+   },
+   "coverage_summary_points": {
+    "total_points": 1,
+    "real_corpus_points_AB": 1,
+    "locally_verified_points_A": 0,
+    "archived_points_ABC": 1
+   },
+   "source_counts_by_classification": {
+    "real": {
+     "SRC-CORPUS-J12": 1
+    },
+    "synthetic": {
+     "SRC-CORPUS-J12": 1
+    },
+    "unknown": {
+     "SRC-CORPUS-J12": 2
+    }
+   },
+   "point_source_counts_by_classification": {
+    "real": {
+     "SRC-POINT-J12": 1
+    },
+    "synthetic": {
+     "SRC-POINT-J12": 1
+    },
+    "unknown": {
+     "None": 1,
+     "SRC-POINT-J12": 1
+    }
+   },
+   "admin_source_counts_by_classification": {
+    "real": {
+     "SRC-ADMIN-J12": 1
+    },
+    "synthetic": {
+     "SRC-ADMIN-J12": 1
+    },
+    "unknown": {
+     "SRC-ADMIN-BADJ12": 1,
+     "SRC-ADMIN-J12": 1
+    }
+   },
+   "class_source_counts_by_classification": {
+    "real": {
+     "SRC-CLASS-J12": 1
+    },
+    "synthetic": {
+     "SRC-CLASS-J12": 1
+    },
+    "unknown": {
+     "SRC-CLASS-J12": 2
+    }
+   },
+   "total_active": 4,
+   "grade_counts": {
+    "B": 4
+   },
+   "grade_points": {
+    "B": 4
+   },
+   "grade_counts_by_classification": {
+    "real": {
+     "B": 1
+    },
+    "synthetic": {
+     "B": 1
+    },
+    "unknown": {
+     "B": 2
+    }
+   },
+   "real_coverage_records_AB_only": 1,
+   "real_coverage_points_AB_only": 1,
+   "verified_records_A_only": 0,
+   "verified_points_A_only": 0,
+   "archived_records_ABC": 1,
+   "archived_points_ABC": 1,
+   "synthetic_fixture_coverage": {
+    "synthetic_real_coverage_records_AB_only": 1,
+    "synthetic_real_coverage_points_AB_only": 1,
+    "synthetic_verified_records_A_only": 0,
+    "synthetic_verified_points_A_only": 0,
+    "synthetic_archived_records_ABC": 1,
+    "synthetic_archived_points_ABC": 1
+   },
+   "unknown_coverage": {
+    "unknown_real_coverage_records_AB_only": 2,
+    "unknown_real_coverage_points_AB_only": 2,
+    "unknown_verified_records_A_only": 0,
+    "unknown_verified_points_A_only": 0,
+    "unknown_archived_records_ABC": 2,
+    "unknown_archived_points_ABC": 2
+   },
+   "draft_or_legacy_DE_excluded": 0,
+   "draft_or_legacy_DE_points_excluded": 0,
+   "shared_lexicon_groups": [],
+   "issues": {
+    "audio_missing": [
+     "j12-real",
+     "j12-nopoint",
+     "j12-adminbad",
+     "j12-synth"
+    ],
+    "unverified": [
+     "j12-real",
+     "j12-nopoint",
+     "j12-adminbad",
+     "j12-synth"
+    ],
+    "unknown_provenance": [
+     "j12-nopoint",
+     "j12-adminbad"
+    ]
+   },
+   "issue_counts": {
+    "audio_missing": 4,
+    "unverified": 4,
+    "unknown_provenance": 2
+   }
+  }
+ },
+ "results": [
+  {
+   "name": "A1 无 point_source_id 不再判 real 且 data_version 不作来源证明",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "A2 SQL 分别获取 corpus/point/admin/class 来源链与有效授权",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "A3 fix11 目录清理完整所有权不回退",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "B1 无记录无point_source_id孤立点 unknown 不计真实total_points",
+   "pass": true,
+   "detail": "['point_source_missing', 'admin_source_missing', 'admin_data_version_alone_does_not_prove_real_point']"
+  },
+  {
+   "name": "B2 无记录有point_source_id但来源不存在 unknown",
+   "pass": true,
+   "detail": "['point_source_not_found:SRC-GHOST-B2']"
+  },
+  {
+   "name": "B3 无记录有来源但权利未确认 unknown",
+   "pass": true,
+   "detail": "['point_source_rights_not_confirmed']"
+  },
+  {
+   "name": "B3b 来源权利确认但无有效授权 unknown",
+   "pass": true,
+   "detail": "['point_source_authorization_missing_or_invalid']"
+  },
+  {
+   "name": "B4 无记录完整来源链孤立点按真实方言点统计",
+   "pass": true,
+   "detail": "{'classes': ['real'], 'orphan': True, 'reasons': ['complete_point_admin_source_chain'], 'record_ids': [], 'admin_code': 'ADM-B4', 'admin_data_version': 'test-constructed-admin-v1', 'point_source_id': 'SRC-POINT-B4', 'admin_source_id': 'SRC-ADMIN-B4', 'class_source_id': 'SRC-CLASS-B4', 'source_chain': {'point': {'source_id': 'SRC-POINT-B4', 'name': '测试构造来源SRC-POINT-B4', 'source_type': 'public_dataset', 'license': 'Test-Constructed-License-1.0', 'proof': 'test-constructed-proof-SRC-POINT-B4', 'rights_status': 'confirmed', 'revoked_at': None, 'expires_at': None, 'pending_text': 0, 'review_status_text': 'approved', 'valid_auth_id': 'AUTH-SRC-POINT-B4', 'problems': []}, 'admin': {'source_id': 'SRC-ADMIN-B4', 'name': '测试构造来源SRC-ADMIN-B4', 'source_type': 'public_dataset', 'license': 'Test-Constru"
+  },
+  {
+   "name": "B5 区划来源缺失不得认定真实来源完整 (孤立点)",
+   "pass": true,
+   "detail": "['admin_source_missing']"
+  },
+  {
+   "name": "C1 方言点来源与语料来源不一致且点链未核验不得real",
+   "pass": true,
+   "detail": "['point_source_rights_not_confirmed']"
+  },
+  {
+   "name": "C2 记录区划来源缺失不得认定真实",
+   "pass": true,
+   "detail": "['admin_source_missing']"
+  },
+  {
+   "name": "C3 分类来源不存在不得认定真实并给出原因",
+   "pass": true,
+   "detail": "['class_source_not_found:SRC-GHOST-CLASS-C3']"
+  },
+  {
+   "name": "C4 区划/方言点/语料/分类来源互异但各自完整按实际核验real",
+   "pass": true,
+   "detail": "{'class': 'real', 'reasons': ['complete_provenance_chain'], 'withdrawn': 0, 'source_id': 'SRC-CORPUS-C4', 'point_source_id': 'SRC-POINT-C4', 'admin_source_id': 'SRC-ADMIN-C4', 'class_source_id': 'SRC-CLASS-C4', 'source_chain': {'corpus': {'source_id': 'SRC-CORPUS-C4', 'name': '测试构造来源SRC-CORPUS-C4', 'source_type': 'public_dataset', 'license': 'Test-Constructed-License-1.0', 'proof': 'test-constructed-proof-SRC-CORPUS-C4', 'rights_status': 'confirmed', 'revoked_at': None, 'expires_at': None, 'pending_text': 0, 'review_status_text': 'approved', 'valid_auth_id': 'AUTH-SRC-CORPUS-C4', 'bound_auth_id': 'AUTH-SRC-CORPUS-C4', 'bound_valid_from': '2025-12-13', 'bound_valid_to': '2027-12-13', 'problems': []}, 'point': {'source_id': 'SRC-POINT-C4', 'name': '测试构造来源SRC-POINT-C4', 'source_type': 'public"
+  },
+  {
+   "name": "D1 合成方言点只进synthetic不进真实覆盖",
+   "pass": true,
+   "detail": "{'P-SYN12': ['synthetic'], 'P-SYN12-ORPHAN': ['synthetic']}"
+  },
+  {
+   "name": "D2 混合库真实记录正常不受合成/未知点影响",
+   "pass": true,
+   "detail": "{'real': 1, 'synthetic': 2, 'unknown': 1}"
+  },
+  {
+   "name": "D3 未知来源方言点不污染真实total_points",
+   "pass": true,
+   "detail": "{'P-D3': ['real'], 'P-D3-U1': ['unknown'], 'P-D3-U2': ['unknown'], 'P-D3-U3': ['unknown']}"
+  },
+  {
+   "name": "D4 纯真实/纯未知统计关系正确",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "D5 CLI 孤立无来源点 total_points=0 unknown=1",
+   "pass": true,
+   "detail": "0"
+  },
+  {
+   "name": "E1 JSON 点来源缺失/区划权利未确认 unknown, 完整链 real, 合成隔离",
+   "pass": true,
+   "detail": "{'real': 1, 'synthetic': 1, 'unknown': 2}"
+  }
+ ]
+}

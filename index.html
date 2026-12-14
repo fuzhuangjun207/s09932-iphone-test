@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="referrer" content="no-referrer" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="description" content="AI 全场景智能翻译：文本、语音对话、拍照 OCR、双语字幕、朗读、历史记录与生词本" />
+    <meta name="author" content="MR FU" />
+    <meta name="copyright" content="© 2026 MR FU" />
+    <link rel="icon" type="image/png" sizes="32x32" href="./icons/favicon-32.png" />
+    <link rel="manifest" href="./manifest.webmanifest" />
+    <meta name="theme-color" content="#060a12" />
+    <!-- iPhone / iPad: add to Home Screen, standalone, near-native -->
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="智能翻译" />
+    <link rel="apple-touch-icon" sizes="180x180" href="./icons/apple-touch-icon.png" />
+    <link rel="apple-touch-startup-image" media="(device-width: 390px) and (device-height: 844px) and (-webkit-device-pixel-ratio: 3)" href="./splash/splash-1170x2532.png" />
+    <link rel="apple-touch-startup-image" media="(device-width: 430px) and (device-height: 932px) and (-webkit-device-pixel-ratio: 3)" href="./splash/splash-1290x2796.png" />
+    <link rel="apple-touch-startup-image" media="(device-width: 375px) and (device-height: 667px) and (-webkit-device-pixel-ratio: 2)" href="./splash/splash-750x1334.png" />
+    <link rel="apple-touch-startup-image" media="(device-width: 414px) and (device-height: 896px) and (-webkit-device-pixel-ratio: 2)" href="./splash/splash-828x1792.png" />
+    <link rel="apple-touch-startup-image" media="(device-width: 768px) and (device-height: 1024px) and (-webkit-device-pixel-ratio: 2)" href="./splash/splash-1536x2048.png" />
+    <link rel="apple-touch-startup-image" media="(device-width: 1024px) and (device-height: 1366px) and (-webkit-device-pixel-ratio: 2)" href="./splash/splash-2048x2732.png" />
+    <link rel="preconnect" href="https://translate.googleapis.com" crossorigin><link rel="dns-prefetch" href="https://api.mymemory.translated.net"><title>AI 全场景智能翻译</title>
+    <script type="module" crossorigin src="./assets/index-ByxmakCm.js?v=80"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-Co7-TMXQ.css?v=80">
+  <link rel="stylesheet" href="./pro-ui.css?v=80"><link rel="stylesheet" href="./themes.css?v=80"><script>try{if(!localStorage.getItem("appearance-default-v53")){localStorage.setItem("appearance-theme","glacier");localStorage.setItem("appearance-default-v53","1")}var t=localStorage.getItem("appearance-theme")||"glacier";document.documentElement.setAttribute("data-appearance",t)}catch(e){document.documentElement.setAttribute("data-appearance","glacier")}</script><script>try{if(!localStorage.getItem("font-default-v53")){localStorage.setItem("font-scale","80");localStorage.setItem("font-default-v53","1")}var f=parseInt(localStorage.getItem("font-scale"),10);var z=((f>=80&&f<=140)?f:80)/100;document.documentElement.style.zoom=z;document.documentElement.style.setProperty("--fs-zoom",z)}catch(e){document.documentElement.style.zoom=0.8;document.documentElement.style.setProperty("--fs-zoom",0.8)}</script><style>/*v68 悬浮入口只进更多,不挡屏*/#weather-btn,#proBtn,#p0Btn,#pl-fab,.pl-fab,#callTranslateBtn{display:none!important}</style></head>
+  <body>
+    <div id="root"></div>
+    <script src="./ocr-cdn.js?v=80"></script><script src="./opencc-t2cn.js?v=80"></script><script src="./batch1.js?v=80"></script><script src="./batch2.js?v=80"></script><script src="./batch3.js?v=80"></script><script src="./batch4.js?v=80"></script><script src="./batch5.js?v=80"></script><script src="./static-api.js?v=80"></script>
+  <script src="./pro.js?v=80"></script><script src="./pro-vision.js?v=80"></script><script src="./pro-ai.js?v=80"></script><script src="./account.js?v=80"></script>
+<script src="./account-merge.js?v=80"></script><script src="./themes.js?v=80"></script>
+    <script src="./p0-ai.js?v=80"></script>
+<script src="./review-opt.js?v=80"></script>
+<script src="./font-size.js?v=80"></script><script src="./p0-upgrade.js?v=80"></script><script src="./more-menu.js?v=80"></script><script>(function(){var V="80";var hadController=!!(navigator.serviceWorker&&navigator.serviceWorker.controller);var refreshing=false;
+function refreshOnce(){if(refreshing)return;try{if(sessionStorage.getItem("sw-refresh-"+V)==="1")return;sessionStorage.setItem("sw-refresh-"+V,"1")}catch(e){}refreshing=true;
+ var done=function(){location.reload()};
+ if(window.caches){caches.keys().then(function(ks){return Promise.all(ks.map(function(k){return caches.delete(k)}))}).then(done,done)}else{done()}}
+try{localStorage.setItem("app-shell-version",V)}catch(e){}
+if("serviceWorker" in navigator){
+ navigator.serviceWorker.addEventListener("controllerchange",function(){if(hadController)refreshOnce()});
+ navigator.serviceWorker.addEventListener("message",function(e){if(e.data&&e.data.type==="SW_UPDATED"&&String(e.data.version)===V&&hadController)refreshOnce()});
+ window.addEventListener("load",function(){navigator.serviceWorker.register("./sw.js?v="+V,{updateViaCache:"none"}).then(function(r){
+   function check(){r.update().catch(function(){})}
+   check();setInterval(check,60000);
+   document.addEventListener("visibilitychange",function(){if(document.visibilityState==="visible")check()});
+   r.addEventListener("updatefound",function(){var w=r.installing;if(w)w.addEventListener("statechange",function(){if(w.state==="installed"&&hadController)w.postMessage({type:"SKIP_WAITING"})})});
+ }).catch(function(){})});
+}})();</script><script src="./batch8.js?v=80"></script><script src="./batch9.js?v=80"></script><script src="./batch10.js?v=80"></script><script src="./batch11.js?v=80"></script><script src="./batch12.js?v=80"></script><script src="./batch13.js?v=80"></script><script src="./batch14.js?v=80"></script><script src="./batch15.js?v=80"></script><script src="./batch16.js?v=80"></script><script>(function(){var files=["dialect.js?v=80","batch6.js?v=80","batch7.js?v=80","call.js?v=80","pro-learn.js?v=80"];files.forEach(function(f){var s=document.createElement("script");s.src="./"+f;s.async=true;document.body.appendChild(s)});window.__openDialect=function(){if(window.DialectTranslate){window.DialectTranslate.open();return}var s=document.createElement("script");s.src="./dialect.js?v=80";s.onload=function(){if(window.DialectTranslate)window.DialectTranslate.open();else alert("方言翻译加载失败，请检查网络后重试")};s.onerror=function(){alert("方言翻译加载失败，请检查网络后重试")};document.body.appendChild(s)};})();</script></body>
+</html>

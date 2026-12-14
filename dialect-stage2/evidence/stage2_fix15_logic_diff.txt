@@ -1,0 +1,59 @@
+diff --git a/dialect-stage2/tools/dialect_quality_check.py b/dialect-stage2/tools/dialect_quality_check.py
+index cd60ba3..f01d594 100644
+--- a/dialect-stage2/tools/dialect_quality_check.py
++++ b/dialect-stage2/tools/dialect_quality_check.py
+@@ -88,6 +88,17 @@ fix14 P1 DB/JSON 日期严格校验: data_source.expires_at 与
+   给出具体原因, 不只报笼统无有效授权. corpus 绑定授权单独
+   严格校验. 四链 (corpus/point/admin/class) 与 JSON 注册表
+   同一 _date_problem 规则, 同口径.
++
++fix15 P1 SQLite 旧版本日期规范化兼容: 旧版 SQLite (实测官方
++  3.37.2 amalgamation) 的 date('2026-02-30') 不规范化, 原样
++  返回 '2026-02-30', 仅靠 date(x)=x 会让不存在的日历日期
++  通过 SQL 有效授权候选集. _strict_date_sql 因此叠加
++  date(x, '+0 days') = x 强制规范化再比较 (旧版实测
++  date('2026-02-30', '+0 days') = '2026-03-02', 与原值不
++  一致而被拒绝; 合法闰日 2024-02-29 规范化后不变). 不依赖
++  date() 默认规范化行为; length=10、年份非 0000、NULL 可空
++  语义与有效期边界比较均保留, 与 Python _parse_strict_date
++  边界一致.
+ """
+ import datetime, json, re, sys, collections, hashlib
+ 
+@@ -971,14 +982,22 @@ def _classify_orphan_point(p):
+ 
+ 
+ def _strict_date_sql(expr):
+-    """SQL 严格日期: 恰 YYYY-MM-DD 且 date() 往返一致.
++    """SQL 严格日期: 恰 YYYY-MM-DD 且强制规范化后往返一致.
+ 
+     length=10 拒绝带时间后缀/空白/非规范格式; date(expr)=expr
+-    拒绝 not-a-date、2026-13-40 (date 为 NULL) 与 2026-02-30
+-    (date 规范化为 2026-03-02, 与原值不一致); 年份 0000 与
+-    Python date 不一致, 一并拒绝.
++    拒绝 not-a-date、2026-13-40 (date 为 NULL). 但旧版 SQLite
++    (实测 3.37.2) 对不存在的日历日期不做默认规范化:
++    date('2026-02-30') 原样返回, 仅靠 date(expr)=expr 会误放
++    行. fix15 叠加 date(expr, '+0 days') = expr 强制规范化再
++    比较: 旧版实测 date('2026-02-30', '+0 days') 规范化为
++    2026-03-02, 与原值不一致而拒绝; 2024-02-29 合法闰日规范
++    化后不变而放行. 不依赖 date() 默认规范化行为, 新旧版本
++    同口径, 且与 Python _parse_strict_date 边界一致. 年份
++    0000 与 Python date 不一致, 一并拒绝. NULL 时本表达式为
++    NULL (非真), 调用方按 schema v7 可空语义单独放行 NULL.
+     """
+     return (f"(length({expr}) = 10 AND date({expr}) = {expr}"
++            f" AND date({expr}, '+0 days') = {expr}"
+             f" AND substr({expr}, 1, 4) <> '0000')")
+ 
+ 
+@@ -989,6 +1008,9 @@ def _valid_auth_sql(source_expr):
+     date('now') 比较, 非法日期不得进入有效授权候选集合
+     (不得只在 Python 层检查而让 SQL 继续选中非法授权).
+     NULL 按 schema v7 可空语义允许.
++    fix15: 严格校验经 _strict_date_sql 的 '+0 days' 强制规范
++    化, 旧版 SQLite (如 3.37.2) 不规范化不存在日历日期时
++    亦不得进入候选集合.
+     """
+     return ("(SELECT va.auth_id FROM source_authorization va"
+             f" WHERE va.source_id = {source_expr}"

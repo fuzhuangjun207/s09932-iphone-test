@@ -1,0 +1,37 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>粤语语料采集（S08.2原型）</title><style>body{font-family:system-ui;margin:16px;max-width:720px}label{display:block;margin:10px 0}button{padding:10px 16px;margin:6px 4px}textarea,select,input{width:100%;padding:8px;box-sizing:border-box}.warn{background:#fff3cd;padding:10px}</style></head>
+<body><h1>粤语语料采集</h1><p class="warn">原型：录音只保存在本机浏览器，不自动上传。没有真实授权音频入库前，语料统计为0。</p>
+<label>地区<select id="region"><option>香港</option><option>广州</option><option>佛山</option><option>澳门</option><option>深圳</option><option>东莞</option><option>中山</option><option>其他粤语区</option></select></label>
+<label>口音备注<input id="accent" placeholder="如：广府口音/香港口音"></label>
+<label>朗读文本<textarea id="prompt" rows="3">今日天气幾好，我哋一齊去飲茶啦。</textarea></label>
+<fieldset><legend>授权（分项勾选）</legend>
+<label><input type="checkbox" id="cStore"> 同意存储录音用于语料建设</label>
+<label><input type="checkbox" id="cTrain"> 同意用于语音模型训练/微调</label>
+<label><input type="checkbox" id="cCommercial"> 同意商业产品使用（默认不勾）</label>
+<label><input type="checkbox" id="cRedist"> 同意再分发原始录音（默认不勾）</label>
+<label><input type="checkbox" id="cClone"> 同意声音克隆（默认不勾，单独授权）</label>
+<p>撤回：可随时凭匿名说话人ID申请撤回，撤回后隔离并删除未训练数据，已训练模型按版本记录处理。</p></fieldset>
+<button id="rec">开始录音</button><button id="stop" disabled>停止</button>
+<audio id="play" controls></audio><pre id="out"></pre>
+<button id="manifest">导出清单JSON</button><button id="withdraw">导出撤回申请</button>
+<script>
+let sid=localStorage.getItem('yue_sid')||('spk_'+crypto.randomUUID());localStorage.setItem('yue_sid',sid);
+let mr,chunks=[],blob,meta=null;
+const $=id=>document.getElementById(id);
+$('rec').onclick=async()=>{const s=await navigator.mediaDevices.getUserMedia({audio:true});chunks=[];mr=new MediaRecorder(s);mr.ondataavailable=e=>chunks.push(e.data);mr.onstop=async()=>{blob=new Blob(chunks,{type:mr.mimeType});$('play').src=URL.createObjectURL(blob);await qc();s.getTracks().forEach(t=>t.stop())};mr.start();$('stop').disabled=false};
+$('stop').onclick=()=>{mr.stop();$('stop').disabled=true};
+async function qc(){const buf=await blob.arrayBuffer();const hash=[...new Uint8Array(await crypto.subtle.digest('SHA-256',buf))].map(b=>b.toString(16).padStart(2,'0')).join('');
+ const ctx=new AudioContext();const audio=await ctx.decodeAudioData(buf.slice(0));const d=audio.getChannelData(0);
+ let sum=0,peak=0,silent=0;for(const v of d){sum+=v*v;peak=Math.max(peak,Math.abs(v));if(Math.abs(v)<0.01)silent++}
+ const rms=Math.sqrt(sum/d.length),sil=silent/d.length;
+ const seen=JSON.parse(localStorage.getItem('yue_hashes')||'[]');const dup=seen.includes(hash);if(!dup){seen.push(hash);localStorage.setItem('yue_hashes',JSON.stringify(seen))}
+ meta={speaker_id:sid,region:$('region').value,accent:$('accent').value,prompt_text:$('prompt').value,transcript_status:'pending_human_check',
+ consent:{storage:$('cStore').checked,training:$('cTrain').checked,commercial:$('cCommercial').checked,redistribution:$('cRedist').checked,voice_clone:$('cClone').checked},
+ audio:{sha256:hash,bytes:blob.size,duration_sec:+audio.duration.toFixed(2),sample_rate:audio.sampleRate,rms:+rms.toFixed(4),peak:+peak.toFixed(3),silence_ratio:+sil.toFixed(3),duplicate:dup},
+ qc_pass:audio.duration>=1&&audio.duration<=30&&peak<0.99&&rms>0.01&&sil<0.8&&!dup&&$('cStore').checked&&$('cTrain').checked,
+ training_eligible:false,note:'入库+人工转写校验通过前不计可训练'};
+ $('out').textContent=JSON.stringify(meta,null,2)}
+function dl(name,obj){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(obj,null,2)],{type:'application/json'}));a.download=name;a.click()}
+$('manifest').onclick=()=>meta&&dl('yue_manifest.json',meta);
+$('withdraw').onclick=()=>dl('yue_withdrawal.json',{speaker_id:sid,request:'withdraw_all',requested_at:new Date().toISOString()});
+</script></body></html>

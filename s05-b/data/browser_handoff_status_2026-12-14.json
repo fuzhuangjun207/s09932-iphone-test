@@ -1,0 +1,581 @@
+{
+  "stage": "S05-B2.1",
+  "date": "2026-12-14",
+  "real_platform_verification": "BLOCKED",
+  "blocked_reason": "generic subagent cannot operate live browser; real Douyin/Kuaishou/Bilibili login + in-session search requires parent-agent live-browser task and the user logging in personally. Fixture tests are NOT real takeover success.",
+  "platforms": {
+    "douyin": {
+      "takeover_result": "BLOCKED",
+      "direct_candidates_existing": "see platform_status_2026-12-14.json",
+      "keywords": [
+        "江西方言",
+        "南昌话",
+        "赣语"
+      ]
+    },
+    "kuaishou": {
+      "takeover_result": "BLOCKED",
+      "direct_candidates_existing": "see platform_status_2026-12-14.json",
+      "keywords": [
+        "江西方言",
+        "南昌话",
+        "赣语"
+      ]
+    },
+    "bilibili": {
+      "takeover_result": "BLOCKED",
+      "direct_candidates_existing": "see platform_status_2026-12-14.json",
+      "keywords": [
+        "江西方言",
+        "南昌话",
+        "赣语"
+      ]
+    }
+  },
+  "work_orders": [
+    {
+      "work_order_id": "b21-douyin-江西方言",
+      "status": "BLOCKED_AWAITING_USER_LOGIN_AND_LIVE_BROWSER",
+      "channel_id": "douyin",
+      "platform_name": "抖音",
+      "query": "江西方言",
+      "mode": "login_takeover",
+      "ticket_id": null,
+      "task_key": null,
+      "entry_url": "https://www.douyin.com/",
+      "search_url": "https://www.douyin.com/search/%E6%B1%9F%E8%A5%BF%E6%96%B9%E8%A8%80",
+      "search_url_note": "template entry point, not yet live-verified; if it redirects, use the in-site search box and record actual URL",
+      "steps": [
+        "1. 父代理 live browser 打开 entry_url",
+        "2. 用户本人在浏览器亲自登录(扫码/短信均用户操作);不得索取/记录密码、验证码、Cookie、Token",
+        "3. 打开 search_url(或站内搜索框输入关键词),等待结果页",
+        "4. 回传 snapshot{url,title,visible_text,links[{href,text}],source:'live_browser',captured_at} 给 BrowserHandoffService.ingest_callback()",
+        "5. 系统先 detect_page_state 验证 logged_in_accessible,再提取公开链接/标题/地区线索,去重登记 gate A"
+      ],
+      "stop_conditions": [
+        "验证码/风控:立即暂停(paused_captcha)交还用户,不绕过",
+        "登录过期/登录墙:paused_login_expired,重新接管登录",
+        "限流:paused_rate_limit,不高频重试",
+        "付费墙:停止该条,不购买不绕过",
+        "用户说停止:cancelled,已完成任务不重跑"
+      ],
+      "callback_schema": {
+        "ticket_id": "str",
+        "channel_id": "douyin",
+        "query": "江西方言",
+        "snapshot": {
+          "url": "str",
+          "title": "str",
+          "visible_text": "str",
+          "links": [
+            {
+              "href": "str",
+              "text": "str"
+            }
+          ],
+          "source": "live_browser",
+          "captured_at": "ISO8601"
+        },
+        "forbidden_fields": [
+          "password",
+          "cookie",
+          "token",
+          "verification_code",
+          "otp"
+        ]
+      },
+      "real_verification": "NOT_EXECUTED_BY_GENERIC_SUBAGENT"
+    },
+    {
+      "work_order_id": "b21-douyin-南昌话",
+      "status": "BLOCKED_AWAITING_USER_LOGIN_AND_LIVE_BROWSER",
+      "channel_id": "douyin",
+      "platform_name": "抖音",
+      "query": "南昌话",
+      "mode": "login_takeover",
+      "ticket_id": null,
+      "task_key": null,
+      "entry_url": "https://www.douyin.com/",
+      "search_url": "https://www.douyin.com/search/%E5%8D%97%E6%98%8C%E8%AF%9D",
+      "search_url_note": "template entry point, not yet live-verified; if it redirects, use the in-site search box and record actual URL",
+      "steps": [
+        "1. 父代理 live browser 打开 entry_url",
+        "2. 用户本人在浏览器亲自登录(扫码/短信均用户操作);不得索取/记录密码、验证码、Cookie、Token",
+        "3. 打开 search_url(或站内搜索框输入关键词),等待结果页",
+        "4. 回传 snapshot{url,title,visible_text,links[{href,text}],source:'live_browser',captured_at} 给 BrowserHandoffService.ingest_callback()",
+        "5. 系统先 detect_page_state 验证 logged_in_accessible,再提取公开链接/标题/地区线索,去重登记 gate A"
+      ],
+      "stop_conditions": [
+        "验证码/风控:立即暂停(paused_captcha)交还用户,不绕过",
+        "登录过期/登录墙:paused_login_expired,重新接管登录",
+        "限流:paused_rate_limit,不高频重试",
+        "付费墙:停止该条,不购买不绕过",
+        "用户说停止:cancelled,已完成任务不重跑"
+      ],
+      "callback_schema": {
+        "ticket_id": "str",
+        "channel_id": "douyin",
+        "query": "南昌话",
+        "snapshot": {
+          "url": "str",
+          "title": "str",
+          "visible_text": "str",
+          "links": [
+            {
+              "href": "str",
+              "text": "str"
+            }
+          ],
+          "source": "live_browser",
+          "captured_at": "ISO8601"
+        },
+        "forbidden_fields": [
+          "password",
+          "cookie",
+          "token",
+          "verification_code",
+          "otp"
+        ]
+      },
+      "real_verification": "NOT_EXECUTED_BY_GENERIC_SUBAGENT"
+    },
+    {
+      "work_order_id": "b21-douyin-赣语",
+      "status": "BLOCKED_AWAITING_USER_LOGIN_AND_LIVE_BROWSER",
+      "channel_id": "douyin",
+      "platform_name": "抖音",
+      "query": "赣语",
+      "mode": "login_takeover",
+      "ticket_id": null,
+      "task_key": null,
+      "entry_url": "https://www.douyin.com/",
+      "search_url": "https://www.douyin.com/search/%E8%B5%A3%E8%AF%AD",
+      "search_url_note": "template entry point, not yet live-verified; if it redirects, use the in-site search box and record actual URL",
+      "steps": [
+        "1. 父代理 live browser 打开 entry_url",
+        "2. 用户本人在浏览器亲自登录(扫码/短信均用户操作);不得索取/记录密码、验证码、Cookie、Token",
+        "3. 打开 search_url(或站内搜索框输入关键词),等待结果页",
+        "4. 回传 snapshot{url,title,visible_text,links[{href,text}],source:'live_browser',captured_at} 给 BrowserHandoffService.ingest_callback()",
+        "5. 系统先 detect_page_state 验证 logged_in_accessible,再提取公开链接/标题/地区线索,去重登记 gate A"
+      ],
+      "stop_conditions": [
+        "验证码/风控:立即暂停(paused_captcha)交还用户,不绕过",
+        "登录过期/登录墙:paused_login_expired,重新接管登录",
+        "限流:paused_rate_limit,不高频重试",
+        "付费墙:停止该条,不购买不绕过",
+        "用户说停止:cancelled,已完成任务不重跑"
+      ],
+      "callback_schema": {
+        "ticket_id": "str",
+        "channel_id": "douyin",
+        "query": "赣语",
+        "snapshot": {
+          "url": "str",
+          "title": "str",
+          "visible_text": "str",
+          "links": [
+            {
+              "href": "str",
+              "text": "str"
+            }
+          ],
+          "source": "live_browser",
+          "captured_at": "ISO8601"
+        },
+        "forbidden_fields": [
+          "password",
+          "cookie",
+          "token",
+          "verification_code",
+          "otp"
+        ]
+      },
+      "real_verification": "NOT_EXECUTED_BY_GENERIC_SUBAGENT"
+    },
+    {
+      "work_order_id": "b21-kuaishou-江西方言",
+      "status": "BLOCKED_AWAITING_USER_LOGIN_AND_LIVE_BROWSER",
+      "channel_id": "kuaishou",
+      "platform_name": "快手",
+      "query": "江西方言",
+      "mode": "login_takeover",
+      "ticket_id": null,
+      "task_key": null,
+      "entry_url": "https://www.kuaishou.com/",
+      "search_url": "https://www.kuaishou.com/search/video?searchKey=%E6%B1%9F%E8%A5%BF%E6%96%B9%E8%A8%80",
+      "search_url_note": "template entry point, not yet live-verified; if it redirects, use the in-site search box and record actual URL",
+      "steps": [
+        "1. 父代理 live browser 打开 entry_url",
+        "2. 用户本人在浏览器亲自登录(扫码/短信均用户操作);不得索取/记录密码、验证码、Cookie、Token",
+        "3. 打开 search_url(或站内搜索框输入关键词),等待结果页",
+        "4. 回传 snapshot{url,title,visible_text,links[{href,text}],source:'live_browser',captured_at} 给 BrowserHandoffService.ingest_callback()",
+        "5. 系统先 detect_page_state 验证 logged_in_accessible,再提取公开链接/标题/地区线索,去重登记 gate A"
+      ],
+      "stop_conditions": [
+        "验证码/风控:立即暂停(paused_captcha)交还用户,不绕过",
+        "登录过期/登录墙:paused_login_expired,重新接管登录",
+        "限流:paused_rate_limit,不高频重试",
+        "付费墙:停止该条,不购买不绕过",
+        "用户说停止:cancelled,已完成任务不重跑"
+      ],
+      "callback_schema": {
+        "ticket_id": "str",
+        "channel_id": "kuaishou",
+        "query": "江西方言",
+        "snapshot": {
+          "url": "str",
+          "title": "str",
+          "visible_text": "str",
+          "links": [
+            {
+              "href": "str",
+              "text": "str"
+            }
+          ],
+          "source": "live_browser",
+          "captured_at": "ISO8601"
+        },
+        "forbidden_fields": [
+          "password",
+          "cookie",
+          "token",
+          "verification_code",
+          "otp"
+        ]
+      },
+      "real_verification": "NOT_EXECUTED_BY_GENERIC_SUBAGENT"
+    },
+    {
+      "work_order_id": "b21-kuaishou-南昌话",
+      "status": "BLOCKED_AWAITING_USER_LOGIN_AND_LIVE_BROWSER",
+      "channel_id": "kuaishou",
+      "platform_name": "快手",
+      "query": "南昌话",
+      "mode": "login_takeover",
+      "ticket_id": null,
+      "task_key": null,
+      "entry_url": "https://www.kuaishou.com/",
+      "search_url": "https://www.kuaishou.com/search/video?searchKey=%E5%8D%97%E6%98%8C%E8%AF%9D",
+      "search_url_note": "template entry point, not yet live-verified; if it redirects, use the in-site search box and record actual URL",
+      "steps": [
+        "1. 父代理 live browser 打开 entry_url",
+        "2. 用户本人在浏览器亲自登录(扫码/短信均用户操作);不得索取/记录密码、验证码、Cookie、Token",
+        "3. 打开 search_url(或站内搜索框输入关键词),等待结果页",
+        "4. 回传 snapshot{url,title,visible_text,links[{href,text}],source:'live_browser',captured_at} 给 BrowserHandoffService.ingest_callback()",
+        "5. 系统先 detect_page_state 验证 logged_in_accessible,再提取公开链接/标题/地区线索,去重登记 gate A"
+      ],
+      "stop_conditions": [
+        "验证码/风控:立即暂停(paused_captcha)交还用户,不绕过",
+        "登录过期/登录墙:paused_login_expired,重新接管登录",
+        "限流:paused_rate_limit,不高频重试",
+        "付费墙:停止该条,不购买不绕过",
+        "用户说停止:cancelled,已完成任务不重跑"
+      ],
+      "callback_schema": {
+        "ticket_id": "str",
+        "channel_id": "kuaishou",
+        "query": "南昌话",
+        "snapshot": {
+          "url": "str",
+          "title": "str",
+          "visible_text": "str",
+          "links": [
+            {
+              "href": "str",
+              "text": "str"
+            }
+          ],
+          "source": "live_browser",
+          "captured_at": "ISO8601"
+        },
+        "forbidden_fields": [
+          "password",
+          "cookie",
+          "token",
+          "verification_code",
+          "otp"
+        ]
+      },
+      "real_verification": "NOT_EXECUTED_BY_GENERIC_SUBAGENT"
+    },
+    {
+      "work_order_id": "b21-kuaishou-赣语",
+      "status": "BLOCKED_AWAITING_USER_LOGIN_AND_LIVE_BROWSER",
+      "channel_id": "kuaishou",
+      "platform_name": "快手",
+      "query": "赣语",
+      "mode": "login_takeover",
+      "ticket_id": null,
+      "task_key": null,
+      "entry_url": "https://www.kuaishou.com/",
+      "search_url": "https://www.kuaishou.com/search/video?searchKey=%E8%B5%A3%E8%AF%AD",
+      "search_url_note": "template entry point, not yet live-verified; if it redirects, use the in-site search box and record actual URL",
+      "steps": [
+        "1. 父代理 live browser 打开 entry_url",
+        "2. 用户本人在浏览器亲自登录(扫码/短信均用户操作);不得索取/记录密码、验证码、Cookie、Token",
+        "3. 打开 search_url(或站内搜索框输入关键词),等待结果页",
+        "4. 回传 snapshot{url,title,visible_text,links[{href,text}],source:'live_browser',captured_at} 给 BrowserHandoffService.ingest_callback()",
+        "5. 系统先 detect_page_state 验证 logged_in_accessible,再提取公开链接/标题/地区线索,去重登记 gate A"
+      ],
+      "stop_conditions": [
+        "验证码/风控:立即暂停(paused_captcha)交还用户,不绕过",
+        "登录过期/登录墙:paused_login_expired,重新接管登录",
+        "限流:paused_rate_limit,不高频重试",
+        "付费墙:停止该条,不购买不绕过",
+        "用户说停止:cancelled,已完成任务不重跑"
+      ],
+      "callback_schema": {
+        "ticket_id": "str",
+        "channel_id": "kuaishou",
+        "query": "赣语",
+        "snapshot": {
+          "url": "str",
+          "title": "str",
+          "visible_text": "str",
+          "links": [
+            {
+              "href": "str",
+              "text": "str"
+            }
+          ],
+          "source": "live_browser",
+          "captured_at": "ISO8601"
+        },
+        "forbidden_fields": [
+          "password",
+          "cookie",
+          "token",
+          "verification_code",
+          "otp"
+        ]
+      },
+      "real_verification": "NOT_EXECUTED_BY_GENERIC_SUBAGENT"
+    },
+    {
+      "work_order_id": "b21-bilibili-江西方言",
+      "status": "BLOCKED_AWAITING_USER_LOGIN_AND_LIVE_BROWSER",
+      "channel_id": "bilibili",
+      "platform_name": "B站",
+      "query": "江西方言",
+      "mode": "login_takeover",
+      "ticket_id": null,
+      "task_key": null,
+      "entry_url": "https://www.bilibili.com/",
+      "search_url": "https://search.bilibili.com/all?keyword=%E6%B1%9F%E8%A5%BF%E6%96%B9%E8%A8%80",
+      "search_url_note": "template entry point, not yet live-verified; if it redirects, use the in-site search box and record actual URL",
+      "steps": [
+        "1. 父代理 live browser 打开 entry_url",
+        "2. 用户本人在浏览器亲自登录(扫码/短信均用户操作);不得索取/记录密码、验证码、Cookie、Token",
+        "3. 打开 search_url(或站内搜索框输入关键词),等待结果页",
+        "4. 回传 snapshot{url,title,visible_text,links[{href,text}],source:'live_browser',captured_at} 给 BrowserHandoffService.ingest_callback()",
+        "5. 系统先 detect_page_state 验证 logged_in_accessible,再提取公开链接/标题/地区线索,去重登记 gate A"
+      ],
+      "stop_conditions": [
+        "验证码/风控:立即暂停(paused_captcha)交还用户,不绕过",
+        "登录过期/登录墙:paused_login_expired,重新接管登录",
+        "限流:paused_rate_limit,不高频重试",
+        "付费墙:停止该条,不购买不绕过",
+        "用户说停止:cancelled,已完成任务不重跑"
+      ],
+      "callback_schema": {
+        "ticket_id": "str",
+        "channel_id": "bilibili",
+        "query": "江西方言",
+        "snapshot": {
+          "url": "str",
+          "title": "str",
+          "visible_text": "str",
+          "links": [
+            {
+              "href": "str",
+              "text": "str"
+            }
+          ],
+          "source": "live_browser",
+          "captured_at": "ISO8601"
+        },
+        "forbidden_fields": [
+          "password",
+          "cookie",
+          "token",
+          "verification_code",
+          "otp"
+        ]
+      },
+      "real_verification": "NOT_EXECUTED_BY_GENERIC_SUBAGENT"
+    },
+    {
+      "work_order_id": "b21-bilibili-南昌话",
+      "status": "BLOCKED_AWAITING_USER_LOGIN_AND_LIVE_BROWSER",
+      "channel_id": "bilibili",
+      "platform_name": "B站",
+      "query": "南昌话",
+      "mode": "login_takeover",
+      "ticket_id": null,
+      "task_key": null,
+      "entry_url": "https://www.bilibili.com/",
+      "search_url": "https://search.bilibili.com/all?keyword=%E5%8D%97%E6%98%8C%E8%AF%9D",
+      "search_url_note": "template entry point, not yet live-verified; if it redirects, use the in-site search box and record actual URL",
+      "steps": [
+        "1. 父代理 live browser 打开 entry_url",
+        "2. 用户本人在浏览器亲自登录(扫码/短信均用户操作);不得索取/记录密码、验证码、Cookie、Token",
+        "3. 打开 search_url(或站内搜索框输入关键词),等待结果页",
+        "4. 回传 snapshot{url,title,visible_text,links[{href,text}],source:'live_browser',captured_at} 给 BrowserHandoffService.ingest_callback()",
+        "5. 系统先 detect_page_state 验证 logged_in_accessible,再提取公开链接/标题/地区线索,去重登记 gate A"
+      ],
+      "stop_conditions": [
+        "验证码/风控:立即暂停(paused_captcha)交还用户,不绕过",
+        "登录过期/登录墙:paused_login_expired,重新接管登录",
+        "限流:paused_rate_limit,不高频重试",
+        "付费墙:停止该条,不购买不绕过",
+        "用户说停止:cancelled,已完成任务不重跑"
+      ],
+      "callback_schema": {
+        "ticket_id": "str",
+        "channel_id": "bilibili",
+        "query": "南昌话",
+        "snapshot": {
+          "url": "str",
+          "title": "str",
+          "visible_text": "str",
+          "links": [
+            {
+              "href": "str",
+              "text": "str"
+            }
+          ],
+          "source": "live_browser",
+          "captured_at": "ISO8601"
+        },
+        "forbidden_fields": [
+          "password",
+          "cookie",
+          "token",
+          "verification_code",
+          "otp"
+        ]
+      },
+      "real_verification": "NOT_EXECUTED_BY_GENERIC_SUBAGENT"
+    },
+    {
+      "work_order_id": "b21-bilibili-赣语",
+      "status": "BLOCKED_AWAITING_USER_LOGIN_AND_LIVE_BROWSER",
+      "channel_id": "bilibili",
+      "platform_name": "B站",
+      "query": "赣语",
+      "mode": "login_takeover",
+      "ticket_id": null,
+      "task_key": null,
+      "entry_url": "https://www.bilibili.com/",
+      "search_url": "https://search.bilibili.com/all?keyword=%E8%B5%A3%E8%AF%AD",
+      "search_url_note": "template entry point, not yet live-verified; if it redirects, use the in-site search box and record actual URL",
+      "steps": [
+        "1. 父代理 live browser 打开 entry_url",
+        "2. 用户本人在浏览器亲自登录(扫码/短信均用户操作);不得索取/记录密码、验证码、Cookie、Token",
+        "3. 打开 search_url(或站内搜索框输入关键词),等待结果页",
+        "4. 回传 snapshot{url,title,visible_text,links[{href,text}],source:'live_browser',captured_at} 给 BrowserHandoffService.ingest_callback()",
+        "5. 系统先 detect_page_state 验证 logged_in_accessible,再提取公开链接/标题/地区线索,去重登记 gate A"
+      ],
+      "stop_conditions": [
+        "验证码/风控:立即暂停(paused_captcha)交还用户,不绕过",
+        "登录过期/登录墙:paused_login_expired,重新接管登录",
+        "限流:paused_rate_limit,不高频重试",
+        "付费墙:停止该条,不购买不绕过",
+        "用户说停止:cancelled,已完成任务不重跑"
+      ],
+      "callback_schema": {
+        "ticket_id": "str",
+        "channel_id": "bilibili",
+        "query": "赣语",
+        "snapshot": {
+          "url": "str",
+          "title": "str",
+          "visible_text": "str",
+          "links": [
+            {
+              "href": "str",
+              "text": "str"
+            }
+          ],
+          "source": "live_browser",
+          "captured_at": "ISO8601"
+        },
+        "forbidden_fields": [
+          "password",
+          "cookie",
+          "token",
+          "verification_code",
+          "otp"
+        ]
+      },
+      "real_verification": "NOT_EXECUTED_BY_GENERIC_SUBAGENT"
+    }
+  ],
+  "production_stats": {
+    "search_runs_executed": 18,
+    "search_runs_by_status": {
+      "access_limited_manual_only": 3,
+      "searched_found_candidate": 10,
+      "searched_inconclusive": 1,
+      "searched_no_result": 4
+    },
+    "search_result_links_recorded": 22,
+    "candidate_resource_links": 22,
+    "candidate_links_by_channel": {
+      "douyin": 3,
+      "kuaishou": 0,
+      "bilibili": 6,
+      "wechat_channels": 0,
+      "xiaohongshu": 0,
+      "local_forums_sites": 3,
+      "podcast_platforms": 0,
+      "local_broadcast_tv": 0,
+      "universities_research": 3,
+      "government_culture": 0,
+      "authorized_personal": 0,
+      "github": 2,
+      "x_twitter": 0,
+      "reddit": 0,
+      "baidu_tieba": 0,
+      "search_engines": 4,
+      "huggingface_datasets": 1,
+      "kaggle_datasets": 0,
+      "zenodo": 0,
+      "openslr": 0
+    },
+    "deduped_resource_count": 22,
+    "authorized_resources": 0,
+    "verified_real_dialect_resources": 0,
+    "trainable_data": 0,
+    "real_dialect_points": 0,
+    "confirmed_independent_source_count": 0,
+    "note": "search runs and candidate links are NOT real dialect data; all candidates gate A, unauthorized for download/extract/transcribe/train",
+    "batch_candidates": 22,
+    "batch_search_runs": 18,
+    "browser_takeover_real_records": 0,
+    "browser_takeover_status": "BLOCKED_AWAITING_USER_LOGIN_AND_LIVE_BROWSER"
+  },
+  "failures_and_limits": [
+    {
+      "item": "douyin_login_takeover_search",
+      "status": "BLOCKED",
+      "reason": "awaiting user login in live browser"
+    },
+    {
+      "item": "kuaishou_login_takeover_search",
+      "status": "BLOCKED",
+      "reason": "awaiting user login in live browser; direct index had no relevant candidate"
+    },
+    {
+      "item": "bilibili_login_takeover_search",
+      "status": "BLOCKED",
+      "reason": "awaiting user login in live browser"
+    },
+    {
+      "item": "playwright_cdp_real_session",
+      "status": "BLOCKED",
+      "reason": "no user-started CDP browser session available to generic subagent; adapter code + unavailable-path tested only"
+    }
+  ],
+  "note": "22 existing direct candidates all gate A; authorized=0 verified_real=0 trainable=0 real_dialect_points=0. No download/extract/transcribe/train."
+}

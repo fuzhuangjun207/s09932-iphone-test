@@ -1,0 +1,34 @@
+PASS 变更前R-A四用途+音频可用 
+PASS 权利变更后五pending+review_status=pending_review+逐用途队列pending (1, 1, 1, 1, 1, 'pending_review')
+PASS 只有actor和basis直接清除pending被拒(auth层) sqlite3.IntegrityError: pending clear requires current-cycle per-purpose approval credential + resolved queue (text)
+PASS review_status=pending_review时队列resolved被拒(auth层) sqlite3.IntegrityError: review decision resolver/basis must match session actor/basis and date must be today
+PASS 队列in_review时清除pending被拒(auth层) sqlite3.IntegrityError: pending clear requires current-cycle per-purpose approval credential + resolved queue (text)
+PASS 凭证已批准但队列仍in_review未结案清除pending被拒(auth层) sqlite3.IntegrityError: pending clear requires current-cycle per-purpose approval credential + resolved queue (text)
+PASS 队列结案缺resolution_basis被拒 sqlite3.IntegrityError: review decision requires resolver, time and resolution basis
+PASS 仅text获批恢复,其余四用途仍退出(auth层分用途) 
+PASS 五用途分别审批后全部恢复(auth层) 
+PASS 权利变更与复审批准同批被拒(auth层) sqlite3.IntegrityError: review_status change must be separate from rights change and pending clear
+PASS 复审批准与pending解除同批被拒(auth层) sqlite3.IntegrityError: global approved cannot approve pending purposes; per-purpose review_approval credential required
+PASS 新周期队列pending时借旧周期resolved/旧approved清除被拒(auth层) sqlite3.IntegrityError: pending clear requires current-cycle per-purpose approval credential + resolved queue (text)
+PASS 新周期逐用途批准后恢复(auth层) 
+PASS review rejected后队列一并rejected 
+PASS review_status=rejected时清除pending被拒(auth层) sqlite3.IntegrityError: pending clear requires current-cycle per-purpose approval credential + resolved queue (text)
+PASS 队列rejected终局改resolved被拒(auth层) sqlite3.IntegrityError: review queue transition/identity invalid
+PASS 复审批准但真实范围forbidden仍不进商业集,文字恢复(auth层) 
+PASS 手动置pending被拒(只能权利变更触发) sqlite3.IntegrityError: pending flags/per-purpose cycle/status only set by rights-change or approval-credential trigger
+PASS 手动改pending_cycle被拒 sqlite3.DatabaseError: not authorized
+PASS 队列行直接以resolved插入被拒 sqlite3.IntegrityError: review queue must start pending, single purpose, no resolution/creator fields
+PASS ds权利变更后五pending+review_status=pending_review+逐用途队列pending (1, 1, 1, 1, 1, 'pending_review')
+PASS 只有actor和basis直接清除pending被拒(ds层) sqlite3.IntegrityError: pending clear requires current-cycle per-purpose approval credential + resolved queue (text)
+PASS ds review_status=pending_review时队列resolved被拒 sqlite3.IntegrityError: review decision resolver/basis must match session actor/basis and date must be today
+PASS 队列in_review时清除pending被拒(ds层) sqlite3.IntegrityError: pending clear requires current-cycle per-purpose approval credential + resolved queue (text)
+PASS ds权利变更与复审批准同批被拒 sqlite3.IntegrityError: global approved cannot approve pending purposes; per-purpose review_approval credential required
+PASS ds复审批准与pending解除同批被拒 sqlite3.IntegrityError: global approved cannot approve pending purposes; per-purpose review_approval credential required
+PASS ds凭证已批准但队列in_review未结案清除被拒 sqlite3.IntegrityError: pending clear requires current-cycle per-purpose approval credential + resolved queue (text)
+PASS ds仅text获批恢复,其余仍退出(分用途) 
+PASS ds五用途分别审批后全部恢复 
+PASS ds review_status=rejected时清除pending被拒 sqlite3.IntegrityError: pending clear requires current-cycle per-purpose approval credential + resolved queue (text)
+PASS ds rejected后用途仍退出且pending保留 
+PASS 队列批准/拒绝入审计 
+
+32/32 PASS db=/tmp/fix12-regression/fix4.sqlite json=/tmp/fix12-regression/fix4.json

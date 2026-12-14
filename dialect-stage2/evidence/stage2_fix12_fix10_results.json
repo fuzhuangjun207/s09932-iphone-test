@@ -1,0 +1,886 @@
+{
+ "total": 22,
+ "passed": 22,
+ "failed": 0,
+ "blocked": 0,
+ "synthetic_fixture": true,
+ "real_dialect_data": 0,
+ "evidence": {
+  "marker_created_by_harness": false,
+  "full_existing_deployment": {
+   "exit": 2,
+   "stdout": "BLOCKED existing deployment path present: /etc/systemd/system/dialect-init.service\nBLOCKED existing deployment path present: /var/lib/dialect\nBLOCKED existing deployment path present: /opt/dialect-operator\nBLOCKED existing deployment path present: /opt/dialect-runtime\nBLOCKED existing deployment path present: /run/dialect-operator\nBLOCKED systemd already knows dialect-init.service: LoadState=loaded ActiveState=inactive\n",
+   "blocked_reasons": [
+    "existing deployment path present: /etc/systemd/system/dialect-init.service",
+    "existing deployment path present: /var/lib/dialect",
+    "existing deployment path present: /opt/dialect-operator",
+    "existing deployment path present: /opt/dialect-runtime",
+    "existing deployment path present: /run/dialect-operator",
+    "systemd already knows dialect-init.service: LoadState=loaded ActiveState=inactive"
+   ],
+   "snapshot_before": {
+    "/etc/systemd/system/dialect-init.service": {
+     "path": "/etc/systemd/system/dialect-init.service",
+     "exists": true,
+     "dev": 42,
+     "ino": 9473,
+     "uid": 0,
+     "gid": 0,
+     "mode": "0o644",
+     "is_symlink": false,
+     "is_dir": false,
+     "is_file": true,
+     "entries": [
+      {
+       "relpath": ".",
+       "type": "file",
+       "dev": 42,
+       "ino": 9473,
+       "uid": 0,
+       "gid": 0,
+       "mode": "0o644",
+       "size": 118,
+       "sha256": "bab4673b6687fe5c18318aa1256ac9d2c7d7936a7f5ee971270fa9abef22f8a5"
+      }
+     ]
+    },
+    "/etc/systemd/system/multi-user.target.wants/dialect-init.service": {
+     "path": "/etc/systemd/system/multi-user.target.wants/dialect-init.service",
+     "exists": false
+    },
+    "/var/lib/dialect": {
+     "path": "/var/lib/dialect",
+     "exists": true,
+     "dev": 42,
+     "ino": 9474,
+     "uid": 0,
+     "gid": 0,
+     "mode": "0o710",
+     "is_symlink": false,
+     "is_dir": true,
+     "is_file": false,
+     "entries": [
+      {
+       "relpath": ".",
+       "type": "dir",
+       "dev": 42,
+       "ino": 9474,
+       "uid": 0,
+       "gid": 0,
+       "mode": "0o710"
+      },
+      {
+       "relpath": "dialect.sqlite",
+       "type": "file",
+       "dev": 42,
+       "ino": 9475,
+       "uid": 0,
+       "gid": 0,
+       "mode": "0o640",
+       "size": 63,
+       "sha256": "428f989b9e6d00d5b494eca4b4850440bde891f71378608c1c3f66d4344f892c"
+      },
+      {
+       "relpath": "dialect.sqlite-journal",
+       "type": "file",
+       "dev": 42,
+       "ino": 9476,
+       "uid": 0,
+       "gid": 0,
+       "mode": "0o640",
+       "size": 54,
+       "sha256": "ba29cb48994fd1966afb13f1fcd47219c670b350260e65089cde72765884fb7d"
+      }
+     ]
+    },
+    "/opt/dialect-operator": {
+     "path": "/opt/dialect-operator",
+     "exists": true,
+     "dev": 42,
+     "ino": 9477,
+     "uid": 0,
+     "gid": 0,
+     "mode": "0o700",
+     "is_symlink": false,
+     "is_dir": true,
+     "is_file": false,
+     "entries": [
+      {
+       "relpath": ".",
+       "type": "dir",
+       "dev": 42,
+       "ino": 9477,
+       "uid": 0,
+       "gid": 0,
+       "mode": "0o700"
+      },
+      {
+       "relpath": "operator-sentinel",
+       "type": "file",
+       "dev": 42,
+       "ino": 9478,
+       "uid": 0,
+       "gid": 0,
+       "mode": "0o600",
+       "size": 68,
+       "sha256": "34dc663e834f8e4e84e51c5b624d8ff761e37313f1ad95ca6eb122779127591a"
+      }
+     ]
+    },
+    "/opt/dialect-runtime": {
+     "path": "/opt/dialect-runtime",
+     "exists": true,
+     "dev": 42,
+     "ino": 9479,
+     "uid": 0,
+     "gid": 0,
+     "mode": "0o755",
+     "is_symlink": false,
+     "is_dir": true,
+     "is_file": false,
+     "entries": [
+      {
+       "relpath": ".",
+       "type": "dir",
+       "dev": 42,
+       "ino": 9479,
+       "uid": 0,
+       "gid": 0,
+       "mode": "0o755"
+      },
+      {
+       "relpath": "runtime-sentinel",
+       "type": "file",
+       "dev": 42,
+       "ino": 9480,
+       "uid": 0,
+       "gid": 0,
+       "mode": "0o644",
+       "size": 67,
+       "sha256": "d8a9e942684b861f7cd691bbe2961f3e379d5dcdfdb76f061feec72fe8269e45"
+      }
+     ]
+    },
+    "/run/dialect-operator": {
+     "path": "/run/dialect-operator",
+     "exists": true,
+     "dev": 88,
+     "ino": 781,
+     "uid": 0,
+     "gid": 0,
+     "mode": "0o700",
+     "is_symlink": false,
+     "is_dir": true,
+     "is_file": false,
+     "entries": [
+      {
+       "relpath": ".",
+       "type": "dir",
+       "dev": 88,
+       "ino": 781,
+       "uid": 0,
+       "gid": 0,
+       "mode": "0o700"
+      },
+      {
+       "relpath": "init.sock",
+       "type": "file",
+       "dev": 88,
+       "ino": 782,
+       "uid": 0,
+       "gid": 0,
+       "mode": "0o600",
+       "size": 68,
+       "sha256": "41ef2aa5535df1721f873972be604fba212f7465e6586f6920e57dbc1a393556"
+      }
+     ]
+    }
+   },
+   "snapshot_after": {
+    "/etc/systemd/system/dialect-init.service": {
+     "path": "/etc/systemd/system/dialect-init.service",
+     "exists": true,
+     "dev": 42,
+     "ino": 9473,
+     "uid": 0,
+     "gid": 0,
+     "mode": "0o644",
+     "is_symlink": false,
+     "is_dir": false,
+     "is_file": true,
+     "entries": [
+      {
+       "relpath": ".",
+       "type": "file",
+       "dev": 42,
+       "ino": 9473,
+       "uid": 0,
+       "gid": 0,
+       "mode": "0o644",
+       "size": 118,
+       "sha256": "bab4673b6687fe5c18318aa1256ac9d2c7d7936a7f5ee971270fa9abef22f8a5"
+      }
+     ]
+    },
+    "/etc/systemd/system/multi-user.target.wants/dialect-init.service": {
+     "path": "/etc/systemd/system/multi-user.target.wants/dialect-init.service",
+     "exists": false
+    },
+    "/var/lib/dialect": {
+     "path": "/var/lib/dialect",
+     "exists": true,
+     "dev": 42,
+     "ino": 9474,
+     "uid": 0,
+     "gid": 0,
+     "mode": "0o710",
+     "is_symlink": false,
+     "is_dir": true,
+     "is_file": false,
+     "entries": [
+      {
+       "relpath": ".",
+       "type": "dir",
+       "dev": 42,
+       "ino": 9474,
+       "uid": 0,
+       "gid": 0,
+       "mode": "0o710"
+      },
+      {
+       "relpath": "dialect.sqlite",
+       "type": "file",
+       "dev": 42,
+       "ino": 9475,
+       "uid": 0,
+       "gid": 0,
+       "mode": "0o640",
+       "size": 63,
+       "sha256": "428f989b9e6d00d5b494eca4b4850440bde891f71378608c1c3f66d4344f892c"
+      },
+      {
+       "relpath": "dialect.sqlite-journal",
+       "type": "file",
+       "dev": 42,
+       "ino": 9476,
+       "uid": 0,
+       "gid": 0,
+       "mode": "0o640",
+       "size": 54,
+       "sha256": "ba29cb48994fd1966afb13f1fcd47219c670b350260e65089cde72765884fb7d"
+      }
+     ]
+    },
+    "/opt/dialect-operator": {
+     "path": "/opt/dialect-operator",
+     "exists": true,
+     "dev": 42,
+     "ino": 9477,
+     "uid": 0,
+     "gid": 0,
+     "mode": "0o700",
+     "is_symlink": false,
+     "is_dir": true,
+     "is_file": false,
+     "entries": [
+      {
+       "relpath": ".",
+       "type": "dir",
+       "dev": 42,
+       "ino": 9477,
+       "uid": 0,
+       "gid": 0,
+       "mode": "0o700"
+      },
+      {
+       "relpath": "operator-sentinel",
+       "type": "file",
+       "dev": 42,
+       "ino": 9478,
+       "uid": 0,
+       "gid": 0,
+       "mode": "0o600",
+       "size": 68,
+       "sha256": "34dc663e834f8e4e84e51c5b624d8ff761e37313f1ad95ca6eb122779127591a"
+      }
+     ]
+    },
+    "/opt/dialect-runtime": {
+     "path": "/opt/dialect-runtime",
+     "exists": true,
+     "dev": 42,
+     "ino": 9479,
+     "uid": 0,
+     "gid": 0,
+     "mode": "0o755",
+     "is_symlink": false,
+     "is_dir": true,
+     "is_file": false,
+     "entries": [
+      {
+       "relpath": ".",
+       "type": "dir",
+       "dev": 42,
+       "ino": 9479,
+       "uid": 0,
+       "gid": 0,
+       "mode": "0o755"
+      },
+      {
+       "relpath": "runtime-sentinel",
+       "type": "file",
+       "dev": 42,
+       "ino": 9480,
+       "uid": 0,
+       "gid": 0,
+       "mode": "0o644",
+       "size": 67,
+       "sha256": "d8a9e942684b861f7cd691bbe2961f3e379d5dcdfdb76f061feec72fe8269e45"
+      }
+     ]
+    },
+    "/run/dialect-operator": {
+     "path": "/run/dialect-operator",
+     "exists": true,
+     "dev": 88,
+     "ino": 781,
+     "uid": 0,
+     "gid": 0,
+     "mode": "0o700",
+     "is_symlink": false,
+     "is_dir": true,
+     "is_file": false,
+     "entries": [
+      {
+       "relpath": ".",
+       "type": "dir",
+       "dev": 88,
+       "ino": 781,
+       "uid": 0,
+       "gid": 0,
+       "mode": "0o700"
+      },
+      {
+       "relpath": "init.sock",
+       "type": "file",
+       "dev": 88,
+       "ino": 782,
+       "uid": 0,
+       "gid": 0,
+       "mode": "0o600",
+       "size": 68,
+       "sha256": "41ef2aa5535df1721f873972be604fba212f7465e6586f6920e57dbc1a393556"
+      }
+     ]
+    }
+   },
+   "unit_state_before": {
+    "returncode": 0,
+    "fields": {
+     "LoadState": "loaded",
+     "ActiveState": "inactive",
+     "UnitFileState": "static"
+    },
+    "stderr": ""
+   },
+   "unit_state_after": {
+    "returncode": 0,
+    "fields": {
+     "LoadState": "loaded",
+     "ActiveState": "inactive",
+     "UnitFileState": "static"
+    },
+    "stderr": ""
+   }
+  },
+  "quality_synthetic_declared": {
+   "mode": "db",
+   "synthetic_fixture": true,
+   "synthetic_fixture_declared": true,
+   "contains_synthetic_fixture": true,
+   "contains_real_data": false,
+   "contains_unknown_data": false,
+   "mixed_data": false,
+   "synthetic_markers_detected": {
+    "admin_division_data_version_synthetic": 2,
+    "data_source_license_synthetic": 1,
+    "consent_document_ref_synthetic": 1
+   },
+   "real_dialect_data": 0,
+   "real_dialect_data_records": 0,
+   "real_dialect_data_points": 0,
+   "synthetic_fixture_records": 1,
+   "unknown_records": 0,
+   "classification_counts": {
+    "real": 0,
+    "synthetic": 1,
+    "unknown": 0
+   },
+   "classification": {
+    "R1": {
+     "class": "synthetic",
+     "reasons": [
+      "synthetic_marker:admin_division.data_version",
+      "synthetic_marker:source_authorization.license_name",
+      "synthetic_marker:consent_record.document_ref",
+      "synthetic_marker:dialect_point.point_name",
+      "synthetic_marker:corpus_source.license",
+      "synthetic_marker:corpus_source.name"
+     ],
+     "withdrawn": 0,
+     "source_id": "S1",
+     "point_source_id": null,
+     "admin_source_id": null,
+     "class_source_id": null,
+     "source_chain": {
+      "corpus": {
+       "source_id": "S1",
+       "name": "合成来源",
+       "source_type": "public_dataset",
+       "license": "Synthetic-1.0",
+       "proof": "proof",
+       "rights_status": "confirmed",
+       "revoked_at": null,
+       "expires_at": null,
+       "pending_text": 0,
+       "valid_auth_id": "AUTH1",
+       "problems": []
+      },
+      "point": {
+       "source_id": null,
+       "name": null,
+       "source_type": null,
+       "license": null,
+       "proof": null,
+       "rights_status": null,
+       "revoked_at": null,
+       "expires_at": null,
+       "pending_text": null,
+       "valid_auth_id": null,
+       "problems": [
+        "point_source_missing"
+       ]
+      },
+      "admin": {
+       "source_id": null,
+       "name": null,
+       "source_type": null,
+       "license": null,
+       "proof": null,
+       "rights_status": null,
+       "revoked_at": null,
+       "expires_at": null,
+       "pending_text": null,
+       "valid_auth_id": null,
+       "problems": [
+        "admin_source_missing"
+       ]
+      },
+      "class": {
+       "source_id": null,
+       "name": null,
+       "source_type": null,
+       "license": null,
+       "proof": null,
+       "rights_status": null,
+       "revoked_at": null,
+       "expires_at": null,
+       "pending_text": null,
+       "valid_auth_id": null,
+       "problems": [
+        "class_source_missing"
+       ]
+      }
+     },
+     "point_id": "P1",
+     "admin_code": null,
+     "class_id": null,
+     "speaker_id": "SP1",
+     "consent_id": "K1",
+     "source_authorization_id": "AUTH1",
+     "authenticity_grade": "B"
+    }
+   },
+   "source_counts_by_classification": {
+    "real": {},
+    "synthetic": {
+     "S1": 1
+    },
+    "unknown": {}
+   },
+   "point_source_counts_by_classification": {
+    "real": {},
+    "synthetic": {
+     "None": 1
+    },
+    "unknown": {}
+   },
+   "admin_source_counts_by_classification": {
+    "real": {},
+    "synthetic": {
+     "None": 1
+    },
+    "unknown": {}
+   },
+   "class_source_counts_by_classification": {
+    "real": {},
+    "synthetic": {
+     "None": 1
+    },
+    "unknown": {}
+   },
+   "point_source_counts_by_point_classification": {
+    "real": {},
+    "synthetic": {
+     "None": 1
+    },
+    "unknown": {}
+   },
+   "admin_source_counts_by_point_classification": {
+    "real": {},
+    "synthetic": {
+     "None": 1
+    },
+    "unknown": {}
+   },
+   "point_classification": {
+    "P1": [
+     "synthetic"
+    ]
+   },
+   "point_classification_counts": {
+    "real": 0,
+    "synthetic": 1,
+    "unknown": 0
+   },
+   "point_classification_detail": {
+    "P1": {
+     "classes": [
+      "synthetic"
+     ],
+     "orphan": false,
+     "reasons": [
+      "synthetic_marker:admin_division.data_version",
+      "synthetic_marker:consent_record.document_ref",
+      "synthetic_marker:corpus_source.license",
+      "synthetic_marker:corpus_source.name",
+      "synthetic_marker:dialect_point.point_name",
+      "synthetic_marker:source_authorization.license_name"
+     ],
+     "record_ids": [
+      "R1"
+     ],
+     "admin_code": "361123",
+     "admin_data_version": "synthetic",
+     "point_source_id": null,
+     "admin_source_id": null,
+     "class_source_id": null,
+     "source_chain": {
+      "point": {
+       "source_id": null,
+       "name": null,
+       "source_type": null,
+       "license": null,
+       "proof": null,
+       "rights_status": null,
+       "revoked_at": null,
+       "expires_at": null,
+       "pending_text": null,
+       "valid_auth_id": null,
+       "problems": [
+        "point_source_missing"
+       ]
+      },
+      "admin": {
+       "source_id": null,
+       "name": null,
+       "source_type": null,
+       "license": null,
+       "proof": null,
+       "rights_status": null,
+       "revoked_at": null,
+       "expires_at": null,
+       "pending_text": null,
+       "valid_auth_id": null,
+       "problems": [
+        "admin_source_missing"
+       ]
+      },
+      "class": {
+       "source_id": null,
+       "name": null,
+       "source_type": null,
+       "license": null,
+       "proof": null,
+       "rights_status": null,
+       "revoked_at": null,
+       "expires_at": null,
+       "pending_text": null,
+       "valid_auth_id": null,
+       "problems": [
+        "class_source_missing"
+       ]
+      }
+     }
+    }
+   },
+   "pending_authorization_reviews": 1,
+   "pending_rights_entities": {
+    "data_source": 0,
+    "source_authorization": 1
+   },
+   "issues": {},
+   "issue_counts": {},
+   "coverage_summary_points": {
+    "total_points": 0,
+    "candidate_points": 0,
+    "archived_points": 0,
+    "real_corpus_points_AB": 0,
+    "locally_verified_points_A": 0,
+    "audio_points": 0,
+    "unverified_authorized_points_C": 0,
+    "commercial_points": 0,
+    "training_points": 0,
+    "export_points": 0
+   },
+   "counts_records_vs_points": {
+    "candidate": {
+     "records": 0,
+     "points": 0
+    },
+    "archived": {
+     "records": 0,
+     "points": 0
+    },
+    "real_AB": {
+     "records": 0,
+     "points": 0
+    },
+    "verified_A": {
+     "records": 0,
+     "points": 0
+    },
+    "audio": {
+     "records": 0,
+     "points": 0
+    },
+    "commercial": {
+     "records": 0,
+     "points": 0
+    },
+    "training": {
+     "records": 0,
+     "points": 0
+    },
+    "export": {
+     "records": 0,
+     "points": 0
+    }
+   },
+   "synthetic_fixture_coverage_summary_points": {
+    "synthetic_total_points": 1,
+    "synthetic_candidate_points": 0,
+    "synthetic_archived_points": 1,
+    "synthetic_real_corpus_points_AB": 1,
+    "synthetic_locally_verified_points_A": 0,
+    "synthetic_audio_points": 0,
+    "synthetic_unverified_authorized_points_C": 0,
+    "synthetic_commercial_points": 0,
+    "synthetic_training_points": 1,
+    "synthetic_export_points": 1
+   },
+   "synthetic_fixture_counts_records_vs_points": {
+    "synthetic_candidate": {
+     "records": 0,
+     "points": 0
+    },
+    "synthetic_archived": {
+     "records": 1,
+     "points": 1
+    },
+    "synthetic_grade_AB": {
+     "records": 1,
+     "points": 1
+    },
+    "synthetic_verified_A": {
+     "records": 0,
+     "points": 0
+    },
+    "synthetic_audio": {
+     "records": 0,
+     "points": 0
+    },
+    "synthetic_commercial": {
+     "records": 0,
+     "points": 0
+    },
+    "synthetic_training": {
+     "records": 1,
+     "points": 1
+    },
+    "synthetic_export": {
+     "records": 1,
+     "points": 1
+    }
+   },
+   "unknown_coverage_summary_points": {
+    "unknown_total_points": 0,
+    "unknown_candidate_points": 0,
+    "unknown_archived_points": 0,
+    "unknown_real_corpus_points_AB": 0,
+    "unknown_locally_verified_points_A": 0,
+    "unknown_audio_points": 0,
+    "unknown_unverified_authorized_points_C": 0,
+    "unknown_commercial_points": 0,
+    "unknown_training_points": 0,
+    "unknown_export_points": 0
+   },
+   "unknown_counts_records_vs_points": {
+    "unknown_candidate": {
+     "records": 0,
+     "points": 0
+    },
+    "unknown_archived": {
+     "records": 0,
+     "points": 0
+    },
+    "unknown_grade_AB": {
+     "records": 0,
+     "points": 0
+    },
+    "unknown_verified_A": {
+     "records": 0,
+     "points": 0
+    },
+    "unknown_audio": {
+     "records": 0,
+     "points": 0
+    },
+    "unknown_commercial": {
+     "records": 0,
+     "points": 0
+    },
+    "unknown_training": {
+     "records": 0,
+     "points": 0
+    },
+    "unknown_export": {
+     "records": 0,
+     "points": 0
+    }
+   }
+  }
+ },
+ "results": [
+  {
+   "name": "A1 fix9 入口无 teardown 定义/调用且无 rmtree",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "A2 fix9 入口先 preflight 后变更且 BLOCKED 不停服不删文件",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "A3 守卫含授权标记/既有路径/unit 加载状态/所有权复核",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "B1 本次创建且复核通过的目录被清理",
+   "pass": true,
+   "detail": "{'service_stop': 'not-started-by-this-test', 'daemon_reload': 'skipped', 'paths': {'/tmp/fix10-guard-3mz9fqg7/owned-dir': 'removed-owned-resource'}, 'details': {'/tmp/fix10-guard-3mz9fqg7/owned-dir': {'deleted_entries': ['f', '.']}}, 'refused': []}"
+  },
+  {
+   "name": "B2 inode 不符的目录拒绝删除并保留",
+   "pass": true,
+   "detail": "{'service_stop': 'not-started-by-this-test', 'daemon_reload': 'skipped', 'paths': {'/tmp/fix10-guard-3mz9fqg7/replaced-dir': 'refused:inode-mismatch-not-owned-by-this-test'}, 'details': {'/tmp/fix10-guard-3mz9fqg7/replaced-dir': {'verdict': 'refused:inode-mismatch-not-owned-by-this-test', 'diffs': [{'relpath': 'sentinel', 'change': 'added', 'actual_type': 'file'}, {'relpath': '.', 'change': 'changed', 'field': 'ino', 'expected': 29018, 'actual': 29019}]}}, 'refused': ['/tmp/fix10-guard-3mz9fqg7/"
+  },
+  {
+   "name": "B3 内容哈希不符的文件拒绝删除并保留",
+   "pass": true,
+   "detail": "{'service_stop': 'not-started-by-this-test', 'daemon_reload': 'skipped', 'paths': {'/tmp/fix10-guard-3mz9fqg7/owned-file': 'refused:content-mismatch-not-owned-by-this-test'}, 'details': {'/tmp/fix10-guard-3mz9fqg7/owned-file': {'verdict': 'refused:content-mismatch-not-owned-by-this-test', 'diffs': [{'relpath': '.', 'change': 'changed', 'field': 'size', 'expected': 4, 'actual': 18}, {'relpath': '.', 'change': 'changed', 'field': 'sha256', 'expected': 'ae0bec9e9d33c56354bd612c8a6010840324fc5b9786c"
+  },
+  {
+   "name": "B4 无授权环境标记+无标记文件时未授权",
+   "pass": true,
+   "detail": "['missing explicit authorization env DIALECT_STAGE2_DISPOSABLE_VM', 'missing disposable-VM marker file /tmp/fix10-guard-3mz9fqg7/marker']"
+  },
+  {
+   "name": "B5 授权环境标记+合格标记文件时授权通过",
+   "pass": true,
+   "detail": "[]"
+  },
+  {
+   "name": "C1 既有完整部署+已授权时入口 BLOCKED 退出",
+   "pass": true,
+   "detail": "(2, ['existing deployment path present: /etc/systemd/system/dialect-init.service', 'existing deployment path present: /var/lib/dialect', 'existing deployment path present: /opt/dialect-operator', 'existing deployment path present: /opt/dialect-runtime', 'existing deployment path present: /run/dialect-operator', 'systemd already knows dialect-init.service: LoadState=loaded ActiveState=inactive'])"
+  },
+  {
+   "name": "C2 BLOCKED 后原文件内容/SHA256/权限/属主完全不变",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "C3 BLOCKED 后服务状态不变且未被启动",
+   "pass": true,
+   "detail": "({'LoadState': 'loaded', 'ActiveState': 'inactive', 'UnitFileState': 'static'}, {'LoadState': 'loaded', 'ActiveState': 'inactive', 'UnitFileState': 'static'})"
+  },
+  {
+   "name": "C4 无显式授权标记时入口 BLOCKED 且零变化",
+   "pass": true,
+   "detail": "['missing explicit authorization env DIALECT_STAGE2_DISPOSABLE_VM', 'existing deployment path present: /etc/systemd/system/dialect-init.service', 'existing deployment path present: /var/lib/dialect', 'existing deployment path present: /opt/dialect-operator', 'existing deployment path present: /opt/dialect-runtime', 'existing deployment path present: /run/dialect-operator', 'systemd already knows dialect-init.service: LoadState=loaded ActiveState=inactive']"
+  },
+  {
+   "name": "C5 仅既有数据库目录时 BLOCKED 且数据库零变化",
+   "pass": true,
+   "detail": "['existing deployment path present: /var/lib/dialect']"
+  },
+  {
+   "name": "C6 仅既有 unit 时 BLOCKED 且 unit 零变化",
+   "pass": true,
+   "detail": "['existing deployment path present: /etc/systemd/system/dialect-init.service', 'systemd already knows dialect-init.service: LoadState=loaded ActiveState=inactive']"
+  },
+  {
+   "name": "C7 harness 模拟部署清理后固定路径全 absent 且 unit 未知",
+   "pass": true,
+   "detail": "{'LoadState': 'not-found', 'ActiveState': 'inactive', 'UnitFileState': ''}"
+  },
+  {
+   "name": "D1 合成声明: synthetic_fixture=true 且 real_dialect_data=0",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "D2 合成声明: 真实覆盖口径全零 (real_AB/training/export)",
+   "pass": true,
+   "detail": "{'total_points': 0, 'candidate_points': 0, 'archived_points': 0, 'real_corpus_points_AB': 0, 'locally_verified_points_A': 0, 'audio_points': 0, 'unverified_authorized_points_C': 0, 'commercial_points': 0, 'training_points': 0, 'export_points': 0}"
+  },
+  {
+   "name": "D3 合成计数只在 synthetic_fixture_* 且业务检查保留",
+   "pass": true,
+   "detail": "dict_keys(['mode', 'synthetic_fixture', 'synthetic_fixture_declared', 'contains_synthetic_fixture', 'contains_real_data', 'contains_unknown_data', 'mixed_data', 'synthetic_markers_detected', 'real_dialect_data', 'real_dialect_data_records', 'real_dialect_data_points', 'synthetic_fixture_records', 'unknown_records', 'classification_counts', 'classification', 'source_counts_by_classification', 'point_source_counts_by_classification', 'admin_source_counts_by_classification', 'class_source_counts_by"
+  },
+  {
+   "name": "D4 未声明但含合成标记时自动隔离不污染真实统计",
+   "pass": true,
+   "detail": "{'admin_division_data_version_synthetic': 2, 'data_source_license_synthetic': 1, 'consent_document_ref_synthetic': 1}"
+  },
+  {
+   "name": "D5 CLI --synthetic-fixture 输出隔离统计",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "D6 JSON 合成夹具真实覆盖清零且合成计数隔离",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "D7 无合成声明时真实口径逻辑保持原断言强度",
+   "pass": true,
+   "detail": ""
+  }
+ ]
+}

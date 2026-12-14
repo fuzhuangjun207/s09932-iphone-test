@@ -1,0 +1,582 @@
+{
+  "synthetic_only": true,
+  "real_dialect_data_records": 0,
+  "db_path": "stage2_fix5.sqlite",
+  "db_sha256": "54a81c003122e47a294371b1e634558ab1b97ce7db6ffd92ca164a07985eda42",
+  "schema_sha256": "7933cc52a91f9b2f3b8ba8be0c38b5d552e1c04a03724b313e8a467dd2f89e17",
+  "total": 114,
+  "passed": 114,
+  "failed": 0,
+  "results": [
+    {
+      "name": "auth[text]变更前五用途可用",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "auth[text]只改scope_text:仅该用途pending+新周期+逐用途pending_review,汇总pending_review,其他用途不误伤",
+      "pass": true,
+      "detail": "(1, 'RC-5e956c66f0dff0f3', 'pending_review')"
+    },
+    {
+      "name": "auth[text]无本周期凭证直接resolved新队列被拒(旧批准不能结案)",
+      "pass": true,
+      "detail": "sqlite3.IntegrityError: queue resolved requires current-cycle per-purpose review_approval credential for this queue row"
+    },
+    {
+      "name": "auth[text]借旧周期队列/周期伪造凭证被拒",
+      "pass": true,
+      "detail": "sqlite3.IntegrityError: review approval must bind current per-purpose cycle, pending purpose and open queue row"
+    },
+    {
+      "name": "auth[text]新队列配旧cycle_id凭证被拒",
+      "pass": true,
+      "detail": "sqlite3.IntegrityError: review approval must bind current per-purpose cycle, pending purpose and open queue row"
+    },
+    {
+      "name": "auth[text]无本周期本用途批准直接清pending被拒",
+      "pass": true,
+      "detail": "sqlite3.IntegrityError: pending clear requires current-cycle per-purpose approval credential + resolved queue (text)"
+    },
+    {
+      "name": "auth[text]手动汇总review_status=approved不能替代凭证被拒",
+      "pass": true,
+      "detail": "sqlite3.IntegrityError: global approved cannot approve pending purposes; per-purpose review_approval credential required"
+    },
+    {
+      "name": "auth[text]批准与清pending同批(同basis)被拒",
+      "pass": true,
+      "detail": "sqlite3.IntegrityError: pending clear requires current-cycle per-purpose approval credential + resolved queue (text)"
+    },
+    {
+      "name": "auth[text]本周期凭证批准后仅该用途恢复,其他用途仍可用",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "auth[audio]变更前五用途可用",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "auth[audio]只改scope_audio:仅该用途pending+新周期+逐用途pending_review,汇总pending_review,其他用途不误伤",
+      "pass": true,
+      "detail": "(1, 'RC-fc478996ebc52c17', 'pending_review')"
+    },
+    {
+      "name": "auth[audio]无本周期凭证直接resolved新队列被拒(旧批准不能结案)",
+      "pass": true,
+      "detail": "sqlite3.IntegrityError: queue resolved requires current-cycle per-purpose review_approval credential for this queue row"
+    },
+    {
+      "name": "auth[audio]借旧周期队列/周期伪造凭证被拒",
+      "pass": true,
+      "detail": "sqlite3.IntegrityError: review approval must bind current per-purpose cycle, pending purpose and open queue row"
+    },
+    {
+      "name": "auth[audio]新队列配旧cycle_id凭证被拒",
+      "pass": true,
+      "detail": "sqlite3.IntegrityError: review approval must bind current per-purpose cycle, pending purpose and open queue row"
+    },
+    {
+      "name": "auth[audio]无本周期本用途批准直接清pending被拒",
+      "pass": true,
+      "detail": "sqlite3.IntegrityError: pending clear requires current-cycle per-purpose approval credential + resolved queue (audio)"
+    },
+    {
+      "name": "auth[audio]手动汇总review_status=approved不能替代凭证被拒",
+      "pass": true,
+      "detail": "sqlite3.IntegrityError: global approved cannot approve pending purposes; per-purpose review_approval credential required"
+    },
+    {
+      "name": "auth[audio]批准与清pending同批(同basis)被拒",
+      "pass": true,
+      "detail": "sqlite3.IntegrityError: pending clear requires current-cycle per-purpose approval credential + resolved queue (audio)"
+    },
+    {
+      "name": "auth[audio]本周期凭证批准后仅该用途恢复,其他用途仍可用",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "auth[commercial]变更前五用途可用",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "auth[commercial]只改scope_commercial:仅该用途pending+新周期+逐用途pending_review,汇总pending_review,其他用途不误伤",
+      "pass": true,
+      "detail": "(1, 'RC-ee841c8f2a193d4e', 'pending_review')"
+    },
+    {
+      "name": "auth[commercial]无本周期凭证直接resolved新队列被拒(旧批准不能结案)",
+      "pass": true,
+      "detail": "sqlite3.IntegrityError: queue resolved requires current-cycle per-purpose review_approval credential for this queue row"
+    },
+    {
+      "name": "auth[commercial]借旧周期队列/周期伪造凭证被拒",
+      "pass": true,
+      "detail": "sqlite3.IntegrityError: review approval must bind current per-purpose cycle, pending purpose and open queue row"
+    },
+    {
+      "name": "auth[commercial]新队列配旧cycle_id凭证被拒",
+      "pass": true,
+      "detail": "sqlite3.IntegrityError: review approval must bind current per-purpose cycle, pending purpose and open queue row"
+    },
+    {
+      "name": "auth[commercial]无本周期本用途批准直接清pending被拒",
+      "pass": true,
+      "detail": "sqlite3.IntegrityError: pending clear requires current-cycle per-purpose approval credential + resolved queue (commercial)"
+    },
+    {
+      "name": "auth[commercial]手动汇总review_status=approved不能替代凭证被拒",
+      "pass": true,
+      "detail": "sqlite3.IntegrityError: global approved cannot approve pending purposes; per-purpose review_approval credential required"
+    },
+    {
+      "name": "auth[commercial]批准与清pending同批(同basis)被拒",
+      "pass": true,
+      "detail": "sqlite3.IntegrityError: pending clear requires current-cycle per-purpose approval credential + resolved queue (commercial)"
+    },
+    {
+      "name": "auth[commercial]本周期凭证批准后仅该用途恢复,其他用途仍可用",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "auth[ai_training]变更前五用途可用",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "auth[ai_training]只改scope_ai_training:仅该用途pending+新周期+逐用途pending_review,汇总pending_review,其他用途不误伤",
+      "pass": true,
+      "detail": "(1, 'RC-62fb7d6a0ee43760', 'pending_review')"
+    },
+    {
+      "name": "auth[ai_training]无本周期凭证直接resolved新队列被拒(旧批准不能结案)",
+      "pass": true,
+      "detail": "sqlite3.IntegrityError: queue resolved requires current-cycle per-purpose review_approval credential for this queue row"
+    },
+    {
+      "name": "auth[ai_training]借旧周期队列/周期伪造凭证被拒",
+      "pass": true,
+      "detail": "sqlite3.IntegrityError: review approval must bind current per-purpose cycle, pending purpose and open queue row"
+    },
+    {
+      "name": "auth[ai_training]新队列配旧cycle_id凭证被拒",
+      "pass": true,
+      "detail": "sqlite3.IntegrityError: review approval must bind current per-purpose cycle, pending purpose and open queue row"
+    },
+    {
+      "name": "auth[ai_training]无本周期本用途批准直接清pending被拒",
+      "pass": true,
+      "detail": "sqlite3.IntegrityError: pending clear requires current-cycle per-purpose approval credential + resolved queue (ai_training)"
+    },
+    {
+      "name": "auth[ai_training]手动汇总review_status=approved不能替代凭证被拒",
+      "pass": true,
+      "detail": "sqlite3.IntegrityError: global approved cannot approve pending purposes; per-purpose review_approval credential required"
+    },
+    {
+      "name": "auth[ai_training]批准与清pending同批(同basis)被拒",
+      "pass": true,
+      "detail": "sqlite3.IntegrityError: pending clear requires current-cycle per-purpose approval credential + resolved queue (ai_training)"
+    },
+    {
+      "name": "auth[ai_training]本周期凭证批准后仅该用途恢复,其他用途仍可用",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "auth[redistribution]变更前五用途可用",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "auth[redistribution]只改scope_redistribution:仅该用途pending+新周期+逐用途pending_review,汇总pending_review,其他用途不误伤",
+      "pass": true,
+      "detail": "(1, 'RC-1cfc75c17df69d78', 'pending_review')"
+    },
+    {
+      "name": "auth[redistribution]无本周期凭证直接resolved新队列被拒(旧批准不能结案)",
+      "pass": true,
+      "detail": "sqlite3.IntegrityError: queue resolved requires current-cycle per-purpose review_approval credential for this queue row"
+    },
+    {
+      "name": "auth[redistribution]借旧周期队列/周期伪造凭证被拒",
+      "pass": true,
+      "detail": "sqlite3.IntegrityError: review approval must bind current per-purpose cycle, pending purpose and open queue row"
+    },
+    {
+      "name": "auth[redistribution]新队列配旧cycle_id凭证被拒",
+      "pass": true,
+      "detail": "sqlite3.IntegrityError: review approval must bind current per-purpose cycle, pending purpose and open queue row"
+    },
+    {
+      "name": "auth[redistribution]无本周期本用途批准直接清pending被拒",
+      "pass": true,
+      "detail": "sqlite3.IntegrityError: pending clear requires current-cycle per-purpose approval credential + resolved queue (redistribution)"
+    },
+    {
+      "name": "auth[redistribution]手动汇总review_status=approved不能替代凭证被拒",
+      "pass": true,
+      "detail": "sqlite3.IntegrityError: global approved cannot approve pending purposes; per-purpose review_approval credential required"
+    },
+    {
+      "name": "auth[redistribution]批准与清pending同批(同basis)被拒",
+      "pass": true,
+      "detail": "sqlite3.IntegrityError: pending clear requires current-cycle per-purpose approval credential + resolved queue (redistribution)"
+    },
+    {
+      "name": "auth[redistribution]本周期凭证批准后仅该用途恢复,其他用途仍可用",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "ds[commercial]只改commercial_use:仅该用途pending+新周期+逐用途pending_review,汇总pending_review,其他不误伤",
+      "pass": true,
+      "detail": "(1, 'RC-be7b9cd8ea31678c', 'pending_review')"
+    },
+    {
+      "name": "ds[commercial]无本周期凭证直接resolved被拒(旧批准不能结案)",
+      "pass": true,
+      "detail": "sqlite3.IntegrityError: queue resolved requires current-cycle per-purpose review_approval credential for this queue row"
+    },
+    {
+      "name": "ds[commercial]借旧周期凭证被拒",
+      "pass": true,
+      "detail": "sqlite3.IntegrityError: review approval must bind current per-purpose cycle, pending purpose and open queue row"
+    },
+    {
+      "name": "ds[commercial]无本周期本用途批准直接清pending被拒",
+      "pass": true,
+      "detail": "sqlite3.IntegrityError: pending clear requires current-cycle per-purpose approval credential + resolved queue (commercial)"
+    },
+    {
+      "name": "ds[commercial]手动汇总approved不能替代凭证被拒",
+      "pass": true,
+      "detail": "sqlite3.IntegrityError: global approved cannot approve pending purposes; per-purpose review_approval credential required"
+    },
+    {
+      "name": "ds[commercial]批准与清pending同批(同basis)被拒",
+      "pass": true,
+      "detail": "sqlite3.IntegrityError: pending clear requires current-cycle per-purpose approval credential + resolved queue (commercial)"
+    },
+    {
+      "name": "ds[commercial]本周期凭证批准后仅该用途恢复",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "ds[redistribution]只改redistribution:仅该用途pending+新周期+逐用途pending_review,汇总pending_review,其他不误伤",
+      "pass": true,
+      "detail": "(1, 'RC-268e17f1d64217d4', 'pending_review')"
+    },
+    {
+      "name": "ds[redistribution]无本周期凭证直接resolved被拒(旧批准不能结案)",
+      "pass": true,
+      "detail": "sqlite3.IntegrityError: queue resolved requires current-cycle per-purpose review_approval credential for this queue row"
+    },
+    {
+      "name": "ds[redistribution]借旧周期凭证被拒",
+      "pass": true,
+      "detail": "sqlite3.IntegrityError: review approval must bind current per-purpose cycle, pending purpose and open queue row"
+    },
+    {
+      "name": "ds[redistribution]无本周期本用途批准直接清pending被拒",
+      "pass": true,
+      "detail": "sqlite3.IntegrityError: pending clear requires current-cycle per-purpose approval credential + resolved queue (redistribution)"
+    },
+    {
+      "name": "ds[redistribution]手动汇总approved不能替代凭证被拒",
+      "pass": true,
+      "detail": "sqlite3.IntegrityError: global approved cannot approve pending purposes; per-purpose review_approval credential required"
+    },
+    {
+      "name": "ds[redistribution]批准与清pending同批(同basis)被拒",
+      "pass": true,
+      "detail": "sqlite3.IntegrityError: pending clear requires current-cycle per-purpose approval credential + resolved queue (redistribution)"
+    },
+    {
+      "name": "ds[redistribution]本周期凭证批准后仅该用途恢复",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "ds[license]变更五用途pending+汇总pending_review+逐用途pending_review",
+      "pass": true,
+      "detail": "(1, 1, 1, 1, 1, 'pending_review')"
+    },
+    {
+      "name": "ds[license]无凭证直接resolved被拒",
+      "pass": true,
+      "detail": "sqlite3.IntegrityError: queue resolved requires current-cycle per-purpose review_approval credential for this queue row"
+    },
+    {
+      "name": "ds[license]无批准直接清pending被拒",
+      "pass": true,
+      "detail": "sqlite3.IntegrityError: pending clear requires current-cycle per-purpose approval credential + resolved queue (text)"
+    },
+    {
+      "name": "ds[license]仅text凭证批准后清pending,其余四用途仍pending不错误恢复",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "ds[authorization_proof]变更五用途pending+汇总pending_review+逐用途pending_review",
+      "pass": true,
+      "detail": "(1, 1, 1, 1, 1, 'pending_review')"
+    },
+    {
+      "name": "ds[authorization_proof]无凭证直接resolved被拒",
+      "pass": true,
+      "detail": "sqlite3.IntegrityError: queue resolved requires current-cycle per-purpose review_approval credential for this queue row"
+    },
+    {
+      "name": "ds[authorization_proof]无批准直接清pending被拒",
+      "pass": true,
+      "detail": "sqlite3.IntegrityError: pending clear requires current-cycle per-purpose approval credential + resolved queue (text)"
+    },
+    {
+      "name": "ds[authorization_proof]仅text凭证批准后清pending,其余四用途仍pending不错误恢复",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "ds[expires_at]变更五用途pending+汇总pending_review+逐用途pending_review",
+      "pass": true,
+      "detail": "(1, 1, 1, 1, 1, 'pending_review')"
+    },
+    {
+      "name": "ds[expires_at]无凭证直接resolved被拒",
+      "pass": true,
+      "detail": "sqlite3.IntegrityError: queue resolved requires current-cycle per-purpose review_approval credential for this queue row"
+    },
+    {
+      "name": "ds[expires_at]无批准直接清pending被拒",
+      "pass": true,
+      "detail": "sqlite3.IntegrityError: pending clear requires current-cycle per-purpose approval credential + resolved queue (text)"
+    },
+    {
+      "name": "ds[expires_at]仅text凭证批准后清pending,其余四用途仍pending不错误恢复",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "ds[rights_status]变更五用途pending+汇总pending_review+逐用途pending_review",
+      "pass": true,
+      "detail": "(1, 1, 1, 1, 1, 'pending_review')"
+    },
+    {
+      "name": "ds[rights_status]无凭证直接resolved被拒",
+      "pass": true,
+      "detail": "sqlite3.IntegrityError: queue resolved requires current-cycle per-purpose review_approval credential for this queue row"
+    },
+    {
+      "name": "ds[rights_status]无批准直接清pending被拒",
+      "pass": true,
+      "detail": "sqlite3.IntegrityError: pending clear requires current-cycle per-purpose approval credential + resolved queue (text)"
+    },
+    {
+      "name": "ds[rights_status]仅text凭证批准后清pending,其余四用途仍pending不错误恢复",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "ds[revoked]撤销后五pending且退出可用集",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "ds[revoked]撤销不可逆",
+      "pass": true,
+      "detail": "sqlite3.IntegrityError: data_source revocation is terminal"
+    },
+    {
+      "name": "单用途变更不推进其他用途周期(text周期不变,commercial新周期)",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "text新周期批准恢复,commercial仍pending退出(不错误恢复)",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "commercial随后批准恢复,五用途可用",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "伪造批准人(与session actor不一致)被拒",
+      "pass": true,
+      "detail": "sqlite3.IntegrityError: review approval approver/basis must match session and approved_at must be today"
+    },
+    {
+      "name": "伪造批准时间(非当日)被拒",
+      "pass": true,
+      "detail": "sqlite3.IntegrityError: review approval approver/basis must match session and approved_at must be today"
+    },
+    {
+      "name": "伪造批准依据(与session basis不一致)被拒",
+      "pass": true,
+      "detail": "sqlite3.IntegrityError: review approval approver/basis must match session and approved_at must be today"
+    },
+    {
+      "name": "凭证用途与队列不一致被拒",
+      "pass": true,
+      "detail": "sqlite3.IntegrityError: review approval must bind current per-purpose cycle, pending purpose and open queue row"
+    },
+    {
+      "name": "凭证实体与队列不一致被拒",
+      "pass": true,
+      "detail": "sqlite3.IntegrityError: review approval must bind current per-purpose cycle, pending purpose and open queue row"
+    },
+    {
+      "name": "权利变更人自批(同批权利+批准)被拒",
+      "pass": true,
+      "detail": "sqlite3.IntegrityError: review approval must bind current per-purpose cycle, pending purpose and open queue row"
+    },
+    {
+      "name": "批准依据与权利变更依据相同(同批)被拒",
+      "pass": true,
+      "detail": "sqlite3.IntegrityError: review approval must bind current per-purpose cycle, pending purpose and open queue row"
+    },
+    {
+      "name": "同一语句权利变更+汇总批准被拒",
+      "pass": true,
+      "detail": "sqlite3.IntegrityError: global approved cannot approve pending purposes; per-purpose review_approval credential required"
+    },
+    {
+      "name": "同一语句批准+清pending被拒",
+      "pass": true,
+      "detail": "sqlite3.IntegrityError: global approved cannot approve pending purposes; per-purpose review_approval credential required"
+    },
+    {
+      "name": "直接改队列cycle_id被拒",
+      "pass": true,
+      "detail": "sqlite3.IntegrityError: review queue transition/identity invalid"
+    },
+    {
+      "name": "直接改队列affected_scopes被拒",
+      "pass": true,
+      "detail": "sqlite3.IntegrityError: review queue transition/identity invalid"
+    },
+    {
+      "name": "直接改队列created_by被拒",
+      "pass": true,
+      "detail": "sqlite3.IntegrityError: review queue transition/identity invalid"
+    },
+    {
+      "name": "重复插入同周期同用途队列行被拒",
+      "pass": true,
+      "detail": "sqlite3.IntegrityError: duplicate active/resolved review queue row for current cycle and purpose"
+    },
+    {
+      "name": "插入旧/伪周期队列行被拒",
+      "pass": true,
+      "detail": "sqlite3.IntegrityError: review queue must bind current per-purpose pending cycle of its entity and pending purpose"
+    },
+    {
+      "name": "插入未pending用途队列行被拒",
+      "pass": true,
+      "detail": "sqlite3.IntegrityError: review queue must bind current per-purpose pending cycle of its entity and pending purpose"
+    },
+    {
+      "name": "直接改已resolved队列结案人被拒",
+      "pass": true,
+      "detail": "sqlite3.IntegrityError: review queue transition/identity invalid"
+    },
+    {
+      "name": "直接改已resolved队列状态被拒",
+      "pass": true,
+      "detail": "sqlite3.IntegrityError: review queue transition/identity invalid"
+    },
+    {
+      "name": "删除队列行被拒",
+      "pass": true,
+      "detail": "sqlite3.IntegrityError: authorization_review_queue delete forbidden"
+    },
+    {
+      "name": "修改审批凭证被拒",
+      "pass": true,
+      "detail": "sqlite3.IntegrityError: review_approval is immutable"
+    },
+    {
+      "name": "删除审批凭证被拒",
+      "pass": true,
+      "detail": "sqlite3.IntegrityError: review_approval delete forbidden"
+    },
+    {
+      "name": "同队列重复凭证被拒",
+      "pass": true,
+      "detail": "sqlite3.IntegrityError: review approval must bind current per-purpose cycle, pending purpose and open queue row"
+    },
+    {
+      "name": "篡改尝试后正规流程仍恢复商业",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "插入授权时伪造逐用途approved被拒",
+      "pass": true,
+      "detail": "sqlite3.IntegrityError: per-purpose pending/cycle/status cannot be forged on insert"
+    },
+    {
+      "name": "插入授权时伪造逐用途周期被拒",
+      "pass": true,
+      "detail": "sqlite3.IntegrityError: per-purpose pending/cycle/status cannot be forged on insert"
+    },
+    {
+      "name": "多用途同时变更仅受影响两用途pending退出(ai_training逐用途状态未误伤)",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "多用途变更仅批准text时commercial仍退出",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "多用途变更commercial批准后恢复",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "队列拒绝后清pending被拒",
+      "pass": true,
+      "detail": "sqlite3.IntegrityError: pending clear requires current-cycle per-purpose approval credential + resolved queue (commercial)"
+    },
+    {
+      "name": "对已拒绝队列行发凭证被拒",
+      "pass": true,
+      "detail": "sqlite3.IntegrityError: review approval must bind current per-purpose cycle, pending purpose and open queue row"
+    },
+    {
+      "name": "拒绝后重新复审(新周期新队列+凭证)恢复",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "双层pending仅批准auth层仍不进商业集",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "双层pending两层都批准后恢复商业",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "凭证批准后真实范围forbidden仍不进商业集,文字可用",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "凭证入审计",
+      "pass": true,
+      "detail": ""
+    }
+  ]
+}

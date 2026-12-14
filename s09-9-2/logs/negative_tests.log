@@ -1,0 +1,36 @@
+--- negative 1: corrupt local raw, download_and_clean must re-download and restore pinned hash
+reuse verified beidasinitic/forms.csv sha256 ok
+reuse verified beidasinitic/languages.csv sha256 ok
+reuse verified beidasinitic/parameters.csv sha256 ok
+reuse verified beidasinitic/LICENSE sha256 ok
+reuse verified beidasinitic/README.md sha256 ok
+reuse verified beidasinitic/metadata.json sha256 ok
+beidasinitic 18059 18 cfabbf4d78ad06b18b707892818f101c3eff12758a63885f7d26ec03c98abdcf
+MISMATCH local liusinitic/forms.csv: sha256=1920047fc827bc140a4d13171ec5a9592a575e6b3a155466e017d89f085f0892 != pinned 7496caf7dd62373791d700c0eb05e154ed7f8d7f9c8a41fb5a9b060a07c70fca; re-downloading
+downloaded verified liusinitic/forms.csv sha256 ok
+reuse verified liusinitic/languages.csv sha256 ok
+reuse verified liusinitic/parameters.csv sha256 ok
+reuse verified liusinitic/LICENSE sha256 ok
+reuse verified liusinitic/README.md sha256 ok
+reuse verified liusinitic/metadata.json sha256 ok
+liusinitic 4302 19 ed80f0096da65f3989ed7ff0ff50107cd8b1f68ced2c646dce4603bf63358d27
+reuse verified houchinese/forms.csv sha256 ok
+reuse verified houchinese/languages.csv sha256 ok
+reuse verified houchinese/parameters.csv sha256 ok
+reuse verified houchinese/LICENSE sha256 ok
+reuse verified houchinese/README.md sha256 ok
+reuse verified houchinese/metadata.json sha256 ok
+houchinese 2789 15 9319b1dc050e438b84883941375b98776c22f492d27fe5891220cbce07ffc71d
+OK total 25150
+exit=0
+7496caf7dd62373791d700c0eb05e154ed7f8d7f9c8a41fb5a9b060a07c70fca  s09-9-1/raw/liusinitic/forms.csv
+--- negative 2: corrupt clean JSONL, validate must fail non-zero
+beidasinitic PASS 18059 languages 18 variant_keys 1675 clean_sha256 cfabbf4d78ad06b18b707892818f101c3eff12758a63885f7d26ec03c98abdcf
+Traceback (most recent call last):
+  File "/tmp/s0992-neg/s09-9-1/scripts/validate.py", line 97, in <module>
+    main()
+  File "/tmp/s0992-neg/s09-9-1/scripts/validate.py", line 61, in main
+    assert clean.stat().st_size == exp["clean_bytes"], (name, "clean bytes", clean.stat().st_size)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ('liusinitic', 'clean bytes', 1635151)
+exit=1

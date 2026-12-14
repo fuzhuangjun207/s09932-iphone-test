@@ -1,0 +1,247 @@
+run_id=run-40136bcab7f34f179d4913f5b5313d3d
+commit_sha=b3c606bf1967972223078162da05e82866c8e3f6
+head_before=b3c606bf1967972223078162da05e82866c8e3f6
+head_after=b3c606bf1967972223078162da05e82866c8e3f6
+head_final=b3c606bf1967972223078162da05e82866c8e3f6
+all_suites_accepted=true
+===== v23_evidence: /usr/bin/python3 /home/hatch/workspace/s04-v24/repo/dialect-stage3-planning/v21-revision/v24/tests/test_v23_evidence.py (exit=0) =====
+PASS 01_authorization_evidence_file_mandatory 7 hash-only/no-file/forged/wrong rejected pending; bytes approve, history=8
+PASS 02_authorization_controlled_store_read trusted store read (locator/version/read_at/reviewer/basis/ref) approves; no-store locator rejected
+PASS 03_controlled_store_counterexamples 8 store metadata/content mismatches + missing object rejected pending
+PASS 04_source_evidence_file_mandatory source: no-file/wrong/reject-without-file pending+unknown; bytes approve real with verified hash
+PASS 05_verifier_qualification_evidence_file_mandatory verifier qualification: hash-only/no-file/wrong pending; bytes approve
+PASS 06_audio_qc_evidence_file_mandatory audio QC: hash-only/wrong/forged-read pending; bytes approve with verified hash
+PASS 07_third_party_evidence_file_mandatory third-party: no-file/wrong pending; bytes approve; tampered verified hash re-blocks gate
+PASS 08_reviewer_authority_independence_retained self-review / no-authority still rejected with correct bytes; pending retained
+PASS 09_legacy_v22_approvals_downgraded_fail_closed V2.2 approvals downgraded to pending on V2.3 open; byte re-review restores
+PASS 10_production_stats_zero production all zero; standalone v24-revision-1 (not schema v7)
+{"total": 10, "passed": 10, "failed": 0, "blocked": 0}
+
+===== v23_sha_binding: /usr/bin/python3 /home/hatch/workspace/s04-v24/repo/dialect-stage3-planning/v21-revision/v24/tests/test_v23_sha_binding.py (exit=0) =====
+{"run_id": "run-sha-binding-test", "commit_sha": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa", "error": "S04_COMMIT_SHA_env_mismatch_head:env=bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb head=aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa", "all_suites_accepted": false}
+PASS 01_env_commit_sha_mismatch_rejected_without_running env S04_COMMIT_SHA=bbbbbbbb.. != HEAD -> rc=2, suites not run
+{"run_id": "run-sha-binding-test", "commit_sha": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa", "head_before": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa", "head_after": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa", "head_final": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa", "run_validation_errors": [], "total": 1, "passed": 1, "failed": 0, "blocked": 0, "all_suites_accepted": true}
+PASS 02_env_commit_sha_consistent_allowed env consistent with HEAD allowed; report/suite SHA+run_id bound
+{"run_id": "run-sha-binding-test", "commit_sha": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa", "head_before": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa", "head_after": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa", "head_final": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa", "run_validation_errors": [], "total": 1, "passed": 1, "failed": 0, "blocked": 0, "all_suites_accepted": true}
+PASS 03_env_absent_commit_sha_from_head env absent -> commit_sha taken from actual HEAD
+{"run_id": "run-sha-binding-test", "commit_sha": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa", "head_before": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa", "head_after": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa", "head_final": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa", "run_validation_errors": ["all_suites_not_accepted:False", "suite_commit_sha_mismatch:forged:bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb!=aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa", "suite_not_accepted:forged:['commit_sha_mismatch:bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb!=aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa']", "run_validation_errors_present:3", "final_report_reread_validation_failed:all_suites_not_accepted:False;run_validation_errors_present:4;suite_commit_sha_mismatch:forged:bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb!=aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa;suite_not_accepted:forged:['commit_sha_mismatch:bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb!=aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa']", "run_validation_errors_present:4"], "total": 1, "passed": 1, "failed": 0, "blocked": 0, "all_suites_accepted": false}
+PASS 04_child_suite_forged_sha_rejected child forged SHA bbbbbbbb.. rejected rc=1, visible in report
+{"run_id": "run-sha-binding-test", "commit_sha": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa", "head_before": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa", "head_after": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb", "head_final": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb", "run_validation_errors": ["head_changed_during_run:before=aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa after=bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb commit_sha=aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa", "head_changed_during_run:before=aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa after=bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb head=aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa", "head_after_mismatch:bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb!=aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa", "head_final_mismatch:bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb!=aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa", "head_unchanged_not_true:False", "all_suites_not_accepted:False", "run_validation_errors_present:1", "final_report_commit_sha_mismatch:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa!=bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb", "head_before_mismatch:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa!=bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb", "run_validation_errors_present:7", "suite_commit_sha_mismatch:good5:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa!=bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb", "suite_expected_commit_sha_mismatch:good5:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa!=bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb", "final_report_reread_validation_failed:final_report_commit_sha_mismatch:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa!=bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb;head_before_mismatch:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa!=bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb;head_unchanged_not_true:False;all_suites_not_accepted:False;run_validation_errors_present:12;suite_commit_sha_mismatch:good5:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa!=bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb;suite_expected_commit_sha_mismatch:good5:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa!=bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb", "run_validation_errors_present:12"], "total": 1, "passed": 1, "failed": 0, "blocked": 0, "all_suites_accepted": false}
+PASS 05_head_changes_during_run_rejected HEAD moved during run aaaaaaaa..->bbbbbbbb.. whole run rejected rc=1
+{"run_id": "run-sha-binding-test", "commit_sha": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa", "head_before": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa", "head_after": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa", "head_final": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa", "run_validation_errors": [], "total": 1, "passed": 1, "failed": 0, "blocked": 0, "all_suites_accepted": true}
+PASS 06_final_report_sha_mismatch_rejected final report commit/head_before/head_after/head_final/suite SHA/run_id/exit/count tampering all rejected
+PASS 07_git_head_reads_actual_checkout_head git_head() == actual git rev-parse HEAD b3c606bf1967972223078162da05e82866c8e3f6
+{"run_id": "run-sha-binding-test", "commit_sha": null, "error": "git_head_unreadable_fail_closed", "all_suites_accepted": false}
+PASS 08_unreadable_head_fails_closed unreadable HEAD fails closed rc=2, suites not run
+{"total": 8, "passed": 8, "failed": 0, "blocked": 0}
+
+===== v22_revision_regression: /usr/bin/python3 /home/hatch/workspace/s04-v24/repo/dialect-stage3-planning/v21-revision/v24/tests/test_v22_revision_regression.py (exit=0) =====
+PASS 01_real_self_declaration_not_effective register data_class=real -> claimed only, effective unknown/pending_review
+PASS 02_real_unreviewed_source_cannot_enter_D data_class_unknown_can_never_enter_D_only_real:status=pending_review:claimed=real
+PASS 03_source_file_hash_mismatch_cannot_approve_or_D source_file_sha256_mismatch_current_file_version
+PASS 04_source_review_authority_independence_and_history reviewer_lacks_authority:source_reviewer:random-person | reviewer_must_be_independent_from_submitter | approved with history rows=2
+PASS 05_synthetic_and_unknown_never_enter_D data_class_synthetic_can_never_enter_D_only_real:status=synthetic_confirmed:claimed=synthetic | data_class_unknown_can_never_enter_D_only_real:status=unknown:claimed=unknown
+PASS 06_test_fixture_labelled_not_counted_as_real_corpus fixture D/export/model recorded; real_corpus_trainable=0 fixture_D=1
+PASS 07_verifier_qualification_unreviewed_cannot_enter_C verifier_qualification_not_approved:pending_review
+PASS 08_forged_verifier_empty_material_empty_qualification_rejected verifier_identity_not_found_forged_or_unregistered | empty material rejected | empty qualification rejected
+PASS 09_verification_bound_to_wrong_audio_rejected verification_audio_version_mismatch:submitted_derived=derived_wrong current_derived=derived_ddb206efb60141bc
+PASS 10_verifier_qualification_scope_and_reviewer_authority verifier_qualification_scope_mismatch_dialect_point
+PASS 11_pure_sine_fails_qc_and_human_cannot_override dominant=0.996 ['pure_tone_or_single_frequency_signal:dominant_ratio=0.996'] | qc_automated_failed_cannot_human_approve:["pure_tone_or_single_frequency_signal:dominant_ratio=0.996"]
+PASS 12_silence_fails_qc ['silence_or_too_quiet_no_voice', 'pure_tone_or_single_frequency_signal:dominant_ratio=1.000']
+PASS 13_unrelated_wav_wrong_derived_wrong_sha_qc_denied unrelated WAV / wrong derived / wrong expected SHA all denied, attempts recorded
+PASS 14_multi_bgm_noise_voice_unknown_cannot_enter_C_or_D audio_qc_human_review_not_approved:pending_review;voice_presence_not_confirmed:unknown_requires_human_review;multi_speaker_unresolved:unknown;background_music_unresolved:unknown;noise_unresolved:unknown; unknown/multiple/BGM/noise unresolved all blocked, then approved
+PASS 15_qc_self_confirmation_and_unqualified_reviewer_rejected multi_speaker cannot be self-confirmed at QC submission; it starts unknown and needs human review | reviewer_lacks_authority:qc_reviewer:operator-test;reviewer_must_be_independent_from_submitter
+PASS 16_audio_change_invalidates_old_qc_and_stale_verification old QC invalidated (history kept rows=1), stale verification blocked C
+PASS 17_same_person_strict_nonempty_basis_reviewer_evidence 8 invalid same-person relations rejected; strict valid accepted
+PASS 18_authorization_evidence_default_pending_forged_valid_rejected pending evidence gate denied ['creator_grant_evidence_pending_review_for_transcribe', 'speaker_grant_evidence_pending_review_for_transcribe'] | forged valid rejected
+PASS 19_authorization_review_authority_independence_history reviewer_lacks_authority:authorization_reviewer:nobody | reviewer_must_be_independent_from_submitter | approved, history rows=10
+PASS 20_authorization_subject_scope_hash_binding subject/scope submission mismatch + tampered hash gate + review hash mismatch denied
+PASS 21_third_party_none_confirmed_requires_reviewable_material bare string rejected; pending claim blocks gate; hash mismatch denied; approved clears
+PASS 22_evidence_replacement_invalidates_token_and_job old token denied (gate_token_invalidated_evidence_changed;authorization_changed_since_gate_token_issued); old job denied; replaced evidence pending; history kept
+PASS 23_source_invalidation_downgrades_real_and_blocks_export real downgraded to unknown, export blocked: data_class_unknown_can_never_enter_D_only_real:status=pending_review:claimed=real
+PASS 24_direct_db_real_class_update_blocked sqlite trigger blocks direct data_class=real
+PASS 25_reviewer_roles_cannot_be_self_granted reviewer_role_grant_requires_admin:self | reviewer_role_grant_requires_admin:operator-test
+PASS 26_migration_from_v21r_conservative migrated={'resource': 1, 'rights_holder': 1, 'authorization': 1} real->unknown/pending evidence pending
+PASS 27_revoke_cascade_still_enforced cascade derived=4 cleanup=6
+PASS 28_production_stats_zero production all zero, schema v24-revision-1 standalone
+{"total": 28, "passed": 28, "failed": 0, "blocked": 0}
+
+===== run_all_robustness: /usr/bin/python3 /home/hatch/workspace/s04-v24/repo/dialect-stage3-planning/v21-revision/v24/tests/test_run_all_robustness.py (exit=0) =====
+PASS 01_good_suite_accepted exit0 + fresh bound JSON accepted
+PASS 02_subprocess_failure_runner_fails_despite_pass_json JSON claims PASS but exit=3 -> runner fails, no PASS accepted
+PASS 03_subprocess_timeout_runner_fails timeout -> runner fails
+PASS 04_missing_result_json_runner_fails exit0 but JSON missing -> runner fails
+PASS 05_corrupt_result_json_runner_fails corrupt JSON -> runner fails
+PASS 06_stale_json_not_misread stale JSON in staging wiped, not misread
+PASS 07_run_id_and_commit_sha_mismatch_rejected run/commit mismatch rejected: ['run_id_mismatch:old-run!=run-robustness-test', 'commit_sha_mismatch:bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb!=aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa']
+PASS 08_count_mismatch_fail_blocked_rejected count mismatch + FAIL/BLOCKED items rejected
+PASS 09_spawn_failure_runner_fails missing script / spawn failure -> runner fails
+{"total": 9, "passed": 9, "failed": 0, "blocked": 0}
+
+===== v21_revision_regression: /usr/bin/python3 /home/hatch/workspace/s04-v24/repo/dialect-stage3-planning/v21-revision/v24/tests/test_v21_revision_regression.py (exit=0) =====
+PASS 01_channels_11_and_extension channels=12 after extension
+PASS 02_search_plan_by_admin_levels_lawful_only plan_entries=12 fetches=False
+PASS 03_creator_grant_does_not_substitute_speaker speaker-missing denied for 8 voice/content ops; video_download allowed
+PASS 04_speaker_authorization_expired_denied speaker_grant_expired_for_transcribe
+PASS 05_download_grant_is_not_audio_extract_grant creator_grant_missing_for_audio_extract;speaker_grant_missing_for_audio_extract
+PASS 06_transcribe_grant_is_not_ai_training_grant resource_not_D_trainable:A_discovered;creator_grant_missing_for_ai_training;speaker_grant_missing_for_ai_training
+PASS 07_public_video_without_training_grant_denied resource_not_D_trainable:A_discovered;creator_grant_missing_for_ai_training;speaker_grant_missing_for_ai_training (public visibility is not authorization)
+PASS 08_third_party_unknown_enters_pending_review_not_assumed_absent third_party_status_pending_review
+PASS 09_third_party_bgm_rights_unclear_blocks_then_clears third_party_content[background_music]_grant_missing_for_transcribe -> allowed after BGM holder grants transcribe
+PASS 10_grant_requires_subject_scope_evidence_validity_revoke_condition missing scope/evidence/validity/revoke-condition/invalid-evidence all rejected
+PASS 11_all_nine_operation_entries_go_through_gate 9/9 ops denied without grants; 8/8 non-D ops allowed with grants; audit=48
+PASS 12_direct_underlying_processor_call_bypassing_gate_denied gate_token_missing_or_invalid_direct_call_forbidden | gate_token_missing_or_invalid_direct_call_forbidden
+PASS 13_direct_db_state_field_update_bypassing_state_machine_blocked sqlite trigger aborted direct UPDATE: direct state change forbidden; use state machine transition()
+PASS 14_state_machine_no_auto_upgrade_no_skip A->C, A->D, B->D denied; A->B recorded with actor/time/reason
+PASS 15_full_training_grant_but_no_native_verification_blocks_C native_speaker_verification_incomplete:requires_local_native_verifier+confirmed_point+IPA+tone+mandarin_gloss;audio_qc_not_passed
+PASS 16_synthetic_and_unknown_can_never_enter_D data_class_synthetic_can_never_enter_D_only_real | data_class_unknown_can_never_enter_D_only_real
+PASS 17_real_class_full_chain_reaches_D_dataset_and_model_recorded D reached by test-constructed real-class fixture only; dataset=dataset_2d4b5bc2e38d48e7
+PASS 18_creator_revoke_full_withdrawal_cascade_and_model_impact frozen_jobs=1 derived_marked=8 cleanup=10 model_handling=requires_takedown_pending_assessment
+PASS 19_old_job_cannot_continue_after_revocation job_not_runnable_status_frozen
+PASS 20_authorization_change_invalidates_pending_job authorization_changed_since_job_created_old_grant_not_reusable
+PASS 21_duplicate_url_duplicate_file_suspect_repost url_dup + sha256_dup + title_fingerprint_repost_suspect; links=['same_content_sha256', 'same_title_fingerprint_suspect_repost']
+PASS 22_manual_correction_requires_basis manual correction requires region_basis (依据)
+PASS 23_illegal_search_entry_and_unauthorized_download_refused illegal method/entry + unregistered download + unauthorized download all refused
+PASS 24_unknown_classification_never_guessed candidate point/category stay unknown; third-party pending_review
+PASS 25_same_name_creator_speaker_requires_same_person_verification creator and speaker with same name require identity_relation='same_person_verified:<basis>'; creator authorization never auto-represents the speaker
+PASS 26_four_state_and_real_synthetic_unknown_stats_separate_production_zero fixture_db_stats={'A_discovered': 21, 'B_authorized': 2, 'C_verified': 2, 'D_trainable': 1}/{'real': 3, 'synthetic': 1, 'unknown': 22}; production all zero
+PASS 27_audit_log_binds_resource_holder_permission_evidence_version_actor audit_rows=530 gated_rows=421 bound to resource/holder/permission/evidence_version/actor
+PASS 28_v21_db_migration_conservative_no_auto_upgrade migrated={'resource': 1, 'rights_holder': 1, 'authorization': 1}; restart A/pending_review; old grant pending
+PASS 29_registered_institution_holder_must_also_grant institution[institution]_grant_missing_for_transcribe
+{"total": 29, "passed": 29, "failed": 0, "blocked": 0}
+
+===== original_v21_22_regression: /usr/bin/python3 /home/hatch/workspace/s04-v24/repo/dialect-stage3-planning/v21-revision/v24/tests/test_original22_regression.py (exit=0) =====
+{
+  "total": 22,
+  "passed": 22,
+  "failed": 0,
+  "blocked": 0,
+  "results": [
+    {
+      "name": "11 channels",
+      "result": "PASS"
+    },
+    {
+      "name": "search plan 11 lawful queries",
+      "result": "PASS"
+    },
+    {
+      "name": "discovery A only",
+      "result": "PASS"
+    },
+    {
+      "name": "unknown classification not guessed",
+      "result": "PASS"
+    },
+    {
+      "name": "duplicate url detected",
+      "result": "PASS"
+    },
+    {
+      "name": "repost suspect by title fingerprint",
+      "result": "PASS"
+    },
+    {
+      "name": "grant without evidence rejected",
+      "result": "PASS"
+    },
+    {
+      "name": "creator grant does NOT substitute speaker",
+      "result": "PASS"
+    },
+    {
+      "name": "cannot jump A->D",
+      "result": "PASS"
+    },
+    {
+      "name": "B blocked without speaker transcribe grant",
+      "result": "PASS"
+    },
+    {
+      "name": "B after creator+speaker grants",
+      "result": "PASS"
+    },
+    {
+      "name": "C blocked without native verification",
+      "result": "PASS"
+    },
+    {
+      "name": "C after native verification",
+      "result": "PASS"
+    },
+    {
+      "name": "D blocked: unknown data_class isolated",
+      "result": "PASS"
+    },
+    {
+      "name": "synthetic counted separately",
+      "result": "PASS"
+    },
+    {
+      "name": "real corpus trainable still 0",
+      "result": "PASS"
+    },
+    {
+      "name": "expired grant fails",
+      "result": "PASS"
+    },
+    {
+      "name": "third-party content blocks training",
+      "result": "PASS"
+    },
+    {
+      "name": "revoke downgrades to A",
+      "result": "PASS"
+    },
+    {
+      "name": "wav QC sha+pass",
+      "result": "PASS"
+    },
+    {
+      "name": "audit trail recorded",
+      "result": "PASS"
+    },
+    {
+      "name": "manual correction requires basis",
+      "result": "PASS"
+    }
+  ],
+  "stats": {
+    "by_state": {
+      "A_discovered": 5,
+      "B_authorized": 0,
+      "C_verified": 0,
+      "D_trainable": 0
+    },
+    "by_data_class": {
+      "real": 0,
+      "synthetic": 1,
+      "unknown": 4
+    },
+    "discovered": 5,
+    "authorized": 0,
+    "verified": 0,
+    "trainable": 0,
+    "real_corpus_trainable": 0,
+    "note": "discovered/public-video counts are NOT real dialect points or real corpus"
+  },
+  "suite": "original_v21_22_regression",
+  "note": "all fixtures synthetic/example.invalid; real discovered/authorized/corpus = 0 in production",
+  "run_id": "run-40136bcab7f34f179d4913f5b5313d3d",
+  "commit_sha": "b3c606bf1967972223078162da05e82866c8e3f6"
+}
+
+===== v24_final_report: /usr/bin/python3 /home/hatch/workspace/s04-v24/repo/dialect-stage3-planning/v21-revision/v24/tests/test_v24_final_report.py (exit=0) =====
+{"run_id": "run-v24-final-report-test", "commit_sha": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa", "head_before": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa", "head_after": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa", "head_final": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb", "run_validation_errors": ["final_report_reread_validation_failed:final_report_commit_sha_mismatch:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa!=bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb;head_before_mismatch:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa!=bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb;head_changed_during_run:before=aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa after=aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa head=bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb;head_after_mismatch:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa!=bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb;head_final_mismatch:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa!=bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb;suite_commit_sha_mismatch:good-reread-head-changes:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa!=bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb;suite_expected_commit_sha_mismatch:good-reread-head-changes:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa!=bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb", "final_report_commit_sha_mismatch:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa!=bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb", "head_before_mismatch:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa!=bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb", "head_changed_during_run:before=aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa after=aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa head=bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb", "head_after_mismatch:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa!=bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb", "head_final_mismatch:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa!=bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb", "suite_commit_sha_mismatch:good-reread-head-changes:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa!=bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb", "suite_expected_commit_sha_mismatch:good-reread-head-changes:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa!=bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"], "total": 1, "passed": 1, "failed": 0, "blocked": 0, "all_suites_accepted": false}
+PASS 01_reread_head_change_rewrites_disk_report_as_failure first write ok, re-read HEAD aaaaaaaa..->bbbbbbbb..: rc=1, disk report rewritten as failure, errors+log recorded
+{"run_id": "run-v24-final-report-test", "commit_sha": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa", "head_before": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa", "head_after": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa", "head_final": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa", "run_validation_errors": [], "total": 1, "passed": 1, "failed": 0, "blocked": 0, "all_suites_accepted": true}
+PASS 02_validate_final_report_all_four_sha_fields tampering any of commit_sha/head_before/head_after/head_final (or deleting head_final) rejected
+{"run_id": "run-v24-final-report-test", "commit_sha": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa", "head_before": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa", "head_after": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa", "head_final": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa", "run_validation_errors": [], "total": 1, "passed": 1, "failed": 0, "blocked": 0, "all_suites_accepted": true}
+PASS 03_validate_final_report_suite_sha_run_id_and_state suite SHA/run_id and acceptance-state tampering rejected
+{"run_id": "run-v24-final-report-test", "commit_sha": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa", "head_before": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa", "head_after": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa", "head_final": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb", "run_validation_errors": ["final_report_commit_sha_mismatch:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa!=bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb", "head_before_mismatch:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa!=bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb", "head_changed_during_run:before=aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa after=aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa head=bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb", "head_after_mismatch:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa!=bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb", "head_unchanged_not_true:False", "suite_commit_sha_mismatch:good-head-final-moves:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa!=bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb", "suite_expected_commit_sha_mismatch:good-head-final-moves:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa!=bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb", "final_report_reread_validation_failed:final_report_commit_sha_mismatch:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa!=bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb;head_before_mismatch:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa!=bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb;head_changed_during_run:before=aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa after=aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa head=bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb;head_after_mismatch:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa!=bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb;head_unchanged_not_true:False;all_suites_not_accepted:False;run_validation_errors_present:7;suite_commit_sha_mismatch:good-head-final-moves:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa!=bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb;suite_expected_commit_sha_mismatch:good-head-final-moves:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa!=bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb", "all_suites_not_accepted:False", "run_validation_errors_present:7"], "total": 1, "passed": 1, "failed": 0, "blocked": 0, "all_suites_accepted": false}
+PASS 04_head_final_written_before_final_validation head_final=bbbbbbbb.. validated before persist, rc=1
+{"run_id": "run-v24-final-report-test", "commit_sha": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa", "head_before": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa", "head_after": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa", "head_final": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa", "run_validation_errors": ["final_report_reread_validation_failed:head_final_mismatch:bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb!=aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa", "head_final_mismatch:bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb!=aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"], "total": 1, "passed": 1, "failed": 0, "blocked": 0, "all_suites_accepted": false}
+PASS 05_reread_disk_tamper_rewrites_failure_report disk head_final tamper caught on re-read, rc=1, failure persisted
+{"run_id": "run-v24-final-report-test", "commit_sha": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa", "head_before": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa", "head_after": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa", "head_final": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa", "run_validation_errors": [], "total": 1, "passed": 1, "failed": 0, "blocked": 0, "all_suites_accepted": true}
+PASS 06_good_run_report_consistent_and_accepted unchanged HEAD: passing report persists and re-validates
+{"total": 6, "passed": 6, "failed": 0, "blocked": 0}

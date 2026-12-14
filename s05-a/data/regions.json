@@ -1,0 +1,326 @@
+{
+  "version": "s05-a-1",
+  "source_note": "省级清单为34个省级行政区名称清单；江西为首个样板区域，仅列示例市/县/乡镇节点，不是全国乡镇完整覆盖，运营前须以官方行政区划数据核验更新。方言点为候选标签，未经人工核验不得确认。",
+  "coverage": {
+    "provincial_level_count": 34,
+    "nationwide_township_complete": false,
+    "sample_region": "江西省（赣语首个样板区域，候选资源目录）"
+  },
+  "provinces": [
+    {
+      "id": "prov-01",
+      "name": "北京市",
+      "level": "province"
+    },
+    {
+      "id": "prov-02",
+      "name": "天津市",
+      "level": "province"
+    },
+    {
+      "id": "prov-03",
+      "name": "河北省",
+      "level": "province"
+    },
+    {
+      "id": "prov-04",
+      "name": "山西省",
+      "level": "province"
+    },
+    {
+      "id": "prov-05",
+      "name": "内蒙古自治区",
+      "level": "province"
+    },
+    {
+      "id": "prov-06",
+      "name": "辽宁省",
+      "level": "province"
+    },
+    {
+      "id": "prov-07",
+      "name": "吉林省",
+      "level": "province"
+    },
+    {
+      "id": "prov-08",
+      "name": "黑龙江省",
+      "level": "province"
+    },
+    {
+      "id": "prov-09",
+      "name": "上海市",
+      "level": "province"
+    },
+    {
+      "id": "prov-10",
+      "name": "江苏省",
+      "level": "province"
+    },
+    {
+      "id": "prov-11",
+      "name": "浙江省",
+      "level": "province"
+    },
+    {
+      "id": "prov-12",
+      "name": "安徽省",
+      "level": "province"
+    },
+    {
+      "id": "prov-13",
+      "name": "福建省",
+      "level": "province"
+    },
+    {
+      "id": "prov-14",
+      "name": "江西省",
+      "level": "province"
+    },
+    {
+      "id": "prov-15",
+      "name": "山东省",
+      "level": "province"
+    },
+    {
+      "id": "prov-16",
+      "name": "河南省",
+      "level": "province"
+    },
+    {
+      "id": "prov-17",
+      "name": "湖北省",
+      "level": "province"
+    },
+    {
+      "id": "prov-18",
+      "name": "湖南省",
+      "level": "province"
+    },
+    {
+      "id": "prov-19",
+      "name": "广东省",
+      "level": "province"
+    },
+    {
+      "id": "prov-20",
+      "name": "广西壮族自治区",
+      "level": "province"
+    },
+    {
+      "id": "prov-21",
+      "name": "海南省",
+      "level": "province"
+    },
+    {
+      "id": "prov-22",
+      "name": "重庆市",
+      "level": "province"
+    },
+    {
+      "id": "prov-23",
+      "name": "四川省",
+      "level": "province"
+    },
+    {
+      "id": "prov-24",
+      "name": "贵州省",
+      "level": "province"
+    },
+    {
+      "id": "prov-25",
+      "name": "云南省",
+      "level": "province"
+    },
+    {
+      "id": "prov-26",
+      "name": "西藏自治区",
+      "level": "province"
+    },
+    {
+      "id": "prov-27",
+      "name": "陕西省",
+      "level": "province"
+    },
+    {
+      "id": "prov-28",
+      "name": "甘肃省",
+      "level": "province"
+    },
+    {
+      "id": "prov-29",
+      "name": "青海省",
+      "level": "province"
+    },
+    {
+      "id": "prov-30",
+      "name": "宁夏回族自治区",
+      "level": "province"
+    },
+    {
+      "id": "prov-31",
+      "name": "新疆维吾尔自治区",
+      "level": "province"
+    },
+    {
+      "id": "prov-32",
+      "name": "台湾省",
+      "level": "province"
+    },
+    {
+      "id": "prov-33",
+      "name": "香港特别行政区",
+      "level": "province"
+    },
+    {
+      "id": "prov-34",
+      "name": "澳门特别行政区",
+      "level": "province"
+    }
+  ],
+  "jiangxi_sample": {
+    "province": "江西省",
+    "cities": [
+      {
+        "name": "南昌市",
+        "counties": [
+          {
+            "name": "南昌县",
+            "townships": [
+              "莲塘镇"
+            ]
+          },
+          {
+            "name": "新建区",
+            "townships": [
+              "长堎街道"
+            ]
+          }
+        ]
+      },
+      {
+        "name": "赣州市",
+        "counties": [
+          {
+            "name": "赣县区",
+            "townships": [
+              "梅林镇"
+            ]
+          },
+          {
+            "name": "于都县",
+            "townships": [
+              "贡江镇"
+            ]
+          }
+        ]
+      },
+      {
+        "name": "吉安市",
+        "counties": [
+          {
+            "name": "吉安县",
+            "townships": [
+              "敦厚镇"
+            ]
+          },
+          {
+            "name": "泰和县",
+            "townships": [
+              "澄江镇"
+            ]
+          }
+        ]
+      },
+      {
+        "name": "上饶市",
+        "counties": [
+          {
+            "name": "鄱阳县",
+            "townships": [
+              "鄱阳镇"
+            ]
+          },
+          {
+            "name": "婺源县",
+            "townships": [
+              "紫阳镇"
+            ]
+          }
+        ]
+      },
+      {
+        "name": "九江市",
+        "counties": [
+          {
+            "name": "修水县",
+            "townships": [
+              "义宁镇"
+            ]
+          },
+          {
+            "name": "都昌县",
+            "townships": [
+              "都昌镇"
+            ]
+          }
+        ]
+      },
+      {
+        "name": "抚州市",
+        "counties": [
+          {
+            "name": "临川区",
+            "townships": [
+              "上顿渡镇"
+            ]
+          },
+          {
+            "name": "南丰县",
+            "townships": [
+              "琴城镇"
+            ]
+          }
+        ]
+      }
+    ],
+    "candidate_dialect_points": [
+      {
+        "name": "南昌候选点",
+        "city": "南昌市",
+        "candidate_label": "赣语候选（待人工核验）",
+        "verification_status": "unknown"
+      },
+      {
+        "name": "赣州候选点",
+        "city": "赣州市",
+        "candidate_label": "客家话/赣语交界候选（待人工核验）",
+        "verification_status": "unknown"
+      },
+      {
+        "name": "吉安候选点",
+        "city": "吉安市",
+        "candidate_label": "赣语候选（待人工核验）",
+        "verification_status": "unknown"
+      },
+      {
+        "name": "婺源候选点",
+        "city": "上饶市",
+        "candidate_label": "徽语候选（待人工核验）",
+        "verification_status": "unknown"
+      },
+      {
+        "name": "修水候选点",
+        "city": "九江市",
+        "candidate_label": "赣语候选（待人工核验）",
+        "verification_status": "unknown"
+      },
+      {
+        "name": "临川候选点",
+        "city": "抚州市",
+        "candidate_label": "赣语候选（待人工核验）",
+        "verification_status": "unknown"
+      }
+    ]
+  }
+}

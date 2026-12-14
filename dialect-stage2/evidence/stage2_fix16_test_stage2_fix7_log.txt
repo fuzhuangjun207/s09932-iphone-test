@@ -1,0 +1,46 @@
+PASS A1 运行时connect传入schema_sql被拒(TypeError,无初始化窗口) TypeError: connect() got an unexpected keyword argument 'schema_sql'
+PASS A1b 攻击未创建文件 
+PASS A2 运行时connect不存在文件被拒且不创建空文件 FileNotFoundError: database does not exist (runtime connect never creates or initializes one): /tmp/fix16-regression-99zfl248/fix7.sqlite.attack
+PASS A2b 文件仍不存在 
+PASS A3 运行时connect(':memory:')被拒 ValueError: runtime connect requires an initialized database file path; in-memory/URI databases are not supported (fail-closed)
+PASS A4 伪造环境变量无运维服务调用初始化CLI被拒且无文件 {"error": "FileNotFoundError: [Errno 2] No such file or directory"}
+PASS A5 错误运维环境值调用初始化CLI被拒 {"error": "FileNotFoundError: [Errno 2] No such file or directory"}
+PASS A6 普通调用方直接import调用initialize_database被拒(无运维服务) FileNotFoundError: [Errno 2] No such file or directory
+PASS A7 初始化CLI拒绝--schema任意SQL选项 {"error": "usage: init_database.py [--socket <path>] [--migrate] <db_path> (no schema/SQL options)"}
+PASS A8 初始化CLI拒绝额外SQL参数 {"error": "usage: init_database.py [--socket <path>] [--migrate] <db_path> (no schema/SQL options)"}
+PASS A9 无运维环境调用迁移入口被拒 {"error": "FileNotFoundError: [Errno 2] No such file or directory"}
+PASS A10 部分初始化库(仅schema_version)运行时connect被拒 RuntimeError: database is not initialized (fail-closed): /tmp/fix16-regression-99zfl248/fix7.sqlite.partial: no such table: session_context
+PASS A11 空文件运行时connect被拒 RuntimeError: database is not initialized (fail-closed): /tmp/fix16-regression-99zfl248/fix7.sqlite.empty: no such table: schema_version
+PASS B1 运维初始化CLI成功 {"initialized": "/tmp/fix16-regression-99zfl248/fix7.sqlite", "schema_version": 7, "schema_sha256": "3469c6fc445d922a04987d88fece7f3c92d8132b8ff53fe1cc5fb2209122b9f4", "operator_uid": 0, "peer_uid": 0
+PASS B2 schema版本=7且表19/触发器88/视图14 version=7 counts={'table': 19, 'trigger': 88, 'view': 14}
+PASS B3 关键守卫触发器齐全 
+PASS B4 初始化文件权限0600 0o100600
+PASS B5 钉住哈希与仓库schema.sql一致 
+PASS B6 初始化后运行时DDL DROP TRIGGER被拒(authorizer已启用) sqlite3.DatabaseError: not authorized
+PASS B7 初始化后运行时CREATE TABLE被拒 sqlite3.DatabaseError: not authorized
+PASS B8 初始化后改internal_audit_write被拒 sqlite3.DatabaseError: not authorized
+PASS B9 初始化后直写audit_log被拒 sqlite3.DatabaseError: not authorized
+PASS B10 初始化后改pending_cycle被拒 sqlite3.DatabaseError: not authorized
+PASS B11 初始化不返回未保护连接(仅结果字典) {'initialized': '/tmp/fix16-regression-99zfl248/fix7.sqlite.second', 'schema_version': 7, 'schema_sha256': '3469c6fc445d922a04987d88fece7f3c92d8132b8ff53fe1cc5fb2209122b9f4', 'operator_uid': 0, 'peer_uid': 0}
+PASS B12 第二库运行时连接同样已锁定 sqlite3.DatabaseError: not authorized
+PASS B13 初始化拒绝覆盖已有库且原库不变 {"error": "PermissionError: FileExistsError: refusing to initialize over existing file: /tmp/fix16-regression-99zfl248/fix7.sqlite"}
+PASS B14 错误schema版本运行时connect被拒 RuntimeError: database is not fully initialized (fail-closed): /tmp/fix16-regression-99zfl248/fix7.sqlite.wrongver: schema_version=6
+PASS B15 迁移入口fail-closed拒绝且文件不变 {"error": "PermissionError: RuntimeError: no bundled migration scripts; refusing to migrate /tmp/fix16-regression-99zfl248/fix7.sqlite (file unchanged). Migrations must be added as pinned, hash-verifi
+PASS B16 部分初始化库迁移被拒 {"error": "PermissionError: RuntimeError: no bundled migration scripts; refusing to migrate /tmp/fix16-regression-99zfl248/fix7.sqlite.partial (file unchanged). Migrations must be added as pinned, has
+PASS B17 迁移失败后部分库仍不可作业务库 RuntimeError: database is not initialized (fail-closed): /tmp/fix16-regression-99zfl248/fix7.sqlite.partial: no such table: session_context
+PASS C1 前置五用途可用 
+PASS C2 权利变更生成复审队列且商业退出 
+PASS C3 独立批准+结案+独立清除后恢复(范围仍unknown故商业仍退出,其他可用) 
+PASS C4 旧周期凭证不能清新pending sqlite3.IntegrityError: pending clear requires current-cycle per-purpose approval credential + resolved queue (commercial)
+PASS C5 本周期批准后商业恢复 
+PASS C6 五用途分别批准恢复全部可用 
+PASS C7 审计完整且内部标志复位 11
+PASS D1 重开后authorizer仍拒绝DDL sqlite3.DatabaseError: not authorized
+PASS D2 重开后仍拒绝改内部标志 sqlite3.DatabaseError: not authorized
+PASS D3 重开后正常业务写入可用 
+PASS D4 初始化父目录不存在时失败且不产生文件 {"error": "RuntimeError: init service db_dir mismatch: /tmp/fix16-regression-99zfl248 != requested /tmp/fix16-regression-99zfl248/fix7-no-such-dir"}
+PASS D5 初始化无临时文件残留 []
+PASS D6 运行时connect目录路径被拒 FileNotFoundError: database does not exist (runtime connect never creates or initializes one): /tmp/fix16-regression-99zfl248
+PASS D7 全部攻击/失败后主库仍可运行时打开且数据完好 
+
+44/44 PASS db=/tmp/fix16-regression-99zfl248/fix7.sqlite json=/tmp/fix16-regression-99zfl248/fix7.json

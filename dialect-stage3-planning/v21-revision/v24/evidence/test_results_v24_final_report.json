@@ -1,0 +1,42 @@
+{
+  "suite": "v24_final_report",
+  "total": 6,
+  "passed": 6,
+  "failed": 0,
+  "blocked": 0,
+  "results": [
+    {
+      "name": "01_reread_head_change_rewrites_disk_report_as_failure",
+      "result": "PASS",
+      "detail": "first write ok, re-read HEAD aaaaaaaa..->bbbbbbbb..: rc=1, disk report rewritten as failure, errors+log recorded"
+    },
+    {
+      "name": "02_validate_final_report_all_four_sha_fields",
+      "result": "PASS",
+      "detail": "tampering any of commit_sha/head_before/head_after/head_final (or deleting head_final) rejected"
+    },
+    {
+      "name": "03_validate_final_report_suite_sha_run_id_and_state",
+      "result": "PASS",
+      "detail": "suite SHA/run_id and acceptance-state tampering rejected"
+    },
+    {
+      "name": "04_head_final_written_before_final_validation",
+      "result": "PASS",
+      "detail": "head_final=bbbbbbbb.. validated before persist, rc=1"
+    },
+    {
+      "name": "05_reread_disk_tamper_rewrites_failure_report",
+      "result": "PASS",
+      "detail": "disk head_final tamper caught on re-read, rc=1, failure persisted"
+    },
+    {
+      "name": "06_good_run_report_consistent_and_accepted",
+      "result": "PASS",
+      "detail": "unchanged HEAD: passing report persists and re-validates"
+    }
+  ],
+  "note": "simulated HEAD values only in persistence tests; real run binds actual git HEAD; real dialect data = 0",
+  "run_id": "run-40136bcab7f34f179d4913f5b5313d3d",
+  "commit_sha": "b3c606bf1967972223078162da05e82866c8e3f6"
+}

@@ -1,0 +1,52 @@
+{
+  "suite": "v23_sha_binding",
+  "total": 8,
+  "passed": 8,
+  "failed": 0,
+  "blocked": 0,
+  "results": [
+    {
+      "name": "01_env_commit_sha_mismatch_rejected_without_running",
+      "result": "PASS",
+      "detail": "env S04_COMMIT_SHA=bbbbbbbb.. != HEAD -> rc=2, suites not run"
+    },
+    {
+      "name": "02_env_commit_sha_consistent_allowed",
+      "result": "PASS",
+      "detail": "env consistent with HEAD allowed; report/suite SHA+run_id bound"
+    },
+    {
+      "name": "03_env_absent_commit_sha_from_head",
+      "result": "PASS",
+      "detail": "env absent -> commit_sha taken from actual HEAD"
+    },
+    {
+      "name": "04_child_suite_forged_sha_rejected",
+      "result": "PASS",
+      "detail": "child forged SHA bbbbbbbb.. rejected rc=1, visible in report"
+    },
+    {
+      "name": "05_head_changes_during_run_rejected",
+      "result": "PASS",
+      "detail": "HEAD moved during run aaaaaaaa..->bbbbbbbb.. whole run rejected rc=1"
+    },
+    {
+      "name": "06_final_report_sha_mismatch_rejected",
+      "result": "PASS",
+      "detail": "final report commit/head_before/head_after/head_final/suite SHA/run_id/exit/count tampering all rejected"
+    },
+    {
+      "name": "07_git_head_reads_actual_checkout_head",
+      "result": "PASS",
+      "detail": "git_head() == actual git rev-parse HEAD b3c606bf1967972223078162da05e82866c8e3f6"
+    },
+    {
+      "name": "08_unreadable_head_fails_closed",
+      "result": "PASS",
+      "detail": "unreadable HEAD fails closed rc=2, suites not run"
+    }
+  ],
+  "note": "simulated HEAD values only in binding tests; real run binds actual git HEAD; real dialect data = 0",
+  "run_id": "run-40136bcab7f34f179d4913f5b5313d3d",
+  "commit_sha": "b3c606bf1967972223078162da05e82866c8e3f6"
+}

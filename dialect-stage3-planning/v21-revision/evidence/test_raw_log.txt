@@ -1,0 +1,150 @@
+===== v21_revision: python3 tests/test_v21_revision.py (exit=0) =====
+PASS 01_channels_11_and_extension channels=12 after extension
+PASS 02_search_plan_by_admin_levels_lawful_only plan_entries=12 fetches=False
+PASS 03_creator_grant_does_not_substitute_speaker speaker-missing denied for 8 voice/content ops; video_download allowed
+PASS 04_speaker_authorization_expired_denied speaker_grant_expired_for_transcribe
+PASS 05_download_grant_is_not_audio_extract_grant creator_grant_missing_for_audio_extract;speaker_grant_missing_for_audio_extract
+PASS 06_transcribe_grant_is_not_ai_training_grant resource_not_D_trainable:A_discovered;creator_grant_missing_for_ai_training;speaker_grant_missing_for_ai_training
+PASS 07_public_video_without_training_grant_denied resource_not_D_trainable:A_discovered;creator_grant_missing_for_ai_training;speaker_grant_missing_for_ai_training (public visibility is not authorization)
+PASS 08_third_party_unknown_enters_pending_review_not_assumed_absent third_party_status_pending_review
+PASS 09_third_party_bgm_rights_unclear_blocks_then_clears third_party_content[background_music]_grant_missing_for_transcribe -> allowed after BGM holder grants transcribe
+PASS 10_grant_requires_subject_scope_evidence_validity_revoke_condition missing scope/evidence/validity/revoke-condition/invalid-evidence all rejected
+PASS 11_all_nine_operation_entries_go_through_gate 9/9 ops denied without grants; 8/8 non-D ops allowed with grants; audit=48
+PASS 12_direct_underlying_processor_call_bypassing_gate_denied gate_token_missing_or_invalid_direct_call_forbidden | gate_token_missing_or_invalid_direct_call_forbidden
+PASS 13_direct_db_state_field_update_bypassing_state_machine_blocked sqlite trigger aborted direct UPDATE: direct state change forbidden; use state machine transition()
+PASS 14_state_machine_no_auto_upgrade_no_skip A->C, A->D, B->D denied; A->B recorded with actor/time/reason
+PASS 15_full_training_grant_but_no_native_verification_blocks_C native_speaker_verification_incomplete:requires_local_native_verifier+confirmed_point+IPA+tone+mandarin_gloss;audio_qc_not_passed
+PASS 16_synthetic_and_unknown_can_never_enter_D data_class_synthetic_can_never_enter_D_only_real | data_class_unknown_can_never_enter_D_only_real
+PASS 17_real_class_full_chain_reaches_D_dataset_and_model_recorded D reached by test-constructed real-class fixture only; dataset=dataset_55addce5b5be47b3
+PASS 18_creator_revoke_full_withdrawal_cascade_and_model_impact frozen_jobs=1 derived_marked=8 cleanup=10 model_handling=requires_takedown_pending_assessment
+PASS 19_old_job_cannot_continue_after_revocation job_not_runnable_status_frozen
+PASS 20_authorization_change_invalidates_pending_job authorization_changed_since_job_created_old_grant_not_reusable
+PASS 21_duplicate_url_duplicate_file_suspect_repost url_dup + sha256_dup + title_fingerprint_repost_suspect; links=['same_content_sha256', 'same_title_fingerprint_suspect_repost']
+PASS 22_manual_correction_requires_basis manual correction requires region_basis (依据)
+PASS 23_illegal_search_entry_and_unauthorized_download_refused illegal method/entry + unregistered download + unauthorized download all refused
+PASS 24_unknown_classification_never_guessed candidate point/category stay unknown; third-party pending_review
+PASS 25_same_name_creator_speaker_requires_same_person_verification creator and speaker with same name require identity_relation='same_person_verified:<basis>'; creator authorization never auto-represents the speaker
+PASS 26_four_state_and_real_synthetic_unknown_stats_separate_production_zero fixture_db_stats={'A_discovered': 21, 'B_authorized': 2, 'C_verified': 2, 'D_trainable': 1}/{'real': 3, 'synthetic': 1, 'unknown': 22}; production all zero
+PASS 27_audit_log_binds_resource_holder_permission_evidence_version_actor audit_rows=530 gated_rows=421 bound to resource/holder/permission/evidence_version/actor
+PASS 28_v21_db_migration_conservative_no_auto_upgrade migrated={'resource': 1, 'rights_holder': 1, 'authorization': 1}; restart A/pending_review; old grant pending
+PASS 29_registered_institution_holder_must_also_grant institution[institution]_grant_missing_for_transcribe
+{"total": 29, "passed": 29, "failed": 0, "blocked": 0}
+
+===== original_v21_22_regression: python3 tests/test_original22_regression.py (exit=0) =====
+{
+  "total": 22,
+  "passed": 22,
+  "failed": 0,
+  "blocked": 0,
+  "results": [
+    {
+      "name": "11 channels",
+      "result": "PASS"
+    },
+    {
+      "name": "search plan 11 lawful queries",
+      "result": "PASS"
+    },
+    {
+      "name": "discovery A only",
+      "result": "PASS"
+    },
+    {
+      "name": "unknown classification not guessed",
+      "result": "PASS"
+    },
+    {
+      "name": "duplicate url detected",
+      "result": "PASS"
+    },
+    {
+      "name": "repost suspect by title fingerprint",
+      "result": "PASS"
+    },
+    {
+      "name": "grant without evidence rejected",
+      "result": "PASS"
+    },
+    {
+      "name": "creator grant does NOT substitute speaker",
+      "result": "PASS"
+    },
+    {
+      "name": "cannot jump A->D",
+      "result": "PASS"
+    },
+    {
+      "name": "B blocked without speaker transcribe grant",
+      "result": "PASS"
+    },
+    {
+      "name": "B after creator+speaker grants",
+      "result": "PASS"
+    },
+    {
+      "name": "C blocked without native verification",
+      "result": "PASS"
+    },
+    {
+      "name": "C after native verification",
+      "result": "PASS"
+    },
+    {
+      "name": "D blocked: unknown data_class isolated",
+      "result": "PASS"
+    },
+    {
+      "name": "synthetic counted separately",
+      "result": "PASS"
+    },
+    {
+      "name": "real corpus trainable still 0",
+      "result": "PASS"
+    },
+    {
+      "name": "expired grant fails",
+      "result": "PASS"
+    },
+    {
+      "name": "third-party content blocks training",
+      "result": "PASS"
+    },
+    {
+      "name": "revoke downgrades to A",
+      "result": "PASS"
+    },
+    {
+      "name": "wav QC sha+pass",
+      "result": "PASS"
+    },
+    {
+      "name": "audit trail recorded",
+      "result": "PASS"
+    },
+    {
+      "name": "manual correction requires basis",
+      "result": "PASS"
+    }
+  ],
+  "stats": {
+    "by_state": {
+      "A_discovered": 5,
+      "B_authorized": 0,
+      "C_verified": 0,
+      "D_trainable": 0
+    },
+    "by_data_class": {
+      "real": 0,
+      "synthetic": 1,
+      "unknown": 4
+    },
+    "discovered": 5,
+    "authorized": 0,
+    "verified": 0,
+    "trainable": 0,
+    "real_corpus_trainable": 0,
+    "note": "discovered/public-video counts are NOT real dialect points or real corpus"
+  },
+  "suite": "original_v21_22_regression",
+  "note": "all fixtures synthetic/example.invalid; real discovered/authorized/corpus = 0 in production"
+}

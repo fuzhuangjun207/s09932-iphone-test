@@ -1,0 +1,41 @@
+PASS 精确绑定B进全部用途集 
+PASS consent_id为空的发音人语料入库被拒(不借用同发音人其他同意) sqlite3.IntegrityError: granted requires effective source authorization scope_text + speaker consent scope_text
+PASS source_authorization_id为空的受授权来源B入库被拒(不借用同来源其他授权) sqlite3.IntegrityError: granted requires effective source authorization scope_text + speaker consent scope_text
+PASS 错误发音人同意记录绑定被拒 sqlite3.IntegrityError: granted requires effective source authorization scope_text + speaker consent scope_text
+PASS 错误来源授权记录绑定被拒 sqlite3.IntegrityError: granted requires effective source authorization scope_text + speaker consent scope_text
+PASS 同发音人多份同意不互相借用(绑text-only不进商业集) 
+PASS 绑text-only同意登记音频被拒(不借用all同意的录音范围) sqlite3.IntegrityError: audio requires consent scope_audio=1 (active) + source authorization scope_audio=allowed
+PASS 同来源多份授权不互相借用(绑forbidden授权不进商业/导出集) 
+PASS UPDATE consent_id为空被拒 sqlite3.IntegrityError: exact binding required: speaker corpus needs its own consent_id, granted/B corpus needs its own source_authorization_id, mismatched/tombstoned linkage forbidden (no borrowing other records)
+PASS UPDATE speaker_id与consent不匹配被拒 sqlite3.IntegrityError: exact binding required: speaker corpus needs its own consent_id, granted/B corpus needs its own source_authorization_id, mismatched/tombstoned linkage forbidden (no borrowing other records)
+PASS UPDATE source_authorization_id为空(granted)被拒 sqlite3.IntegrityError: exact binding required: speaker corpus needs its own consent_id, granted/B corpus needs its own source_authorization_id, mismatched/tombstoned linkage forbidden (no borrowing other records)
+PASS UPDATE source_id与授权不匹配被拒 sqlite3.IntegrityError: exact binding required: speaker corpus needs its own consent_id, granted/B corpus needs its own source_authorization_id, mismatched/tombstoned linkage forbidden (no borrowing other records)
+PASS UPDATE改绑同发音人另一同意后按新同意范围(退出商业集) 
+PASS 无发音人伪装speaker_field被拒 sqlite3.IntegrityError: CHECK constraint failed: speaker_id IS NOT NULL OR corpus_origin IN ('public_dataset','legacy','ai_draft')
+PASS 公开数据显式public_dataset+精确授权绑定可用 
+PASS 来源许可变更后复审前全部用途立即退出(不沿用旧confirmed) 
+PASS 权利变更入复审队列且标注受影响范围 
+PASS 权利变更与复审批准同批清除pending被拒 sqlite3.IntegrityError: pending clear must be separate from rights/review/cycle change
+PASS 复审拒绝后不恢复 
+PASS 复审批准只恢复获批范围(文字恢复,商业仍退出) 
+PASS 其余范围批准后全部恢复 
+PASS 复审批准入审计(操作者/依据) 
+PASS 授权商业范围变更只退出商业集,文字/训练/导出不受影响 
+PASS 商业复审批准后仍因scope=unknown不进商业集(批准不等于授权) 
+PASS 商业范围再次变更复审前仍退出 
+PASS 商业复审批准后恢复 
+PASS 墓碑前语料/音频可用 
+PASS speaker墓碑后关联语料/音频立即退出全部用途集(视图层) 
+PASS tombstone_violations检出发音人墓碑仍有未传播关联数据 
+PASS 已墓碑发音人重新插入复活被拒 sqlite3.IntegrityError: speaker_id tombstoned; resurrection forbidden
+PASS 已墓碑发音人新同意复活被拒 sqlite3.IntegrityError: consent/speaker tombstoned; resurrection forbidden
+PASS 已墓碑发音人新语料复活被拒 sqlite3.IntegrityError: exact binding required: speaker corpus needs its own consent_id, granted/B corpus needs its own source_authorization_id, mismatched/tombstoned linkage forbidden (no borrowing other records)
+PASS 换绑到已墓碑发音人复活被拒 sqlite3.IntegrityError: exact binding required: speaker corpus needs its own consent_id, granted/B corpus needs its own source_authorization_id, mismatched/tombstoned linkage forbidden (no borrowing other records)
+PASS 备份时2语料+1音频可用 
+PASS 墓碑导出含speaker实体 [{'entity_type': 'speaker', 'entity_id': 'SP1', 'reason': 'legal_request', 'requested_at': '2026-12-13'}]
+PASS speaker墓碑重放后文字/商业/训练/导出/音频全部退出 {'usable_text_corpus': 0, 'usable_commercial_corpus': 0, 'usable_training_corpus': 0, 'usable_export_corpus': 0, 'usable_audio': 0, 'verified_corpus': 0}
+PASS 重放后tombstone_violations为0且关联实体墓碑齐全 {'tombstones': 1, 'applied_updates': 4, 'violations_after_replay': 0, 'usable_tombstoned_left': 0}
+PASS 重放后同意撤回/语料撤回/音频待删状态落库 
+PASS 质量检查器重放后0复活数据 {}
+
+39/39 PASS db=/tmp/fix10-regression/test_stage2_fix2.sqlite json=/tmp/fix10-regression/test_stage2_fix2.json

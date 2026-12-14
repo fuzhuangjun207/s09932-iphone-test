@@ -1,0 +1,62 @@
+run_id=run-bfc5db84949c4f9cb609456fc7770e40
+commit_sha=ba81046a02468ccc18a79e1baa586f7f2a8c58f8
+head_before=ba81046a02468ccc18a79e1baa586f7f2a8c58f8
+head_after=ba81046a02468ccc18a79e1baa586f7f2a8c58f8
+head_final=ba81046a02468ccc18a79e1baa586f7f2a8c58f8
+source_tree_hash=bd9e0740ed70852a94ef695c701cae3a9fbc94383b456bc2cdbec333bb0fd940
+evidence_stage=precommit_baseline_bound
+===== s05b_search exit=0 =====
+PASS 01_channel_access_assessment 19 channels assessed
+PASS 02_github_official_api_connector_mock https://github.com/example/gan-fixture
+PASS 03_hf_zenodo_official_api_connectors_mock hf+zenodo parsed
+PASS 04_no_lawful_api_channels_refuse_automation manual-only channels refuse automation
+PASS 05_rate_limit_recorded_as_failure github:rate_limited_http_429
+PASS 06_real_batch_import_gate_a_only runs=15 candidates=20 gateA only
+PASS 07_repeat_search_no_pollution re-import creates no duplicates
+PASS 08_unknown_region_preserved unknown stays unknown
+PASS 09_unauthorized_cannot_enter_download_or_training no B/training without authorization
+PASS 10_search_records_traceable_and_separate runs traceable, failures recorded, counts separate
+PASS 11_same_creator_not_independent_source claimed same creator never confirmed independent
+PASS 12_production_candidate_stats {"search_runs_executed": 15, "candidate_resource_links": 20, "authorized_resources": 0, "trainable_data": 0}
+{"suite": "s05b_search", "total": 12, "passed": 12, "failed": 0}
+
+===== s05b2_dual_mode exit=0 =====
+PASS 01_dual_mode_routing douyin/kuaishou/bilibili dual-mode
+PASS 02_login_takeover_handoff_flow takeover-c06767125a994540
+PASS 03_takeover_never_collects_credentials credentials rejected everywhere
+PASS 04_captcha_rate_limit_pause captcha/rate-limit pause, no bypass
+PASS 05_takeover_expiry expired ticket needs re-login
+PASS 06_task_enqueue_idempotent deterministic task_key dedup
+PASS 07_takeover_task_park_and_resume takeover task parks then resumes
+PASS 08_crash_recovery_persistent stale running recovered, completed untouched
+PASS 09_retry_backoff_and_exhaustion backoff + exhaustion
+PASS 10_platform_status_integrity 19 platforms, 3 verified, takeover awaiting user
+PASS 11_verification_batch_import 2 new gate-A candidates, kuaishou no-result recorded
+PASS 12_combined_candidate_stats 22 candidates total, all gate A
+{"suite": "s05b2_dual_mode", "total": 12, "passed": 12, "failed": 0}
+
+===== s05b21_browser_handoff exit=0 =====
+PASS 01_detect_logged_in_fixtures 3 fixture platforms logged_in_accessible
+PASS 02_detect_walls_fail_closed login/captcha/rate/expired/unknown/wrong-host fail closed
+PASS 03_extract_dedup_region_clues extract dedup + region clues + unknown preserved
+PASS 04_secret_rejection_recursive nested credential fields rejected
+PASS 05_parent_work_orders_blocked 9 parent work orders BLOCKED awaiting user login
+PASS 06_fixture_adapter_labelled fixture adapter labelled source=fixture
+PASS 07_playwright_cdp_blocked_not_fake CDP adapter unavailable honestly: playwright_not_installed:ModuleNotFoundError
+PASS 08_service_verify_ingest_fixture fixture verify+ingest gate A, completed not rerun
+PASS 09_production_rejects_fixture production callback rejects fixture + credentials
+PASS 10_captcha_pause_resume captcha pause -> re-verify resume -> complete
+PASS 11_login_expired_relogin login expiry -> new ticket same task -> re-verify
+PASS 12_stop_and_dedup_enqueue stop + normalized dedup + platform/mode separation
+PASS 13_ticket_task_persistence_restart ticket+task+verification survive restart
+PASS 14_atomic_multiworker_claim 8 workers x 24 tasks, zero duplicate claims
+PASS 15_crash_recovery_backoff crash recovery backoff + exhaustion + completed safe
+PASS 16_fail_backoff_progression fail retry delays 60/120/240
+PASS 17_ingest_dedup_across_tasks same links across keywords deduped in store
+PASS 18_nine_handoffs_persisted 9 handoffs persisted idempotently
+PASS 19_combined_production_stats_honest 22 A-grade, authorized/verified/trainable/real=0, takeover BLOCKED
+PASS 20_status_file_blocked status file: 3 platforms BLOCKED, 9 work orders
+{"suite": "s05b21_browser_handoff", "total": 20, "passed": 20, "failed": 0}
+
+===== s05a_full_regression exit=0 =====
+{"run_id": "run-f443805cd3e0474bb4d5d33fcd2a5d08", "commit_sha": "a79a15a22b843e6aa862197345bf42d4827f72a0", "head_before": "a79a15a22b843e6aa862197345bf42d4827f72a0", "head_after": "a79a15a22b843e6aa862197345bf42d4827f72a0", "head_final": "a79a15a22b843e6aa862197345bf42d4827f72a0", "run_validation_errors": [], "total": 100, "passed": 100, "failed": 0, "blocked": 0, "all_suites_accepted": true}

@@ -1,0 +1,111 @@
+{
+  "synthetic_only": true,
+  "db_path": "stage2_hard_constraints.sqlite",
+  "db_sha256": "a154b59f69242ca273a413241e0713a39bf4dd1e9be6298bdc9e88f123f1c137",
+  "schema_sha256": "9b16bc127ee631b3c0961922f724a729a94380368ebc0c3b5a0b5d9cc535d2e1",
+  "total": 20,
+  "passed": 20,
+  "failed": 0,
+  "results": [
+    {
+      "name": "A直接插入伪造被拒",
+      "pass": true,
+      "detail": "sqlite3.IntegrityError: A grade requires prior verification_record; insert as B/C then promote"
+    },
+    {
+      "name": "C无核验记录升级A被拒",
+      "pass": true,
+      "detail": "sqlite3.IntegrityError: grade change forbidden except B/C->A with correct verification_record"
+    },
+    {
+      "name": "C+correct核验+授权升级A成功",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "B无授权证明来源被拒",
+      "pass": true,
+      "detail": "sqlite3.IntegrityError: B grade requires data_source.authorization_proof"
+    },
+    {
+      "name": "C无来源被拒",
+      "pass": true,
+      "detail": "sqlite3.IntegrityError: CHECK constraint failed: authenticity_grade <> 'C' OR (source_id IS NOT NULL AND point_id IS NOT NULL)"
+    },
+    {
+      "name": "A升级无授权(granted)被拒",
+      "pass": true,
+      "detail": "sqlite3.IntegrityError: grade change forbidden except B/C->A with correct verification_record"
+    },
+    {
+      "name": "D改级冒充A被拒",
+      "pass": true,
+      "detail": "sqlite3.IntegrityError: grade change forbidden except B/C->A with correct verification_record"
+    },
+    {
+      "name": "E改级冒充B被拒",
+      "pass": true,
+      "detail": "sqlite3.IntegrityError: grade change forbidden except B/C->A with correct verification_record"
+    },
+    {
+      "name": "可用集=授权A/B/C,未授权C与D/E排除",
+      "pass": true,
+      "detail": "['R-A', 'R-A2', 'R-B', 'R-C-GRANTED']"
+    },
+    {
+      "name": "已验证集只有A",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "覆盖按DISTINCT点(同点2条只算1)",
+      "pass": true,
+      "detail": "(2, 2, 1, 1, 1)"
+    },
+    {
+      "name": "撤回退出可用集",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "撤回后恢复withdrawn=0被拒",
+      "pass": true,
+      "detail": "sqlite3.IntegrityError: withdrawal is terminal"
+    },
+    {
+      "name": "撤回后改回granted被拒",
+      "pass": true,
+      "detail": "sqlite3.IntegrityError: withdrawal is terminal"
+    },
+    {
+      "name": "同意有效时C在可用集",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "同意撤回后语料退出可用集(即使行内granted)",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "同意撤回不可逆",
+      "pass": true,
+      "detail": "sqlite3.IntegrityError: consent withdrawal is terminal"
+    },
+    {
+      "name": "音频撤回退出usable_audio",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "音频删除后恢复active被拒",
+      "pass": true,
+      "detail": "sqlite3.IntegrityError: audio withdrawal/deletion is terminal"
+    },
+    {
+      "name": "删除墓碑日志可查",
+      "pass": true,
+      "detail": ""
+    }
+  ]
+}

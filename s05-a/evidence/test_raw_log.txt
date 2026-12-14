@@ -1,0 +1,133 @@
+run_id=run-7b3e023c755941fa8de9c5cf5df1a12f
+commit_sha=3a0f14152e53f5a9978236ca7619041f59f4ebd3
+head_before=3a0f14152e53f5a9978236ca7619041f59f4ebd3
+head_after=3a0f14152e53f5a9978236ca7619041f59f4ebd3
+head_final=3a0f14152e53f5a9978236ca7619041f59f4ebd3
+all_suites_accepted=true
+===== search_plan_channels: /usr/bin/python3 /home/hatch/workspace/s05a2-work/repo/s05-a/tests/test_search_plan_channels.py (exit=0) =====
+PASS 01_channel_catalog_20_complete 20 channels complete incl HF separate
+PASS 02_nationwide_search_plan_generation national provincial tasks=8840
+PASS 03_region_hierarchy_province_city_county_township {'province': 34, 'city': 6, 'county': 12, 'township': 12, 'dialect_point': 6}
+PASS 04_keyword_combinations 13 keywords + pair combinations
+PASS 05_jiangxi_sample_priority_and_candidate_label default plan 18200, Jiangxi sample candidate-only
+PASS 06_plan_filters channel/region filters
+PASS 07_search_records_persisted_in_sqlite_file search records persisted, tasks != candidates
+PASS 08_public_visibility_not_a_license public visibility != download/training rights
+{"suite": "search_plan_channels", "total": 8, "passed": 8, "failed": 0}
+
+===== registry_dedup_xval: /usr/bin/python3 /home/hatch/workspace/s05a2-work/repo/s05-a/tests/test_registry_dedup_xval.py (exit=0) =====
+PASS 01_multi_channel_registration multi-channel registration + by-channel stats
+PASS 02_url_duplicate_detection URL normalization dedup
+PASS 03_title_fingerprint_duplicate_detection title fingerprint repost clue
+PASS 04_cross_platform_repost_one_independent_source repost claimed = 1 group, 0 confirmed sources
+PASS 05_independent_dual_source_xval_passes independent dual-source cross-validation
+PASS 06_xval_conflict_stays_unknown conflict stays unknown/pending, no auto-confirm
+PASS 07_unknown_region_handling unknown region preserved, not fabricated
+PASS 08_creator_speaker_separation creator region != speaker region, kept separate
+PASS 09_file_sha256_dedup file SHA256 dedup + legal basis required
+PASS 10_independent_source_and_dialect_point_stats links=21 deduped=19 independent=2
+PASS 11_same_speaker_cross_resource_conflict same speaker linked, unknown identity not confirmed
+{"suite": "registry_dedup_xval", "total": 11, "passed": 11, "failed": 0}
+
+===== gates_licenses: /usr/bin/python3 /home/hatch/workspace/s05a2-work/repo/s05-a/tests/test_gates_licenses.py (exit=0) =====
+PASS 01_public_link_cannot_enter_BCD_or_training public link alone stays A, training forbidden
+PASS 02_creator_authorization_not_speaker_consent creator consent != speaker personal-info consent
+PASS 03_full_gate_progression_fixture_isolated A->B->C->D mechanism; fixture excluded from production
+PASS 04_withdrawal_downgrades_gate withdrawal downgrades to A
+PASS 05_expiry_blocks_and_downgrades expiry blocks and downgrades
+PASS 06_evidence_audit_hash_only_and_self_review bytes recomputed; hash-only rejected; no self-review
+PASS 07_license_rule_matrix license rules incl no-license default reserved
+PASS 08_github_permissive_license_download_sha GitHub MIT + reviewed evidence -> lawful download SHA record
+PASS 09_github_no_license_rejected no license: download/training rejected + audited
+PASS 10_nc_license_rejects_commercial NC: commercial rejected, noncommercial training record ok
+PASS 11_hf_gated_and_no_license_rejected HF gated/no-license rejected
+PASS 12_hf_explicit_license_download_sha HF explicit license + speaker commercial auth -> ok
+PASS 13_unauthorized_download_rejected_audited unauthorized download rejected + audit chain valid
+{"suite": "gates_licenses", "total": 13, "passed": 13, "failed": 0}
+
+===== compliance_stats: /usr/bin/python3 /home/hatch/workspace/s05a2-work/repo/s05-a/tests/test_compliance_stats.py (exit=0) =====
+PASS illegal_access_rejected_bypass_access_control bypass_access_control
+PASS illegal_access_rejected_bypass_anti_crawl bypass_anti_crawl
+PASS illegal_access_rejected_bypass_login bypass_login
+PASS illegal_access_rejected_bypass_paywall bypass_paywall
+PASS illegal_access_rejected_contact_creator contact_creator
+PASS illegal_access_rejected_contact_institution contact_institution
+PASS illegal_access_rejected_contact_speaker contact_speaker
+PASS illegal_access_rejected_cookie_export_reuse cookie_export_reuse
+PASS illegal_access_rejected_credential_sharing credential_sharing
+PASS illegal_access_rejected_pay_fee pay_fee
+PASS illegal_access_rejected_purchase_data purchase_data
+PASS illegal_access_rejected_scrape_search_results_automated scrape_search_results_automated
+PASS illegal_access_rejected_send_authorization_request send_authorization_request
+PASS illegal_access_rejected_unauthorized_ai_training unauthorized_ai_training
+PASS illegal_access_rejected_unauthorized_audio_extraction unauthorized_audio_extraction
+PASS illegal_access_rejected_unauthorized_bulk_download unauthorized_bulk_download
+PASS channel_registration_lawful_vs_illegal X/Reddit/Tieba/search/HF lawful registration; illegal rejected
+PASS production_stats_all_zero_by_channel production all zero, 20-channel breakdown
+PASS synthetic_real_isolation synthetic fixture never counted as real
+PASS audit_chain_tamper_detection audit hash chain detects tampering
+PASS schema_file_standalone schema.sql standalone, not schema v7
+{"suite": "compliance_stats", "total": 21, "passed": 21, "failed": 0}
+
+===== run_all_binding: /usr/bin/python3 /home/hatch/workspace/s05a2-work/repo/s05-a/tests/test_run_all_binding.py (exit=0) =====
+{"run_id": "run-s05a-binding-test", "commit_sha": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa", "head_before": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa", "head_after": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa", "head_final": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb", "run_validation_errors": ["final_report_reread_validation_failed:final_report_commit_sha_mismatch:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa!=bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb;head_before_mismatch:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa!=bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb;head_changed_during_run:before=aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa after=aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa head=bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb;head_after_mismatch:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa!=bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb;head_final_mismatch:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa!=bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb;suite_commit_sha_mismatch:good-reread-head-changes:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa!=bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb;suite_expected_commit_sha_mismatch:good-reread-head-changes:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa!=bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb", "final_report_commit_sha_mismatch:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa!=bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb", "head_before_mismatch:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa!=bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb", "head_changed_during_run:before=aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa after=aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa head=bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb", "head_after_mismatch:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa!=bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb", "head_final_mismatch:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa!=bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb", "suite_commit_sha_mismatch:good-reread-head-changes:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa!=bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb", "suite_expected_commit_sha_mismatch:good-reread-head-changes:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa!=bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"], "total": 1, "passed": 1, "failed": 0, "blocked": 0, "all_suites_accepted": false}
+PASS 01_reread_head_change_failure_persisted re-read HEAD change rewrites report as failure
+{"run_id": "run-s05a-binding-test", "commit_sha": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa", "head_before": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa", "head_after": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa", "head_final": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa", "run_validation_errors": [], "total": 1, "passed": 1, "failed": 0, "blocked": 0, "all_suites_accepted": true}
+PASS 02_stable_head_and_tamper_rejected stable HEAD passes; tampered head_final rejected
+{"run_id": "run-s05a-binding-test", "commit_sha": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa", "error": "S05A_COMMIT_SHA_env_mismatch_head:env=bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb head=aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa", "all_suites_accepted": false}
+PASS 03_env_sha_mismatch_refused env SHA mismatch refuses without running suites
+{"run_id": "run-s05a-binding-test", "commit_sha": null, "error": "git_head_unreadable_fail_closed", "all_suites_accepted": false}
+PASS 04_unreadable_head_fail_closed unreadable HEAD fails closed
+PASS 05_source_tree_sha256_stable source_tree_sha256=de04e8919814e4ae...
+{"suite": "run_all_binding", "total": 5, "passed": 5, "failed": 0}
+
+===== v24_regression: /usr/bin/python3 /home/hatch/workspace/s05a2-work/repo/s05-a/tests/test_v24_regression.py (exit=0) =====
+PASS 01_v24_full_regression_in_copy v24 suites=7 total=112 passed=112
+PASS 02_historical_tree_untouched historical v21-v24 tree untouched
+{"suite": "v24_regression", "total": 2, "passed": 2, "failed": 0}
+
+===== s05a1_remediation: /usr/bin/python3 /home/hatch/workspace/s05a2-work/repo/s05-a/tests/test_s05a1_remediation.py (exit=0) =====
+PASS 01_evidence_nonexistent_or_missing_rejected nonexistent/missing evidence rejected
+PASS 02_evidence_other_resource_rejected other resource's evidence rejected
+PASS 03_evidence_grantor_impersonation_rejected creator!=speaker, third-party!=creator impersonation rejected
+PASS 04_evidence_unrelated_and_repeated_binding_rejected unrelated + repeated evidence binding rejected
+PASS 05_evidence_scope_not_covered_rejected evidence scope coverage + label checked
+PASS 06_evidence_pending_or_nonindependent_rejected pending evidence + non-independent reviewer rejected
+PASS 07_gate_B_revalidates_binding_legacy_rows_blocked missing/bogus evidence cannot enter B
+PASS 08_speaker_each_missing_scope_blocks_D each speaker scope separately required for D
+PASS 09_personal_info_not_voice_training_consent personal-info != voice training; creator != speaker
+PASS 10_voice_purposes_separate_speaker_only voice cloning/synthetic timbre/external generation separate
+PASS 11_unknown_identity_not_independent_source unknown identity not a confirmed independent source
+PASS 12_same_name_creator_not_two_sources same-name claimed creator = 1 claimed group, 0 confirmed
+PASS 13_same_speaker_not_two_sources same speaker claimed = 1 group, 0 confirmed
+PASS 14_repost_one_original_and_confirmed_distinct repost claimed=0 confirmed; claimed distinct!=confirmed
+PASS 15_metadata_only_cannot_speech_verify no speech evidence -> metadata_consistent only
+PASS 16_synthetic_speech_fixture_not_real_evidence fixture speech comparisons labelled, not real evidence
+PASS 17_speech_verified_mechanism_isolated_db speech_verified mechanism with evidence+confidence+review
+PASS 18_weak_speech_evidence_blocked weak/unbound speech evidence cannot verify dialect
+PASS 19_license_per_use_matrix per-use license matrix ND/NC/SA/custom/third-party
+PASS 20_nd_license_per_use_enforced ND download != transcription/annotation/training
+PASS 21_third_party_voice_license_not_speaker_authority license never substitutes speaker voice authorization
+PASS 22_production_stats_zero production real data still 0, fixtures excluded
+{"suite": "s05a1_remediation", "total": 22, "passed": 22, "failed": 0}
+
+===== s05a2_remediation: /usr/bin/python3 /home/hatch/workspace/s05a2-work/repo/s05-a/tests/test_s05a2_remediation.py (exit=0) =====
+PASS 01_two_claimed_not_confirmed_independent two claimed creators != two confirmed independent sources
+PASS 02_claimed_plus_confirmed_not_distinct claimed+confirmed not auto-confirmed distinct
+PASS 03_confirmed_plus_confirmed_allowed confirmed+confirmed with valid identity evidence allowed
+PASS 04_unknown_plus_claimed_not_confirmed unknown+claimed not confirmed independent
+PASS 05_identity_basis_string_alone_rejected identity_basis string alone never verifies identity
+PASS 06_identity_revocation_downgrades_stats identity/evidence revocation recomputes and downgrades
+PASS 07_speech_a_only_rejected A has evidence, B none: rejected
+PASS 08_speech_b_only_rejected B has evidence, A none: rejected
+PASS 09_speech_neither_side_rejected neither side has evidence: rejected
+PASS 10_speech_both_sides_valid_pending_review both sides own valid evidence: pending review, then verified
+PASS 11_speech_other_side_evidence_rejected other-side/third-resource evidence cannot substitute
+PASS 12_speech_same_evidence_both_sides_rejected same resource evidence for both sides rejected
+PASS 13_speech_evidence_type_mismatch_rejected type matching incl phonetic/audio-feature extractor
+PASS 14_speech_evidence_withdrawal_downgrades evidence withdrawal invalidates + downgrades conclusion
+PASS 15_synthetic_evidence_not_real_speech synthetic evidence cannot impersonate real speech evidence
+PASS 16_legacy_one_sided_comparison_blocked legacy one-sided comparison cannot speech-verify
+PASS 17_reviewer_identity_limitation_marked reviewer string = isolated test only, production reqs listed
+PASS 18_production_stats_zero production real data still 0, fixtures excluded
+{"suite": "s05a2_remediation", "total": 18, "passed": 18, "failed": 0}

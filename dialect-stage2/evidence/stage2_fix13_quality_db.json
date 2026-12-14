@@ -1,0 +1,386 @@
+{
+ "mode": "db",
+ "synthetic_fixture": true,
+ "synthetic_fixture_declared": true,
+ "contains_synthetic_fixture": true,
+ "contains_real_data": false,
+ "contains_unknown_data": false,
+ "mixed_data": false,
+ "synthetic_markers_detected": {
+  "admin_division_data_version_synthetic": 2,
+  "data_source_license_synthetic": 1,
+  "consent_document_ref_synthetic": 1
+ },
+ "real_dialect_data": 0,
+ "real_dialect_data_records": 0,
+ "real_dialect_data_points": 0,
+ "synthetic_fixture_records": 1,
+ "unknown_records": 0,
+ "classification_counts": {
+  "real": 0,
+  "synthetic": 1,
+  "unknown": 0
+ },
+ "classification": {
+  "R1": {
+   "class": "synthetic",
+   "reasons": [
+    "synthetic_marker:admin_division.data_version",
+    "synthetic_marker:source_authorization.license_name",
+    "synthetic_marker:consent_record.document_ref",
+    "synthetic_marker:dialect_point.point_name",
+    "synthetic_marker:corpus_source.license",
+    "synthetic_marker:corpus_source.name"
+   ],
+   "withdrawn": 0,
+   "source_id": "S1",
+   "point_source_id": null,
+   "admin_source_id": null,
+   "class_source_id": null,
+   "source_chain": {
+    "corpus": {
+     "source_id": "S1",
+     "name": "合成来源",
+     "source_type": "public_dataset",
+     "license": "Synthetic-1.0",
+     "proof": "proof",
+     "rights_status": "confirmed",
+     "revoked_at": null,
+     "expires_at": null,
+     "pending_text": 0,
+     "review_status_text": "pending_review",
+     "valid_auth_id": "AUTH1",
+     "problems": [
+      "corpus_source_review_status_text_not_approved:pending_review"
+     ]
+    },
+    "point": {
+     "source_id": null,
+     "name": null,
+     "source_type": null,
+     "license": null,
+     "proof": null,
+     "rights_status": null,
+     "revoked_at": null,
+     "expires_at": null,
+     "pending_text": null,
+     "review_status_text": null,
+     "valid_auth_id": null,
+     "problems": [
+      "point_source_missing"
+     ]
+    },
+    "admin": {
+     "source_id": null,
+     "name": null,
+     "source_type": null,
+     "license": null,
+     "proof": null,
+     "rights_status": null,
+     "revoked_at": null,
+     "expires_at": null,
+     "pending_text": null,
+     "review_status_text": null,
+     "valid_auth_id": null,
+     "problems": [
+      "admin_source_missing"
+     ]
+    },
+    "class": {
+     "source_id": null,
+     "name": null,
+     "source_type": null,
+     "license": null,
+     "proof": null,
+     "rights_status": null,
+     "revoked_at": null,
+     "expires_at": null,
+     "pending_text": null,
+     "review_status_text": null,
+     "valid_auth_id": null,
+     "problems": [
+      "class_source_missing"
+     ]
+    }
+   },
+   "point_id": "P1",
+   "admin_code": null,
+   "class_id": null,
+   "speaker_id": "SP1",
+   "consent_id": "K1",
+   "source_authorization_id": "AUTH1",
+   "authenticity_grade": "B"
+  }
+ },
+ "source_counts_by_classification": {
+  "real": {},
+  "synthetic": {
+   "S1": 1
+  },
+  "unknown": {}
+ },
+ "point_source_counts_by_classification": {
+  "real": {},
+  "synthetic": {
+   "None": 1
+  },
+  "unknown": {}
+ },
+ "admin_source_counts_by_classification": {
+  "real": {},
+  "synthetic": {
+   "None": 1
+  },
+  "unknown": {}
+ },
+ "class_source_counts_by_classification": {
+  "real": {},
+  "synthetic": {
+   "None": 1
+  },
+  "unknown": {}
+ },
+ "point_source_counts_by_point_classification": {
+  "real": {},
+  "synthetic": {
+   "None": 1
+  },
+  "unknown": {}
+ },
+ "admin_source_counts_by_point_classification": {
+  "real": {},
+  "synthetic": {
+   "None": 1
+  },
+  "unknown": {}
+ },
+ "point_classification": {
+  "P1": [
+   "synthetic"
+  ]
+ },
+ "point_classification_counts": {
+  "real": 0,
+  "synthetic": 1,
+  "unknown": 0
+ },
+ "point_classification_detail": {
+  "P1": {
+   "classes": [
+    "synthetic"
+   ],
+   "orphan": false,
+   "reasons": [
+    "synthetic_marker:admin_division.data_version",
+    "synthetic_marker:consent_record.document_ref",
+    "synthetic_marker:corpus_source.license",
+    "synthetic_marker:corpus_source.name",
+    "synthetic_marker:dialect_point.point_name",
+    "synthetic_marker:source_authorization.license_name"
+   ],
+   "record_ids": [
+    "R1"
+   ],
+   "admin_code": "361123",
+   "admin_data_version": "synthetic",
+   "point_source_id": null,
+   "admin_source_id": null,
+   "class_source_id": null,
+   "source_chain": {
+    "point": {
+     "source_id": null,
+     "name": null,
+     "source_type": null,
+     "license": null,
+     "proof": null,
+     "rights_status": null,
+     "revoked_at": null,
+     "expires_at": null,
+     "pending_text": null,
+     "review_status_text": null,
+     "valid_auth_id": null,
+     "problems": [
+      "point_source_missing"
+     ]
+    },
+    "admin": {
+     "source_id": null,
+     "name": null,
+     "source_type": null,
+     "license": null,
+     "proof": null,
+     "rights_status": null,
+     "revoked_at": null,
+     "expires_at": null,
+     "pending_text": null,
+     "review_status_text": null,
+     "valid_auth_id": null,
+     "problems": [
+      "admin_source_missing"
+     ]
+    },
+    "class": {
+     "source_id": null,
+     "name": null,
+     "source_type": null,
+     "license": null,
+     "proof": null,
+     "rights_status": null,
+     "revoked_at": null,
+     "expires_at": null,
+     "pending_text": null,
+     "review_status_text": null,
+     "valid_auth_id": null,
+     "problems": [
+      "class_source_missing"
+     ]
+    }
+   }
+  }
+ },
+ "pending_authorization_reviews": 1,
+ "pending_rights_entities": {
+  "data_source": 0,
+  "source_authorization": 1
+ },
+ "issues": {},
+ "issue_counts": {},
+ "coverage_summary_points": {
+  "total_points": 0,
+  "candidate_points": 0,
+  "archived_points": 0,
+  "real_corpus_points_AB": 0,
+  "locally_verified_points_A": 0,
+  "audio_points": 0,
+  "unverified_authorized_points_C": 0,
+  "commercial_points": 0,
+  "training_points": 0,
+  "export_points": 0
+ },
+ "counts_records_vs_points": {
+  "candidate": {
+   "records": 0,
+   "points": 0
+  },
+  "archived": {
+   "records": 0,
+   "points": 0
+  },
+  "real_AB": {
+   "records": 0,
+   "points": 0
+  },
+  "verified_A": {
+   "records": 0,
+   "points": 0
+  },
+  "audio": {
+   "records": 0,
+   "points": 0
+  },
+  "commercial": {
+   "records": 0,
+   "points": 0
+  },
+  "training": {
+   "records": 0,
+   "points": 0
+  },
+  "export": {
+   "records": 0,
+   "points": 0
+  }
+ },
+ "synthetic_fixture_coverage_summary_points": {
+  "synthetic_total_points": 1,
+  "synthetic_candidate_points": 0,
+  "synthetic_archived_points": 1,
+  "synthetic_real_corpus_points_AB": 1,
+  "synthetic_locally_verified_points_A": 0,
+  "synthetic_audio_points": 0,
+  "synthetic_unverified_authorized_points_C": 0,
+  "synthetic_commercial_points": 0,
+  "synthetic_training_points": 1,
+  "synthetic_export_points": 1
+ },
+ "synthetic_fixture_counts_records_vs_points": {
+  "synthetic_candidate": {
+   "records": 0,
+   "points": 0
+  },
+  "synthetic_archived": {
+   "records": 1,
+   "points": 1
+  },
+  "synthetic_grade_AB": {
+   "records": 1,
+   "points": 1
+  },
+  "synthetic_verified_A": {
+   "records": 0,
+   "points": 0
+  },
+  "synthetic_audio": {
+   "records": 0,
+   "points": 0
+  },
+  "synthetic_commercial": {
+   "records": 0,
+   "points": 0
+  },
+  "synthetic_training": {
+   "records": 1,
+   "points": 1
+  },
+  "synthetic_export": {
+   "records": 1,
+   "points": 1
+  }
+ },
+ "unknown_coverage_summary_points": {
+  "unknown_total_points": 0,
+  "unknown_candidate_points": 0,
+  "unknown_archived_points": 0,
+  "unknown_real_corpus_points_AB": 0,
+  "unknown_locally_verified_points_A": 0,
+  "unknown_audio_points": 0,
+  "unknown_unverified_authorized_points_C": 0,
+  "unknown_commercial_points": 0,
+  "unknown_training_points": 0,
+  "unknown_export_points": 0
+ },
+ "unknown_counts_records_vs_points": {
+  "unknown_candidate": {
+   "records": 0,
+   "points": 0
+  },
+  "unknown_archived": {
+   "records": 0,
+   "points": 0
+  },
+  "unknown_grade_AB": {
+   "records": 0,
+   "points": 0
+  },
+  "unknown_verified_A": {
+   "records": 0,
+   "points": 0
+  },
+  "unknown_audio": {
+   "records": 0,
+   "points": 0
+  },
+  "unknown_commercial": {
+   "records": 0,
+   "points": 0
+  },
+  "unknown_training": {
+   "records": 0,
+   "points": 0
+  },
+  "unknown_export": {
+   "records": 0,
+   "points": 0
+  }
+ }
+}
