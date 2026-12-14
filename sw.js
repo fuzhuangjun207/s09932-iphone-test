@@ -4,9 +4,9 @@
 // cache-first forever: online requests always revalidate against network,
 // the cached copy is only an offline fallback, and dialect-lexical.js still
 // SHA256-verifies every copy (network or cache) before use.
-const CACHE="ai-translation-shell-v82";
+const CACHE="ai-translation-shell-v83";
 const LEXICAL_CACHE="ai-translation-lexical-5e04c1f2-v1";
-const VERSION="82";
+const VERSION="83";
 self.addEventListener("install",e=>{e.waitUntil(self.skipWaiting())});
 self.addEventListener("message",e=>{if(e.data&&e.data.type==="SKIP_WAITING")self.skipWaiting()});
 self.addEventListener("activate",e=>{e.waitUntil((async()=>{

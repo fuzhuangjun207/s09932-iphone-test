@@ -37,7 +37,8 @@ function open(){
  +'<div style="display:flex;gap:10px;margin:12px 0;flex-wrap:wrap"><button id="dGo" style="background:var(--accent,#1f6fae);color:#fff;border:0;border-radius:999px;padding:12px 22px;font-weight:700">翻译</button><button id="dSpeakZh" style="background:var(--surface-alt,#d8eaf4);color:var(--text,#14304a);border:0;border-radius:999px;padding:12px 22px">普通话朗读</button><button id="dSpeakYue" style="background:var(--success,#17805f);color:#fff;border:0;border-radius:999px;padding:12px 22px">方言朗读</button><button id="dSpeakStop" style="background:var(--surface-alt,#d8eaf4);color:var(--text,#14304a);border:0;border-radius:999px;padding:12px 22px">⏹ 停止</button><span style="align-self:center;font-size:13px">粤语语速</span><button class="dRate" data-rate="0.9" style="background:var(--surface-alt,#d8eaf4);color:var(--text,#14304a);border:0;border-radius:999px;padding:10px 14px">慢</button><button class="dRate" data-rate="1" style="background:var(--surface-alt,#d8eaf4);color:var(--text,#14304a);border:0;border-radius:999px;padding:10px 14px">自然</button><button class="dRate" data-rate="1.08" style="background:var(--surface-alt,#d8eaf4);color:var(--text,#14304a);border:0;border-radius:999px;padding:10px 14px">快</button><button id="dSample" style="background:var(--surface-alt,#d8eaf4);color:var(--text,#14304a);border:0;border-radius:999px;padding:12px 22px">示例短句</button></div>'
   +'<details id="dVoiceDiagWrap" style="margin:0 0 10px;background:var(--surface,#fbfdfe);border:1px solid var(--border,rgba(61,124,168,.35));border-radius:12px;padding:10px 12px"><summary style="font-size:13px;font-weight:700;cursor:pointer">系统语音列表诊断（截图发给开发者）</summary><div id="dVoiceDiag" style="font-size:12px;line-height:1.7;white-space:pre-wrap;word-break:break-all;margin-top:8px">正在枚举系统语音…</div><button id="dVoiceDiagBtn" style="margin-top:8px;background:var(--surface-alt,#d8eaf4);color:var(--text,#14304a);border:0;border-radius:999px;padding:8px 16px">重新枚举语音</button></details>'
 +'<div id="dTtsStatus" style="color:var(--dim,#41617e);font-size:13px;margin:0 0 10px;line-height:1.6">正在检测本机普通话 / 粤语语音…</div>'
- +'<div id="dOut" style="background:var(--surface,#fbfdfe);color:var(--text,#14304a);border:1px solid var(--border,rgba(61,124,168,.35));border-radius:16px;padding:16px;min-height:70px;font-size:19px;line-height:1.7;white-space:pre-wrap">译文会出现在这里</div>'
+ +'<div id="dRegistry" style="color:var(--dim,#41617e);font-size:13px;margin:0 0 10px;line-height:1.6"></div>'
++'<div id="dOut" style="background:var(--surface,#fbfdfe);color:var(--text,#14304a);border:1px solid var(--border,rgba(61,124,168,.35));border-radius:16px;padding:16px;min-height:70px;font-size:19px;line-height:1.7;white-space:pre-wrap">译文会出现在这里</div>'
  +'<div id="dMeta" style="color:var(--dim,#41617e);font-size:13px;margin-top:10px;line-height:1.6"></div>'
  +'<div id="dWords" style="margin-top:16px"></div></div>';
  document.body.appendChild(p);
@@ -79,10 +80,32 @@ function open(){
     Failure here must never break sentence translation / vision / OCR. */
  (function(){function attachLex(){try{p.__lexHandle=window.DialectLexical.attach(p,function(){return document.getElementById("dLang").value});}catch(e){}}
   if(window.DialectLexical)attachLex();else{var ls=document.createElement("script");ls.src="./s09-9-3/dialect-lexical.js?v=81";ls.onload=attachLex;ls.onerror=function(){};document.body.appendChild(ls);}})();
- document.getElementById("dLang").onchange=function(){renderWords();if(p.__lexHandle)p.__lexHandle.syncFromPage();if(window.__dialectTtsStatus)window.__dialectTtsStatus();};
+ document.getElementById("dLang").onchange=function(){renderWords();renderRegistry();if(p.__lexHandle)p.__lexHandle.syncFromPage();if(window.__dialectTtsStatus)window.__dialectTtsStatus();};
  document.getElementById("dDir").onchange=function(){if(window.__dialectTtsStatus)window.__dialectTtsStatus();};
  document.getElementById("dClose").onclick=function(){stopMic();p.style.display="none"};
  document.getElementById("dSample").onclick=function(){document.getElementById("dIn").value="你好，今天吃饭了吗？这个多少钱？谢谢你，明天见。";document.getElementById("dGo").click();};
+
+ /* 全国方言能力注册表(2026-12-14逐个比对核实): 等级L0暂不可用/L1词级检索/L3朗读; 样本认可≠生产接入; 无声线不冒充 */
+ var REGISTRY={
+  cantonese:{level:"L3",lex:"广州1410+阳江946词级",tts:"广州粤语系统声线真机通过",asr:"候选未实测"},
+  sichuan:{level:"L1+样本",lex:"成都1498词级",tts:"VoxCPM2样本认可,生产未接入,暂不可朗读",asr:"候选未实测"},
+  henan:{level:"L0词级+样本",lex:"索引河南0条,旧词库118未核验",tts:"VoxCPM2样本差不多,生产未接入,暂不可朗读",asr:"候选未实测"},
+  minnan:{level:"L1+样本",lex:"厦门1478+潮州1026词级",tts:"VoxCPM2样本认可,生产未接入,暂不可朗读",asr:"候选未实测"},
+  yushan:{level:"L0",lex:"索引玉山0条,旧词库90未核验",tts:"专用模型0,尝试均淘汰,暂不可朗读",asr:"无专用模型"},
+  chongqing:{level:"L0",lex:"索引重庆0条(成都邻近不冒充)",tts:"无明示重庆TTS,暂不可朗读",asr:"Fun-ASR声明未实测"},
+  hakka:{level:"L1",lex:"梅县1319词级",tts:"梅州客家无明示TTS,暂不可朗读",asr:"候选未实测"},
+  guangxi:{level:"L1桂林",lex:"桂林平话203,桂南0",tts:"平话/桂柳无TTS,暂不可朗读",asr:"平话无ASR"},
+  anhui:{level:"L1",lex:"合肥1110+徽语绩溪223/歙县192",tts:"徽语无TTS,暂不可朗读",asr:"徽语无ASR"},
+  shanxi:{level:"L1",lex:"太原435词级",tts:"仅山西口径声明,晋语未验证,暂不可朗读",asr:"晋语候选未实测"}
+ };
+ var HENAN_CITIES=["zhengzhou","luoyang","kaifeng","nanyang","xinyang","anyang","shangqiu","zhoukou","xinxiang","xuchang","pingdingshan","jiaozuo","puyang","luohe","sanmenxia","zhumadian","hebi","jiyuan"];
+ function registryInfo(key){
+   if(HENAN_CITIES.indexOf(key)>=0)return {level:"L0词级+样本",lex:"索引河南0条;本市旧词库118与全省版近同,未逐市核实",tts:"河南样本差不多,生产未接入,暂不可朗读",asr:"候选未实测"};
+   if(REGISTRY[key])return REGISTRY[key];
+   return {level:"见词级检索",lex:"授权词级索引25150条/29地点按地点显示,无地点不冒充;旧词库未核验",tts:"无专用声线,暂不可朗读,不用普通话代替",asr:"开源候选声明待实测"};
+ }
+ function renderRegistry(){var el=document.getElementById("dRegistry");if(!el)return;var k=document.getElementById("dLang").value;var r=registryInfo(k);el.textContent="核实状态["+r.level+"] 词级:"+r.lex+" · 朗读:"+r.tts+" · 识别:"+r.asr+"。可训练文本/音频正式0。";}
+ window.__dialectRegistry=registryInfo;
  function dialectName(key){var n=(DIALECTS[key]&&DIALECTS[key][0])||key;return n.replace(/（[^）]*）/g,"");}
  function speakTarget(){
    var key=(document.getElementById("dLang")||{}).value||"yushan";
@@ -120,7 +143,7 @@ function open(){
   function voiceDiag(){var el=document.getElementById("dVoiceDiag");if(!el)return;try{var vs=(window.speechSynthesis&&speechSynthesis.getVoices)?speechSynthesis.getVoices():[];if(!vs.length){el.textContent="speechSynthesis.getVoices() 返回 0 条（iOS 可能需等 voiceschanged，或系统未下载语音）。请点「重新枚举语音」再看。";return}el.textContent="共 "+vs.length+" 条系统语音：\n"+vs.map(function(v,i){return (i+1)+". name="+v.name+" | lang="+v.lang+" | voiceURI="+v.voiceURI+" | localService="+v.localService+" | default="+v.default}).join("\n")}catch(e){el.textContent="枚举系统语音出错："+(e&&e.message||e)}}
   window.__dialectVoiceDiag=voiceDiag;
   var vdb=document.getElementById("dVoiceDiagBtn");if(vdb)vdb.onclick=voiceDiag;
-  ttsStatus();voiceDiag();
+  ttsStatus();voiceDiag();renderRegistry();
   if(window.speechSynthesis&&speechSynthesis.addEventListener)speechSynthesis.addEventListener("voiceschanged",function(){ttsStatus();voiceDiag()});
 
   function syncSpeakBtns(){
