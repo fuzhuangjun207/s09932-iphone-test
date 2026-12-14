@@ -240,5 +240,6 @@ function openPanel(){
 }
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',function(){setTimeout(mount,600)});
 else setTimeout(mount,600);
-window.__p0={diffWords:diffWords,omissionCheck:omissionCheck,termHits:termHits,grade:grade,addReview:addReview,dueList:dueList,DOMAINS:DOMAINS};
+window.__openP0AI=function(){mount();openPanel();};
+window.__p0={diffWords:diffWords,omissionCheck:omissionCheck,termHits:termHits,grade:grade,addReview:addReview,dueList:dueList,DOMAINS:DOMAINS,open:window.__openP0AI};
 })();

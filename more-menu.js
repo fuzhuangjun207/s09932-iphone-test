@@ -31,12 +31,20 @@
         item.onclick=function(){menu.style.display="none";b.click();};
         menu.appendChild(item);
       });
+      // AI智能中心置顶：入口按钮本身隐藏收集，用户在 IPA 里找不到，故固定第一项+兜底
+      var aiItem=document.createElement("button");
+      aiItem.textContent="🧠 AI智能中心";
+      aiItem.style.cssText="display:block;width:100%;text-align:left;background:var(--accent-soft,rgba(31,111,174,.12));border:0;color:var(--text,#14304a);padding:12px 14px;font-size:15px;font-weight:700;border-radius:10px";
+      aiItem.onclick=function(){menu.style.display="none";if(window.__openP0AI)window.__openP0AI();else{var pb=document.getElementById("p0Btn");if(pb)pb.click();else alert("AI智能中心加载中，请稍后再试");}};
+      menu.insertBefore(aiItem,menu.firstChild);
+      // 去掉收集到的重复 AI智能中心项，避免出现两次
+      menu.querySelectorAll("button").forEach(function(x){if(x!==aiItem&&(x.textContent||"").indexOf("AI智能中心")>=0)x.remove();});
       if(!btns.some(function(b){return (b.textContent||"").indexOf("方言翻译")>=0;})){
         var ditem=document.createElement("button");
         ditem.textContent="🗣 方言翻译";
         ditem.style.cssText="display:block;width:100%;text-align:left;background:none;border:0;color:var(--text,#14304a);padding:12px 14px;font-size:15px;border-radius:10px";
         ditem.onclick=function(){menu.style.display="none";if(window.__openDialect)window.__openDialect();else if(window.DialectTranslate)window.DialectTranslate.open();};
-        menu.insertBefore(ditem,menu.firstChild);
+        menu.insertBefore(ditem,aiItem.nextSibling);
       }
       if(!btns.length&&!menu.querySelector("button"))menu.innerHTML='<div style="color:var(--dim,#41617e);padding:12px">暂无更多功能</div>';
       // 文字大小调节
